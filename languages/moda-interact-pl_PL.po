@@ -2547,3 +2547,7 @@ msgstr "Nie udało się dodać synchronizacji do kolejki. Sprawdź, czy Action S
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Ten czas wskazuje, kiedy Moda zaakceptowała dane marki. Przetwarzanie obrazów w tle może być jeszcze w toku."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Wszystkie źródła kredytów"

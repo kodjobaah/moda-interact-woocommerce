@@ -2564,3 +2564,7 @@ msgstr "De synchronisatie kan niet in de wachtrij worden geplaatst. Controleer o
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Dit tijdstip geeft aan wanneer Moda de merkgegevens heeft geaccepteerd. De beeldverwerking op de achtergrond kan nog bezig zijn."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Alle creditbronnen"

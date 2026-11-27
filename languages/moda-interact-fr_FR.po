@@ -2571,3 +2571,7 @@ msgstr "Impossible de mettre la synchronisation en attente. Vérifiez qu’Actio
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Cette date correspond à l’acceptation des informations de marque par Moda. Le traitement des images en arrière-plan peut encore être en cours."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Toutes les sources de crédits"

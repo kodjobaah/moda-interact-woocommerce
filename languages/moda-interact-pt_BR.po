@@ -2563,3 +2563,7 @@ msgstr "Não foi possível colocar a sincronização na fila. Verifique se o Act
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Este horário indica quando a Moda aceitou os dados da marca. O processamento de imagens em segundo plano ainda pode estar pendente."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Todas as fontes de crédito"

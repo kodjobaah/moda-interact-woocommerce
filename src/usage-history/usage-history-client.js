@@ -57,7 +57,7 @@ function period(value) {
 
 function event(value, version) {
 	const keys = ['id', 'metric', 'quantity', 'occurredAt', 'sourceRecovery'];
-	if (version === 2) {
+	if (version !== 1) {
 		keys.push('chargedAgainst');
 	}
 	if (
@@ -65,7 +65,7 @@ function event(value, version) {
 		!id(value.id, RECOVERY_ID) ||
 		typeof value.metric !== 'string' ||
 		!/^[A-Z][A-Z0-9_]{0,63}$/.test(value.metric) ||
-		(version === 2 &&
+		(version !== 1 &&
 			![
 				'RECOVERY_CONVERSATION',
 				'OUTBOUND_AUTOMATED_MESSAGE',
@@ -74,8 +74,11 @@ function event(value, version) {
 			].includes(value.metric)) ||
 		!signed(value.quantity) ||
 		!iso(value.occurredAt) ||
-		(version === 2 && !USAGE_CHARGE_SOURCES.includes(value.chargedAgainst))
+		(version !== 1 && !USAGE_CHARGE_SOURCES.includes(value.chargedAgainst))
 	) {
+		return false;
+	}
+	if (version === 3 && (value.metric !== 'RECOVERY_CONVERSATION' || value.chargedAgainst === 'NOT_APPLICABLE')) {
 		return false;
 	}
 	const source = value.sourceRecovery;
@@ -102,9 +105,9 @@ export function parseUsageHistory(payload) {
 			'usageEvents',
 			'usagePagination',
 		]) ||
-		![1, 2].includes(payload.schemaVersion) ||
+		![1, 2, 3].includes(payload.schemaVersion) ||
 		!['ready', 'unavailable'].includes(payload.state) ||
-		!VIEWS.includes(payload.usageView)
+		!(payload.schemaVersion === 3 ? [...VIEWS, "all"] : VIEWS).includes(payload.usageView)
 	) {
 		throw new Error('invalid_response');
 	}
@@ -145,13 +148,21 @@ export function parseUsageHistory(payload) {
 	) {
 		throw new Error('invalid_response');
 	}
+	if (payload.usageView === 'all' && (paging.billId !== null || paging.periodStart !== null ||
+		paging.periodEnd !== null || periods.items.length || periods.previousCursor !== null || periods.nextCursor !== null)) {
+		throw new Error('invalid_response');
+	}
 	return payload;
 }
 
-function validFilters({ view, periodId, kind, page, pageSize, periodCursor }) {
+export const CREDIT_FILTERS = ['ALL', ...USAGE_CHARGE_SOURCES.filter(source => source !== 'NOT_APPLICABLE')];
+
+function validFilters({ view, periodId, kind, page, pageSize, periodCursor, chargeSource }) {
+	const unified = chargeSource !== undefined;
 	return (
-		VIEWS.includes(view) &&
-		KINDS.includes(kind) &&
+		(unified ? [...VIEWS, 'all'].includes(view) : VIEWS.includes(view)) &&
+		(unified ? kind === 'RECOVERY_CONVERSATION' && CREDIT_FILTERS.includes(chargeSource) : KINDS.includes(kind)) &&
+		(view !== 'all' || (periodId === '' && periodCursor === '')) &&
 		Number.isSafeInteger(page) &&
 		page >= 1 &&
 		page <= 1000 &&
@@ -223,7 +234,7 @@ export function createUsageHistoryClient(request = apiFetch) {
 			if (!validFilters(filters)) {
 				throw new Error('invalid_request');
 			}
-			const { view, periodId, kind, page, pageSize, periodCursor } =
+			const { view, periodId, kind, page, pageSize, periodCursor, chargeSource } =
 				filters;
 			const params = new URLSearchParams({
 				view,
@@ -231,6 +242,7 @@ export function createUsageHistoryClient(request = apiFetch) {
 				page: String(page),
 				pageSize: String(pageSize),
 			});
+			if (chargeSource !== undefined) params.set('chargeSource', chargeSource);
 			if (periodId) {
 				params.set('periodId', periodId);
 			}
@@ -253,6 +265,8 @@ export function createUsageHistoryClient(request = apiFetch) {
 			const response = parseUsageHistory(data);
 			if (
 				response.usageView !== view ||
+				(chargeSource !== undefined && (response.schemaVersion !== 3 ||
+					(chargeSource !== 'ALL' && response.usageEvents.some(event => event.chargedAgainst !== chargeSource)))) ||
 				response.usagePagination.page !== page ||
 				response.usagePagination.pageSize !== pageSize
 			) {

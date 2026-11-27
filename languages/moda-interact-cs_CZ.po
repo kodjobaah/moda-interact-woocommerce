@@ -2528,3 +2528,7 @@ msgstr "Synchronizaci se nepodařilo zařadit do fronty. Zkontrolujte dostupnost
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Tento čas označuje přijetí údajů o značce službou Moda. Zpracování obrázků na pozadí může ještě probíhat."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Všechny zdroje kreditů"

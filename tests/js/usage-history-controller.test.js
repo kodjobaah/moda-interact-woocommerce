@@ -222,3 +222,20 @@ describe('Woo usage history controller', () => {
 		c.dispose();
 	});
 });
+
+it('starts with all-time consumption and resets pagination when funding changes', async () => {
+	const getHistory = vi.fn(async () => page());
+	const c = new UsageHistoryController({ available: true, getHistory });
+	c.setActive(true);
+	await settle();
+	expect(getHistory.mock.calls[0][0]).toMatchObject({ view: 'all', kind: 'RECOVERY_CONVERSATION', chargeSource: 'ALL' });
+	c.setPage(2);
+	await settle();
+	c.setChargeSource('PROMOTIONAL_CREDITS');
+	await settle();
+	expect(getHistory.mock.lastCall[0]).toMatchObject({ view: 'all', page: 1, chargeSource: 'PROMOTIONAL_CREDITS' });
+	c.setChargeSource('invalid');
+	await settle();
+	expect(c.state.chargeSource).toBe('PROMOTIONAL_CREDITS');
+	c.dispose();
+});

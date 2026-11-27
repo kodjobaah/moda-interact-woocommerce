@@ -2522,3 +2522,7 @@ msgstr "同期をキューに追加できませんでした。Action Scheduler �
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "この時刻は Moda がブランド情報を受け付けた時刻です。画像のバックグラウンド処理はまだ完了していない場合があります。"
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "すべてのクレジットの種類"

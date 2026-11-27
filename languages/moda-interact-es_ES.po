@@ -2563,3 +2563,7 @@ msgstr "No se pudo poner la sincronización en cola. Comprueba que Action Schedu
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Esta hora indica cuándo Moda aceptó los datos de marca. El procesamiento de imágenes en segundo plano aún puede estar pendiente."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Todas las fuentes de créditos"

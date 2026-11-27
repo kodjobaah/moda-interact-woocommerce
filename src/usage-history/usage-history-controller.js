@@ -1,4 +1,4 @@
-import { createUsageHistoryClient } from './usage-history-client';
+import { createUsageHistoryClient, CREDIT_FILTERS } from './usage-history-client';
 
 export const USAGE_PAGE_SIZES = [10, 25, 50, 100];
 export const USAGE_KINDS = ['ALL', 'RECOVERY_CONVERSATION'];
@@ -7,9 +7,10 @@ const CURSOR = /^[A-Za-z0-9_-]{1,1024}$/;
 
 const initial = () => ({
 	status: 'IDLE',
-	view: 'current',
+	view: 'all',
 	periodId: '',
-	kind: 'ALL',
+	kind: 'RECOVERY_CONVERSATION',
+	chargeSource: 'ALL',
 	page: 1,
 	pageSize: 10,
 	periodCursor: '',
@@ -81,7 +82,7 @@ export class UsageHistoryController {
 	}
 
 	setView(view) {
-		if (!['current', 'past'].includes(view) || view === this.state.view) {
+		if (!['all', 'current', 'past'].includes(view) || view === this.state.view) {
 			return;
 		}
 		this.change({
@@ -113,9 +114,13 @@ export class UsageHistoryController {
 	}
 
 	setKind(kind) {
-		if (USAGE_KINDS.includes(kind)) {
+		if (kind === 'RECOVERY_CONVERSATION') {
 			this.change({ kind, page: 1 });
 		}
+	}
+
+	setChargeSource(chargeSource) {
+		if (CREDIT_FILTERS.includes(chargeSource)) this.change({ chargeSource, page: 1 });
 	}
 
 	setPageSize(size) {
@@ -170,7 +175,7 @@ export class UsageHistoryController {
 		const revision = this.revision;
 		const controller = new AbortController();
 		this.abortController = controller;
-		const { view, periodId, kind, page, pageSize, periodCursor } =
+		const { view, periodId, kind, page, pageSize, periodCursor, chargeSource } =
 			this.state;
 		this.publish({
 			...this.state,
@@ -180,7 +185,7 @@ export class UsageHistoryController {
 		});
 		try {
 			const data = await this.client.getHistory(
-				{ view, periodId, kind, page, pageSize, periodCursor },
+				{ view, periodId, kind, page, pageSize, periodCursor, chargeSource },
 				controller.signal
 			);
 			if (this.current(revision)) {

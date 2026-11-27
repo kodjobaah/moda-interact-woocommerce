@@ -2545,3 +2545,7 @@ msgstr "Synkroniseringen kunne ikke legges i kø. Kontroller at Action Scheduler
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Dette tidspunktet viser når Moda godtok merkeinformasjonen. Bildebehandling i bakgrunnen kan fortsatt pågå."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Alle kredittkilder"

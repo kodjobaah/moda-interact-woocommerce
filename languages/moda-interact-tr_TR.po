@@ -2531,3 +2531,7 @@ msgstr "Eşitleme sıraya alınamadı. Action Scheduler'ın kullanılabilir oldu
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Bu zaman, Moda'nın marka bilgilerini kabul ettiği anı gösterir. Arka planda görsel işleme devam ediyor olabilir."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Tüm kredi kaynakları"

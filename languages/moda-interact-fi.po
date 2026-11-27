@@ -2537,3 +2537,7 @@ msgstr "Synkronointia ei voitu lisätä jonoon. Tarkista, että Action Scheduler
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Tämä aika kertoo, milloin Moda hyväksyi bränditiedot. Kuvien käsittely taustalla voi olla vielä kesken."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Kaikki krediittilähteet"

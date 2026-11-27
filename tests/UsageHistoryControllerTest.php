@@ -241,6 +241,32 @@ final class UsageHistoryControllerTest extends TestCase {
 		self::assertCount( 0, $calls );
 	}
 
+	public function test_unified_consumption_proxy_uses_v3_and_never_falls_back(): void {
+		$payload = self::history();
+		$payload['schemaVersion'] = 3;
+		$payload['usageView'] = 'all';
+		$payload['periodPage'] = array( 'items' => array(), 'previousCursor' => null, 'nextCursor' => null );
+		foreach ( array( 'billId', 'periodStart', 'periodEnd' ) as $key ) $payload['usagePagination'][$key] = null;
+		$payload['usageEvents'][0]['chargedAgainst'] = 'PROMOTIONAL_CREDITS';
+		$filters = array( 'view' => 'all', 'kind' => 'RECOVERY_CONVERSATION', 'chargeSource' => 'PROMOTIONAL_CREDITS' );
+		$calls = array();
+		$controller = $this->controller( $calls, $payload );
+		self::assertTrue( UsageHistoryResponseValidator::isValid( $payload ) );
+		self::assertSame( $payload, $controller->read( new WP_REST_Request( 'GET', $filters ) )->get_data() );
+		self::assertCount( 1, $calls );
+		self::assertStringContainsString( 'responseVersion=3', $calls[0][0] );
+		self::assertSame( 400, $controller->read( new WP_REST_Request( 'GET', array_merge( $filters, array( 'periodId' => 'period_1' ) ) ) )->get_status() );
+		self::assertCount( 1, $calls );
+		$wrong = $payload;
+		$wrong['usageEvents'][0]['chargedAgainst'] = 'PURCHASED_TOP_UP';
+		$calls = array();
+		self::assertSame( 502, $this->controller( $calls, $wrong )->read( new WP_REST_Request( 'GET', $filters ) )->get_status() );
+		self::assertCount( 1, $calls );
+		$calls = array();
+		self::assertSame( 400, $this->controller( $calls, array( 'error' => 'invalid_request' ), 400 )->read( new WP_REST_Request( 'GET', $filters ) )->get_status() );
+		self::assertCount( 1, $calls );
+	}
+
 	private function controller( array &$calls, ?array $body = null, int $status = 200, ?callable $during_request = null ): UsageHistoryController {
 		$store = new InstallationStore();
 		self::assertTrue( $store->save( self::installation() ) );

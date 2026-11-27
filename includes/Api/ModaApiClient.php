@@ -573,10 +573,12 @@ final class ModaApiClient {
 	/** API-022: authenticated, read-only and strictly filtered Woo usage-history read. */
 	public function merchantUsageHistory( array $connection, array $filters ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) throw new ModaApiClientException( 'local_state_invalid' );
+		$unified = isset( $filters['chargeSource'] );
 		foreach ( $filters as $key => $value ) {
 			if ( ! is_string( $value ) ) throw new ModaApiClientException( 'invalid_request' );
 			$valid = match ( $key ) {
-				'view' => in_array( $value, array( 'current', 'past' ), true ),
+				'view' => in_array( $value, $unified ? array( 'all', 'current', 'past' ) : array( 'current', 'past' ), true ),
+				'chargeSource' => in_array( $value, array( 'ALL', 'LIFETIME_FREE_CREDITS', 'INCLUDED_PLAN_ALLOWANCE', 'PURCHASED_TOP_UP', 'PROMOTIONAL_CREDITS', 'UNATTRIBUTED' ), true ),
 				'kind' => in_array( $value, array( 'ALL', 'RECOVERY_CONVERSATION' ), true ),
 				'page' => 1 === preg_match( '/^[1-9][0-9]{0,3}$/D', $value ) && (int) $value <= 1000,
 				'pageSize' => in_array( $value, array( '10', '25', '50', '100' ), true ),
@@ -585,6 +587,15 @@ final class ModaApiClient {
 				default => false,
 			};
 			if ( ! $valid ) throw new ModaApiClientException( 'invalid_request' );
+		}
+		if ( $unified ) {
+			$filters += array( 'view' => 'all', 'kind' => 'RECOVERY_CONVERSATION' );
+			if ( 'RECOVERY_CONVERSATION' !== $filters['kind'] ||
+				( 'all' === $filters['view'] && ( isset( $filters['periodId'] ) || isset( $filters['periodCursor'] ) ) ) ) {
+				throw new ModaApiClientException( 'invalid_request' );
+			}
+			// Do not silently fall back to period-only v1/v2 totals for a unified request.
+			return $this->readMerchantUsageHistory( $connection, array_merge( $filters, array( 'responseVersion' => '3' ) ) );
 		}
 		// Request proof-based per-event attribution without exposing version selection
 		// to the WordPress browser route. Older hosted APIs reject the new parameter.
@@ -632,6 +643,12 @@ final class ModaApiClient {
 			$payload['usagePagination']['page'] !== (int) ( $filters['page'] ?? '1' ) ||
 			$payload['usagePagination']['pageSize'] !== (int) ( $filters['pageSize'] ?? '10' ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', $status );
+		}
+		if ( isset( $filters['chargeSource'] ) && 'ALL' !== $filters['chargeSource'] ) {
+			foreach ( $payload['usageEvents'] as $event ) {
+				if ( $event['chargedAgainst'] !== $filters['chargeSource'] )
+					throw new ModaApiClientException( 'remote_response_invalid', $status );
+			}
 		}
 		return $payload;
 	}

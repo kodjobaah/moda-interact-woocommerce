@@ -335,3 +335,17 @@ describe('usage history presentation', () => {
 		);
 	});
 });
+
+it('offers lifetime and charge-source filters together with the original credit-management navigation', () => {
+	const h = history('READY', { ...data, usagePagination: { ...data.usagePagination,
+		billId: null, periodStart: null, periodEnd: null } });
+	Object.assign(h.state, { view: 'all', chargeSource: 'ALL' });
+	h.setChargeSource = vi.fn();
+	const nodes = walk(UsageHistoryToolbar({ history: h, locale: 'en-GB' }));
+	expect(nodes.filter(node => node.type === 'select')).toHaveLength(2);
+	expect(nodes.some(node => node.type === 'button' && node.props.children === 'Lifetime usage')).toBe(true);
+	nodes.find(node => node.type === 'select').props.onChange({ target: { value: 'PURCHASED_TOP_UP' } });
+	expect(h.setChargeSource).toHaveBeenCalledWith('PURCHASED_TOP_UP');
+	expect(walk(UsageHistoryResults({ history: h, locale: 'en-GB' }))
+		.some(node => node.type === 'h2' && node.props.children === 'Lifetime usage')).toBe(true);
+});

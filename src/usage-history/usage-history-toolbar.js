@@ -1,9 +1,12 @@
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { USAGE_KINDS } from './usage-history-controller';
+import { CREDIT_FILTERS } from './usage-history-client';
+import { usageChargeLabel } from './usage-history-results';
 import { usageFormatters } from './usage-history-format';
 
 const PERIOD_VIEW = [
+	['all', __('Lifetime usage', 'moda-interact')],
 	['current', __('Current usage', 'moda-interact')],
 	['past', __('Past paid usage', 'moda-interact')],
 ];
@@ -32,7 +35,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 				className: 'moda-usage__tabs',
 				'aria-label': __('Usage history', 'moda-interact'),
 			},
-			...PERIOD_VIEW.map(([view, label]) =>
+			...PERIOD_VIEW.filter(([view]) => state.chargeSource !== undefined || view !== "all").map(([view, label]) =>
 				createElement(
 					'button',
 					{
@@ -86,7 +89,14 @@ export function UsageHistoryToolbar({ history, locale }) {
 						)
 					)
 				: null,
-			createElement(
+			state.chargeSource !== undefined ? createElement(
+				'label', null, __('Charged against', 'moda-interact'),
+				createElement('select', { value: state.chargeSource, disabled: busy,
+					onChange: event => history.setChargeSource(event.target.value) },
+					...CREDIT_FILTERS.map(source => createElement('option', { key: source, value: source },
+						source === 'ALL' ? __('All credit sources', 'moda-interact') : usageChargeLabel(source)))
+				)
+			) : createElement(
 				'label',
 				null,
 				__('Event type', 'moda-interact'),

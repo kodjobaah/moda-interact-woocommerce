@@ -2562,3 +2562,7 @@ msgstr "Impossibile accodare la sincronizzazione. Verifica che Action Scheduler 
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Questo orario indica quando Moda ha accettato i dati del brand. L’elaborazione delle immagini in background potrebbe essere ancora in corso."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Tutte le fonti di credito"

@@ -24,6 +24,7 @@ export function useUsageHistory() {
 		setView: (value) => controller.setView(value),
 		setPeriod: (value) => controller.setPeriod(value),
 		setKind: (value) => controller.setKind(value),
+		setChargeSource: (value) => controller.setChargeSource(value),
 		setPageSize: (value) => controller.setPageSize(value),
 		setPage: (value) => controller.setPage(value),
 		setPeriodCursor: (value) => controller.setPeriodCursor(value),

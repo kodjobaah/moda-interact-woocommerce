@@ -2573,3 +2573,7 @@ msgstr "Die Synchronisierung konnte nicht vorgemerkt werden. Prüfe, ob Action S
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "Diese Zeit gibt an, wann Moda die Markendaten angenommen hat. Die Bildverarbeitung im Hintergrund kann noch ausstehen."
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "Alle Guthabenquellen"

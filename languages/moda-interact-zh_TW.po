@@ -2470,3 +2470,7 @@ msgstr "無法將同步工作加入佇列。請確認 Action Scheduler 可用後
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
 msgstr "此時間表示 Moda 接受品牌資訊的時間。背景圖片處理可能仍在進行。"
+
+#: src/usage-history/usage-history-toolbar.js
+msgid "All credit sources"
+msgstr "所有額度來源"

@@ -65,10 +65,14 @@ final class UsageHistoryController {
 			unset( $filters['_locale'] );
 		}
 		foreach ( $filters as $key => $value ) {
-			if ( ! in_array( $key, array( 'view', 'periodId', 'kind', 'page', 'pageSize', 'periodCursor' ), true ) ||
+			if ( ! in_array( $key, array( 'view', 'periodId', 'kind', 'page', 'pageSize', 'periodCursor', 'chargeSource' ), true ) ||
 				! is_string( $value ) ) return null;
 		}
-		if ( isset( $filters['view'] ) && ! in_array( $filters['view'], array( 'current', 'past' ), true ) ) return null;
+		$unified = isset( $filters['chargeSource'] );
+		if ( $unified && ! in_array( $filters['chargeSource'], array( 'ALL', 'LIFETIME_FREE_CREDITS', 'INCLUDED_PLAN_ALLOWANCE', 'PURCHASED_TOP_UP', 'PROMOTIONAL_CREDITS', 'UNATTRIBUTED' ), true ) ) return null;
+		if ( isset( $filters['view'] ) && ! in_array( $filters['view'], $unified ? array( 'all', 'current', 'past' ) : array( 'current', 'past' ), true ) ) return null;
+		if ( $unified && ( ( $filters['kind'] ?? 'RECOVERY_CONVERSATION' ) !== 'RECOVERY_CONVERSATION' ||
+			( 'all' === ( $filters['view'] ?? 'all' ) && ( isset( $filters['periodId'] ) || isset( $filters['periodCursor'] ) ) ) ) ) return null;
 		if ( isset( $filters['kind'] ) && ! in_array( $filters['kind'], array( 'ALL', 'RECOVERY_CONVERSATION' ), true ) ) return null;
 		if ( isset( $filters['periodId'] ) && ! preg_match( '/^[A-Za-z0-9_-]{1,128}$/D', $filters['periodId'] ) ) return null;
 		if ( isset( $filters['periodCursor'] ) && ! preg_match( '/^[A-Za-z0-9_-]{1,1024}$/D', $filters['periodCursor'] ) ) return null;

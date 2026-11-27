@@ -52,16 +52,17 @@ final class UsageHistoryResponseValidator {
 
 	private static function event( mixed $value, int $version ): bool {
 		$keys = array( 'id', 'metric', 'quantity', 'occurredAt', 'sourceRecovery' );
-		if ( 2 === $version ) $keys[] = 'chargedAgainst';
+		if ( 1 !== $version ) $keys[] = 'chargedAgainst';
 		if ( ! self::exact( $value, $keys ) ||
 			! self::id( $value['id'], 191 ) || ! is_string( $value['metric'] ) ||
 			! preg_match( '/^[A-Z][A-Z0-9_]{0,63}$/D', $value['metric'] ) ||
-			( 2 === $version && ! in_array( $value['metric'], array(
+			( 1 !== $version && ! in_array( $value['metric'], array(
 				'RECOVERY_CONVERSATION', 'OUTBOUND_AUTOMATED_MESSAGE',
 				'DELIVERED_WHATSAPP_MESSAGE', 'RECOVERY_CREDIT_PACK_PURCHASE',
 			), true ) ) ||
 			! self::quantity( $value['quantity'], true ) || ! self::timestamp( $value['occurredAt'] ) ||
-			( 2 === $version && ! in_array( $value['chargedAgainst'], self::CHARGE_SOURCES, true ) ) ) return false;
+			( 1 !== $version && ! in_array( $value['chargedAgainst'], self::CHARGE_SOURCES, true ) ) ) return false;
+		if ( 3 === $version && ( 'RECOVERY_CONVERSATION' !== $value['metric'] || 'NOT_APPLICABLE' === $value['chargedAgainst'] ) ) return false;
 		$source = $value['sourceRecovery'];
 		if ( null === $source ) return true;
 		return self::exact( $source, array( 'recoveryId', 'customerName' ) ) &&
@@ -75,9 +76,9 @@ final class UsageHistoryResponseValidator {
 
 	public static function isValid( mixed $value ): bool {
 		if ( ! self::exact( $value, array( 'schemaVersion', 'state', 'usageView', 'periodPage', 'usageEvents', 'usagePagination' ) ) ||
-			! in_array( $value['schemaVersion'], array( 1, 2 ), true ) ||
+			! in_array( $value['schemaVersion'], array( 1, 2, 3 ), true ) ||
 			! in_array( $value['state'], array( 'ready', 'unavailable' ), true ) ||
-			! in_array( $value['usageView'], array( 'current', 'past' ), true ) ) return false;
+			! in_array( $value['usageView'], 3 === $value['schemaVersion'] ? array( 'all', 'current', 'past' ) : array( 'current', 'past' ), true ) ) return false;
 		$periods = $value['periodPage'];
 		if ( ! self::exact( $periods, array( 'items', 'previousCursor', 'nextCursor' ) ) ||
 			! is_array( $periods['items'] ) || ! array_is_list( $periods['items'] ) || count( $periods['items'] ) > 25 ||
@@ -94,6 +95,9 @@ final class UsageHistoryResponseValidator {
 			( ( null === $page['periodStart'] ) !== ( null === $page['periodEnd'] ) ) ||
 			! is_array( $value['usageEvents'] ) || ! array_is_list( $value['usageEvents'] ) ||
 			count( $value['usageEvents'] ) > $page['pageSize'] || count( $value['usageEvents'] ) > $page['total'] ) return false;
+		if ( 'all' === $value['usageView'] && ( null !== $page['billId'] || null !== $page['periodStart'] ||
+			null !== $page['periodEnd'] || count( $periods['items'] ) !== 0 ||
+			null !== $periods['previousCursor'] || null !== $periods['nextCursor'] ) ) return false;
 		foreach ( $value['usageEvents'] as $event ) if ( ! self::event( $event, $value['schemaVersion'] ) ) return false;
 		return true;
 	}
