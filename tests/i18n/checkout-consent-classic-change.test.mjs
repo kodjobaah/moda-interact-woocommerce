@@ -18,10 +18,14 @@ test('Classic unchecked state never creates a REVOKE; only a checked click marks
 	const checkbox = { checked: false, disabled: false };
 	const form = {
 		length: 1,
-		first() { return this; },
+		first() {
+			return this;
+		},
 		find(selector) {
-			if (selector.includes('billing_phone')) return { val: () => '+447400123456' };
-			if (selector.includes('billing_country')) return { val: () => 'GB' };
+			if (selector.includes('billing_phone'))
+				return { val: () => '+447400123456' };
+			if (selector.includes('billing_country'))
+				return { val: () => 'GB' };
 			return { remove: () => (hidden = null) };
 		},
 	};
@@ -66,8 +70,11 @@ test('Classic unchecked state never creates a REVOKE; only a checked click marks
 	assert.deepEqual(actions, ['update_checkout', 'update_checkout']);
 	checkbox.checked = true;
 	handler.call(checkbox, { originalEvent: { isTrusted: false } });
-	assert.deepEqual(actions, ['update_checkout', 'update_checkout'],
-		'Programmatic Woo form updates cannot stage consent');
+	assert.deepEqual(
+		actions,
+		['update_checkout', 'update_checkout'],
+		'Programmatic Woo form updates cannot stage consent'
+	);
 
 	checkbox.checked = true;
 	handler.call(checkbox, { originalEvent: { isTrusted: true } });

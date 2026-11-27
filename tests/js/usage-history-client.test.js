@@ -300,14 +300,42 @@ describe('unified consumption client', () => {
 		all.schemaVersion = 3;
 		all.usageView = 'all';
 		all.periodPage = { items: [], previousCursor: null, nextCursor: null };
-		Object.assign(all.usagePagination, { billId: null, periodStart: null, periodEnd: null });
-		const input = { ...filters(), view: 'all', kind: 'RECOVERY_CONVERSATION', chargeSource: 'PROMOTIONAL_CREDITS' };
+		Object.assign(all.usagePagination, {
+			billId: null,
+			periodStart: null,
+			periodEnd: null,
+		});
+		const input = {
+			...filters(),
+			view: 'all',
+			kind: 'RECOVERY_CONVERSATION',
+			chargeSource: 'PROMOTIONAL_CREDITS',
+		};
 		const request = vi.fn(async () => all);
-		expect(await createUsageHistoryClient(request).getHistory(input)).toEqual(all);
-		expect(new URLSearchParams(request.mock.calls[0][0].path.split('?')[1]).get('chargeSource'))
-			.toBe('PROMOTIONAL_CREDITS');
-		await expect(createUsageHistoryClient(vi.fn(async () => sampleV2())).getHistory(input)).rejects.toThrow('invalid_response');
-		await expect(createUsageHistoryClient(vi.fn(async () => all)).getHistory({ ...input, chargeSource: 'PURCHASED_TOP_UP' })).rejects.toThrow('invalid_response');
-		await expect(createUsageHistoryClient(request).getHistory({ ...input, periodId: 'period_1' })).rejects.toThrow('invalid_request');
+		expect(
+			await createUsageHistoryClient(request).getHistory(input)
+		).toEqual(all);
+		expect(
+			new URLSearchParams(
+				request.mock.calls[0][0].path.split('?')[1]
+			).get('chargeSource')
+		).toBe('PROMOTIONAL_CREDITS');
+		await expect(
+			createUsageHistoryClient(vi.fn(async () => sampleV2())).getHistory(
+				input
+			)
+		).rejects.toThrow('invalid_response');
+		await expect(
+			createUsageHistoryClient(vi.fn(async () => all)).getHistory({
+				...input,
+				chargeSource: 'PURCHASED_TOP_UP',
+			})
+		).rejects.toThrow('invalid_response');
+		await expect(
+			createUsageHistoryClient(request).getHistory({
+				...input,
+				periodId: 'period_1',
+			})
+		).rejects.toThrow('invalid_request');
 	});
 });

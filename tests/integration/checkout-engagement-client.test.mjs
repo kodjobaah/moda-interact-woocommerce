@@ -59,15 +59,25 @@ for (const [name, selector] of [
 		const target = new FakeElement();
 		target.insideSurface = true;
 		listeners.get('click')({ isTrusted: false, target });
-		assert.equal(calls.length, 0, 'passive or synthetic events do not submit');
+		assert.equal(
+			calls.length,
+			0,
+			'passive or synthetic events do not submit'
+		);
 		listeners.get('click')({ isTrusted: true, target });
 		listeners.get('change')({ isTrusted: true, target });
-		assert.equal(calls.length, 1, 'the browser submits at most once per page view');
+		assert.equal(
+			calls.length,
+			1,
+			'the browser submits at most once per page view'
+		);
 		assert.equal(calls[0][0], windowUrl());
 		assert.equal(calls[0][1].credentials, 'same-origin');
 		assert.equal(calls[0][1].keepalive, true);
 		assert.equal(calls[0][1].headers['X-WP-Nonce'], 'wordpress-rest-nonce');
-		assert.deepEqual(JSON.parse(calls[0][1].body), { nonce: 'session-bound-one-time-nonce' });
+		assert.deepEqual(JSON.parse(calls[0][1].body), {
+			nonce: 'session-bound-one-time-nonce',
+		});
 	});
 }
 

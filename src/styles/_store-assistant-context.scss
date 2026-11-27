@@ -109,7 +109,10 @@
 	font-size: 16px;
 }
 
-.moda-interact-recovery .moda-interact-store-context .moda-knowledge__heading small {
+.moda-interact-recovery
+	.moda-interact-store-context
+	.moda-knowledge__heading
+	small {
 	font-size: 13px;
 }
 
@@ -120,13 +123,15 @@
 }
 
 @media (max-width: 560px) {
-
 	.moda-interact-recovery .moda-interact-store-context {
 		padding: 16px;
 	}
 
 	.moda-interact-recovery .moda-interact-store-profile > summary,
-	.moda-interact-recovery .moda-interact-store-context .moda-knowledge > summary {
+	.moda-interact-recovery
+		.moda-interact-store-context
+		.moda-knowledge
+		> summary {
 		gap: 8px;
 		padding: 14px;
 		font-size: 14px;

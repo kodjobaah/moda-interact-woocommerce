@@ -5,12 +5,18 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const script = readFileSync(join(repo, 'assets/js/checkout-consent-blocks-status.js'), 'utf8');
+const script = readFileSync(
+	join(repo, 'assets/js/checkout-consent-blocks-status.js'),
+	'utf8'
+);
 
 test('verified status is server-only; explicit local choice determines display until reload', () => {
 	assert.match(script, /verified = result\.confirmed === true/);
 	assert.match(script, /verified = status\.confirmed === true/);
-	assert.match(script, /field\.checked = localChoice === null \? verified : localChoice/);
+	assert.match(
+		script,
+		/field\.checked = localChoice === null \? verified : localChoice/
+	);
 });
 
 test('only a deliberate trusted checkbox change publishes and confirmation is never displayed', () => {

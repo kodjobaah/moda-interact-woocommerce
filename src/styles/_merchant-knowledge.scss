@@ -31,7 +31,9 @@
 }
 
 .moda-interact-recovery .moda-knowledge > summary::-webkit-details-marker,
-.moda-interact-recovery .moda-knowledge__disclosure > summary::-webkit-details-marker {
+.moda-interact-recovery
+	.moda-knowledge__disclosure
+	> summary::-webkit-details-marker {
 	display: none;
 }
 
@@ -250,7 +252,6 @@
 }
 
 @media (max-width: 900px) {
-
 	.moda-knowledge__form {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -261,7 +262,6 @@
 }
 
 @media (max-width: 600px) {
-
 	.moda-knowledge__body {
 		padding: 10px;
 	}

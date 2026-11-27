@@ -75,7 +75,6 @@
 }
 
 @media (max-width: 600px) {
-
 	.moda-interact-billing-hub__switch {
 		width: 100%;
 	}
@@ -160,7 +159,6 @@
 }
 
 @media (max-width: 600px) {
-
 	.moda-interact-purchased-credit-history {
 		align-items: stretch;
 		flex-direction: column;
@@ -317,14 +315,12 @@
 }
 
 @media (max-width: 900px) {
-
 	.moda-interact-plan-section .moda-interact-plan-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (max-width: 600px) {
-
 	.moda-interact-plan-section .moda-interact-plan-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}

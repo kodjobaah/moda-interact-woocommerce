@@ -1,4 +1,7 @@
-import { createUsageHistoryClient, CREDIT_FILTERS } from './usage-history-client';
+import {
+	createUsageHistoryClient,
+	CREDIT_FILTERS,
+} from './usage-history-client';
 
 export const USAGE_PAGE_SIZES = [10, 25, 50, 100];
 export const USAGE_KINDS = ['ALL', 'RECOVERY_CONVERSATION'];
@@ -82,7 +85,10 @@ export class UsageHistoryController {
 	}
 
 	setView(view) {
-		if (!['all', 'current', 'past'].includes(view) || view === this.state.view) {
+		if (
+			!['all', 'current', 'past'].includes(view) ||
+			view === this.state.view
+		) {
 			return;
 		}
 		this.change({
@@ -120,7 +126,8 @@ export class UsageHistoryController {
 	}
 
 	setChargeSource(chargeSource) {
-		if (CREDIT_FILTERS.includes(chargeSource)) this.change({ chargeSource, page: 1 });
+		if (CREDIT_FILTERS.includes(chargeSource))
+			this.change({ chargeSource, page: 1 });
 	}
 
 	setPageSize(size) {
@@ -175,8 +182,15 @@ export class UsageHistoryController {
 		const revision = this.revision;
 		const controller = new AbortController();
 		this.abortController = controller;
-		const { view, periodId, kind, page, pageSize, periodCursor, chargeSource } =
-			this.state;
+		const {
+			view,
+			periodId,
+			kind,
+			page,
+			pageSize,
+			periodCursor,
+			chargeSource,
+		} = this.state;
 		this.publish({
 			...this.state,
 			status: 'LOADING',
@@ -185,7 +199,15 @@ export class UsageHistoryController {
 		});
 		try {
 			const data = await this.client.getHistory(
-				{ view, periodId, kind, page, pageSize, periodCursor, chargeSource },
+				{
+					view,
+					periodId,
+					kind,
+					page,
+					pageSize,
+					periodCursor,
+					chargeSource,
+				},
 				controller.signal
 			);
 			if (this.current(revision)) {

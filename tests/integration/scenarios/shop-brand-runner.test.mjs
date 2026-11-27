@@ -17,10 +17,14 @@ test('first connection drains pending capture before later credential rotation',
 		return '"install_wp_fixture"';
 	};
 	await assertInitialShopBrandWordPress({
-		wpAsync, parseJsonOutput,
+		wpAsync,
+		parseJsonOutput,
 		fixture: { getShopBrandRequests: () => requests },
 	});
-	assert.equal(commands.filter(([cmd]) => cmd === 'action-scheduler').length, 1);
+	assert.equal(
+		commands.filter(([cmd]) => cmd === 'action-scheduler').length,
+		1
+	);
 	assert.equal(requests.length, 1);
 });
 
@@ -28,33 +32,46 @@ test('an async capture that already posted is accepted without a second queue dr
 	const commands = [];
 	const wpAsync = async (...args) => {
 		commands.push(args);
-		return args[1].includes('as_get_scheduled_actions') ? '[]' : '"install_wp_fixture"';
+		return args[1].includes('as_get_scheduled_actions')
+			? '[]'
+			: '"install_wp_fixture"';
 	};
 	await assertInitialShopBrandWordPress({
-		wpAsync, parseJsonOutput,
+		wpAsync,
+		parseJsonOutput,
 		fixture: { getShopBrandRequests: () => [{ httpStatus: 200 }] },
 	});
-	assert.equal(commands.some(([cmd]) => cmd === 'action-scheduler'), false);
+	assert.equal(
+		commands.some(([cmd]) => cmd === 'action-scheduler'),
+		false
+	);
 });
 
 test('missing initial capture reports sanitized scheduler and bootstrap diagnostics', async () => {
 	const wpAsync = async (...args) => {
 		if (args[1].includes('$statuses')) {
 			return JSON.stringify({
-				connectionInstallationId: 'install_wp_fixture', credentialVersion: 1,
-				bootstrapMarker: 'install_wp_fixture', schedulerInitialized: true,
+				connectionInstallationId: 'install_wp_fixture',
+				credentialVersion: 1,
+				bootstrapMarker: 'install_wp_fixture',
+				schedulerInitialized: true,
 				captureActions: { pending: [], complete: [], failed: [17] },
 			});
 		}
 		return '[]';
 	};
 	await assert.rejects(
-		() => assertInitialShopBrandWordPress({
-			wpAsync, parseJsonOutput,
-			fixture: { getShopBrandRequests: () => [] },
-		}),
+		() =>
+			assertInitialShopBrandWordPress({
+				wpAsync,
+				parseJsonOutput,
+				fixture: { getShopBrandRequests: () => [] },
+			}),
 		(error) => {
-			assert.match(error.message, /first connection did not deliver a ShopBrand snapshot/);
+			assert.match(
+				error.message,
+				/first connection did not deliver a ShopBrand snapshot/
+			);
 			assert.match(error.message, /"failed":\[17\]/);
 			assert.doesNotMatch(error.message, /credential\":\"/);
 			return true;

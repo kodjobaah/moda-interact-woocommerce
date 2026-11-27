@@ -180,7 +180,10 @@ export function humanActionAvailability(summary, now = Date.now()) {
 		windowOpen: open,
 		suspended: blocked,
 		followUpUsed: conversation?.followUp?.sequence2Used === true,
-		canRequestTemplates: conversation?.controlMode === 'HUMAN' &&
-			!blocked && !open && conversation?.followUp?.sequence2Used !== true,
+		canRequestTemplates:
+			conversation?.controlMode === 'HUMAN' &&
+			!blocked &&
+			!open &&
+			conversation?.followUp?.sequence2Used !== true,
 	};
 }

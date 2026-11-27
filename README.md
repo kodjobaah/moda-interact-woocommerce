@@ -15,9 +15,9 @@ merchant state through the PHP plugin and does not run a separate Node server.
 - Node.js and npm selected by the workspace `.nvmrc`.
 - PHP, Composer, Docker and a running Docker daemon on the host.
 - Supported runtime: WordPress `7.0` and `7.1`, PHP `8.1+`, and WooCommerce
-	`11.0` and `11.1`.
+  `11.0` and `11.1`.
 - The current validation environment pins WordPress `7.1.2`, WooCommerce `11.1.2`
-	and container PHP `8.1`.
+  and container PHP `8.1`.
 
 ## Runtime Compatibility
 
@@ -29,10 +29,10 @@ Admin setup waits for the public `woocommerce_init` hook and runs once per reque
 
 The deterministic `wp-env` matrix is:
 
-| Matrix | WordPress | WooCommerce | Container PHP |
-| --- | --- | --- | --- |
-| Minimum | 7.0.6 | 11.0.1 | 8.1 |
-| Current | 7.1.2 | 11.1.2 | 8.1 |
+| Matrix  | WordPress | WooCommerce | Container PHP |
+| ------- | --------- | ----------- | ------------- |
+| Minimum | 7.0.6     | 11.0.1      | 8.1           |
+| Current | 7.1.2     | 11.1.2      | 8.1           |
 
 Run the minimum matrix on a separate port so it can coexist with the current
 environment:
@@ -169,7 +169,6 @@ Regenerate the WordPress translation template while the wp-env CLI container is
 available with `npm run i18n:makepot`; it extracts the `moda-interact` domain from
 the plugin source into `languages/moda-interact.pot`.
 
-
 ## Admin interface localization (ARCH-026-WOOCOMMERCE-009)
 
 Locale selection is WordPress-native: the signed-in administrator's interface
@@ -203,7 +202,7 @@ File transport uses the 17 October ARCH-035 **browser-direct** amendment:
    `sizeBytes`, `sha256` (lowercase SHA-256). PHP obtains a version-1 presigned
    capability from the hosted API and checks the response shape before handing the URL/headers
    to the authenticated administrator in a **no-store** response.
-2. **Browser (WOOCOMMERCE-015)** sends a Blob directly to the *unmodified* R2
+2. **Browser (WOOCOMMERCE-015)** sends a Blob directly to the _unmodified_ R2
    HTTPS S3 API URL using `PUT`, exactly the supplied `requiredHeaders`,
    `credentials: 'omit'` and `redirect: 'error'`. No WordPress cookie, REST
    nonce, Moda installation credential or additional upload headers are sent.
