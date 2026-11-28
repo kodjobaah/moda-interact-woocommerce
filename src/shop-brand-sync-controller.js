@@ -1,6 +1,11 @@
 import { createShopBrandSyncClient } from './shop-brand-sync-client';
 
-const initial = () => ({ status: 'IDLE', data: null, commandPending: false, error: null });
+const initial = () => ({
+	status: 'IDLE',
+	data: null,
+	commandPending: false,
+	error: null,
+});
 
 export class ShopBrandSyncController {
 	constructor(client = createShopBrandSyncClient()) {
@@ -49,7 +54,11 @@ export class ShopBrandSyncController {
 		if (this.disposed) return;
 		const status = connection?.status ?? 'LOADING';
 		const identity = `${connection?.installationId ?? ''}:${connection?.credentialVersion ?? ''}`;
-		if (status === this.connectionStatus && identity === this.connectionIdentity) return;
+		if (
+			status === this.connectionStatus &&
+			identity === this.connectionIdentity
+		)
+			return;
 		this.connectionStatus = status;
 		this.connectionIdentity = identity;
 		this.reset();
@@ -64,7 +73,11 @@ export class ShopBrandSyncController {
 	}
 
 	isReady() {
-		return !this.disposed && this.active && this.connectionStatus === 'CONNECTED';
+		return (
+			!this.disposed &&
+			this.active &&
+			this.connectionStatus === 'CONNECTED'
+		);
 	}
 
 	isCurrent(epoch) {
@@ -77,11 +90,20 @@ export class ShopBrandSyncController {
 		const epoch = ++this.epoch;
 		this.abortController = new AbortController();
 		this.publish({ ...this.state, status: 'LOADING', error: null });
-		return this.perform(epoch, () => this.client.read({ signal: this.abortController.signal }), false);
+		return this.perform(
+			epoch,
+			() => this.client.read({ signal: this.abortController.signal }),
+			false
+		);
 	}
 
 	async sync() {
-		if (!this.isReady() || this.state.commandPending || ['QUEUED', 'RETRYING'].includes(this.state.data?.status)) return this.state;
+		if (
+			!this.isReady() ||
+			this.state.commandPending ||
+			['QUEUED', 'RETRYING'].includes(this.state.data?.status)
+		)
+			return this.state;
 		if (this.pendingKind === 'sync' && this.pending) return this.pending;
 		// Preserve a click during the initial status read or an explicit refresh.
 		// Wait for the read to settle, then enqueue the command if still eligible.
@@ -89,27 +111,60 @@ export class ShopBrandSyncController {
 			const statusRead = this.pending;
 			await statusRead;
 			if (!this.isReady()) return this.state;
-			if (this.pending === statusRead && this.pendingKind === 'read') continue;
+			if (this.pending === statusRead && this.pendingKind === 'read')
+				continue;
 		}
-		if (!this.isReady() || this.state.commandPending || ['QUEUED', 'RETRYING'].includes(this.state.data?.status)) return this.state;
+		if (
+			!this.isReady() ||
+			this.state.commandPending ||
+			['QUEUED', 'RETRYING'].includes(this.state.data?.status)
+		)
+			return this.state;
 		if (this.pending) return this.pending;
 		const epoch = ++this.epoch;
 		this.abortController = new AbortController();
-		this.publish({ ...this.state, status: 'REQUESTING', commandPending: true, error: null });
+		this.publish({
+			...this.state,
+			status: 'REQUESTING',
+			commandPending: true,
+			error: null,
+		});
 		const request = (async () => {
 			try {
-				await this.client.requestSync({ signal: this.abortController.signal });
+				await this.client.requestSync({
+					signal: this.abortController.signal,
+				});
 				if (!this.isCurrent(epoch)) return this.state;
-				this.publish({ ...this.state, status: 'QUEUED', commandPending: false, data: { ...(this.state.data ?? {}), status: 'QUEUED' } });
+				this.publish({
+					...this.state,
+					status: 'QUEUED',
+					commandPending: false,
+					data: { ...(this.state.data ?? {}), status: 'QUEUED' },
+				});
 				for (let check = 0; check < 6; check++) {
 					if (!(await this.wait(epoch))) return this.state;
-					const data = await this.client.read({ signal: this.abortController.signal });
+					const data = await this.client.read({
+						signal: this.abortController.signal,
+					});
 					if (!this.isCurrent(epoch)) return this.state;
-					this.publish({ ...this.state, status: 'READY', data, commandPending: false, error: null });
+					this.publish({
+						...this.state,
+						status: 'READY',
+						data,
+						commandPending: false,
+						error: null,
+					});
 					if (!['QUEUED', 'RETRYING'].includes(data.status)) break;
 				}
 			} catch (error) {
-				if (this.isCurrent(epoch)) this.publish({ ...this.state, status: 'ERROR', commandPending: false, error: error?.code ?? error?.message ?? 'SYNC_UNAVAILABLE' });
+				if (this.isCurrent(epoch))
+					this.publish({
+						...this.state,
+						status: 'ERROR',
+						commandPending: false,
+						error:
+							error?.code ?? error?.message ?? 'SYNC_UNAVAILABLE',
+					});
 			}
 			return this.state;
 		})().finally(() => {
@@ -127,25 +182,50 @@ export class ShopBrandSyncController {
 	wait(epoch) {
 		return new Promise((resolve) => {
 			if (!this.isCurrent(epoch)) return resolve(false);
-			this.timer = globalThis.setTimeout?.(() => { this.timer = null; resolve(this.isCurrent(epoch)); }, 4000);
-			this.abortController?.signal.addEventListener('abort', () => resolve(false), { once: true });
+			this.timer = globalThis.setTimeout?.(() => {
+				this.timer = null;
+				resolve(this.isCurrent(epoch));
+			}, 4000);
+			this.abortController?.signal.addEventListener(
+				'abort',
+				() => resolve(false),
+				{ once: true }
+			);
 		});
 	}
 
 	perform(epoch, operation, poll) {
-		const request = Promise.resolve().then(operation).then((data) => {
-			if (this.isCurrent(epoch)) this.publish({ ...this.state, status: 'READY', data, error: null });
-			return this.state;
-		}).catch((error) => {
-			if (this.isCurrent(epoch)) this.publish({ ...this.state, status: 'ERROR', error: error?.code ?? error?.message ?? 'SYNC_STATUS_UNAVAILABLE' });
-			return this.state;
-		}).finally(() => {
-			if (this.pending === request) {
-				this.pending = null;
-				this.pendingKind = null;
-			}
-			if (this.epoch === epoch) this.abortController = null;
-		});
+		const request = Promise.resolve()
+			.then(operation)
+			.then((data) => {
+				if (this.isCurrent(epoch))
+					this.publish({
+						...this.state,
+						status: 'READY',
+						data,
+						error: null,
+					});
+				return this.state;
+			})
+			.catch((error) => {
+				if (this.isCurrent(epoch))
+					this.publish({
+						...this.state,
+						status: 'ERROR',
+						error:
+							error?.code ??
+							error?.message ??
+							'SYNC_STATUS_UNAVAILABLE',
+					});
+				return this.state;
+			})
+			.finally(() => {
+				if (this.pending === request) {
+					this.pending = null;
+					this.pendingKind = null;
+				}
+				if (this.epoch === epoch) this.abortController = null;
+			});
 		this.pending = request;
 		this.pendingKind = 'read';
 		return request;

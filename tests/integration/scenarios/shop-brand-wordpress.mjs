@@ -9,7 +9,11 @@ const GROUP = 'moda-interact-shop-brand';
  * credentials. Otherwise the async worker can race with the reconnect and the
  * fixture cannot distinguish an old-credential attempt from a missing capture.
  */
-export async function assertInitialShopBrandWordPress({ wpAsync, parseJsonOutput, fixture }) {
+export async function assertInitialShopBrandWordPress({
+	wpAsync,
+	parseJsonOutput,
+	fixture,
+}) {
 	const wpJson = async (php) => parseJsonOutput(await wpAsync('eval', php));
 	const queued = await wpJson(`
 		$actions = as_get_scheduled_actions(array(
@@ -19,7 +23,13 @@ export async function assertInitialShopBrandWordPress({ wpAsync, parseJsonOutput
 		echo wp_json_encode(array_values(array_map('intval', array_keys($actions))));
 	`);
 	if (queued.length > 0) {
-		await wpAsync('action-scheduler', 'run', `--hooks=${CAPTURE}`, '--batch-size=20', '--batches=1');
+		await wpAsync(
+			'action-scheduler',
+			'run',
+			`--hooks=${CAPTURE}`,
+			'--batch-size=20',
+			'--batches=1'
+		);
 	}
 	const published = fixture.getShopBrandRequests();
 	if (published.length === 0) {
@@ -42,11 +52,20 @@ export async function assertInitialShopBrandWordPress({ wpAsync, parseJsonOutput
 				'captureActions' => $statuses,
 			));
 		`);
-		assert.fail(`first connection did not deliver a ShopBrand snapshot; state=${JSON.stringify(state)}`);
+		assert.fail(
+			`first connection did not deliver a ShopBrand snapshot; state=${JSON.stringify(state)}`
+		);
 	}
-	assert.equal(published.at(-1).httpStatus, 200, 'initial connection publishes asynchronously');
-	assert.equal(await wpJson(`echo wp_json_encode(get_option(
-		'moda_interact_shop_brand_bootstrapped_installation', ''));`), 'install_wp_fixture');
+	assert.equal(
+		published.at(-1).httpStatus,
+		200,
+		'initial connection publishes asynchronously'
+	);
+	assert.equal(
+		await wpJson(`echo wp_json_encode(get_option(
+		'moda_interact_shop_brand_bootstrapped_installation', ''));`),
+		'install_wp_fixture'
+	);
 }
 
 /** Real WP-CLI -> WordPress hooks -> Action Scheduler -> HTTPS fixture test. */
@@ -60,11 +79,20 @@ export async function assertShopBrandWordPress({
 }) {
 	const wpJson = async (php) => parseJsonOutput(await wpAsync('eval', php));
 	const drain = (hook) =>
-		wpAsync('action-scheduler', 'run', `--hooks=${hook}`, '--batch-size=20', '--batches=1');
+		wpAsync(
+			'action-scheduler',
+			'run',
+			`--hooks=${hook}`,
+			'--batch-size=20',
+			'--batches=1'
+		);
 	const requests = fixture.getShopBrandRequests;
 	const latest = () => {
 		const entries = requests();
-		assert.ok(entries.length > 0, 'the real WordPress worker must POST to the HTTPS fixture');
+		assert.ok(
+			entries.length > 0,
+			'the real WordPress worker must POST to the HTTPS fixture'
+		);
 		return entries.at(-1);
 	};
 	const shopBrandRoute = `${siteUrl}/wp-json/moda-interact/v1/merchant/shop-brand/sync`;
@@ -94,7 +122,8 @@ export async function assertShopBrandWordPress({
 			}
 			echo wp_json_encode($result);
 		`);
-	const changeName = (name) => wpJson(`
+	const changeName = (name) =>
+		wpJson(`
 		update_option('blogname', ${JSON.stringify(name)});
 		echo wp_json_encode(array('queued' => (bool) as_has_scheduled_action('${CAPTURE}',
 			array('install_wp_fixture', 'shop_wp_fixture'), '${GROUP}')));
@@ -104,52 +133,95 @@ export async function assertShopBrandWordPress({
 			$publisher = new \\ModaInteract\\WooCommerce\\ShopBrand\\Publisher();
 			echo wp_json_encode(array('queued' => $publisher->requestSync()));
 		`);
-		assert.equal(result.queued, true, 'internal requestSync() must enqueue a capture');
+		assert.equal(
+			result.queued,
+			true,
+			'internal requestSync() must enqueue a capture'
+		);
 	};
 	// Advance the test's *persisted* retry without altering production backoff.
 	// The real Action Scheduler CLI then invokes the registered delivery hook.
 	const advanceRetry = async (action) => {
-		const encoded = Buffer.from(JSON.stringify(action.args)).toString('base64');
+		const encoded = Buffer.from(JSON.stringify(action.args)).toString(
+			'base64'
+		);
 		const result = await wpJson(`
 			$args = json_decode(base64_decode('${encoded}'), true);
 			as_unschedule_action('${DELIVERY}', $args, '${GROUP}');
 			$id = as_schedule_single_action(time() - 1, '${DELIVERY}', $args, '${GROUP}', true);
 			echo wp_json_encode(array('id' => $id, 'args' => $args));
 		`);
-		assert.ok(result.id > 0, 'retry must be requeued as a real due Action Scheduler action');
-		assert.deepEqual(result.args, action.args, 'retry payload must remain byte-equivalent');
+		assert.ok(
+			result.id > 0,
+			'retry must be requeued as a real due Action Scheduler action'
+		);
+		assert.deepEqual(
+			result.args,
+			action.args,
+			'retry payload must remain byte-equivalent'
+		);
 		await drain(DELIVERY);
 	};
 	let installed = false;
 	try {
 		// The initial capture was verified and drained *before* credential rotation
 		// in assertConnectionWordPress. Reconnect must not start another capture.
-		assert.equal(latest().httpStatus, 200, 'initial connection publishes asynchronously');
-		assert.deepEqual(await pending(CAPTURE), [], 'credential reconnect must not recapture branding');
+		assert.equal(
+			latest().httpStatus,
+			200,
+			'initial connection publishes asynchronously'
+		);
+		assert.deepEqual(
+			await pending(CAPTURE),
+			[],
+			'credential reconnect must not recapture branding'
+		);
 
 		// The local merchant route is authenticated, nonce-protected and exposes
 		// only the bounded status projection. Its POST queues work without making
 		// the Moda API request in the browser request lifecycle.
 		const unauthenticated = await fetchWordPress(shopBrandRoute);
-		assert.ok([401, 403].includes(unauthenticated.status), 'shop-brand route rejects unauthenticated requests');
+		assert.ok(
+			[401, 403].includes(unauthenticated.status),
+			'shop-brand route rejects unauthenticated requests'
+		);
 		const invalidNonce = await fetchWordPress(shopBrandRoute, {
 			headers: {
 				Cookie: `${auth.cookieName}=${auth.cookie}`,
 				'X-WP-Nonce': 'invalid-shop-brand-nonce',
 			},
 		});
-		assert.ok([401, 403].includes(invalidNonce.status), 'shop-brand route rejects invalid REST nonces');
+		assert.ok(
+			[401, 403].includes(invalidNonce.status),
+			'shop-brand route rejects invalid REST nonces'
+		);
 		const initialStatusResponse = await merchantRequest();
 		assert.equal(initialStatusResponse.status, 200);
 		const initialStatus = await initialStatusResponse.json();
-		assert.deepEqual(Object.keys(initialStatus).sort(), ['lastAcceptedAt', 'lastRequestedAt', 'status']);
+		assert.deepEqual(Object.keys(initialStatus).sort(), [
+			'lastAcceptedAt',
+			'lastRequestedAt',
+			'status',
+		]);
 		assert.equal(initialStatus.status, 'ACCEPTED');
 		const requestsBeforeRoutePost = requests().length;
 		const routePost = await merchantRequest('POST');
-		assert.equal(routePost.status, 202, 'merchant POST accepts a queued sync');
+		assert.equal(
+			routePost.status,
+			202,
+			'merchant POST accepts a queued sync'
+		);
 		assert.deepEqual(await routePost.json(), { status: 'QUEUED' });
-		assert.equal(requests().length, requestsBeforeRoutePost, 'merchant POST must not call Moda synchronously');
-		assert.equal((await pending(CAPTURE)).length, 1, 'merchant POST queues one capture');
+		assert.equal(
+			requests().length,
+			requestsBeforeRoutePost,
+			'merchant POST must not call Moda synchronously'
+		);
+		assert.equal(
+			(await pending(CAPTURE)).length,
+			1,
+			'merchant POST queues one capture'
+		);
 		const queuedStatusResponse = await merchantRequest();
 		assert.equal((await queuedStatusResponse.json()).status, 'QUEUED');
 		await drain(CAPTURE);
@@ -219,22 +291,43 @@ export async function assertShopBrandWordPress({
 			'the authenticated merchant shop-brand route is registered'
 		);
 		assert.equal(setup.source.brandName, 'ARCH049 Original Store');
-		assert.equal(setup.source.logo.attachmentId, setup.ids['logo-original']);
-		assert.equal(setup.source.siteIcon.attachmentId, setup.ids['icon-original']);
+		assert.equal(
+			setup.source.logo.attachmentId,
+			setup.ids['logo-original']
+		);
+		assert.equal(
+			setup.source.siteIcon.attachmentId,
+			setup.ids['icon-original']
+		);
 		assert.equal(setup.source.logo.width, 900);
 		assert.equal(setup.source.logo.height, 300);
 		assert.equal(setup.source.siteIcon.width, 512);
-		assert.match(setup.source.logo.url, /^https:\/\/media\.arch049\.example\.test\/uploads\//);
+		assert.match(
+			setup.source.logo.url,
+			/^https:\/\/media\.arch049\.example\.test\/uploads\//
+		);
 		assert.equal(setup.source.coverImage, null);
-		assert.deepEqual(await pending(CAPTURE), [], 'Site Identity changes must not auto-enqueue');
+		assert.deepEqual(
+			await pending(CAPTURE),
+			[],
+			'Site Identity changes must not auto-enqueue'
+		);
 		const beforeExplicit = requests().length;
 		await requestSync();
 		await requestSync(); // Each explicit request gets its own generation and durable capture.
-		assert.equal(requests().length, beforeExplicit, 'requestSync must not POST synchronously');
+		assert.equal(
+			requests().length,
+			beforeExplicit,
+			'requestSync must not POST synchronously'
+		);
 		assert.equal((await pending(CAPTURE)).length, 2);
 		await drain(CAPTURE);
 		const explicitResults = requests().slice(beforeExplicit);
-		assert.equal(explicitResults.length, 2, 'both explicit generations publish');
+		assert.equal(
+			explicitResults.length,
+			2,
+			'both explicit generations publish'
+		);
 		const initial = explicitResults[0];
 		assert.equal(initial.httpStatus, 200);
 		assert.equal(initial.disposition, 'updated');
@@ -264,8 +357,16 @@ export async function assertShopBrandWordPress({
 				'syncNetworkCalls' => $syncNetworkCalls,
 			));
 		`);
-		assert.equal(updated.queued, false, 'branding changes must not enqueue');
-		assert.equal(updated.syncNetworkCalls, 0, 'branding changes must not call Moda');
+		assert.equal(
+			updated.queued,
+			false,
+			'branding changes must not enqueue'
+		);
+		assert.equal(
+			updated.syncNetworkCalls,
+			0,
+			'branding changes must not call Moda'
+		);
 		assert.deepEqual(await pending(CAPTURE), []);
 		const beforeChangeSync = requests().length;
 		await requestSync();
@@ -274,9 +375,15 @@ export async function assertShopBrandWordPress({
 		const changed = latest();
 		assert.equal(changed.disposition, 'updated');
 		assert.equal(changed.event.brandName, 'ARCH049 Updated Store');
-		assert.equal(changed.event.logo.attachmentId, setup.ids['logo-replacement']);
+		assert.equal(
+			changed.event.logo.attachmentId,
+			setup.ids['logo-replacement']
+		);
 		assert.equal(changed.event.logo.altText, 'Replacement alt text');
-		assert.equal(changed.event.siteIcon.attachmentId, setup.ids['icon-original']);
+		assert.equal(
+			changed.event.siteIcon.attachmentId,
+			setup.ids['icon-original']
+		);
 		assert.notEqual(changed.event.eventId, initial.event.eventId);
 
 		// Repeating an explicit request for identical sources keeps the event ID.
@@ -306,8 +413,16 @@ export async function assertShopBrandWordPress({
 				'recurring' => $recurring,
 			));
 		`);
-		assert.equal(idle.capturePending, false, 'bootstrapped requests do not recapture');
-		assert.equal(idle.recurring, 0, 'branding never schedules recurring actions');
+		assert.equal(
+			idle.capturePending,
+			false,
+			'bootstrapped requests do not recapture'
+		);
+		assert.equal(
+			idle.recurring,
+			0,
+			'branding never schedules recurring actions'
+		);
 		assert.deepEqual(await pending(CAPTURE), []);
 
 		// Upgrade of an already-connected store with no bootstrap marker queues once.
@@ -327,8 +442,15 @@ export async function assertShopBrandWordPress({
 		assert.equal(upgrade.marker, 'install_wp_fixture');
 		const upgradeCaptures = await pending(CAPTURE);
 		assert.equal(upgradeCaptures.length, 1);
-		assert.deepEqual(upgradeCaptures[0].args.slice(0, 2), ['install_wp_fixture', 'shop_wp_fixture']);
-		assert.match(upgradeCaptures[0].args[2], /^[0-9a-f-]{36}$/i, 'capture includes a unique request ID');
+		assert.deepEqual(upgradeCaptures[0].args.slice(0, 2), [
+			'install_wp_fixture',
+			'shop_wp_fixture',
+		]);
+		assert.match(
+			upgradeCaptures[0].args[2],
+			/^[0-9a-f-]{36}$/i,
+			'capture includes a unique request ID'
+		);
 		await drain(CAPTURE);
 		assert.equal(latest().disposition, 'unchanged');
 		assert.deepEqual(await pending(CAPTURE), []);
@@ -356,13 +478,20 @@ export async function assertShopBrandWordPress({
 		assert.deepEqual(await pending(CAPTURE), []);
 		await requestSync();
 		await drain(CAPTURE);
-		assert.equal(latest().event.siteIcon.attachmentId, setup.ids['icon-original']);
+		assert.equal(
+			latest().event.siteIcon.attachmentId,
+			setup.ids['icon-original']
+		);
 		const deleted = await wpJson(`
 			wp_delete_attachment(${setup.ids['icon-original']}, true);
 			echo wp_json_encode(array('queued' => (bool) as_has_scheduled_action('${CAPTURE}',
 				array('install_wp_fixture', 'shop_wp_fixture'), '${GROUP}')));
 		`);
-		assert.equal(deleted.queued, false, 'attachment deletion must not auto-enqueue');
+		assert.equal(
+			deleted.queued,
+			false,
+			'attachment deletion must not auto-enqueue'
+		);
 		await requestSync();
 		await drain(CAPTURE);
 		assert.equal(latest().event.siteIcon, null);
@@ -378,7 +507,11 @@ export async function assertShopBrandWordPress({
 		assert.deepEqual(await pending(CAPTURE), []);
 		await requestSync();
 		await drain(CAPTURE);
-		assert.equal(latest().event.logo, null, 'HTTP logo must be an explicit null');
+		assert.equal(
+			latest().event.logo,
+			null,
+			'HTTP logo must be an explicit null'
+		);
 		await wpJson(`
 			update_option('upload_url_path', 'https://media.arch049.example.test/uploads');
 			wp_upload_dir(null, true, true);
@@ -397,7 +530,11 @@ export async function assertShopBrandWordPress({
 			assert.equal(actions.length, 1, `${status}: one durable retry`);
 			const retry = actions[0];
 			assert.equal(retry.args[3], 2, 'attempt 2 must be queued');
-			assert.deepEqual(retry.args[0], failed.event, 'event and observedAt stay unchanged');
+			assert.deepEqual(
+				retry.args[0],
+				failed.event,
+				'event and observedAt stay unchanged'
+			);
 			assert.equal(retry.args[1], 'install_wp_fixture');
 			assert.equal(retry.args[2], 'shop_wp_fixture');
 			assert.ok(Math.abs(retry.runAt - Date.now() / 1000 - 20) < 15);
@@ -414,7 +551,9 @@ export async function assertShopBrandWordPress({
 				assert.deepEqual(third[0].args[0], failed.event);
 				// WP-CLI and the container round trip can take several seconds
 				// between scheduling and observation on slower local runtimes.
-				assert.ok(Math.abs(third[0].runAt - Date.now() / 1000 - 60) < 45);
+				assert.ok(
+					Math.abs(third[0].runAt - Date.now() / 1000 - 60) < 45
+				);
 				fixture.setShopBrandStatus(200);
 				await advanceRetry(third[0]);
 			} else {
@@ -431,17 +570,27 @@ export async function assertShopBrandWordPress({
 		await transientRetry(429, 'ARCH049 429 retry');
 
 		fixture.setShopBrandStatus(400);
-		assert.equal((await changeName('ARCH049 permanent rejection')).queued, false);
+		assert.equal(
+			(await changeName('ARCH049 permanent rejection')).queued,
+			false
+		);
 		await requestSync();
 		await drain(CAPTURE);
 		assert.equal(latest().httpStatus, 400);
-		assert.deepEqual(await pending(DELIVERY), [], 'permanent 4xx must not be retried');
+		assert.deepEqual(
+			await pending(DELIVERY),
+			[],
+			'permanent 4xx must not be retried'
+		);
 		fixture.setShopBrandStatus(200);
 
 		// An old retry must not publish after a different installation claims
 		// the local WP site, even if its event object remains in the queue.
 		fixture.setShopBrandStatus(503);
-		assert.equal((await changeName('ARCH049 stale installation')).queued, false);
+		assert.equal(
+			(await changeName('ARCH049 stale installation')).queued,
+			false
+		);
 		await requestSync();
 		await drain(CAPTURE);
 		const stale = (await pending(DELIVERY))[0];
@@ -458,7 +607,11 @@ export async function assertShopBrandWordPress({
 		`);
 		try {
 			await advanceRetry(stale);
-			assert.equal(requests().length, countBeforeStale, 'stale installation retry must be suppressed');
+			assert.equal(
+				requests().length,
+				countBeforeStale,
+				'stale installation retry must be suppressed'
+			);
 		} finally {
 			await wpJson(`
 				$connection = get_option('moda_interact_woocommerce_connection');
@@ -477,7 +630,9 @@ export async function assertShopBrandWordPress({
 		if (installed) {
 			// Restore site identity for the rest of the existing WordPress suite,
 			// even when an assertion fails. This runs only in disposable wp-env.
-			await wpAsync('eval', `
+			await wpAsync(
+				'eval',
+				`
 				$connection = get_option('moda_interact_woocommerce_connection');
 				if (is_array($connection) && ($connection['installationId'] ?? null) === 'arch049-other-installation') {
 					$connection['installationId'] = 'install_wp_fixture';
@@ -498,7 +653,8 @@ export async function assertShopBrandWordPress({
 				}
 				as_unschedule_all_actions('${CAPTURE}', array(), '${GROUP}');
 				as_unschedule_all_actions('${DELIVERY}', array(), '${GROUP}');
-			`);
+			`
+			);
 		}
 	}
 }

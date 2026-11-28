@@ -96,7 +96,6 @@
 }
 
 @media (max-width: 960px) {
-
 	.moda-recoveries__row {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
@@ -104,7 +103,6 @@
 }
 
 @media (max-width: 600px) {
-
 	.moda-recoveries__row-metadata {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}

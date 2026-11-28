@@ -42,7 +42,10 @@ export function UsageHistoryResults({ history, locale }) {
 			null,
 			`${formatDate(paging.periodStart)} — ${formatDate(paging.periodEnd)}`
 		);
-	} else if (['all', 'current'].includes(state.view) && paging.billId === null) {
+	} else if (
+		['all', 'current'].includes(state.view) &&
+		paging.billId === null
+	) {
 		periodHeading = createElement(
 			'h2',
 			null,

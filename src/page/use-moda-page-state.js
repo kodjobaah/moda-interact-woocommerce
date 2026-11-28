@@ -42,7 +42,10 @@ export function useModaPageState() {
 		status: 'IDLE',
 		data: null,
 	});
-	const [shopBrandSyncState, setShopBrandSyncState] = useState({ status: 'IDLE', data: null });
+	const [shopBrandSyncState, setShopBrandSyncState] = useState({
+		status: 'IDLE',
+		data: null,
+	});
 	const [recoveryPolicyState, setRecoveryPolicyState] = useState({
 		status: 'IDLE',
 		data: null,

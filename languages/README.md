@@ -14,7 +14,7 @@ as translation coverage.
    `moda-interact-fr_FR.po`. Keep msgctxt/msgid, plural counts, `#:` source
    locations, and PHP/JavaScript printf placeholders. For a new translation
    batch, generate/update the PO from the current POT using WordPress tooling.
-3. Run `npm run i18n:compile`. Every *present* non-English PO must translate all
+3. Run `npm run i18n:compile`. Every _present_ non-English PO must translate all
    current message keys; missing or mismatched placeholders fail compilation.
    Missing language packs are permitted **only until WOO-014**.
 4. The compiler creates `moda-interact-<locale>.mo` for PHP and
@@ -54,13 +54,13 @@ translation update in **all present** PO files; the compiler fails otherwise.
 
 Terminology guidelines for this batch:
 
-| Source | French | German | Italian | Spanish |
-| --- | --- | --- | --- | --- |
-| Billing | Facturation | Abrechnung | Fatturazione | Facturación |
+| Source            | French                     | German                          | Italian                  | Spanish                       |
+| ----------------- | -------------------------- | ------------------------------- | ------------------------ | ----------------------------- |
+| Billing           | Facturation                | Abrechnung                      | Fatturazione             | Facturación                   |
 | Recovery settings | Paramètres de récupération | Wiederherstellungseinstellungen | Impostazioni di recupero | Configuración de recuperación |
-| Store category | Catégorie de la boutique | Shop-Kategorie | Categoria del negozio | Categoría de la tienda |
-| Save category | Enregistrer la catégorie | Kategorie speichern | Salva categoria | Guardar categoría |
-| Free (named plan) | Free | Free | Free | Free |
+| Store category    | Catégorie de la boutique   | Shop-Kategorie                  | Categoria del negozio    | Categoría de la tienda        |
+| Save category     | Enregistrer la catégorie   | Kategorie speichern             | Salva categoria          | Guardar categoría             |
+| Free (named plan) | Free                       | Free                            | Free                     | Free                          |
 
 The product names **Moda Interact**, **WooCommerce**, **CommerceAgent**, and
 the named plan **Free** are intentionally not translated. For the rest, localized
@@ -82,13 +82,13 @@ produce the PHP `.mo` and JavaScript translation assets; these generated files
 are not committed and are rebuilt for the production ZIP. The source catalogue
 remains the only English source of truth.
 
-| English source | Dutch | Danish | Finnish | Norwegian Bokmål | Swedish |
-| --- | --- | --- | --- | --- | --- |
-| Billing | Facturering | Fakturering | Laskutus | Fakturering | Fakturering |
+| English source    | Dutch               | Danish                        | Finnish           | Norwegian Bokmål                 | Swedish                     |
+| ----------------- | ------------------- | ----------------------------- | ----------------- | -------------------------------- | --------------------------- |
+| Billing           | Facturering         | Fakturering                   | Laskutus          | Fakturering                      | Fakturering                 |
 | Recovery settings | Herstelinstellingen | Indstillinger for gendannelse | Palautusasetukset | Innstillinger for gjenoppretting | Återställningsinställningar |
-| Store category | Winkelcategorie | Butikskategori | Kaupan luokka | Butikkategori | Butikskategori |
-| Save category | Categorie opslaan | Gem kategori | Tallenna luokka | Lagre kategori | Spara kategori |
-| Free (named plan) | Free | Free | Free | Free | Free |
+| Store category    | Winkelcategorie     | Butikskategori                | Kaupan luokka     | Butikkategori                    | Butikskategori              |
+| Save category     | Categorie opslaan   | Gem kategori                  | Tallenna luokka   | Lagre kategori                   | Spara kategori              |
+| Free (named plan) | Free                | Free                          | Free              | Free                             | Free                        |
 
 **Moda Interact**, **WooCommerce**, **CommerceAgent** and the named plan
 **Free** remain unchanged. Shopify translations informed matching merchant UI
@@ -109,13 +109,13 @@ WooCommerce gettext template. The five source `.po` files are the reviewable
 translation inputs; PHP `.mo` and WordPress script translations are generated
 by the existing WOO-009 pipeline during packaging.
 
-| Source | Czech | Polish | Turkish | Portuguese (Brazil) | Portuguese (Portugal) |
-| --- | --- | --- | --- | --- | --- |
-| Billing | Fakturace | Rozliczenia | Faturalandırma | Cobrança | Faturação |
-| Recovery settings | Nastavení obnovy | Ustawienia odzyskiwania | Kurtarma ayarları | Configurações de recuperação | Definições de recuperação |
-| Store category | Kategorie obchodu | Kategoria sklepu | Mağaza kategorisi | Categoria da loja | Categoria da loja |
-| Save category | Uložit kategorii | Zapisz kategorię | Kategoriyi kaydet | Salvar categoria | Guardar categoria |
-| Free (named plan) | Free | Free | Free | Free | Free |
+| Source            | Czech             | Polish                  | Turkish           | Portuguese (Brazil)          | Portuguese (Portugal)     |
+| ----------------- | ----------------- | ----------------------- | ----------------- | ---------------------------- | ------------------------- |
+| Billing           | Fakturace         | Rozliczenia             | Faturalandırma    | Cobrança                     | Faturação                 |
+| Recovery settings | Nastavení obnovy  | Ustawienia odzyskiwania | Kurtarma ayarları | Configurações de recuperação | Definições de recuperação |
+| Store category    | Kategorie obchodu | Kategoria sklepu        | Mağaza kategorisi | Categoria da loja            | Categoria da loja         |
+| Save category     | Uložit kategorii  | Zapisz kategorię        | Kategoriyi kaydet | Salvar categoria             | Guardar categoria         |
+| Free (named plan) | Free              | Free                    | Free              | Free                         | Free                      |
 
 The two Portuguese catalogues are **different regional translations**, not
 aliases. The PHP, script and locale-map tests verify the distinction. Product
@@ -142,13 +142,13 @@ gettext messages translated. These are reviewed-source candidates in native
 WordPress `.po` files; the WOO-009 compiler generates PHP `.mo` and
 WordPress script translation JSON assets from them during packaging.
 
-| Source | Japanese | Korean | Thai | Chinese (Simplified) | Chinese (Traditional) |
-| --- | --- | --- | --- | --- | --- |
-| Billing | 請求 | 청구 | การเรียกเก็บเงิน | 账单 | 帳務 |
-| Recovery settings | 復旧設定 | 복구 설정 | การตั้งค่าการกู้คืน | 挽回设置 | 恢復設定 |
-| Store category | ストアのカテゴリ | 스토어 카테고리 | หมวดหมู่ร้านค้า | 店铺类别 | 商店類別 |
-| Save category | カテゴリを保存 | 카테고리 저장 | บันทึกหมวดหมู่ | 保存类别 | 儲存類別 |
-| Free (named plan) | Free | Free | Free | Free | Free |
+| Source            | Japanese         | Korean          | Thai                | Chinese (Simplified) | Chinese (Traditional) |
+| ----------------- | ---------------- | --------------- | ------------------- | -------------------- | --------------------- |
+| Billing           | 請求             | 청구            | การเรียกเก็บเงิน    | 账单                 | 帳務                  |
+| Recovery settings | 復旧設定         | 복구 설정       | การตั้งค่าการกู้คืน | 挽回设置             | 恢復設定              |
+| Store category    | ストアのカテゴリ | 스토어 카테고리 | หมวดหมู่ร้านค้า     | 店铺类别             | 商店類別              |
+| Save category     | カテゴリを保存   | 카테고리 저장   | บันทึกหมวดหมู่      | 保存类别             | 儲存類別              |
+| Free (named plan) | Free             | Free            | Free                | Free                 | Free                  |
 
 The two Chinese catalogues are distinct regional/script translations, not
 aliases or an automatic script conversion: the WordPress `zh_CN` and `zh_TW`

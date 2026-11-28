@@ -22,9 +22,7 @@ const booleanSignals = [
 ];
 
 function boundedCount(value) {
-	return Number.isSafeInteger(value) && value >= 0
-		? Math.min(value, 100)
-		: 0;
+	return Number.isSafeInteger(value) && value >= 0 ? Math.min(value, 100) : 0;
 }
 
 /** Only enumerated event names are forwarded from Chromium's console. */
@@ -40,7 +38,9 @@ export function safeConsentBrowserSignals(runtime, events, pageErrorCount) {
 	for (const key of booleanSignals) {
 		summary[key] = runtime?.[key] === true;
 	}
-	summary.visibleConsentControls = boundedCount(runtime?.visibleConsentControls);
+	summary.visibleConsentControls = boundedCount(
+		runtime?.visibleConsentControls
+	);
 	summary.pageErrorCount = boundedCount(pageErrorCount);
 	summary.registrationEvents = Array.from(
 		new Set(events.filter((event) => permittedEvents.has(event)))

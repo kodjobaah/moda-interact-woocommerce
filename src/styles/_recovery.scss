@@ -16,7 +16,11 @@
 	border: 1px solid var(--moda-border);
 	border-radius: 22px;
 	background:
-		radial-gradient(circle at 94% 18%, rgb(185 210 194 / 58%), transparent 34%),
+		radial-gradient(
+			circle at 94% 18%,
+			rgb(185 210 194 / 58%),
+			transparent 34%
+		),
 		linear-gradient(135deg, #fff, var(--moda-forest-50));
 	box-shadow: var(--moda-shadow);
 }
@@ -348,7 +352,6 @@
 }
 
 @media (max-width: 680px) {
-
 	.moda-interact-recovery__profile-grid {
 		grid-template-columns: 1fr;
 	}
@@ -367,14 +370,12 @@
 }
 
 @media (max-width: 1020px) {
-
 	.moda-interact-recovery__hero {
 		grid-template-columns: 1fr;
 	}
 }
 
 @media (max-width: 560px) {
-
 	.moda-interact-recovery__effective-grid {
 		grid-template-columns: 1fr;
 	}

@@ -70,8 +70,17 @@ export function createConversationCommandClient(request = apiFetch) {
 	}
 	return {
 		async templates(recoveryId, signal) {
-			const result = await call(recoveryId, 'follow-up-templates', null, null, signal);
-			if (result?.schemaVersion !== 1 || !Array.isArray(result.templates)) {
+			const result = await call(
+				recoveryId,
+				'follow-up-templates',
+				null,
+				null,
+				signal
+			);
+			if (
+				result?.schemaVersion !== 1 ||
+				!Array.isArray(result.templates)
+			) {
 				throw new Error('REMOTE_RESPONSE_INVALID');
 			}
 			return result.templates;
