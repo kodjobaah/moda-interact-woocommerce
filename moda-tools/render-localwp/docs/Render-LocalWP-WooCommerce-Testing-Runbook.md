@@ -3,6 +3,7 @@
 **Runbook version:** 1.0 · **Validated scenario:** 15 October 2026 · **Audience:** developer testing a disposable WooCommerce Sandbox in LocalWP.
 
 *** MAKIING SURE YOU DO THS..TO RESET***
+
 ```code
 wp option delete moda_interact_woocommerce_connection
 ```
@@ -37,7 +38,6 @@ Render recovery worker ──► BullMQ/Redis ──► Woo coupon worker
 - **Avoid a rotating tunnel URL:** every new hostname can mean a new Woo installation, new Shop and new REST-read authorisation. Use a reserved ngrok domain or stable localtunnel subdomain if available.
 - Keep this runbook out of production merchant environments. Never commit credentials, tokens, connection exports, SQL backups or keyrings.
 
-
 Prerequisites: LocalWP, ngrok or localtunnel, macOS Terminal, Python 3, `curl`, `jq`, `node`/`npm`, and WP-CLI through **LocalWP → WooCommerce Sandbox → Site Shell**. The scripts do **not** connect to or change Render, Woo REST authorisation grants or Moda PostgreSQL.
 
 The default LocalWP WordPress root is:
@@ -65,17 +65,15 @@ In **LocalWP's `wp-config.php`**, ensure the PHP plugin targets the local API:
 For your WooCommerce Sandbox in LocalWP, the wp-config.php file should normally be located at:
 ~/Local Sites/woocommerce-sandbox/app/public/wp-config.php
 
-
 Option 1 — Open it directly in VS Code
 From your Mac terminal, run:
 code "$HOME/Local Sites/woocommerce-sandbox/app/public/wp-config.php"
 
-
 If you want to check that the file exists first:
 ls -l "$HOME/Local Sites/woocommerce-sandbox/app/public/wp-config.php"
 
-
 Option 2 — Find it through LocalWP
+
 1. Open the Local application.
 2. Select WooCommerce Sandbox.
 3. Click Go to site folder.
@@ -101,7 +99,7 @@ Test locally:
 curl -i http://127.0.0.1:3100/health/live
 ```
 
-Then check the *actual WordPress PHP-to-API route* from **LocalWP → Site Shell**:
+Then check the _actual WordPress PHP-to-API route_ from **LocalWP → Site Shell**:
 
 ```bash
 wp eval '
@@ -218,8 +216,8 @@ Expected:
 
 ```json
 {
-  "home": "https://CURRENT-TUNNEL.ngrok-free.app",
-  "url": "https://CURRENT-TUNNEL.ngrok-free.app"
+	"home": "https://CURRENT-TUNNEL.ngrok-free.app",
+	"url": "https://CURRENT-TUNNEL.ngrok-free.app"
 }
 ```
 
@@ -281,7 +279,7 @@ MODA_WOOCOMMERCE_CONNECTION_MODE=public
 
 The recovery worker needs its existing database and BullMQ/Redis configuration. Hosted API and Background use the same deployment-owned `MODA_ENCRYPTION_KEYS_JSON` map and `MODA_ENCRYPTION_ACTIVE_KEY_ID` selector to encrypt and decrypt Woo read credentials. Preserve all historical key IDs and material when consolidating the old maps. These hosted encryption secrets must never be installed in WordPress or exposed to merchant JavaScript. **Never paste key values into screenshots, shell history, tickets or this runbook.**
 
-No environment variable for the ngrok *shop URL* should be added to Render Background: it reads `WooCommerceInstallation.canonicalSiteUrl` from the shared PostgreSQL database. API callbacks have their own `MODA_WOO_REST_READ_PUBLIC_ORIGIN` setting, which is unrelated to the Woo target.
+No environment variable for the ngrok _shop URL_ should be added to Render Background: it reads `WooCommerceInstallation.canonicalSiteUrl` from the shared PostgreSQL database. API callbacks have their own `MODA_WOO_REST_READ_PUBLIC_ORIGIN` setting, which is unrelated to the Woo target.
 
 The Render recovery worker performs:
 
@@ -331,22 +329,22 @@ Once CURRENT, visit **Moda Interact → Recovery settings**, click **Refresh** i
 
 ## 7. Troubleshooting quick reference
 
-| Symptom | Cause / next step |
-|---|---|
-| Cloudflare HTTP 530 from a Quick Tunnel | Confirm the `cloudflared` process is still running and use the `trycloudflare.com` URL printed by that same current process. Inspect its terminal output for origin/DNS connection errors; the preparation script prints the Cloudflare response excerpt. |
-| LocalWP **404 Site Not Found** via ngrok | Start tunnel with `--host-header=rewrite`; verify local site is running. |
-| `/wp-json/` 200 but `home` or `url` still `.local` | Run `prepare_woo_render_test.sh` with **current** tunnel; inspect conflicts in `wp-config.php`. |
-| `jq` reports invalid numeric literal | `curl` got non-JSON (tunnel warning, HTML, redirect or error). Check `curl -i URL/wp-json/`. |
-| `curl: (56) Failure writing output...` after `| head -c` | The `head` process closed early; avoid piping a huge REST response into `head`. |
-| WordPress login page | Expected; use LocalWP WordPress admin account, or reset via Site Shell WP-CLI. |
-| `SITE_URL_CHANGED` / “address differs” | Plugin's stored installation is bound to the older canonical URL. Inspect state; for **disposable sandbox only**, back up then clear local connection option and reconnect. |
-| Local API unreachable | Check `npm run dev`, port 3100, `MODA_INTERACT_API_BASE_URL`, and PHP-to-API `wp eval` connectivity. |
-| Render `unsafe_target` | Check **the failing shop ID**. Old `.local` Shop remains unsafe; new ngrok Shop must have a public HTTPS canonical URL. Do not bypass SSRF checks. |
-| Render `grant_missing`, `grant_changed` or `grant_unavailable` | Complete or renew read authorisation for the **current installation**. Verify compatible key material and credential versions. |
-| Redis Insight does not show queued jobs | Look under `bull:woo-coupon-sync:*`; completed/failed jobs may be auto-removed. Use structured logs and `syncRequestedAt`. |
-| `CURRENT` but merchant cannot see coupons | Confirm the **same shop ID**, local API uses same database, plugin is connected to new installation, API-002 endpoint is installed, and click Refresh. |
-| Another tunnel URL after restart | Run `update_local_wp`/prepare again; canonical URL change may create another Shop and require a new read grant. Prefer a stable domain. |
-| Old `.local` shop repeatedly failing | Leave historical records intact while testing; plan a separately reviewed official uninstall/deactivation, not direct SQL deletion. |
+| Symptom                                                        | Cause / next step                                                                                                                                                                                                                                         |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare HTTP 530 from a Quick Tunnel                        | Confirm the `cloudflared` process is still running and use the `trycloudflare.com` URL printed by that same current process. Inspect its terminal output for origin/DNS connection errors; the preparation script prints the Cloudflare response excerpt. |
+| LocalWP **404 Site Not Found** via ngrok                       | Start tunnel with `--host-header=rewrite`; verify local site is running.                                                                                                                                                                                  |
+| `/wp-json/` 200 but `home` or `url` still `.local`             | Run `prepare_woo_render_test.sh` with **current** tunnel; inspect conflicts in `wp-config.php`.                                                                                                                                                           |
+| `jq` reports invalid numeric literal                           | `curl` got non-JSON (tunnel warning, HTML, redirect or error). Check `curl -i URL/wp-json/`.                                                                                                                                                              |
+| `curl: (56) Failure writing output...` after `                 | head -c`                                                                                                                                                                                                                                                  | The `head` process closed early; avoid piping a huge REST response into `head`. |
+| WordPress login page                                           | Expected; use LocalWP WordPress admin account, or reset via Site Shell WP-CLI.                                                                                                                                                                            |
+| `SITE_URL_CHANGED` / “address differs”                         | Plugin's stored installation is bound to the older canonical URL. Inspect state; for **disposable sandbox only**, back up then clear local connection option and reconnect.                                                                               |
+| Local API unreachable                                          | Check `npm run dev`, port 3100, `MODA_INTERACT_API_BASE_URL`, and PHP-to-API `wp eval` connectivity.                                                                                                                                                      |
+| Render `unsafe_target`                                         | Check **the failing shop ID**. Old `.local` Shop remains unsafe; new ngrok Shop must have a public HTTPS canonical URL. Do not bypass SSRF checks.                                                                                                        |
+| Render `grant_missing`, `grant_changed` or `grant_unavailable` | Complete or renew read authorisation for the **current installation**. Verify compatible key material and credential versions.                                                                                                                            |
+| Redis Insight does not show queued jobs                        | Look under `bull:woo-coupon-sync:*`; completed/failed jobs may be auto-removed. Use structured logs and `syncRequestedAt`.                                                                                                                                |
+| `CURRENT` but merchant cannot see coupons                      | Confirm the **same shop ID**, local API uses same database, plugin is connected to new installation, API-002 endpoint is installed, and click Refresh.                                                                                                    |
+| Another tunnel URL after restart                               | Run `update_local_wp`/prepare again; canonical URL change may create another Shop and require a new read grant. Prefer a stable domain.                                                                                                                   |
+| Old `.local` shop repeatedly failing                           | Leave historical records intact while testing; plan a separately reviewed official uninstall/deactivation, not direct SQL deletion.                                                                                                                       |
 
 ## 8. When finished
 

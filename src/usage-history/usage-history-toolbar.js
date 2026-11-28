@@ -35,7 +35,9 @@ export function UsageHistoryToolbar({ history, locale }) {
 				className: 'moda-usage__tabs',
 				'aria-label': __('Usage history', 'moda-interact'),
 			},
-			...PERIOD_VIEW.filter(([view]) => state.chargeSource !== undefined || view !== "all").map(([view, label]) =>
+			...PERIOD_VIEW.filter(
+				([view]) => state.chargeSource !== undefined || view !== 'all'
+			).map(([view, label]) =>
 				createElement(
 					'button',
 					{
@@ -89,39 +91,62 @@ export function UsageHistoryToolbar({ history, locale }) {
 						)
 					)
 				: null,
-			state.chargeSource !== undefined ? createElement(
-				'label', null, __('Charged against', 'moda-interact'),
-				createElement('select', { value: state.chargeSource, disabled: busy,
-					onChange: event => history.setChargeSource(event.target.value) },
-					...CREDIT_FILTERS.map(source => createElement('option', { key: source, value: source },
-						source === 'ALL' ? __('All credit sources', 'moda-interact') : usageChargeLabel(source)))
-				)
-			) : createElement(
-				'label',
-				null,
-				__('Event type', 'moda-interact'),
-				createElement(
-					'select',
-					{
-						value: state.kind,
-						disabled: busy,
-						onChange: (event) =>
-							history.setKind(event.target.value),
-					},
-					...USAGE_KINDS.map((kind) =>
+			state.chargeSource !== undefined
+				? createElement(
+						'label',
+						null,
+						__('Charged against', 'moda-interact'),
 						createElement(
-							'option',
+							'select',
 							{
-								key: kind,
-								value: kind,
+								value: state.chargeSource,
+								disabled: busy,
+								onChange: (event) =>
+									history.setChargeSource(event.target.value),
 							},
-							kind === 'ALL'
-								? __('All events', 'moda-interact')
-								: __('Recovery conversation', 'moda-interact')
+							...CREDIT_FILTERS.map((source) =>
+								createElement(
+									'option',
+									{ key: source, value: source },
+									source === 'ALL'
+										? __(
+												'All credit sources',
+												'moda-interact'
+											)
+										: usageChargeLabel(source)
+								)
+							)
 						)
 					)
-				)
-			),
+				: createElement(
+						'label',
+						null,
+						__('Event type', 'moda-interact'),
+						createElement(
+							'select',
+							{
+								value: state.kind,
+								disabled: busy,
+								onChange: (event) =>
+									history.setKind(event.target.value),
+							},
+							...USAGE_KINDS.map((kind) =>
+								createElement(
+									'option',
+									{
+										key: kind,
+										value: kind,
+									},
+									kind === 'ALL'
+										? __('All events', 'moda-interact')
+										: __(
+												'Recovery conversation',
+												'moda-interact'
+											)
+								)
+							)
+						)
+					),
 			createElement(
 				'label',
 				null,

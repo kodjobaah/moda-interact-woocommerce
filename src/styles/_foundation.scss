@@ -13,7 +13,11 @@
 	border: 1px solid var(--moda-border);
 	border-radius: 22px;
 	background:
-		radial-gradient(circle at 8% 14%, rgb(214 230 220 / 75%), transparent 38%),
+		radial-gradient(
+			circle at 8% 14%,
+			rgb(214 230 220 / 75%),
+			transparent 38%
+		),
 		linear-gradient(135deg, #fff, var(--moda-forest-50));
 	box-shadow: var(--moda-shadow);
 }
@@ -169,7 +173,6 @@
 }
 
 @media (max-width: 600px) {
-
 	.moda-interact-page {
 		padding: 20px 12px 32px;
 	}

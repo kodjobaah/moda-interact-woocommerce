@@ -151,24 +151,36 @@ test('woo.shop-brand.v1 HTTPS fixture validates installation auth, immutable eve
 				json: async () => ({
 					attemptId,
 					nonce,
-					proof: createHmac('sha256', Buffer.from(bootstrapSecret, 'base64url'))
-						.update(`moda-interact-connect-v1\n${attemptId}\n${nonce}\n${siteUrl}`)
+					proof: createHmac(
+						'sha256',
+						Buffer.from(bootstrapSecret, 'base64url')
+					)
+						.update(
+							`moda-interact-connect-v1\n${attemptId}\n${nonce}\n${siteUrl}`
+						)
 						.digest('base64url'),
 				}),
 			};
 		},
 	});
-	const connected = await dispatch(fixture, request(
-		'POST', '/v1/woocommerce/installations/connect',
-		JSON.stringify({ attemptId, bootstrapSecret, siteUrl }),
-		{ headers: { authorization: undefined } }
-	));
+	const connected = await dispatch(
+		fixture,
+		request(
+			'POST',
+			'/v1/woocommerce/installations/connect',
+			JSON.stringify({ attemptId, bootstrapSecret, siteUrl }),
+			{ headers: { authorization: undefined } }
+		)
+	);
 	assert.equal(connected.status, 201);
 	const canonical = {
 		brandName: 'Example Store',
 		logo: {
-			url: 'https://cdn.example.test/logo.png', attachmentId: 41,
-			altText: 'Example logo', width: 1200, height: 400,
+			url: 'https://cdn.example.test/logo.png',
+			attachmentId: 41,
+			altText: 'Example logo',
+			width: 1200,
+			height: 400,
 		},
 		siteIcon: null,
 		coverImage: null,
@@ -176,20 +188,28 @@ test('woo.shop-brand.v1 HTTPS fixture validates installation auth, immutable eve
 	const event = {
 		schemaVersion: 'woo.shop-brand.v1',
 		eventId: `woo-brand-${createHash('sha256')
-			.update(`install_wp_fixture\0${JSON.stringify(canonical)}`).digest('hex')}`,
+			.update(`install_wp_fixture\0${JSON.stringify(canonical)}`)
+			.digest('hex')}`,
 		observedAt: '2026-10-27T12:00:00.000Z',
 		...canonical,
 	};
-	const post = (payload, headers = {}) => request(
-		'POST', '/v1/woocommerce/shop-brand', JSON.stringify(payload),
-		{ headers: { authorization: `Bearer ${connected.body.credential}`, 'content-type': 'application/json', ...headers } }
-	);
+	const post = (payload, headers = {}) =>
+		request('POST', '/v1/woocommerce/shop-brand', JSON.stringify(payload), {
+			headers: {
+				authorization: `Bearer ${connected.body.credential}`,
+				'content-type': 'application/json',
+				...headers,
+			},
+		});
 	assert.deepEqual(await dispatch(fixture, post(event)), {
 		status: 200,
 		headers: { 'content-type': 'application/json' },
 		body: { status: 'updated' },
 	});
-	assert.equal((await dispatch(fixture, post(event))).body.status, 'unchanged');
+	assert.equal(
+		(await dispatch(fixture, post(event))).body.status,
+		'unchanged'
+	);
 	fixture.setShopBrandStatus(503);
 	assert.equal((await dispatch(fixture, post(event))).status, 503);
 	fixture.setShopBrandStatus(429);
@@ -200,7 +220,10 @@ test('woo.shop-brand.v1 HTTPS fixture validates installation auth, immutable eve
 	assert.equal(fixture.getShopBrandRequests().length, 5);
 
 	await assert.rejects(
-		dispatch(fixture, post(event, { authorization: 'Bearer wrong-installation' })),
+		dispatch(
+			fixture,
+			post(event, { authorization: 'Bearer wrong-installation' })
+		),
 		/Expected values to be strictly equal/
 	);
 	await assert.rejects(
@@ -208,7 +231,16 @@ test('woo.shop-brand.v1 HTTPS fixture validates installation auth, immutable eve
 		/Expected values to be strictly deep-equal/
 	);
 	await assert.rejects(
-		dispatch(fixture, post({ ...event, logo: { ...canonical.logo, url: 'http://not-secure.test/logo.png' } })),
+		dispatch(
+			fixture,
+			post({
+				...event,
+				logo: {
+					...canonical.logo,
+					url: 'http://not-secure.test/logo.png',
+				},
+			})
+		),
 		/Expected values to be strictly equal/
 	);
 	const removed = { ...canonical, logo: null };
@@ -216,8 +248,12 @@ test('woo.shop-brand.v1 HTTPS fixture validates installation auth, immutable eve
 		...event,
 		...removed,
 		eventId: `woo-brand-${createHash('sha256')
-			.update(`install_wp_fixture\0${JSON.stringify(removed)}`).digest('hex')}`,
+			.update(`install_wp_fixture\0${JSON.stringify(removed)}`)
+			.digest('hex')}`,
 	};
-	assert.equal((await dispatch(fixture, post(eventRemoved))).body.status, 'updated');
+	assert.equal(
+		(await dispatch(fixture, post(eventRemoved))).body.status,
+		'updated'
+	);
 	assert.equal(fixture.getShopBrandRequests().at(-1).event.logo, null);
 });

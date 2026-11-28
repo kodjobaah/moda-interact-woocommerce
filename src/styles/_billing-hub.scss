@@ -130,7 +130,11 @@
 	gap: 16px;
 	padding: 22px;
 	border-radius: 22px;
-	background: linear-gradient(135deg, var(--moda-forest-950), var(--moda-forest-700));
+	background: linear-gradient(
+		135deg,
+		var(--moda-forest-950),
+		var(--moda-forest-700)
+	);
 	color: #fff;
 }
 
@@ -194,14 +198,12 @@
 }
 
 @media (max-width: 850px) {
-
 	.moda-interact-billing-hub__hero {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
 @media (max-width: 600px) {
-
 	.moda-interact-billing-hub__topbar {
 		grid-template-columns: minmax(0, 1fr);
 	}

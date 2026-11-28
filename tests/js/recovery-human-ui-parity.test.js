@@ -9,7 +9,9 @@ import { HumanConversationController } from '../../src/recoveries/detail/human/h
 import { RecoveryDetailController } from '../../src/recoveries/detail/recovery-detail-controller';
 
 // Render with the same React version used by WordPress.
-const wordpressRequire = createRequire(createRequire(import.meta.url).resolve('@wordpress/element'));
+const wordpressRequire = createRequire(
+	createRequire(import.meta.url).resolve('@wordpress/element')
+);
 const { renderToStaticMarkup } = wordpressRequire('react-dom/server');
 
 const conversation = {
@@ -114,10 +116,17 @@ describe('ARCH-040 WooCommerce Shopify-aligned conversation behaviour', () => {
 	});
 
 	it('shows an approved follow-up only when choices are available for the closed conversation', () => {
-		const closed = { ...summary, conversation: { ...conversation, windowExpiresAt: null } };
-		const render = (templates) => renderToStaticMarkup(createElement(HumanReplyComposer, {
-			summary: closed, human: { templates },
-		}));
+		const closed = {
+			...summary,
+			conversation: { ...conversation, windowExpiresAt: null },
+		};
+		const render = (templates) =>
+			renderToStaticMarkup(
+				createElement(HumanReplyComposer, {
+					summary: closed,
+					human: { templates },
+				})
+			);
 		expect(render([])).not.toContain('<form');
 		const html = render([{ name: 'approved_reminder', language: 'en_GB' }]);
 		expect(html).toContain('approved_reminder (en_GB)');

@@ -6,13 +6,13 @@ terminal system tests.
 
 ## Coverage and boundaries
 
-| Layer | Test | What it actually proves |
-| --- | --- | --- |
-| PHPUnit | `tests/CheckoutConsent*.php` | PHP capture/proof/Store API decisions with test doubles |
-| Node | `tests/integration/consent-api-fixture.test.mjs` | Exact six-field v2 payload, fixture ACK/revoke, response validation |
-| Live WordPress HTTP | `tests/integration/scenarios/checkout-consent-wordpress.mjs` | Installed plugin and real WooCommerce Classic AJAX and Cart Store API drive the checkout consent code; authenticated PHP sends HTTPS requests to a controlled Moda stand-in |
-| Live Chromium | `tests/integration/scenarios/checkout-consent-browser.mjs` | WooCommerce renders one native contact-information checkbox; a deliberate check/uncheck uses proof-backed GRANT/REVOKE without order placement |
-| Hosted API integration | **Not yet certified by this patch** | The actual architect-accepted API-006 proof/STOP decision and API-007 v2 write, backed by the hosted database, must be independently exercised |
+| Layer                  | Test                                                         | What it actually proves                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PHPUnit                | `tests/CheckoutConsent*.php`                                 | PHP capture/proof/Store API decisions with test doubles                                                                                                                     |
+| Node                   | `tests/integration/consent-api-fixture.test.mjs`             | Exact six-field v2 payload, fixture ACK/revoke, response validation                                                                                                         |
+| Live WordPress HTTP    | `tests/integration/scenarios/checkout-consent-wordpress.mjs` | Installed plugin and real WooCommerce Classic AJAX and Cart Store API drive the checkout consent code; authenticated PHP sends HTTPS requests to a controlled Moda stand-in |
+| Live Chromium          | `tests/integration/scenarios/checkout-consent-browser.mjs`   | WooCommerce renders one native contact-information checkbox; a deliberate check/uncheck uses proof-backed GRANT/REVOKE without order placement                              |
+| Hosted API integration | **Not yet certified by this patch**                          | The actual architect-accepted API-006 proof/STOP decision and API-007 v2 write, backed by the hosted database, must be independently exercised                              |
 
 The HTTP fixture validates server-to-server headers, schema/version, shopper-bound
 proof requests, acknowledgement and duplicate/revocation handling. It cannot
@@ -50,7 +50,6 @@ npm run lint:js
 If checkout tests were modified again after patch application, correct new lint
 reports in those files rather than ignoring the gate or formatting unrelated
 application code.
-
 
 To run just the consent scenario against **an already running, disposable wp-env
 fixture** with both plugins active and installation ID `install_wp_fixture`,
@@ -101,7 +100,6 @@ The live scenario fails unless all of the following hold:
   a GRANT/REVOKE rejection. A failed write leaves the previously persisted Moda
   decision unchanged (or unconfirmed if the request outcome is ambiguous). No
   button, popup or technical error appears.
-
 
 ## Test recipient vectors
 
@@ -229,7 +227,7 @@ Never interpret WooCommerce's saved checkout-field value as permission.
 A failed hosted lookup is logged internally, never shown as an error banner or
 checkout notice. A remote outage must not block rendering, payment or order
 submission. A future server-pushed/local feature snapshot would be needed to
-hide a disabled feature reliably *without* a synchronous remote read.
+hide a disabled feature reliably _without_ a synchronous remote read.
 
 When consent HTML assertions fail, the Node integration runner now reports
 only bounded signals (whether Classic/Blocks scripts, the status configuration
@@ -243,7 +241,6 @@ Run `MODA_CHECKOUT_TEST_DISPOSABLE=1 npm run test:integration:consent`
 and then `MODA_CHECKOUT_TEST_DISPOSABLE=1 npm run test:integration:consent:browser`
 against the disposable wp-env setup. Neither the browser hydration nor the
 hosted API-006 integration can be accepted solely from isolated tests.
-
 
 ## Attempt 11: diagnose missing Classic form without changing consent logic
 
@@ -271,7 +268,6 @@ cart items, override the empty-cart guard, bypass consent eligibility or weaken
 any integration assertion. Rerun `MODA_CHECKOUT_TEST_DISPOSABLE=1 npm run
 test:integration:consent` and use the signals to determine the next correction.
 
-
 ## Disposable storefront visibility (Attempt 12)
 
 WooCommerce 9.6+ can default newly installed stores to **Coming Soon**
@@ -287,7 +283,6 @@ shortcode registration, page-content filtering, WooCommerce shortcode callback
 and output, as well as existing cart and checkout hook signals. These distinguish
 a replaced WordPress page template from a missing shortcode callback without
 printing page HTML, nonces or shopper information.
-
 
 ## Attempt 17: native Blocks checkbox and explicit consent authority
 
@@ -320,7 +315,7 @@ rejected REVOKE leaves the UI unchecked but cannot remove a prior grant. An
 ambiguous transport outcome is not evidence of either success or failure and
 must be reverified on a subsequent checkout read. A change from an established phone to a different phone clears the
 old local choice without sending a new action. A deliberate choice made
-*before any phone is available* stays visually selected during the first
+_before any phone is available_ stays visually selected during the first
 billing-phone entry and Woo re-renders. That earlier visual choice is not
 silently published as a GRANT when the phone appears: publishing requires a
 fresh deliberate checkbox check with the current phone established. A
@@ -371,14 +366,14 @@ The request-scoped presentation decision is reused by subsequent presentation
 hooks; GRANT admission still revalidates the current feature state remotely.
 An offline hosted API must never prevent the checkbox from appearing for a
 locally configured installation. Woo Store API cart and
-checkout routes register the identical *display-only* field without a hosted
+checkout routes register the identical _display-only_ field without a hosted
 feature read. Neither stored Woo field values nor a local installation record
 can grant WhatsApp permission.
 
 If a locally configured checkout still lacks the checkbox, inspect
 **WooCommerce > Status > Logs** for source `moda-interact-consent` and the fixed
 `eligibility_*` event codes. Missing/invalid installation and canonical-site
-mismatch can suppress the *display*. Hosted feature response invalid, disabled
+mismatch can suppress the _display_. Hosted feature response invalid, disabled
 feature, ineligible plan and upstream failure must suppress new GRANTs, but
 must not suppress the optional checkbox on checkout page load. The domain/credential, customer
 phone, proof, API payload and original checkout HTML are never included in
@@ -392,7 +387,6 @@ Moda frontend script/config. Confirm the checkbox is unchecked without verified
 proof, checked only after a verified grant, and responds to deliberate GRANT
 and REVOKE. Browser diagnostic mode alone does not enable field registration.
 Do not claim hosted API-006/007 integration is complete from fixture tests.
-
 
 ## Attempt 19: checkout rendering independent of hosted eligibility latency
 
@@ -411,7 +405,6 @@ Validation: both checkout types must render their unchecked control on a
 locally connected store with the feature API offline, and the site must still
 complete checkout. A later verified status can check the box only with valid
 shopper-bound proof; no display-only value may generate a consent event.
-
 
 ## Disposable wp-env port changes and the consent fixture
 

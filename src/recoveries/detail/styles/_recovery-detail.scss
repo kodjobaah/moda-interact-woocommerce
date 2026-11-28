@@ -240,7 +240,7 @@
 }
 
 .moda-recovery-detail__milestones li::before {
-	content: '';
+	content: "";
 	position: absolute;
 	inset-inline-start: -5px;
 	top: 5px;
@@ -318,7 +318,6 @@
 }
 
 @media (max-width: 960px) {
-
 	.moda-recovery-detail__layout {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -329,7 +328,6 @@
 }
 
 @media (max-width: 600px) {
-
 	.moda-recovery-detail {
 		gap: 16px;
 	}

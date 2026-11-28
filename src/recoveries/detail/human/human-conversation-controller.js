@@ -155,7 +155,8 @@ export class HumanConversationController {
 		const availability = humanActionAvailability(this.summary);
 		if (!(
 			(kind === 'HUMAN_TEXT' && availability.canText) ||
-			(kind === 'RECOVERY_FOLLOW_UP_TEMPLATE' && availability.canRequestTemplates)
+			(kind === 'RECOVERY_FOLLOW_UP_TEMPLATE' &&
+				availability.canRequestTemplates)
 		)) {
 			return false;
 		}

@@ -108,12 +108,14 @@
 }
 
 .moda-interact-features__card.is-selected
-.moda-interact-features__switch > span {
+	.moda-interact-features__switch
+	> span {
 	transform: translateX(19px);
 }
 
 .moda-interact-features__card
-input:focus-visible + .moda-interact-features__switch {
+	input:focus-visible
+	+ .moda-interact-features__switch {
 	box-shadow: var(--moda-focus-ring);
 }
 
@@ -160,7 +162,6 @@ input:focus-visible + .moda-interact-features__switch {
 }
 
 @media (max-width: 820px) {
-
 	.moda-interact-features__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}

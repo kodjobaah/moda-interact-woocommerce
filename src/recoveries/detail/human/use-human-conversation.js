@@ -53,35 +53,48 @@ export function useHumanConversation(recoveryId, summary, onRefresh) {
 		setCatalogue(null);
 		if (!canRequest || !summary?.conversation || state.command) return;
 		const abort = new AbortController();
-		const load = () => controller.client.templates(recoveryId, abort.signal).then(
-			(templates) => {
-				if (!abort.signal.aborted) setCatalogue({ summary, templates });
-			},
-			() => {
-				if (!abort.signal.aborted) setCatalogue({ summary, templates: [], failed: true });
-			}
-		);
+		const load = () =>
+			controller.client.templates(recoveryId, abort.signal).then(
+				(templates) => {
+					if (!abort.signal.aborted)
+						setCatalogue({ summary, templates });
+				},
+				() => {
+					if (!abort.signal.aborted)
+						setCatalogue({ summary, templates: [], failed: true });
+				}
+			);
 		void load();
-		const opensAt = Date.parse(summary.milestones?.messageSentAt) + 24 * 60 * 60 * 1000;
+		const opensAt =
+			Date.parse(summary.milestones?.messageSentAt) + 24 * 60 * 60 * 1000;
 		const remaining = opensAt - Date.now();
-		const timer = remaining > 0 && remaining <= 24 * 60 * 60 * 1000
-			? setTimeout(load, remaining + 1) : null;
+		const timer =
+			remaining > 0 && remaining <= 24 * 60 * 60 * 1000
+				? setTimeout(load, remaining + 1)
+				: null;
 		return () => {
 			clearTimeout(timer);
 			abort.abort();
 		};
 	}, [canRequest, recoveryId, controller, summary, state.command]);
-	const choices = canRequest && catalogue?.summary === summary ? catalogue.templates : [];
+	const choices =
+		canRequest && catalogue?.summary === summary ? catalogue.templates : [];
 	return {
 		...state,
 		control: state.control,
 		templates: choices,
-		templateLookupFailed: canRequest && catalogue?.summary === summary && catalogue.failed,
+		templateLookupFailed:
+			canRequest && catalogue?.summary === summary && catalogue.failed,
 		onSendTemplate: async (choice) => {
 			if (!choices.includes(choice)) return false;
-			const accepted = await controller.sendIntent('RECOVERY_FOLLOW_UP_TEMPLATE', {
-				templateName: choice.name, templateLanguage: choice.language, templateParameters: [],
-			});
+			const accepted = await controller.sendIntent(
+				'RECOVERY_FOLLOW_UP_TEMPLATE',
+				{
+					templateName: choice.name,
+					templateLanguage: choice.language,
+					templateParameters: [],
+				}
+			);
 			if (accepted) void refreshRef.current();
 			return accepted;
 		},

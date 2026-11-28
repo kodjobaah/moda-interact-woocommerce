@@ -2,8 +2,6 @@
 
 This script configures the **local WooCommerce sandbox** to advertise a public HTTPS ngrok URL. It changes **only a clearly marked block in `wp-config.php`**, creates a timestamped backup before modifying the file, and never edits your WordPress database or Moda Interact credentials.
 
-
-
 Invoke as `~/bin/update_local_wp` or add `~/bin` to your `PATH` to invoke as `update_local_wp`.
 
 ## Usage

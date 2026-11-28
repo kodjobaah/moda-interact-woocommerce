@@ -60,7 +60,8 @@ describe('ARCH-040 WooCommerce recovery human commands', () => {
 
 	it('calls only WP recovery-derived routes, never hosted/Meta endpoints', async () => {
 		const request = vi.fn(async ({ path }) => {
-			if (path.endsWith('/follow-up-templates')) return { schemaVersion: 1, templates: [] };
+			if (path.endsWith('/follow-up-templates'))
+				return { schemaVersion: 1, templates: [] };
 			if (path.endsWith('/control')) {
 				return {
 					schemaVersion: 1,
