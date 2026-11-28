@@ -2549,3 +2549,199 @@ msgstr "Den här tiden visar när Moda godkände varumärkesuppgifterna. Bildbeh
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
 msgstr "Alla kreditkällor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:6
+msgid "No submission recorded"
+msgstr "Ingen inskickning registrerad"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:8
+msgid "Delivery not confirmed"
+msgstr "Leverans inte bekräftad"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:10
+msgid "Accepted by WhatsApp — delivery not confirmed"
+msgstr "Accepterat av WhatsApp — leverans inte bekräftad"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:25
+msgid "No retry pending"
+msgstr "Inget nytt försök väntar"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:27
+msgid "No retry decision recorded"
+msgstr "Inget beslut om nytt försök registrerat"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:31
+msgid "Retry prepared"
+msgstr "Nytt försök förberett"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:33
+msgid "Superseded by newer checkout activity"
+msgstr "Ersatt av nyare kassaaktivitet"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:35
+msgid "Retry cancelled"
+msgstr "Nytt försök avbrutet"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:37
+msgid "Recovery closed"
+msgstr "Återställning avslutad"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:39
+msgid "Customer responded"
+msgstr "Kunden har svarat"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:41
+msgid "Customer contact restricted"
+msgstr "Kundkontakt begränsad"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:45
+msgid "No automatic retry"
+msgstr "Inget automatiskt nytt försök"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:47
+msgid "Retry limit reached"
+msgstr "Gräns för nya försök nådd"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:49
+msgid "Retry configuration unavailable"
+msgstr "Konfiguration för nya försök otillgänglig"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:51
+msgid "Retries disabled"
+msgstr "Nya försök inaktiverade"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:53
+msgid "Service repair required"
+msgstr "Tjänsten behöver repareras"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:55
+msgid "Delivery review required"
+msgstr "Leveransen behöver granskas"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:57
+msgid "Waiting for cooldown"
+msgstr "Väntar på att väntetiden löper ut"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:59
+msgid "Awaiting eligibility checks"
+msgstr "Väntar på behörighetskontroll"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "WhatsApp temporarily restricted marketing delivery."
+msgstr "WhatsApp har tillfälligt begränsat leverans av marknadsföringsmeddelanden."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "The message could not be delivered to the recipient."
+msgstr "Meddelandet kunde inte levereras till mottagaren."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:72
+msgid "The recipient opted out of marketing messages."
+msgstr "Mottagaren har valt bort marknadsföringsmeddelanden."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:74
+msgid "A messaging service configuration issue requires attention."
+msgstr "Ett konfigurationsproblem i meddelandetjänsten kräver åtgärd."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:76
+msgid "Temporary messaging service failure."
+msgstr "Tillfälligt fel i meddelandetjänsten."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:78
+msgid "Messaging rate limit reached."
+msgstr "Gränsen för meddelandefrekvens nådd."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:80
+msgid "Permanent delivery failure."
+msgstr "Permanent leveransfel."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:82
+msgid "Other delivery failure."
+msgstr "Annat leveransfel."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:91
+msgid "No attributable credit record"
+msgstr "Ingen hänförlig kreditpost"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:93
+msgid "Credit outcome unavailable"
+msgstr "Kreditstatus otillgänglig"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:95
+msgid "Credit reserved"
+msgstr "Kredit reserverad"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:97
+msgid "Credit outcome awaiting reconciliation"
+msgstr "Kredit väntar på avstämning"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:99
+msgid "Reservation released"
+msgstr "Reservation släppt"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:101
+msgid "Credit deduction recorded"
+msgstr "Kreditavdrag registrerat"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:103
+msgid "Credit restored to spendable capacity"
+msgstr "Kredit återställd och tillgänglig"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:105
+msgid "Credit held for refund"
+msgstr "Kredit reserverad för återbetalning"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:107
+msgid "Historical accounting correction only"
+msgstr "Endast historisk bokföringskorrigering"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:26
+msgid "Submission time"
+msgstr "Tidpunkt för inskickning"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:38
+msgid "Additional attempt"
+msgstr "Extra försök"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:39
+msgid "Original attempt"
+msgstr "Ursprungligt försök"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:82
+msgid "Credit outcome"
+msgstr "Kreditstatus"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:52
+msgid "Compensation recorded at"
+msgstr "Kompensation registrerad"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:69
+msgid "No delivery attempts recorded."
+msgstr "Inga leveransförsök registrerade."
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:83
+msgid "Retry status"
+msgstr "Status för nytt försök"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:84
+msgid "Recorded earliest reconsideration"
+msgstr "Tidigaste registrerade omprövning"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:85
+msgid "Additional attempts recorded"
+msgstr "Registrerade extra försök"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:86
+msgid "Remaining retry budget"
+msgstr "Återstående nya försök"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:92
+msgid "Delivery history"
+msgstr "Leveranshistorik"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:119
+msgid "WhatsApp delivery"
+msgstr "WhatsApp-leverans"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:130
+msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
+msgstr "Moda Interact hanterar behöriga nya försök automatiskt. Registrerade tider garanterar inte utskick."

@@ -2526,3 +2526,199 @@ msgstr "この時刻は Moda がブランド情報を受け付けた時刻です
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
 msgstr "すべてのクレジットの種類"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:6
+msgid "No submission recorded"
+msgstr "送信処理の記録なし"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:8
+msgid "Delivery not confirmed"
+msgstr "配信は確認されていません"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:10
+msgid "Accepted by WhatsApp — delivery not confirmed"
+msgstr "WhatsAppが受理 — 配信未確認"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:25
+msgid "No retry pending"
+msgstr "保留中の再試行なし"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:27
+msgid "No retry decision recorded"
+msgstr "再試行の判断記録なし"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:31
+msgid "Retry prepared"
+msgstr "再試行の準備済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:33
+msgid "Superseded by newer checkout activity"
+msgstr "新しいチェックアウト操作により置き換え済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:35
+msgid "Retry cancelled"
+msgstr "再試行をキャンセル済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:37
+msgid "Recovery closed"
+msgstr "リカバリー終了"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:39
+msgid "Customer responded"
+msgstr "顧客が返信済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:41
+msgid "Customer contact restricted"
+msgstr "顧客への連絡が制限されています"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:45
+msgid "No automatic retry"
+msgstr "自動再試行なし"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:47
+msgid "Retry limit reached"
+msgstr "再試行回数の上限に到達"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:49
+msgid "Retry configuration unavailable"
+msgstr "再試行設定を取得できません"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:51
+msgid "Retries disabled"
+msgstr "再試行が無効"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:53
+msgid "Service repair required"
+msgstr "サービスの修復が必要"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:55
+msgid "Delivery review required"
+msgstr "配信の確認が必要"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:57
+msgid "Waiting for cooldown"
+msgstr "待機期間の終了待ち"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:59
+msgid "Awaiting eligibility checks"
+msgstr "適格性の確認待ち"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "WhatsApp temporarily restricted marketing delivery."
+msgstr "WhatsAppがマーケティングメッセージの配信を一時的に制限しました。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "The message could not be delivered to the recipient."
+msgstr "受信者にメッセージを配信できませんでした。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:72
+msgid "The recipient opted out of marketing messages."
+msgstr "受信者はマーケティングメッセージの受信を停止しました。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:74
+msgid "A messaging service configuration issue requires attention."
+msgstr "メッセージングサービスの設定に対応が必要な問題があります。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:76
+msgid "Temporary messaging service failure."
+msgstr "メッセージングサービスの一時的な障害。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:78
+msgid "Messaging rate limit reached."
+msgstr "メッセージ送信頻度の上限に到達。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:80
+msgid "Permanent delivery failure."
+msgstr "恒久的な配信エラー。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:82
+msgid "Other delivery failure."
+msgstr "その他の配信エラー。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:91
+msgid "No attributable credit record"
+msgstr "関連するクレジット記録なし"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:93
+msgid "Credit outcome unavailable"
+msgstr "クレジットの状態を取得できません"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:95
+msgid "Credit reserved"
+msgstr "クレジットを予約済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:97
+msgid "Credit outcome awaiting reconciliation"
+msgstr "クレジットの照合待ち"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:99
+msgid "Reservation released"
+msgstr "予約を解除済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:101
+msgid "Credit deduction recorded"
+msgstr "クレジットの引き落としを記録済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:103
+msgid "Credit restored to spendable capacity"
+msgstr "クレジットを利用可能な状態に復元済み"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:105
+msgid "Credit held for refund"
+msgstr "返金用にクレジットを保留中"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:107
+msgid "Historical accounting correction only"
+msgstr "過去の会計記録の訂正のみ"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:26
+msgid "Submission time"
+msgstr "送信処理日時"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:38
+msgid "Additional attempt"
+msgstr "追加試行"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:39
+msgid "Original attempt"
+msgstr "最初の試行"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:82
+msgid "Credit outcome"
+msgstr "クレジットの状態"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:52
+msgid "Compensation recorded at"
+msgstr "補填記録日時"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:69
+msgid "No delivery attempts recorded."
+msgstr "配信試行の記録はありません。"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:83
+msgid "Retry status"
+msgstr "再試行の状態"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:84
+msgid "Recorded earliest reconsideration"
+msgstr "記録上の最短再評価日時"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:85
+msgid "Additional attempts recorded"
+msgstr "記録された追加試行数"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:86
+msgid "Remaining retry budget"
+msgstr "残りの再試行回数"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:92
+msgid "Delivery history"
+msgstr "配信履歴"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:119
+msgid "WhatsApp delivery"
+msgstr "WhatsAppの配信"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:130
+msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
+msgstr "Moda Interactは条件を満たす再試行を自動管理します。記録された日時は送信を保証するものではありません。"

@@ -1,4 +1,5 @@
 import apiFetch from '@wordpress/api-fetch';
+import { parseRecoveryDeliveryResponse } from './recovery-delivery-contract';
 import {
 	parseRecoveryDetailResponse,
 	validCursor,
@@ -16,12 +17,13 @@ export function createRecoveryDetailClient(request = apiFetch) {
 	async function read(id, section, navigation, signal) {
 		if (
 			!validRecoveryId(id) ||
-			!['summary', 'messages', 'related'].includes(section)
+			!['summary', 'messages', 'related', 'delivery'].includes(section) ||
+			(section === 'delivery' && /[^A-Za-z0-9_-]/.test(id))
 		) {
 			throw new Error('invalid_request');
 		}
 		const query = new URLSearchParams();
-		if (section === 'summary' && navigation) {
+		if (['summary', 'delivery'].includes(section) && navigation) {
 			throw new Error('invalid_request');
 		}
 		if (section !== 'summary' && navigation) {
@@ -46,7 +48,10 @@ export function createRecoveryDetailClient(request = apiFetch) {
 			(query.size ? `?${query}` : '');
 		try {
 			const response = await request({ path, method: 'GET', signal });
-			const parsed = parseRecoveryDetailResponse(section, response);
+			const parsed =
+				section === 'delivery'
+					? parseRecoveryDeliveryResponse(response, id)
+					: parseRecoveryDetailResponse(section, response);
 			if (section === 'summary' && parsed.id !== id) {
 				throw new Error('remote_response_invalid');
 			}
@@ -65,6 +70,7 @@ export function createRecoveryDetailClient(request = apiFetch) {
 	}
 	return {
 		summary: (id, signal) => read(id, 'summary', null, signal),
+		delivery: (id, signal) => read(id, 'delivery', null, signal),
 		messages: (id, navigation, signal) =>
 			read(id, 'messages', navigation, signal),
 		related: (id, navigation, signal) =>

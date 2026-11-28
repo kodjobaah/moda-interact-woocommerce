@@ -5,7 +5,7 @@ function sectionState() {
 	return { status: 'IDLE', data: null, error: null };
 }
 
-/** Summary admission plus independently cancellable message/related pagination. */
+/** Summary admission plus independently cancellable message/related pagination and delivery reads. */
 export class RecoveryDetailController {
 	constructor(id, client = createRecoveryDetailClient()) {
 		this.id = id;
@@ -16,9 +16,10 @@ export class RecoveryDetailController {
 			summary: sectionState(),
 			messages: sectionState(),
 			related: sectionState(),
+			delivery: sectionState(),
 		};
 		this.pending = {};
-		this.revisions = { summary: 0, messages: 0, related: 0 };
+		this.revisions = { summary: 0, messages: 0, related: 0, delivery: 0 };
 		this.navigation = { messages: null, related: null };
 	}
 
@@ -57,7 +58,7 @@ export class RecoveryDetailController {
 				void this.loadSummary();
 			}
 		} else {
-			for (const section of ['summary', 'messages', 'related']) {
+			for (const section of ['summary', 'messages', 'related', 'delivery']) {
 				this.invalidate(section);
 			}
 			this.navigation = { messages: null, related: null };
@@ -65,6 +66,7 @@ export class RecoveryDetailController {
 				summary: sectionState(),
 				messages: sectionState(),
 				related: sectionState(),
+				delivery: sectionState(),
 			};
 		}
 	}
@@ -87,7 +89,7 @@ export class RecoveryDetailController {
 			if (!this.active || revision !== this.revisions[section]) {
 				return;
 			}
-			if (section !== 'summary') {
+			if (section === 'messages' || section === 'related') {
 				this.navigation[section] = navigation;
 			}
 			this.publish(section, { status: 'READY', data, error: null });
@@ -98,9 +100,16 @@ export class RecoveryDetailController {
 				void this.loadMessages(null);
 				void this.loadRelated(null);
 			}
+			if (section === 'summary') {
+				void this.loadDelivery();
+			}
 		} catch (error) {
 			if (!this.active || revision !== this.revisions[section]) {
 				return;
+			}
+			if (section === 'summary') {
+				this.invalidate('delivery');
+				this.publish('delivery', sectionState());
 			}
 			const notFound = error?.message === 'not_found';
 			this.publish(section, {
@@ -118,6 +127,15 @@ export class RecoveryDetailController {
 	loadSummary() {
 		return this.load('summary', (signal) =>
 			this.client.summary(this.id, signal)
+		);
+	}
+
+	loadDelivery() {
+		if (this.state.summary.status !== 'READY') {
+			return;
+		}
+		return this.load('delivery', (signal) =>
+			this.client.delivery(this.id, signal)
 		);
 	}
 

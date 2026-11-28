@@ -79,6 +79,7 @@
 			"@php -l includes/Api/AiResponseDelayResponseValidator.php",
 			"@php -l includes/Api/RecoveryListResponseValidator.php",
 			"@php -l includes/Api/RecoveryDetailResponseValidator.php",
+			"@php -l includes/Api/RecoveryDeliveryResponseValidator.php",
 			"@php -l includes/Api/StoreCategoryContracts.php",
 			"@php -l includes/Api/ModaApiConfiguration.php",
 			"@php -l includes/Connection/BootstrapAttemptStore.php",

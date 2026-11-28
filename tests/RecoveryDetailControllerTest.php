@@ -3,6 +3,7 @@
 use ModaInteract\WooCommerce\Api\ModaApiClient;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Api\RecoveryDetailResponseValidator;
+use ModaInteract\WooCommerce\Api\RecoveryDeliveryResponseValidator;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Connection\SiteIdentity;
 use ModaInteract\WooCommerce\Rest\RecoveryDetailController;
@@ -70,11 +71,11 @@ final class RecoveryDetailControllerTest extends TestCase {
 			new SiteIdentity( ModaApiConfiguration::MODE_LOCAL_DEVELOPMENT, static fn() => array( '127.0.0.1' ) ), $store );
 	}
 
-	public function test_all_three_read_routes_are_capability_protected_and_use_installation_identity(): void {
+	public function test_all_four_read_routes_are_capability_protected_and_use_installation_identity(): void {
 		$requests = array();
 		$controller = $this->makeController( $requests, self::summary() );
 		$controller->registerRoutes();
-		self::assertCount( 3, $GLOBALS['moda_interact_registered_rest_routes'] );
+		self::assertCount( 4, $GLOBALS['moda_interact_registered_rest_routes'] );
 		foreach ( $GLOBALS['moda_interact_registered_rest_routes'] as $route ) {
 			self::assertSame( 'GET', $route['methods'] );
 		}
@@ -128,5 +129,85 @@ final class RecoveryDetailControllerTest extends TestCase {
 		delete_option( InstallationStore::OPTION_NAME );
 		self::assertSame( 401, $controller->read( $this->request() )->get_status() );
 		self::assertCount( 1, $requests );
+	}
+
+	private static function delivery(): array {
+		return json_decode( file_get_contents( __DIR__ . '/fixtures/recovery-delivery.json' ), true, 512, JSON_THROW_ON_ERROR );
+	}
+
+	public function test_delivery_route_is_read_only_and_uses_local_installation_credentials(): void {
+		$requests = array();
+		$controller = $this->makeController( $requests, self::delivery() );
+		$controller->registerRoutes();
+		$route = $GLOBALS['moda_interact_registered_rest_routes']['moda-interact/v1/merchant/recoveries/(?P<recoveryId>[A-Za-z0-9_-]{1,191})/delivery'];
+		self::assertSame( 'GET', $route['methods'] );
+		$GLOBALS['moda_interact_can_manage_woocommerce'] = false;
+		self::assertSame( 403, $route['permission_callback']()->get_error_data()['status'] );
+		self::assertSame( array(), $requests );
+		$GLOBALS['moda_interact_can_manage_woocommerce'] = true;
+		self::assertTrue( $route['permission_callback']() );
+		$response = $route['callback']( $this->request( 'rec_1', array( '_locale' => 'user' ) ) );
+		self::assertSame( 200, $response->get_status() );
+		self::assertSame( self::delivery(), $response->get_data() );
+		self::assertSame( 'private, no-store', $response->get_headers()['Cache-Control'] );
+		self::assertSame( '/v1/merchant/recoveries/rec_1/delivery', parse_url( $requests[0][0], PHP_URL_PATH ) );
+		self::assertNull( parse_url( $requests[0][0], PHP_URL_QUERY ) );
+		self::assertSame( 'GET', $requests[0][1]['method'] );
+		self::assertSame( 'Bearer ' . self::installed()['credential'], $requests[0][1]['headers']['Authorization'] );
+		self::assertSame( self::installed()['installationId'], $requests[0][1]['headers']['X-Moda-Installation-Id'] );
+		self::assertSame( 131073, $requests[0][1]['limit_response_size'] );
+		self::assertArrayNotHasKey( 'body', $requests[0][1] );
+	}
+
+	public function test_delivery_rejects_untrusted_request_fields_before_http(): void {
+		$requests = array();
+		$controller = $this->makeController( $requests, self::delivery() );
+		foreach ( array( $this->request( 'a/b' ), $this->request( 'rec_1', array( 'shopId' => 'foreign' ) ),
+			$this->request( 'rec_1', array( 'cursor' => 'abc' ) ), $this->request( 'rec_1', array( 'window' => 'latest' ) ) ) as $request ) {
+			self::assertSame( 400, $controller->read( $request, 'delivery' )->get_status() );
+		}
+		$request = new WP_REST_Request( 'GET', array(), array( 'shopId' => 'foreign' ) );
+		$request->set_url_params( array( 'recoveryId' => 'rec_1' ) );
+		self::assertSame( 400, $controller->read( $request, 'delivery' )->get_status() );
+		self::assertSame( array(), $requests );
+	}
+
+	public function test_delivery_rejects_foreign_and_contradictory_evidence(): void {
+		$valid = self::delivery();
+		self::assertTrue( RecoveryDeliveryResponseValidator::isValid( $valid, 'rec_1' ) );
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $valid, 'rec_2' ) );
+		$bad = $valid;
+		$bad['initial']['history'][0]['providerFailureCode'] = '131049';
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $bad, 'rec_1' ) );
+		$requests = array();
+		$controller = $this->makeController( $requests, $bad );
+		$response = $controller->read( $this->request(), 'delivery' );
+		self::assertSame( 502, $response->get_status() );
+		self::assertSame( array( 'status' => 'REMOTE_RESPONSE_INVALID' ), $response->get_data() );
+		$bad = $valid;
+		$bad['initial']['history'][0]['credit']['compensatedAt'] = null;
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $bad, 'rec_1' ) );
+		$bad = $valid;
+		$bad['initial']['recordedNotBeforeAt'] = '2026-02-30T11:22:39.000Z';
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $bad, 'rec_1' ) );
+		$bad = $valid;
+		$bad['initial']['additionalAttemptsRecorded'] = 2;
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $bad, 'rec_1' ) );
+		$bad = $valid;
+		$bad['initial']['history'] = array_fill( 0, 101, $bad['initial']['history'][0] );
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $bad, 'rec_1' ) );
+		$bad = $valid;
+		$bad['initial']['currentSequence'] = 2;
+		self::assertFalse( RecoveryDeliveryResponseValidator::isValid( $bad, 'rec_1' ) );
+	}
+
+	public function test_delivery_remote_errors_do_not_relay_provider_text(): void {
+		foreach ( array( 401 => 'RECONNECT_REQUIRED', 404 => 'RECOVERY_NOT_FOUND', 409 => 'RECOVERY_UNAVAILABLE', 500 => 'REMOTE_UNAVAILABLE' ) as $status => $expected ) {
+			$requests = array();
+			$controller = $this->makeController( $requests, array( 'error' => 'sensitive provider failure' ), $status );
+			$response = $controller->read( $this->request(), 'delivery' );
+			self::assertSame( array( 'status' => $expected ), $response->get_data() );
+			self::assertSame( 'private, no-store', $response->get_headers()['Cache-Control'] );
+		}
 	}
 }

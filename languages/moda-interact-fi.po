@@ -2541,3 +2541,199 @@ msgstr "Tämä aika kertoo, milloin Moda hyväksyi bränditiedot. Kuvien käsitt
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
 msgstr "Kaikki krediittilähteet"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:6
+msgid "No submission recorded"
+msgstr "Lähetystä ei ole kirjattu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:8
+msgid "Delivery not confirmed"
+msgstr "Toimitusta ei vahvistettu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:10
+msgid "Accepted by WhatsApp — delivery not confirmed"
+msgstr "WhatsApp hyväksyi — toimitusta ei vahvistettu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:25
+msgid "No retry pending"
+msgstr "Ei odottavaa uusintayritystä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:27
+msgid "No retry decision recorded"
+msgstr "Uusintapäätöstä ei ole kirjattu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:31
+msgid "Retry prepared"
+msgstr "Uusintayritys valmisteltu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:33
+msgid "Superseded by newer checkout activity"
+msgstr "Uudempi kassatoiminta korvasi tämän"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:35
+msgid "Retry cancelled"
+msgstr "Uusintayritys peruttu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:37
+msgid "Recovery closed"
+msgstr "Palautus suljettu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:39
+msgid "Customer responded"
+msgstr "Asiakas vastasi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:41
+msgid "Customer contact restricted"
+msgstr "Asiakkaaseen yhteydenotto rajoitettu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:45
+msgid "No automatic retry"
+msgstr "Ei automaattista uusintayritystä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:47
+msgid "Retry limit reached"
+msgstr "Uusintayritysten raja saavutettu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:49
+msgid "Retry configuration unavailable"
+msgstr "Uusintayritysten asetukset eivät ole käytettävissä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:51
+msgid "Retries disabled"
+msgstr "Uusintayritykset poistettu käytöstä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:53
+msgid "Service repair required"
+msgstr "Palvelu vaatii korjausta"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:55
+msgid "Delivery review required"
+msgstr "Toimitus vaatii tarkistusta"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:57
+msgid "Waiting for cooldown"
+msgstr "Odotetaan varoajan päättymistä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:59
+msgid "Awaiting eligibility checks"
+msgstr "Odotetaan kelpoisuustarkistuksia"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "WhatsApp temporarily restricted marketing delivery."
+msgstr "WhatsApp rajoitti tilapäisesti markkinointiviestien toimitusta."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "The message could not be delivered to the recipient."
+msgstr "Viestiä ei voitu toimittaa vastaanottajalle."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:72
+msgid "The recipient opted out of marketing messages."
+msgstr "Vastaanottaja on kieltänyt markkinointiviestit."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:74
+msgid "A messaging service configuration issue requires attention."
+msgstr "Viestipalvelun asetuksissa on ongelma, joka vaatii huomiota."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:76
+msgid "Temporary messaging service failure."
+msgstr "Viestipalvelun tilapäinen virhe."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:78
+msgid "Messaging rate limit reached."
+msgstr "Viestien lähetysraja saavutettu."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:80
+msgid "Permanent delivery failure."
+msgstr "Pysyvä toimitusvirhe."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:82
+msgid "Other delivery failure."
+msgstr "Muu toimitusvirhe."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:91
+msgid "No attributable credit record"
+msgstr "Kohdistettavaa krediittimerkintää ei ole"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:93
+msgid "Credit outcome unavailable"
+msgstr "Krediitin tila ei ole käytettävissä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:95
+msgid "Credit reserved"
+msgstr "Krediitti varattu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:97
+msgid "Credit outcome awaiting reconciliation"
+msgstr "Krediitti odottaa täsmäytystä"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:99
+msgid "Reservation released"
+msgstr "Varaus vapautettu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:101
+msgid "Credit deduction recorded"
+msgstr "Krediitin veloitus kirjattu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:103
+msgid "Credit restored to spendable capacity"
+msgstr "Krediitti palautettu käytettäväksi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:105
+msgid "Credit held for refund"
+msgstr "Krediitti pidätetty hyvitystä varten"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:107
+msgid "Historical accounting correction only"
+msgstr "Vain historiallinen kirjanpitokorjaus"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:26
+msgid "Submission time"
+msgstr "Lähetyksen ajankohta"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:38
+msgid "Additional attempt"
+msgstr "Lisäyritys"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:39
+msgid "Original attempt"
+msgstr "Alkuperäinen yritys"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:82
+msgid "Credit outcome"
+msgstr "Krediitin tila"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:52
+msgid "Compensation recorded at"
+msgstr "Hyvitys kirjattu"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:69
+msgid "No delivery attempts recorded."
+msgstr "Toimitusyrityksiä ei ole kirjattu."
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:83
+msgid "Retry status"
+msgstr "Uusintayrityksen tila"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:84
+msgid "Recorded earliest reconsideration"
+msgstr "Aikaisin kirjattu uudelleenarviointi"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:85
+msgid "Additional attempts recorded"
+msgstr "Kirjatut lisäyritykset"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:86
+msgid "Remaining retry budget"
+msgstr "Jäljellä olevat uusintayritykset"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:92
+msgid "Delivery history"
+msgstr "Toimitushistoria"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:119
+msgid "WhatsApp delivery"
+msgstr "WhatsApp-toimitus"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:130
+msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
+msgstr "Moda Interact hallinnoi sallittuja uusintayrityksiä automaattisesti. Kirjatut ajankohdat eivät takaa lähetystä."

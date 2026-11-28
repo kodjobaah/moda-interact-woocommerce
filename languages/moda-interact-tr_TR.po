@@ -2535,3 +2535,199 @@ msgstr "Bu zaman, Moda'nın marka bilgilerini kabul ettiği anı gösterir. Arka
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
 msgstr "Tüm kredi kaynakları"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:6
+msgid "No submission recorded"
+msgstr "Gönderim kaydı yok"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:8
+msgid "Delivery not confirmed"
+msgstr "Teslimat doğrulanmadı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:10
+msgid "Accepted by WhatsApp — delivery not confirmed"
+msgstr "WhatsApp tarafından kabul edildi — teslimat doğrulanmadı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:25
+msgid "No retry pending"
+msgstr "Bekleyen yeniden deneme yok"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:27
+msgid "No retry decision recorded"
+msgstr "Yeniden deneme kararı kaydedilmedi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:31
+msgid "Retry prepared"
+msgstr "Yeniden deneme hazırlandı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:33
+msgid "Superseded by newer checkout activity"
+msgstr "Daha yeni ödeme etkinliğiyle değiştirildi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:35
+msgid "Retry cancelled"
+msgstr "Yeniden deneme iptal edildi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:37
+msgid "Recovery closed"
+msgstr "Kurtarma kapatıldı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:39
+msgid "Customer responded"
+msgstr "Müşteri yanıt verdi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:41
+msgid "Customer contact restricted"
+msgstr "Müşteriyle iletişim kısıtlı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:45
+msgid "No automatic retry"
+msgstr "Otomatik yeniden deneme yok"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:47
+msgid "Retry limit reached"
+msgstr "Yeniden deneme sınırına ulaşıldı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:49
+msgid "Retry configuration unavailable"
+msgstr "Yeniden deneme yapılandırması kullanılamıyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:51
+msgid "Retries disabled"
+msgstr "Yeniden denemeler devre dışı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:53
+msgid "Service repair required"
+msgstr "Hizmetin onarılması gerekiyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:55
+msgid "Delivery review required"
+msgstr "Teslimatın incelenmesi gerekiyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:57
+msgid "Waiting for cooldown"
+msgstr "Bekleme süresinin bitmesi bekleniyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:59
+msgid "Awaiting eligibility checks"
+msgstr "Uygunluk kontrolleri bekleniyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "WhatsApp temporarily restricted marketing delivery."
+msgstr "WhatsApp pazarlama mesajlarının teslimatını geçici olarak kısıtladı."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "The message could not be delivered to the recipient."
+msgstr "Mesaj alıcıya teslim edilemedi."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:72
+msgid "The recipient opted out of marketing messages."
+msgstr "Alıcı pazarlama mesajlarından çıkmayı seçti."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:74
+msgid "A messaging service configuration issue requires attention."
+msgstr "Mesajlaşma hizmetinin yapılandırma sorunu ilgilenilmesini gerektiriyor."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:76
+msgid "Temporary messaging service failure."
+msgstr "Geçici mesajlaşma hizmeti hatası."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:78
+msgid "Messaging rate limit reached."
+msgstr "Mesaj gönderim sıklığı sınırına ulaşıldı."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:80
+msgid "Permanent delivery failure."
+msgstr "Kalıcı teslimat hatası."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:82
+msgid "Other delivery failure."
+msgstr "Diğer teslimat hatası."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:91
+msgid "No attributable credit record"
+msgstr "İlişkilendirilebilir kredi kaydı yok"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:93
+msgid "Credit outcome unavailable"
+msgstr "Kredi durumu kullanılamıyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:95
+msgid "Credit reserved"
+msgstr "Kredi rezerve edildi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:97
+msgid "Credit outcome awaiting reconciliation"
+msgstr "Kredi mutabakatı bekleniyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:99
+msgid "Reservation released"
+msgstr "Rezervasyon serbest bırakıldı"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:101
+msgid "Credit deduction recorded"
+msgstr "Kredi kesintisi kaydedildi"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:103
+msgid "Credit restored to spendable capacity"
+msgstr "Kredi geri yüklendi ve kullanılabilir"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:105
+msgid "Credit held for refund"
+msgstr "Kredi iade için tutuluyor"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:107
+msgid "Historical accounting correction only"
+msgstr "Yalnızca geçmiş muhasebe düzeltmesi"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:26
+msgid "Submission time"
+msgstr "Gönderim zamanı"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:38
+msgid "Additional attempt"
+msgstr "Ek deneme"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:39
+msgid "Original attempt"
+msgstr "İlk deneme"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:82
+msgid "Credit outcome"
+msgstr "Kredi durumu"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:52
+msgid "Compensation recorded at"
+msgstr "Telafi kayıt zamanı"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:69
+msgid "No delivery attempts recorded."
+msgstr "Kayıtlı teslimat denemesi yok."
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:83
+msgid "Retry status"
+msgstr "Yeniden deneme durumu"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:84
+msgid "Recorded earliest reconsideration"
+msgstr "Kayıtlı en erken yeniden değerlendirme"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:85
+msgid "Additional attempts recorded"
+msgstr "Kayıtlı ek denemeler"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:86
+msgid "Remaining retry budget"
+msgstr "Kalan yeniden deneme hakkı"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:92
+msgid "Delivery history"
+msgstr "Teslimat geçmişi"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:119
+msgid "WhatsApp delivery"
+msgstr "WhatsApp teslimatı"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:130
+msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
+msgstr "Moda Interact uygun yeniden denemeleri otomatik olarak yönetir. Kayıtlı tarihler gönderimi garanti etmez."

@@ -25,6 +25,7 @@ export function useRecoveryDetail(recoveryId) {
 		refreshSummary: () => controller.current.loadSummary(),
 		refreshMessages: () => controller.current.loadMessages(),
 		refreshRelated: () => controller.current.loadRelated(),
+		refreshDelivery: () => controller.current.loadDelivery(),
 		previousMessages: () => controller.current.goMessages('previous'),
 		nextMessages: () => controller.current.goMessages('next'),
 		latestMessages: () => controller.current.jumpLatest(),

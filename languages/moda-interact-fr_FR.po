@@ -2575,3 +2575,199 @@ msgstr "Cette date correspond à l’acceptation des informations de marque par 
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
 msgstr "Toutes les sources de crédits"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:6
+msgid "No submission recorded"
+msgstr "Aucun envoi enregistré"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:8
+msgid "Delivery not confirmed"
+msgstr "Livraison non confirmée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:10
+msgid "Accepted by WhatsApp — delivery not confirmed"
+msgstr "Accepté par WhatsApp — livraison non confirmée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:25
+msgid "No retry pending"
+msgstr "Aucune nouvelle tentative en attente"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:27
+msgid "No retry decision recorded"
+msgstr "Aucune décision de nouvelle tentative enregistrée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:31
+msgid "Retry prepared"
+msgstr "Nouvelle tentative préparée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:33
+msgid "Superseded by newer checkout activity"
+msgstr "Remplacé par une activité de finalisation de commande plus récente"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:35
+msgid "Retry cancelled"
+msgstr "Nouvelle tentative annulée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:37
+msgid "Recovery closed"
+msgstr "Récupération clôturée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:39
+msgid "Customer responded"
+msgstr "Le client a répondu"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:41
+msgid "Customer contact restricted"
+msgstr "Contact du client restreint"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:45
+msgid "No automatic retry"
+msgstr "Aucune nouvelle tentative automatique"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:47
+msgid "Retry limit reached"
+msgstr "Limite de tentatives atteinte"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:49
+msgid "Retry configuration unavailable"
+msgstr "Configuration des tentatives indisponible"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:51
+msgid "Retries disabled"
+msgstr "Nouvelles tentatives désactivées"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:53
+msgid "Service repair required"
+msgstr "Réparation du service nécessaire"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:55
+msgid "Delivery review required"
+msgstr "Examen de la livraison nécessaire"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:57
+msgid "Waiting for cooldown"
+msgstr "Délai avant nouvelle tentative en cours"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:59
+msgid "Awaiting eligibility checks"
+msgstr "En attente de vérification de l’admissibilité"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "WhatsApp temporarily restricted marketing delivery."
+msgstr "WhatsApp a temporairement restreint la livraison des messages marketing."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "The message could not be delivered to the recipient."
+msgstr "Le message n’a pas pu être livré au destinataire."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:72
+msgid "The recipient opted out of marketing messages."
+msgstr "Le destinataire a refusé les messages marketing."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:74
+msgid "A messaging service configuration issue requires attention."
+msgstr "Un problème de configuration du service de messagerie nécessite une intervention."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:76
+msgid "Temporary messaging service failure."
+msgstr "Défaillance temporaire du service de messagerie."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:78
+msgid "Messaging rate limit reached."
+msgstr "Limite de fréquence des messages atteinte."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:80
+msgid "Permanent delivery failure."
+msgstr "Échec définitif de la livraison."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:82
+msgid "Other delivery failure."
+msgstr "Autre échec de livraison."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:91
+msgid "No attributable credit record"
+msgstr "Aucun crédit associé enregistré"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:93
+msgid "Credit outcome unavailable"
+msgstr "État du crédit indisponible"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:95
+msgid "Credit reserved"
+msgstr "Crédit réservé"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:97
+msgid "Credit outcome awaiting reconciliation"
+msgstr "Crédit en attente de rapprochement"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:99
+msgid "Reservation released"
+msgstr "Réservation libérée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:101
+msgid "Credit deduction recorded"
+msgstr "Déduction de crédit enregistrée"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:103
+msgid "Credit restored to spendable capacity"
+msgstr "Crédit restauré et utilisable"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:105
+msgid "Credit held for refund"
+msgstr "Crédit retenu pour remboursement"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:107
+msgid "Historical accounting correction only"
+msgstr "Correction comptable historique uniquement"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:26
+msgid "Submission time"
+msgstr "Heure de soumission"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:38
+msgid "Additional attempt"
+msgstr "Tentative supplémentaire"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:39
+msgid "Original attempt"
+msgstr "Tentative initiale"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:82
+msgid "Credit outcome"
+msgstr "État du crédit"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:52
+msgid "Compensation recorded at"
+msgstr "Compensation enregistrée le"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:69
+msgid "No delivery attempts recorded."
+msgstr "Aucune tentative de livraison enregistrée."
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:83
+msgid "Retry status"
+msgstr "État de la nouvelle tentative"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:84
+msgid "Recorded earliest reconsideration"
+msgstr "Première date de réexamen enregistrée"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:85
+msgid "Additional attempts recorded"
+msgstr "Tentatives supplémentaires enregistrées"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:86
+msgid "Remaining retry budget"
+msgstr "Nombre de tentatives restantes"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:92
+msgid "Delivery history"
+msgstr "Historique des livraisons"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:119
+msgid "WhatsApp delivery"
+msgstr "Livraison WhatsApp"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:130
+msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
+msgstr "Moda Interact gère automatiquement les nouvelles tentatives admissibles. Les dates enregistrées ne garantissent pas un envoi."

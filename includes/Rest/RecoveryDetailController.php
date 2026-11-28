@@ -44,7 +44,7 @@ final class RecoveryDetailController {
 
 	public function registerRoutes(): void {
 		$base = '/merchant/recoveries/(?P<recoveryId>[A-Za-z0-9_-]{1,191})';
-		foreach ( array( 'summary' => '', 'messages' => '/messages', 'related' => '/related' ) as $section => $suffix ) {
+		foreach ( array( 'summary' => '', 'messages' => '/messages', 'related' => '/related', 'delivery' => '/delivery' ) as $section => $suffix ) {
 			register_rest_route( 'moda-interact/v1', $base . $suffix, array(
 				'methods' => 'GET',
 				'callback' => fn( \WP_REST_Request $request ) => $this->read( $request, $section ),
@@ -70,7 +70,7 @@ final class RecoveryDetailController {
 		if ( null !== $request->get_json_params() && array() !== $request->get_json_params() ) return null;
 		if ( array() !== $request->get_body_params() ||
 			( method_exists( $request, 'get_body' ) && '' !== $request->get_body() ) ) return null;
-		if ( 'summary' === $section && $query ) return null;
+		if ( in_array( $section, array( 'summary', 'delivery' ), true ) && $query ) return null;
 		foreach ( $query as $key => $value ) {
 			if ( ! is_string( $value ) || ! in_array( $key, 'messages' === $section ? array( 'cursor', 'window' ) : array( 'cursor' ), true ) ) return null;
 		}

@@ -3,9 +3,10 @@ import { __ } from '@wordpress/i18n';
 import { RecoveryMilestones } from './recovery-milestones';
 import { RelatedRecoveries } from './related-recoveries';
 import { CheckoutBasket } from './checkout-basket';
+import { RecoveryDeliveryPanel } from './recovery-delivery-panel';
 
 /**
- * The three independent cards mirror Shopify Recovery Detail. They retain
+ * The independent cards mirror Shopify Recovery Detail. They retain
  * WooCommerce's existing API-backed basket, timeline and related pagination.
  *
  * @param {Object}      root0
@@ -13,12 +14,14 @@ import { CheckoutBasket } from './checkout-basket';
  * @param {Object}      root0.related
  * @param {Object|null} root0.basket
  * @param {boolean}     root0.followUpUsed
+ * @param {Object|null} root0.delivery
  */
 export function CheckoutContextPanel({
 	milestones = null,
 	related = {},
 	basket = null,
 	followUpUsed = false,
+	delivery = null,
 }) {
 	const hasRelated = related.state === 'READY' && related.items?.length > 0;
 	return createElement(
@@ -50,6 +53,7 @@ export function CheckoutContextPanel({
 			},
 			createElement(RecoveryMilestones, { milestones, followUpUsed })
 		),
+		...(delivery ? [createElement(RecoveryDeliveryPanel, delivery)] : []),
 		createElement(
 			'details',
 			{

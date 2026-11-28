@@ -436,18 +436,24 @@ final class ModaApiClient {
 	}
 
 
-	/** API-013 detail reads: a single summary or one bounded cursor page. */
+	/** Merchant detail reads: summary, bounded cursor page or delivery history. */
 	public function merchantRecoveryDetail( array $connection, string $id, string $section = 'summary', array $query = array() ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) throw new ModaApiClientException( 'local_state_invalid' );
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{1,191}$/D', $id ) ||
-			! in_array( $section, array( 'summary', 'messages', 'related' ), true ) ) {
+			! in_array( $section, array( 'summary', 'messages', 'related', 'delivery' ), true ) ||
+			( 'delivery' === $section && $query ) ) {
 			throw new ModaApiClientException( 'invalid_request' );
 		}
 		$path = '/v1/merchant/recoveries/' . rawurlencode( $id );
 		if ( 'summary' !== $section ) $path .= '/' . $section;
 		if ( $query ) $path .= '?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 );
 		// 50 bounded Unicode messages can exceed 2 MiB; the JSON body is still capped at 8 MiB.
-		$limit = 'messages' === $section ? 8388608 : ( 'related' === $section ? 16384 : 8192 );
+		$limit = match ( $section ) {
+			'messages' => 8388608,
+			'delivery' => 131072,
+			'related' => 16384,
+			default => 8192,
+		};
 		$response = $this->request( $path, 'GET', self::installationHeaders( $connection ), null, self::DEFAULT_TIMEOUT_SECONDS, $limit + 1 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
@@ -461,7 +467,8 @@ final class ModaApiClient {
 			throw new ModaApiClientException( 'remote_response_invalid', $status );
 		}
 		if ( ( 'summary' === $section && ( ! RecoveryDetailResponseValidator::isSummary( $payload ) || $payload['id'] !== $id ) ) ||
-			( 'summary' !== $section && ! RecoveryDetailResponseValidator::isPage( $payload, $section ) ) ) {
+			( 'delivery' === $section && ! RecoveryDeliveryResponseValidator::isValid( $payload, $id ) ) ||
+			( in_array( $section, array( 'messages', 'related' ), true ) && ! RecoveryDetailResponseValidator::isPage( $payload, $section ) ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', $status );
 		}
 		return $payload;

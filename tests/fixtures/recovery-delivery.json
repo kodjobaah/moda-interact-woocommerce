@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "recoveryId": "rec_1",
+  "initial": {
+    "state": "CURRENT",
+    "currentSequence": 1,
+    "retryStatus": "COOLDOWN",
+    "recordedNotBeforeAt": "2026-11-29T11:22:39.000Z",
+    "additionalAttemptsRecorded": 0,
+    "additionalAttemptsRemaining": 3,
+    "history": [
+      {
+        "sequence": 1,
+        "retry": false,
+        "initiatedBy": null,
+        "attemptStatus": "FAILED",
+        "deliveryState": "FAILED",
+        "sentAt": "2026-11-28T11:22:37.757Z",
+        "deliveredAt": null,
+        "readAt": null,
+        "failedAt": "2026-11-28T11:22:39.000Z",
+        "failureReason": "MARKETING_RESTRICTED",
+        "credit": {
+          "state": "RESTORED_SPENDABLE",
+          "compensatedAt": "2026-11-28T11:22:39.000Z"
+        }
+      }
+    ]
+  },
+  "followUp": {
+    "state": "MISSING",
+    "currentSequence": null,
+    "retryStatus": "NONE",
+    "recordedNotBeforeAt": null,
+    "additionalAttemptsRecorded": 0,
+    "additionalAttemptsRemaining": 3,
+    "history": []
+  }
+}

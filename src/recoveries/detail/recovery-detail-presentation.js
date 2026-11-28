@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { resolveBillingLocale } from '../../billing/presentation-formatters';
 
-function formatDateTime(instant, zone, locale) {
+export function formatDateTime(instant, zone, locale = resolveBillingLocale()) {
 	if (!instant) {
 		return null;
 	}

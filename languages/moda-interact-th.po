@@ -2488,3 +2488,199 @@ msgstr "เวลานี้คือเวลาที่ Moda ยอมรั
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
 msgstr "แหล่งเครดิตทั้งหมด"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:6
+msgid "No submission recorded"
+msgstr "ไม่มีบันทึกการส่งคำขอ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:8
+msgid "Delivery not confirmed"
+msgstr "ยังไม่ได้รับการยืนยันการส่ง"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:10
+msgid "Accepted by WhatsApp — delivery not confirmed"
+msgstr "WhatsApp รับคำขอแล้ว — ยังไม่ยืนยันการส่งถึงผู้รับ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:25
+msgid "No retry pending"
+msgstr "ไม่มีการลองส่งใหม่ที่รอดำเนินการ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:27
+msgid "No retry decision recorded"
+msgstr "ไม่มีบันทึกการตัดสินใจลองส่งใหม่"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:31
+msgid "Retry prepared"
+msgstr "เตรียมลองส่งใหม่แล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:33
+msgid "Superseded by newer checkout activity"
+msgstr "ถูกแทนที่ด้วยกิจกรรมชำระเงินล่าสุด"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:35
+msgid "Retry cancelled"
+msgstr "ยกเลิกการลองส่งใหม่แล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:37
+msgid "Recovery closed"
+msgstr "ปิดการกู้คืนแล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:39
+msgid "Customer responded"
+msgstr "ลูกค้าตอบกลับแล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:41
+msgid "Customer contact restricted"
+msgstr "จำกัดการติดต่อลูกค้า"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:45
+msgid "No automatic retry"
+msgstr "ไม่มีการลองส่งใหม่อัตโนมัติ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:47
+msgid "Retry limit reached"
+msgstr "ถึงจำนวนครั้งสูงสุดแล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:49
+msgid "Retry configuration unavailable"
+msgstr "ไม่สามารถเข้าถึงการตั้งค่าการลองส่งใหม่"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:51
+msgid "Retries disabled"
+msgstr "ปิดใช้งานการลองส่งใหม่"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:53
+msgid "Service repair required"
+msgstr "ต้องแก้ไขบริการ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:55
+msgid "Delivery review required"
+msgstr "ต้องตรวจสอบการส่งข้อความ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:57
+msgid "Waiting for cooldown"
+msgstr "รอให้พ้นช่วงเวลาที่กำหนด"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:59
+msgid "Awaiting eligibility checks"
+msgstr "รอการตรวจสอบคุณสมบัติ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "WhatsApp temporarily restricted marketing delivery."
+msgstr "WhatsApp จำกัดการส่งข้อความการตลาดชั่วคราว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "The message could not be delivered to the recipient."
+msgstr "ไม่สามารถส่งข้อความถึงผู้รับได้"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:72
+msgid "The recipient opted out of marketing messages."
+msgstr "ผู้รับเลือกไม่รับข้อความการตลาด"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:74
+msgid "A messaging service configuration issue requires attention."
+msgstr "มีปัญหาในการตั้งค่าบริการส่งข้อความที่ต้องแก้ไข"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:76
+msgid "Temporary messaging service failure."
+msgstr "บริการส่งข้อความขัดข้องชั่วคราว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:78
+msgid "Messaging rate limit reached."
+msgstr "ถึงขีดจำกัดความถี่ในการส่งข้อความ"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:80
+msgid "Permanent delivery failure."
+msgstr "การส่งข้อความล้มเหลวถาวร"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:82
+msgid "Other delivery failure."
+msgstr "การส่งข้อความล้มเหลวด้วยเหตุอื่น"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:91
+msgid "No attributable credit record"
+msgstr "ไม่มีบันทึกเครดิตที่เกี่ยวข้อง"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:93
+msgid "Credit outcome unavailable"
+msgstr "ไม่สามารถระบุสถานะเครดิตได้"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:95
+msgid "Credit reserved"
+msgstr "สำรองเครดิตแล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:97
+msgid "Credit outcome awaiting reconciliation"
+msgstr "เครดิตรอการตรวจสอบยอด"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:99
+msgid "Reservation released"
+msgstr "ยกเลิกการสำรองแล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:101
+msgid "Credit deduction recorded"
+msgstr "บันทึกการหักเครดิตแล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:103
+msgid "Credit restored to spendable capacity"
+msgstr "คืนเครดิตให้ใช้งานได้แล้ว"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:105
+msgid "Credit held for refund"
+msgstr "พักเครดิตไว้สำหรับการคืนเงิน"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:107
+msgid "Historical accounting correction only"
+msgstr "แก้ไขรายการบัญชีย้อนหลังเท่านั้น"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:26
+msgid "Submission time"
+msgstr "เวลาส่งคำขอ"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:38
+msgid "Additional attempt"
+msgstr "การส่งเพิ่มเติม"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:39
+msgid "Original attempt"
+msgstr "การส่งครั้งแรก"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:82
+msgid "Credit outcome"
+msgstr "สถานะเครดิต"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:52
+msgid "Compensation recorded at"
+msgstr "เวลาที่บันทึกการชดเชย"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:69
+msgid "No delivery attempts recorded."
+msgstr "ไม่มีบันทึกการพยายามส่งข้อความ"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:83
+msgid "Retry status"
+msgstr "สถานะการลองส่งใหม่"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:84
+msgid "Recorded earliest reconsideration"
+msgstr "เวลาเร็วที่สุดที่บันทึกไว้สำหรับพิจารณาใหม่"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:85
+msgid "Additional attempts recorded"
+msgstr "จำนวนครั้งเพิ่มเติมที่บันทึกไว้"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:86
+msgid "Remaining retry budget"
+msgstr "จำนวนครั้งที่ลองใหม่ได้อีก"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:92
+msgid "Delivery history"
+msgstr "ประวัติการส่งข้อความ"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:119
+msgid "WhatsApp delivery"
+msgstr "การส่งข้อความ WhatsApp"
+
+#: src/recoveries/detail/context/recovery-delivery-panel.js:130
+msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
+msgstr "Moda Interact จัดการการลองส่งใหม่ที่เข้าเงื่อนไขโดยอัตโนมัติ เวลาที่บันทึกไว้ไม่ใช่การรับประกันเวลาส่ง"

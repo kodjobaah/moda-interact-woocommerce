@@ -28,7 +28,7 @@ export function ConnectedRecoveryDetailScreen({ route }) {
 			?.scrollIntoView?.({ block: 'start' });
 	}, [route.recoveryId]);
 	const controller = useRecoveryDetail(route.recoveryId);
-	const { summary, messages, related } = controller.state;
+	const { summary, messages, related, delivery } = controller.state;
 	const timeZone = summary.status === 'READY' ? summary.data.timeZone : null;
 	const query = readRecoveryListQuery(route.listHref.split('?')[1] ?? '');
 	const human = useHumanConversation(
@@ -78,6 +78,10 @@ export function ConnectedRecoveryDetailScreen({ route }) {
 					? controller.refreshMessages
 					: undefined,
 		},
+		delivery:
+			summary.status === 'READY'
+				? { ...delivery, timeZone, onRefresh: controller.refreshDelivery }
+				: null,
 		related: {
 			state: summary.status === 'READY' ? related.status : 'UNAVAILABLE',
 			items:

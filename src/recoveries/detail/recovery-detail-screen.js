@@ -36,6 +36,7 @@ function unavailableDetailMessage(recoveryId, status) {
  * @param {Object|null} root0.detail       - Formatted summary, when available.
  * @param {Object}      root0.conversation - Conversation presentation state.
  * @param {Object}      root0.related      - Related-recovery presentation state.
+ * @param {Object|null} root0.delivery     - Independent delivery read state.
  * @return {Object} Recovery Detail element.
  */
 export function RecoveryDetailScreen({
@@ -44,6 +45,7 @@ export function RecoveryDetailScreen({
 	detail = null,
 	conversation = {},
 	related = {},
+	delivery = null,
 }) {
 	return createElement(
 		'section',
@@ -76,6 +78,7 @@ export function RecoveryDetailScreen({
 				followUpUsed: detail?.followUpUsed,
 				basket: detail?.basket,
 				related,
+				delivery,
 			})
 		)
 	);

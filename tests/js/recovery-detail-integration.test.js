@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import delivery from '../fixtures/recovery-delivery.json';
 import { createRecoveryDetailClient } from '../../src/recoveries/detail/api/recovery-detail-client';
 import { parseRecoveryDetailResponse } from '../../src/recoveries/detail/api/recovery-detail-contract';
 import { RecoveryDetailController } from '../../src/recoveries/detail/recovery-detail-controller';
@@ -211,6 +212,7 @@ describe('ARCH-035 API-013 WordPress detail integration', () => {
 	it('loads summary first, then independently paginates conversation and related recoveries', async () => {
 		const client = {
 			summary: vi.fn(async () => summary),
+			delivery: vi.fn(async () => delivery),
 			messages: vi.fn(async (_id, navigation) =>
 				navigation?.cursor
 					? {
@@ -236,6 +238,7 @@ describe('ARCH-035 API-013 WordPress detail integration', () => {
 		expect(controller.state.summary.status).toBe('READY');
 		expect(controller.state.messages.status).toBe('READY');
 		expect(controller.state.related.status).toBe('READY');
+		expect(controller.state.delivery.data).toEqual(delivery);
 		await controller.goMessages('next');
 		expect(client.messages).toHaveBeenLastCalledWith(
 			'rec_1',
@@ -266,6 +269,7 @@ describe('ARCH-035 API-013 WordPress detail integration', () => {
 		});
 		const client = {
 			summary: vi.fn(async () => summary),
+			delivery: vi.fn(async () => delivery),
 			messages: vi.fn((_id, nav) =>
 				nav?.window === 'latest' ? Promise.resolve(messages) : first
 			),
