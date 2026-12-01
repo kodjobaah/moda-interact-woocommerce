@@ -148,6 +148,25 @@
 	color: var(--moda-forest-900);
 }
 
+.moda-interact-woo-consent__feature:has(input:disabled) {
+	cursor: wait;
+}
+
+.moda-interact-woo-consent__feature .moda-interact-features__copy {
+	flex: 1 1 auto;
+}
+
+.moda-interact-woo-consent__feature .moda-interact-features__copy small {
+	display: block;
+	margin-top: 3px;
+}
+
+.moda-interact-woo-consent__feature
+	input:focus-visible
+	~ .moda-interact-features__switch {
+	box-shadow: var(--moda-focus-ring);
+}
+
 .moda-interact-woo-consent__feature strong,
 .moda-interact-woo-consent__feature span {
 	min-width: 0;

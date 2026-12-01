@@ -102,6 +102,8 @@ function verifyPackage() {
 		'moda-interact/build/index.js',
 		'moda-interact/build/index.css',
 		'moda-interact/build/index.asset.php',
+		'moda-interact/build/checkout-outreach-choice.js',
+		'moda-interact/build/checkout-outreach-choice.asset.php',
 		'moda-interact/languages/moda-interact.pot',
 		'moda-interact/vendor/autoload.php',
 		'moda-interact/vendor/composer/autoload_psr4.php',
@@ -112,6 +114,19 @@ function verifyPackage() {
 			`required package file missing: ${required}`
 		);
 	}
+
+	// Keep the customer-facing checkout entrypoint small even though the
+	// merchant admin has a larger webpack performance budget.
+	const checkoutEntrypointBytes =
+		readArchiveBytes('moda-interact/build/checkout-outreach-choice.js')
+			.length +
+		readArchiveBytes(
+			'moda-interact/build/checkout-outreach-choice.asset.php'
+		).length;
+	assert.ok(
+		checkoutEntrypointBytes <= 16 * 1024,
+		`Checkout outreach entrypoint exceeds 16 KiB: ${checkoutEntrypointBytes} bytes`
+	);
 
 	const prohibitedPath =
 		/(?:^|\/)(?:\.git|\.github|node_modules|src|tests|coverage|logs?|cache|__pycache__|vendor\/bin)(?:\/|$)|(?:^|\/)\.env[^/]*(?:$|\/)|\.DS_Store$|\.map$|\.wp-env[^/]*$|phpunit\.xml/i;

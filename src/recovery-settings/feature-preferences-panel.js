@@ -95,7 +95,9 @@ export function FeaturePreferencesPanel(props) {
 	const { state, onRefresh, onToggle } = props;
 	const status = state?.status ?? 'IDLE';
 	const busy = status === 'LOADING' || status === 'SAVING';
-	const features = state?.data?.features ?? [];
+	const features = (state?.data?.features ?? []).filter(
+		(feature) => feature.key !== 'checkout_recovery'
+	);
 	const showFeatures =
 		!!state?.data &&
 		['READY', 'SAVED', 'SAVING', 'CONFLICT'].includes(status);

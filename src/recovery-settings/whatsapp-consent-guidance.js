@@ -2,12 +2,17 @@ import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 /**
- * Explain automatic checkout-field registration without claiming that the
- * current storefront has been checked. Only show a feature status when it came
- * from a confirmed merchant feature-preferences response.
+ * Explain checkout consent and place its merchant control in this permission
+ * card. The feature state is shown only after a confirmed server response.
  */
-export function WhatsAppConsentGuidance({ featurePreferencesState } = {}) {
-	const confirmed = ['READY', 'SAVED'].includes(
+export function WhatsAppConsentGuidance({
+	featurePreferencesState,
+	onToggleFeature,
+} = {}) {
+	const confirmed = ['READY', 'SAVED', 'SAVING'].includes(
+		featurePreferencesState?.status
+	);
+	const busy = ['LOADING', 'SAVING'].includes(
 		featurePreferencesState?.status
 	);
 	const checkoutRecovery = confirmed
@@ -41,15 +46,48 @@ export function WhatsAppConsentGuidance({ featurePreferencesState } = {}) {
 			),
 			checkoutRecovery
 				? createElement(
-						'div',
-						{ className: 'moda-interact-woo-consent__feature' },
-						createElement('strong', null, checkoutRecovery.name),
+						'label',
+						{
+							className:
+								'moda-interact-woo-consent__feature moda-interact-features__card' +
+								(checkoutRecovery.effective
+									? ' is-selected'
+									: ''),
+						},
+						createElement('input', {
+							type: 'checkbox',
+							checked: checkoutRecovery.effective,
+							disabled: busy || !checkoutRecovery.editable,
+							'aria-label': checkoutRecovery.name,
+							onChange: (event) =>
+								onToggleFeature?.(
+									checkoutRecovery.id,
+									event.target.checked
+								),
+						}),
 						createElement(
 							'span',
-							null,
-							checkoutRecovery.effective
-								? __('Currently enabled', 'moda-interact')
-								: __('Currently disabled', 'moda-interact')
+							{ className: 'moda-interact-features__copy' },
+							createElement(
+								'strong',
+								null,
+								checkoutRecovery.name
+							),
+							createElement(
+								'small',
+								null,
+								checkoutRecovery.effective
+									? __('Currently enabled', 'moda-interact')
+									: __('Currently disabled', 'moda-interact')
+							)
+						),
+						createElement(
+							'span',
+							{
+								className: 'moda-interact-features__switch',
+								'aria-hidden': true,
+							},
+							createElement('span', null)
 						)
 					)
 				: null,

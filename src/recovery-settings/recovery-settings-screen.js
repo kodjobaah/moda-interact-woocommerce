@@ -64,6 +64,7 @@ export function RecoverySettingsScreen(props) {
 		}),
 		createElement(WhatsAppConsentGuidance, {
 			featurePreferencesState,
+			onToggleFeature,
 		}),
 		createElement(StoreBrandPanel, {
 			state: shopBrandSyncState,

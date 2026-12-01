@@ -149,6 +149,9 @@ final class MerchantKnowledgeController {
 				self::traceUploadIntent( $trace_id, $started_at, 'intent_response_invalid', 502 );
 				return self::error( 'REMOTE_RESPONSE_INVALID', 502 );
 			}
+			if ( in_array( $op, array( 'features_read', 'features_update' ), true ) ) {
+				$this->syncCheckoutRecoveryPreference( $record, $result );
+			}
 			self::traceUploadIntent( $trace_id, $started_at, 'intent_response_accepted' );
 			$status = 'web_create' === $op && ( $result['created'] ?? false ) ? 201 : 200;
 			// Prepared is not proof that Nginx or Cloudflare delivered the response.
@@ -169,6 +172,24 @@ final class MerchantKnowledgeController {
 			self::traceUploadIntent( $trace_id, $started_at, 'unexpected_exception', 503 );
 			return self::error( 'REMOTE_UNAVAILABLE', 503 );
 		}
+	}
+
+	/** Keep the local checkout renderer aligned with the confirmed hosted preference. */
+	private function syncCheckoutRecoveryPreference( array $record, array $result ): void {
+		foreach ( $result['features'] as $feature ) {
+			if ( 'checkout_recovery' !== $feature['key'] ) continue;
+			update_option( 'moda_interact_checkout_recovery_preference', array(
+				'installationId' => $record['installationId'],
+				'credentialVersion' => $record['credentialVersion'],
+				'enabled' => $feature['effective'],
+			), false );
+			return;
+		}
+		update_option( 'moda_interact_checkout_recovery_preference', array(
+			'installationId' => $record['installationId'],
+			'credentialVersion' => $record['credentialVersion'],
+			'enabled' => false,
+		), false );
 	}
 
 	private static function uploadTraceEnabled(): bool {

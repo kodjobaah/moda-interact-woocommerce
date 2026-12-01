@@ -7,14 +7,15 @@ defined( 'ABSPATH' ) || exit;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 
 /**
- * Local checkout consent-control admission only. A shopper's opt-in is passive
+ * Local checkout-field presentation gate. A shopper's opt-in is passive
  * evidence, not a request to start recovery or send WhatsApp messages.
  *
- * The hosted consent writer authoritatively authenticates the installation and
- * records the decision. Recovery feature/plan entitlement belongs exclusively
- * to the separate recovery admission and send-time gates.
+ * The locally cached merchant preference controls field visibility; hosted
+ * recovery admission and send-time gates remain authoritative for entitlement.
+ * The hosted consent writer authenticates the installation and records evidence.
  */
 final class CheckoutConsentEligibility {
+	private const RECOVERY_PREFERENCE_OPTION = 'moda_interact_checkout_recovery_preference';
 	private readonly InstallationStore $installation;
 	private ?bool $presentationDecision = null;
 
@@ -28,21 +29,21 @@ final class CheckoutConsentEligibility {
 	 */
 	public function eligibleForPresentation(): bool {
 		if ( null === $this->presentationDecision ) {
-			$this->presentationDecision = $this->locallyConnected();
+			$this->presentationDecision = $this->locallyEligible();
 		}
 		return $this->presentationDecision;
 	}
 
 	/**
-	 * Recheck the local installation and site for every explicit positive action.
-	 * Never reuse a memoized page decision and never query feature preferences.
-	 * The v2 consent writer performs the final remote installation/tenant check.
+	 * Recheck the local installation, site and confirmed preference for every
+	 * explicit positive action. The v2 consent writer performs the final
+	 * remote installation/tenant check.
 	 */
 	public function eligible(): bool {
-		return $this->locallyConnected();
+		return $this->locallyEligible();
 	}
 
-	private function locallyConnected(): bool {
+	private function locallyEligible(): bool {
 		try {
 			$connection = $this->installation->read();
 			if ( 'valid' !== ( $connection['state'] ?? null ) ) {
@@ -59,7 +60,13 @@ final class CheckoutConsentEligibility {
 				CheckoutConsentDiagnostics::warn( 'eligibility_site_identity_mismatch' );
 				return false;
 			}
-			return true;
+			$preference = get_option( self::RECOVERY_PREFERENCE_OPTION, array() );
+			return is_array( $preference ) &&
+				( $preference['installationId'] ?? null ) ===
+					$connection['record']['installationId'] &&
+				( $preference['credentialVersion'] ?? null ) ===
+					$connection['record']['credentialVersion'] &&
+				true === ( $preference['enabled'] ?? false );
 		} catch ( \Throwable $exception ) {
 			CheckoutConsentDiagnostics::warn( 'eligibility_local_check_failed', $exception );
 			return false;
