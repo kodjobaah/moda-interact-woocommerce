@@ -246,4 +246,36 @@ final class CheckoutConsentCaptureTest extends TestCase {
 		self::assertCount( 1, $this->requests );
 		self::assertSame( 'GRANT', json_decode( $this->requests[0][1]['body'], true )['decision'] );
 	}
+	public function test_queued_withdrawal_survives_the_grant_window_and_checkout_session(): void {
+		$event = array(
+			'schemaVersion' => 'woo.whatsapp-consent.v2',
+			'eventId' => 'original-withdrawal',
+			'decision' => 'REVOKE',
+			'canonicalPhone' => '447400123456',
+			'occurredAt' => str_replace( '+00:00', '.000Z', gmdate( DATE_ATOM, time() - 600 ) ),
+			'disclosure' => null,
+		);
+		$this->unavailable = true;
+		self::assertFalse( $this->publisher->publish( $event ) );
+		$scheduled = $GLOBALS['arch035_delayed'][0];
+		self::assertSame( CheckoutConsentPublisher::REVOKE_ACTION, $scheduled['hook'] );
+		$GLOBALS['arch046_woo']->session = new Arch046Session();
+		$this->publisher->deliverRevocation( ...array_values( $scheduled['args'] ) );
+		$retry = $GLOBALS['arch035_delayed'][1];
+		self::assertSame( $event, $retry['args']['event'] );
+		self::assertSame( 3, $retry['args']['attempt'] );
+
+		$this->unavailable = false;
+		$this->publisher->deliverRevocation( ...array_values( $retry['args'] ) );
+		self::assertCount( 3, $this->requests );
+		self::assertSame( $this->requests[0][1]['body'], $this->requests[2][1]['body'] );
+		self::assertCount( 2, $GLOBALS['arch035_delayed'] );
+
+		$record = ( new InstallationStore() )->read()['record'];
+		$record['credentialVersion']++;
+		( new InstallationStore() )->save( $record );
+		$this->publisher->deliverRevocation( ...array_values( $retry['args'] ) );
+		self::assertCount( 3, $this->requests );
+	}
+
 }

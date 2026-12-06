@@ -10,11 +10,13 @@ use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Connection\SiteIdentity;
 
-/** Synchronous durable-ACK publication and immutable bounded Action Scheduler retry. */
+/** Synchronous durable-ACK publication and immutable Action Scheduler retry. */
 final class CheckoutConsentPublisher {
 	public const ACTION = 'moda_interact_dispatch_woo_checkout_consent';
+	public const REVOKE_ACTION = 'moda_interact_retry_woo_checkout_consent_revocation';
 	private const GROUP = 'moda-interact-consent';
 	private const MAX_ATTEMPTS = 3;
+	private const MAX_REVOKE_RETRY_DELAY = 3600;
 	private const RETRY_LEASE_PREFIX = 'moda_woo_consent_retry_';
 
 	public function __construct(
@@ -25,6 +27,7 @@ final class CheckoutConsentPublisher {
 
 	public function register(): void {
 		add_action( self::ACTION, array( $this, 'deliver' ), 10, 4 );
+		add_action( self::REVOKE_ACTION, array( $this, 'deliverRevocation' ), 10, 5 );
 	}
 
 	/** Returns true ONLY following the hosted PostgreSQL transaction ACK. */
@@ -43,6 +46,17 @@ final class CheckoutConsentPublisher {
 		if ( 'valid' !== $current['state'] || $current['record']['installationId'] !== $installation_id ||
 			$current['record']['shopId'] !== $shop_id || ! $this->installationMatches( $current['record'] ) ||
 			! $this->hasRetryLease( $event, $current['record'] ) ) return;
+		$this->publishFor( $event, $current['record'], $attempt, true );
+	}
+
+	/** A recorded opt-out survives checkout-session expiry. Only the original
+	 * installation and credential generation may deliver its queued event. */
+	public function deliverRevocation( array $event, string $installation_id, string $shop_id, int $credential_version, int $attempt ): void {
+		if ( 'REVOKE' !== ( $event['decision'] ?? null ) || $attempt < 2 ) return;
+		$current = ( $this->installation ?? new InstallationStore() )->read();
+		if ( 'valid' !== $current['state'] || $current['record']['installationId'] !== $installation_id ||
+			$current['record']['shopId'] !== $shop_id || $current['record']['credentialVersion'] !== $credential_version ||
+			! $this->installationMatches( $current['record'] ) ) return;
 		$this->publishFor( $event, $current['record'], $attempt, true );
 	}
 
@@ -77,7 +91,9 @@ final class CheckoutConsentPublisher {
 	private function publishFor( array $event, array $record, int $attempt, bool $retry ): bool {
 		if ( ! self::valid( $event ) ) return false;
 		$when = strtotime( $event['occurredAt'] );
-		if ( false === $when || time() - $when > 240 || $when > time() + 1 ) return false;
+		$revocation = 'REVOKE' === $event['decision'];
+		$now = time();
+		if ( false === $when || $when > $now + 1 || ( ! $revocation && $now - $when > 240 ) ) return false;
 		try {
 			$client = $this->api ?? new ModaApiClient( ModaApiConfiguration::fromServerConfiguration() );
 			$client->publishWooConsent( $record, $event );
@@ -93,6 +109,10 @@ final class CheckoutConsentPublisher {
 			}
 		} catch ( \Throwable $error ) {
 			CheckoutConsentDiagnostics::warn( 'consent_publish_failed', $error );
+		}
+		if ( $retry && $revocation ) {
+			$this->scheduleRevocation( $event, $record, $attempt );
+			return false;
 		}
 		if ( $retry && $attempt < self::MAX_ATTEMPTS && function_exists( 'as_schedule_single_action' ) &&
 			function_exists( 'set_transient' ) ) {
@@ -112,6 +132,28 @@ final class CheckoutConsentPublisher {
 			}
 		}
 		return false;
+	}
+
+	private function scheduleRevocation( array $event, array $record, int $attempt ): void {
+		try {
+			if ( ! function_exists( 'as_schedule_single_action' ) ) {
+				throw new \RuntimeException( 'Consent revocation scheduler unavailable.' );
+			}
+			$args = array(
+				'event' => $event,
+				'installation_id' => $record['installationId'],
+				'shop_id' => $record['shopId'],
+				'credential_version' => $record['credentialVersion'],
+				'attempt' => $attempt + 1,
+			);
+			$delay = min( self::MAX_REVOKE_RETRY_DELAY, 60 * ( 2 ** min( $attempt - 1, 6 ) ) );
+			if ( ! as_schedule_single_action( time() + $delay, self::REVOKE_ACTION, $args, self::GROUP, true ) &&
+				( ! function_exists( 'as_has_scheduled_action' ) || ! as_has_scheduled_action( self::REVOKE_ACTION, $args, self::GROUP ) ) ) {
+				throw new \RuntimeException( 'Consent revocation retry could not be queued.' );
+			}
+		} catch ( \Throwable $error ) {
+			CheckoutConsentDiagnostics::warn( 'consent_revocation_retry_schedule_failed', $error );
+		}
 	}
 
 	private static function valid( array $event ): bool {
