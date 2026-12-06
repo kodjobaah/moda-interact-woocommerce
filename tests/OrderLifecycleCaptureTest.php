@@ -2,6 +2,7 @@
 
 use ModaInteract\WooCommerce\Api\ModaApiClient;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
+use ModaInteract\WooCommerce\Admin\CheckoutActivityReplay;
 use ModaInteract\WooCommerce\Checkout\CheckoutActivityPublisher;
 use ModaInteract\WooCommerce\Checkout\CheckoutKey;
 use ModaInteract\WooCommerce\Checkout\OrderLifecycleCapture;
@@ -445,4 +446,59 @@ final class OrderLifecycleCaptureTest extends TestCase {
 		self::assertFalse( $this->publisher->replayFailedOrder( 27 ) );
 		self::assertCount( 2, $GLOBALS['arch035_queued'] );
 	}
+
+	public function test_operator_replays_original_failed_checkout_with_current_installation_binding(): void {
+		self::assertTrue( $this->publisher->enqueue(
+			array( 'currency' => 'GBP', 'total' => '10.00', 'items' => array() ),
+			'woo-session-fixture'
+		) );
+		$original = $GLOBALS['arch035_queued'][0]['args'];
+		$failed = array_replace( $original, array( 'attempt' => 4 ) );
+		$store = ActionScheduler::store();
+		$store->actions[31] = array( 'status' => 'failed', 'action' => new Arch048Action(
+			$failed, CheckoutActivityPublisher::ACTION, 'moda-interact-activity'
+		) );
+		$store->actions[32] = array( 'status' => 'complete', 'action' => $store->actions[31]['action'] );
+		$store->actions[33] = array( 'status' => 'failed', 'action' => new Arch048Action(
+			array_replace( $failed, array( 'shopId' => 'another-shop' ) ),
+			CheckoutActivityPublisher::ACTION, 'moda-interact-activity'
+		) );
+
+		self::assertFalse( $this->publisher->replayFailedCheckout( 32 ) );
+		self::assertFalse( $this->publisher->replayFailedCheckout( 33 ) );
+		self::assertFalse( $this->publisher->replayFailedOrder( 31 ) );
+		self::assertTrue( $this->publisher->replayFailedCheckout( 31 ) );
+		self::assertCount( 2, $GLOBALS['arch035_queued'] );
+		self::assertSame( $original, $GLOBALS['arch035_queued'][1]['args'] );
+		self::assertCount( 0, $this->requests, 'Replay queues the checkout without sending HTTP inline' );
+
+		$this->publisher->deliver( ...array_values( $GLOBALS['arch035_queued'][1]['args'] ) );
+		self::assertCount( 1, $this->requests );
+		self::assertSame( $original['event'], json_decode( $this->requests[0][1]['body'], true ) );
+	}
+
+	public function test_scheduled_actions_offer_replay_only_for_failed_checkout_publications(): void {
+		$controller = new CheckoutActivityReplay( $this->publisher );
+		$row = array(
+			'ID' => '27',
+			'hook' => CheckoutActivityPublisher::ACTION,
+			'group' => CheckoutActivityPublisher::GROUP,
+			'status_name' => 'failed',
+			'args' => array( 'event' => array( 'eventType' => 'CHECKOUT_UPDATED' ) ),
+		);
+		$allowed = $GLOBALS['moda_interact_can_manage_woocommerce'];
+		try {
+			$GLOBALS['moda_interact_can_manage_woocommerce'] = true;
+			$button = $controller->render_button( 'row', $row );
+			self::assertStringContainsString( 'form="moda_interact_replay_checkout_activity"', $button );
+			self::assertStringContainsString( 'name="checkout_action_id" value="27"', $button );
+			self::assertSame( 'row', $controller->render_button( 'row', array_replace( $row, array( 'status_name' => 'complete' ) ) ) );
+			self::assertSame( 'row', $controller->render_button( 'row', array_replace( $row, array( 'group' => 'another-plugin' ) ) ) );
+			$GLOBALS['moda_interact_can_manage_woocommerce'] = false;
+			self::assertSame( 'row', $controller->render_button( 'row', $row ) );
+		} finally {
+			$GLOBALS['moda_interact_can_manage_woocommerce'] = $allowed;
+		}
+	}
+
 }

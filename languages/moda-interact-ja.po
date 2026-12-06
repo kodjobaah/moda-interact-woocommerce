@@ -2739,3 +2739,12 @@ msgstr "翻訳を使う"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "翻訳できませんでした。元のテキストはそのまま利用できます。"
+
+msgid "Replay checkout publication"
+msgstr "チェックアウトイベントを再送する"
+
+msgid "Checkout replay queued."
+msgstr "チェックアウトイベントの再送を予約しました。"
+
+msgid "Checkout replay could not be queued."
+msgstr "チェックアウトイベントの再送を予約できませんでした。"

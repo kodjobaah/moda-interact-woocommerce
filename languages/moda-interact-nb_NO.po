@@ -2762,3 +2762,12 @@ msgstr "Bruk oversettelsen"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Oversettelsen er ikke tilgjengelig. Originalteksten er fortsatt tilgjengelig."
+
+msgid "Replay checkout publication"
+msgstr "Send kassehendelsen på nytt"
+
+msgid "Checkout replay queued."
+msgstr "Ny sending av kassehendelsen er lagt i kø."
+
+msgid "Checkout replay could not be queued."
+msgstr "Ny sending av kassehendelsen kunne ikke legges i kø."

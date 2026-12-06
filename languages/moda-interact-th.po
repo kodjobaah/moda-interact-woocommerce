@@ -2701,3 +2701,12 @@ msgstr "ใช้คำแปล"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "ไม่สามารถแปลได้ ข้อความต้นฉบับยังใช้งานได้"
+
+msgid "Replay checkout publication"
+msgstr "ส่งเหตุการณ์การชำระเงินอีกครั้ง"
+
+msgid "Checkout replay queued."
+msgstr "เพิ่มการส่งเหตุการณ์การชำระเงินอีกครั้งลงในคิวแล้ว"
+
+msgid "Checkout replay could not be queued."
+msgstr "ไม่สามารถเพิ่มการส่งเหตุการณ์การชำระเงินอีกครั้งลงในคิวได้"

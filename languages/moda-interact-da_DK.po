@@ -2763,3 +2763,12 @@ msgstr "Brug oversættelsen"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Oversættelsen er ikke tilgængelig. Den oprindelige tekst er stadig tilgængelig."
+
+msgid "Replay checkout publication"
+msgstr "Send checkouthændelsen igen"
+
+msgid "Checkout replay queued."
+msgstr "Genafsendelsen er sat i kø."
+
+msgid "Checkout replay could not be queued."
+msgstr "Genafsendelsen kunne ikke sættes i kø."

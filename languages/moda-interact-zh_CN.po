@@ -2684,3 +2684,12 @@ msgstr "使用译文"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "无法翻译。原文仍可使用。"
+
+msgid "Replay checkout publication"
+msgstr "重新发送结账事件"
+
+msgid "Checkout replay queued."
+msgstr "结账事件重发已加入队列。"
+
+msgid "Checkout replay could not be queued."
+msgstr "无法将结账事件重发加入队列。"

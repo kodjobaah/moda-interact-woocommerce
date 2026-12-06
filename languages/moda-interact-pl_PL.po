@@ -2764,3 +2764,12 @@ msgstr "Użyj tłumaczenia"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Tłumaczenie jest niedostępne. Oryginalny tekst jest nadal dostępny."
+
+msgid "Replay checkout publication"
+msgstr "Wyślij ponownie zdarzenie realizacji zamówienia"
+
+msgid "Checkout replay queued."
+msgstr "Ponowną wysyłkę zdarzenia dodano do kolejki."
+
+msgid "Checkout replay could not be queued."
+msgstr "Nie udało się dodać ponownej wysyłki zdarzenia do kolejki."

@@ -15,6 +15,7 @@
 			"@php -l includes/Checkout/CheckoutDiagnosticLogger.php",
 			"@php -l includes/Checkout/CheckoutSnapshot.php",
 			"@php -l includes/Checkout/CheckoutActivityPublisher.php",
+			"@php -l includes/Admin/CheckoutActivityReplay.php",
 			"@php -l includes/Checkout/CheckoutCapture.php",
 			"@php -l includes/Checkout/CheckoutCartRestorer.php",
 			"@php -l includes/Checkout/CheckoutCouponRestorer.php",

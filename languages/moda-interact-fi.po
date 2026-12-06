@@ -2754,3 +2754,12 @@ msgstr "Käytä käännöstä"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Käännöstä ei ole saatavilla. Alkuperäinen teksti on edelleen käytettävissä."
+
+msgid "Replay checkout publication"
+msgstr "Lähetä kassatapahtuma uudelleen"
+
+msgid "Checkout replay queued."
+msgstr "Kassatapahtuman uudelleenlähetys lisättiin jonoon."
+
+msgid "Checkout replay could not be queued."
+msgstr "Kassatapahtuman uudelleenlähetystä ei voitu lisätä jonoon."

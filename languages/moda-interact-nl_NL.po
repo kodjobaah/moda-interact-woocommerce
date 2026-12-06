@@ -2781,3 +2781,12 @@ msgstr "Vertaling gebruiken"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Vertaling niet beschikbaar. De oorspronkelijke tekst blijft beschikbaar."
+
+msgid "Replay checkout publication"
+msgstr "Afrekengebeurtenis opnieuw verzenden"
+
+msgid "Checkout replay queued."
+msgstr "De nieuwe verzending is in de wachtrij geplaatst."
+
+msgid "Checkout replay could not be queued."
+msgstr "De nieuwe verzending kon niet in de wachtrij worden geplaatst."

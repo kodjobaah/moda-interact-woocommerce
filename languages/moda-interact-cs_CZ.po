@@ -2745,3 +2745,12 @@ msgstr "Použít překlad"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Překlad není dostupný. Původní text zůstává k dispozici."
+
+msgid "Replay checkout publication"
+msgstr "Znovu odeslat událost pokladny"
+
+msgid "Checkout replay queued."
+msgstr "Opakované odeslání bylo zařazeno do fronty."
+
+msgid "Checkout replay could not be queued."
+msgstr "Opakované odeslání se nepodařilo zařadit do fronty."

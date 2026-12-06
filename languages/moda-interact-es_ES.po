@@ -2780,3 +2780,12 @@ msgstr "Usar traducción"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "La traducción no está disponible. Puedes seguir usando el texto original."
+
+msgid "Replay checkout publication"
+msgstr "Reenviar evento de pago"
+
+msgid "Checkout replay queued."
+msgstr "El reenvío del evento se ha puesto en cola."
+
+msgid "Checkout replay could not be queued."
+msgstr "No se pudo poner en cola el reenvío del evento."

@@ -13,7 +13,7 @@ use ModaInteract\WooCommerce\Connection\SiteIdentity;
 /** Woo Action Scheduler owns the durable retry payload. Never block checkout on HTTP. */
 final class CheckoutActivityPublisher {
 	public const ACTION = 'moda_interact_dispatch_checkout_activity';
-	private const GROUP = 'moda-interact-activity';
+	public const GROUP = 'moda-interact-activity';
 	private const MAX_ATTEMPTS = 4;
 
 	public function __construct(
@@ -69,12 +69,22 @@ final class CheckoutActivityPublisher {
 		return $this->queue( $event );
 	}
 
-	/**
-	 * Explicit operator replay of a FAILED Action Scheduler order delivery by ID.
-	 * Never accept caller-supplied replacement payloads or replay other hooks.
-	 * The original eventId/occurredAt survive; only the retry budget resets.
-	 */
+	/** Replay a retained failed checkout with its original event identity and payload. */
+	public function replayFailedCheckout( int $action_id ): bool {
+		return $this->replayFailedActivity( $action_id, static fn( array $event ): bool =>
+			( $event['eventType'] ?? null ) === 'CHECKOUT_UPDATED' &&
+			self::validActivityEvent( $event ) &&
+			is_array( $event['checkout'] ) && is_string( $event['occurredAt'] ?? null ) &&
+			! isset( $event['shopId'] )
+		);
+	}
+
 	public function replayFailedOrder( int $action_id ): bool {
+		return $this->replayFailedActivity( $action_id, self::validOrderEvent( ... ) );
+	}
+
+	/** Only accept an Action Scheduler ID and use the stored arguments. */
+	private function replayFailedActivity( int $action_id, callable $valid_event ): bool {
 		if ( $action_id < 1 || ! class_exists( 'ActionScheduler' ) ) return false;
 		try {
 			$store = \ActionScheduler::store();
@@ -83,7 +93,7 @@ final class CheckoutActivityPublisher {
 			if ( ! is_object( $action ) || $action->get_hook() !== self::ACTION || $action->get_group() !== self::GROUP ) return false;
 			$args = $action->get_args();
 			if ( ! is_array( $args ) || ! is_array( $args['event'] ?? null ) ||
-				! self::validOrderEvent( $args['event'] ) || ! is_string( $args['installationId'] ?? null ) ||
+				! $valid_event( $args['event'] ) || ! is_string( $args['installationId'] ?? null ) ||
 				! is_string( $args['shopId'] ?? null ) || ! is_int( $args['attempt'] ?? null ) ||
 				$args['attempt'] < 1 || $args['attempt'] > self::MAX_ATTEMPTS ) return false;
 			$current = ( $this->installations ?? new InstallationStore() )->read();
@@ -97,24 +107,26 @@ final class CheckoutActivityPublisher {
 				self::log( 'replay_site_identity_changed' );
 				return false;
 			}
-			return $this->queue( $args['event'] );
+			return $this->queue( $args['event'], $current['record'] );
 		} catch ( \Throwable $error ) {
 			self::log( 'replay_unavailable', $error );
 			return false;
 		}
 	}
 
-	private function queue( array $event ): bool {
+	private function queue( array $event, ?array $record = null ): bool {
 		if ( ! function_exists( 'as_enqueue_async_action' ) ) {
 			self::log( 'scheduler_unavailable' );
 			return false;
 		}
-		$installed = ( $this->installations ?? new InstallationStore() )->read();
-		if ( 'valid' !== $installed['state'] ) {
-			self::log( 'installation_unavailable' );
-			return false;
+		if ( null === $record ) {
+			$installed = ( $this->installations ?? new InstallationStore() )->read();
+			if ( 'valid' !== $installed['state'] ) {
+				self::log( 'installation_unavailable' );
+				return false;
+			}
+			$record = $installed['record'];
 		}
-		$record = $installed['record'];
 		$json = wp_json_encode( $event );
 		if ( ! is_string( $json ) ) {
 			self::log( 'event_encoding_failed' );
@@ -196,15 +208,17 @@ final class CheckoutActivityPublisher {
 
 	/**
 	 * Action Scheduler marks a throwing action FAILED and retains its original
-	 * arguments for deliberate replay. Checkout actions retain legacy log-only
-	 * behaviour; only known order terminal/placement activity is hardened here.
+	 * arguments for deliberate replay. For checkout updates, only a retryable
+	 * publication failure leaves a failed action for replay.
 	 */
 	private static function terminalFailure( array $event, int $attempt, string $reason ): void {
 		$event_id = $event['eventId'] ?? null;
 		$safe_id = is_string( $event_id ) && preg_match( '/^woo-[0-9a-f]{32}$/D', $event_id ) ? $event_id : 'unavailable';
 		$diagnostic = 'delivery_failed reason=' . $reason . ' eventId=' . $safe_id . ' attempt=' . $attempt;
 		self::log( $diagnostic );
-		if ( in_array( $event['eventType'] ?? null, array( 'ORDER_PLACED', 'ORDER_PAID', 'ORDER_CANCELLED' ), true ) ) {
+		$type = $event['eventType'] ?? null;
+		if ( in_array( $type, array( 'ORDER_PLACED', 'ORDER_PAID', 'ORDER_CANCELLED' ), true ) ||
+			( 'CHECKOUT_UPDATED' === $type && in_array( $reason, array( 'retry_exhausted', 'retry_schedule_failed' ), true ) ) ) {
 			throw new \RuntimeException( 'moda.woocommerce.checkout_activity.' . $diagnostic );
 		}
 	}

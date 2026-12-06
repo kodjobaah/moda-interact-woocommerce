@@ -2748,3 +2748,12 @@ msgstr "Çeviriyi kullan"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Çeviri kullanılamıyor. Orijinal metin hâlâ kullanılabilir."
+
+msgid "Replay checkout publication"
+msgstr "Ödeme olayını yeniden gönder"
+
+msgid "Checkout replay queued."
+msgstr "Ödeme olayı yeniden gönderilmek üzere sıraya alındı."
+
+msgid "Checkout replay could not be queued."
+msgstr "Ödeme olayı yeniden gönderilmek üzere sıraya alınamadı."

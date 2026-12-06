@@ -2788,3 +2788,12 @@ msgstr "Utiliser la traduction"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Traduction indisponible. Le texte original reste disponible."
+
+msgid "Replay checkout publication"
+msgstr "Renvoyer l’événement de commande"
+
+msgid "Checkout replay queued."
+msgstr "Le renvoi de l’événement a été mis en file d’attente."
+
+msgid "Checkout replay could not be queued."
+msgstr "Impossible de mettre le renvoi de l’événement en file d’attente."

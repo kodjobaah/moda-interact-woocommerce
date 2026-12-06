@@ -558,7 +558,14 @@ final class CheckoutCaptureTest extends TestCase {
 		self::assertCount( 1, $GLOBALS['arch035_delayed'] );
 		self::assertSame( $args['event'], $GLOBALS['arch035_delayed'][0]['args']['event'] );
 		self::assertSame( 2, $GLOBALS['arch035_delayed'][0]['args']['attempt'] );
-		$retry->deliver( $args['event'], $args['installationId'], $args['shopId'], 4 );
+		try {
+			$retry->deliver( $args['event'], $args['installationId'], $args['shopId'], 4 );
+			self::fail( 'Action Scheduler must retain an exhausted checkout publication as failed' );
+		} catch ( \RuntimeException $error ) {
+			self::assertStringContainsString( 'reason=retry_exhausted', $error->getMessage() );
+			self::assertStringContainsString( 'eventId=' . $args['event']['eventId'], $error->getMessage() );
+			self::assertStringNotContainsString( $args['event']['checkoutKey'], $error->getMessage() );
+		}
 		self::assertCount( 1, $GLOBALS['arch035_delayed'] );
 	}
 

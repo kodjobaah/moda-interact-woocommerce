@@ -2776,3 +2776,12 @@ msgstr "Usar tradução"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Tradução indisponível. O texto original continua disponível."
+
+msgid "Replay checkout publication"
+msgstr "Reenviar evento de finalização da compra"
+
+msgid "Checkout replay queued."
+msgstr "O reenvio do evento foi colocado em fila."
+
+msgid "Checkout replay could not be queued."
+msgstr "Não foi possível colocar o reenvio do evento em fila."

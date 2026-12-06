@@ -2762,3 +2762,12 @@ msgstr "Använd översättningen"
 
 msgid "Translation unavailable. The original text is still available."
 msgstr "Översättningen är inte tillgänglig. Originaltexten finns kvar."
+
+msgid "Replay checkout publication"
+msgstr "Skicka kassahändelsen igen"
+
+msgid "Checkout replay queued."
+msgstr "Omsändningen av kassahändelsen har lagts i kö."
+
+msgid "Checkout replay could not be queued."
+msgstr "Omsändningen av kassahändelsen kunde inte läggas i kö."

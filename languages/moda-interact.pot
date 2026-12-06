@@ -2751,3 +2751,12 @@ msgstr ""
 
 msgid "Translation unavailable. The original text is still available."
 msgstr ""
+
+msgid "Replay checkout publication"
+msgstr ""
+
+msgid "Checkout replay queued."
+msgstr ""
+
+msgid "Checkout replay could not be queued."
+msgstr ""
