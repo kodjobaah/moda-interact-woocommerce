@@ -69,6 +69,22 @@ export function createConversationCommandClient(request = apiFetch) {
 		}
 	}
 	return {
+		async translationLanguage(recoveryId, conversationId, signal) {
+			const result = await call(
+				recoveryId,
+				'translation-context',
+				null,
+				null,
+				signal
+			);
+			return result?.conversationId === conversationId &&
+				typeof result.languageTag === 'string'
+				? result.languageTag
+				: null;
+		},
+		async translate(recoveryId, text, targetLanguage) {
+			return call(recoveryId, 'translation', { text, targetLanguage });
+		},
 		async templates(recoveryId, signal) {
 			const result = await call(
 				recoveryId,

@@ -2737,3 +2737,20 @@ msgstr "WhatsApp-toimitus"
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr "Moda Interact hallinnoi sallittuja uusintayrityksiä automaattisesti. Kirjatut ajankohdat eivät takaa lähetystä."
+
+msgid "Reply language"
+msgstr "Vastauksen kieli"
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr "Käännä kielelle %s"
+
+msgid "Translating…"
+msgstr "Käännetään…"
+
+msgid "Use translation"
+msgstr "Käytä käännöstä"
+
+msgid "Translation unavailable. The original text is still available."
+msgstr "Käännöstä ei ole saatavilla. Alkuperäinen teksti on edelleen käytettävissä."

@@ -2667,3 +2667,20 @@ msgstr "WhatsApp 送达情况"
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr "Moda Interact 会自动管理符合条件的重试。记录的时间不保证实际发送时间。"
+
+msgid "Reply language"
+msgstr "回复语言"
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr "翻译成%s"
+
+msgid "Translating…"
+msgstr "正在翻译…"
+
+msgid "Use translation"
+msgstr "使用译文"
+
+msgid "Translation unavailable. The original text is still available."
+msgstr "无法翻译。原文仍可使用。"

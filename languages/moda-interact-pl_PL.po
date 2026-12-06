@@ -2747,3 +2747,20 @@ msgstr "Dostarczenie przez WhatsApp"
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr "Moda Interact automatycznie zarządza kwalifikującymi się ponowieniami. Zapisane terminy nie gwarantują wysyłki."
+
+msgid "Reply language"
+msgstr "Język odpowiedzi"
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr "Przetłumacz na język %s"
+
+msgid "Translating…"
+msgstr "Tłumaczenie…"
+
+msgid "Use translation"
+msgstr "Użyj tłumaczenia"
+
+msgid "Translation unavailable. The original text is still available."
+msgstr "Tłumaczenie jest niedostępne. Oryginalny tekst jest nadal dostępny."

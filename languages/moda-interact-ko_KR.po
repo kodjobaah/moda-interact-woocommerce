@@ -2719,3 +2719,20 @@ msgstr "WhatsApp 전달"
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr "Moda Interact가 조건을 충족하는 재시도를 자동으로 관리합니다. 기록된 날짜가 발송을 보장하지는 않습니다."
+
+msgid "Reply language"
+msgstr "답장 언어"
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr "%s(으)로 번역"
+
+msgid "Translating…"
+msgstr "번역 중…"
+
+msgid "Use translation"
+msgstr "번역 사용"
+
+msgid "Translation unavailable. The original text is still available."
+msgstr "번역을 사용할 수 없습니다. 원문은 계속 사용할 수 있습니다."

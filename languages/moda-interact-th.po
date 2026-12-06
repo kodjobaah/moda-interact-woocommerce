@@ -2684,3 +2684,20 @@ msgstr "การส่งข้อความ WhatsApp"
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr "Moda Interact จัดการการลองส่งใหม่ที่เข้าเงื่อนไขโดยอัตโนมัติ เวลาที่บันทึกไว้ไม่ใช่การรับประกันเวลาส่ง"
+
+msgid "Reply language"
+msgstr "ภาษาที่ใช้ตอบกลับ"
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr "แปลเป็น%s"
+
+msgid "Translating…"
+msgstr "กำลังแปล…"
+
+msgid "Use translation"
+msgstr "ใช้คำแปล"
+
+msgid "Translation unavailable. The original text is still available."
+msgstr "ไม่สามารถแปลได้ ข้อความต้นฉบับยังใช้งานได้"

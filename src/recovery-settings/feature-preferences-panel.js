@@ -1,7 +1,7 @@
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
-const messageFor = (status) => {
+export const featurePreferencesErrorMessage = (status) => {
 	switch (status) {
 		case 'UNAVAILABLE':
 			return __(
@@ -148,7 +148,7 @@ export function FeaturePreferencesPanel(props) {
 						role: status === 'UNAVAILABLE' ? 'status' : 'alert',
 						className: 'moda-interact-features__status',
 					},
-					messageFor(status)
+					featurePreferencesErrorMessage(status)
 				)
 			: null,
 		showFeatures && !features.length

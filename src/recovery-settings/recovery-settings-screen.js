@@ -52,6 +52,11 @@ export function RecoverySettingsScreen(props) {
 			summaryState,
 			onRefreshSummary,
 		}),
+		createElement(WhatsAppConsentGuidance, {
+			featurePreferencesState,
+			onToggleFeature,
+			onRefreshFeatures,
+		}),
 		createElement(RecoveryBehaviourPanel, {
 			policyState,
 			onRefreshPolicy,
@@ -61,10 +66,6 @@ export function RecoverySettingsScreen(props) {
 			state: aiResponseDelayState,
 			onRefresh: onRefreshAiResponseDelay,
 			onSave: onSaveAiResponseDelay,
-		}),
-		createElement(WhatsAppConsentGuidance, {
-			featurePreferencesState,
-			onToggleFeature,
 		}),
 		createElement(StoreBrandPanel, {
 			state: shopBrandSyncState,

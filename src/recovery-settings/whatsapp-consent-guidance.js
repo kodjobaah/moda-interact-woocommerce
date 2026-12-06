@@ -1,5 +1,6 @@
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { featurePreferencesErrorMessage } from './feature-preferences-panel';
 
 /**
  * Explain checkout consent and place its merchant control in this permission
@@ -8,18 +9,16 @@ import { __ } from '@wordpress/i18n';
 export function WhatsAppConsentGuidance({
 	featurePreferencesState,
 	onToggleFeature,
+	onRefreshFeatures,
 } = {}) {
-	const confirmed = ['READY', 'SAVED', 'SAVING'].includes(
-		featurePreferencesState?.status
+	const status = featurePreferencesState?.status;
+	const editable = status === 'READY' || status === 'SAVED';
+	const failed = ['ERROR', 'CONFLICT', 'DENIED', 'UNAVAILABLE'].includes(
+		status
 	);
-	const busy = ['LOADING', 'SAVING'].includes(
-		featurePreferencesState?.status
+	const checkoutRecovery = featurePreferencesState?.data?.features?.find(
+		(feature) => feature.key === 'checkout_recovery'
 	);
-	const checkoutRecovery = confirmed
-		? featurePreferencesState?.data?.features?.find(
-				(feature) => feature.key === 'checkout_recovery'
-			)
-		: null;
 
 	return createElement(
 		'section',
@@ -27,6 +26,7 @@ export function WhatsAppConsentGuidance({
 			className:
 				'moda-interact-recovery__panel moda-interact-woo-consent',
 			'aria-labelledby': 'moda-interact-woo-whatsapp-consent-title',
+			'aria-busy': status === 'LOADING' || status === 'SAVING',
 		},
 		createElement(
 			'div',
@@ -57,7 +57,7 @@ export function WhatsAppConsentGuidance({
 						createElement('input', {
 							type: 'checkbox',
 							checked: checkoutRecovery.effective,
-							disabled: busy || !checkoutRecovery.editable,
+							disabled: !editable || !checkoutRecovery.editable,
 							'aria-label': checkoutRecovery.name,
 							onChange: (event) =>
 								onToggleFeature?.(
@@ -88,6 +88,25 @@ export function WhatsAppConsentGuidance({
 								'aria-hidden': true,
 							},
 							createElement('span', null)
+						)
+					)
+				: null,
+			status === 'SAVING'
+				? createElement('p', { role: 'status' }, __('Saving…', 'moda-interact'))
+				: null,
+			failed
+				? createElement(
+						'div',
+						null,
+						createElement(
+							'p',
+							{ role: 'alert' },
+							featurePreferencesErrorMessage(status === 'UNAVAILABLE' && checkoutRecovery ? 'ERROR' : status)
+						),
+						createElement(
+							'button',
+							{ type: 'button', className: 'button', onClick: onRefreshFeatures },
+							__('Refresh features', 'moda-interact')
 						)
 					)
 				: null,

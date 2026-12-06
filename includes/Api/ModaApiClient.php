@@ -10,9 +10,13 @@ use ModaInteract\WooCommerce\ShopBrand\SnapshotBuilder;
 
 final class ModaApiClient {
 	private const CONNECT_TIMEOUT_SECONDS = 30;
+	/** Billing snapshots can require several bounded database reads. */
+	private const BILLING_READ_TIMEOUT_SECONDS = 15;
 	/** Publication may take longer than a read; only category POST receives this budget. */
 	private const CATEGORY_SELECTION_TIMEOUT_SECONDS = 30;
 	private const DEFAULT_TIMEOUT_SECONDS = 5;
+	/** An admin feature update includes both pre-write and post-write snapshots. */
+	private const FEATURE_PREFERENCES_WRITE_TIMEOUT_SECONDS = 15;
 	/** Merchant Knowledge commands include a post-commit source projection. */
 	private const KNOWLEDGE_TIMEOUT_SECONDS = 20;
 
@@ -480,8 +484,8 @@ final class ModaApiClient {
 	public function merchantConversationCommand( array $connection, string $conversation_id, string $operation,
 		?array $payload = null, ?string $command_id = null ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) || ! ConversationCommandContracts::identifier( $conversation_id ) ||
-			! in_array( $operation, array( 'control', 'messages', 'status', 'templates' ), true ) ||
-			( in_array( $operation, array( 'status', 'templates' ), true ) ? ( null !== $payload ||
+			! in_array( $operation, array( 'control', 'messages', 'status', 'templates', 'translation', 'translation-context' ), true ) ||
+			( in_array( $operation, array( 'status', 'templates', 'translation-context' ), true ) ? ( null !== $payload ||
 				( 'status' === $operation ? ! ConversationCommandContracts::identifier( $command_id ) : null !== $command_id ) ) :
 				( null !== $command_id || ! ConversationCommandContracts::request( $payload, $operation ) ) ) ) {
 			throw new ModaApiClientException( 'invalid_request' );
@@ -490,7 +494,7 @@ final class ModaApiClient {
 			( 'status' === $operation ? 'send-commands/' . rawurlencode( $command_id ) :
 				( 'templates' === $operation ? 'follow-up-templates' : $operation ) );
 		$body = null === $payload ? null : wp_json_encode( $payload );
-		if ( null !== $payload && ( ! is_string( $body ) || strlen( $body ) > 6144 ) ) throw new ModaApiClientException( 'invalid_request' );
+		if ( null !== $payload && ( ! is_string( $body ) || strlen( $body ) > ( 'translation' === $operation ? 24576 : 6144 ) ) ) throw new ModaApiClientException( 'invalid_request' );
 		$headers = self::installationHeaders( $connection );
 		if ( null !== $body ) $headers['Content-Type'] = 'application/json';
 		$response = $this->request( $path, null === $body ? 'GET' : 'POST', $headers, $body,
@@ -661,7 +665,14 @@ final class ModaApiClient {
 	}
 
 	public function billingPresentation( array $connection ): array {
-		$payload = $this->billingRequest( $connection, '/v1/billing', 'GET' );
+		$payload = $this->billingRequest(
+			$connection,
+			'/v1/billing',
+			'GET',
+			null,
+			null,
+			self::BILLING_READ_TIMEOUT_SECONDS
+		);
 		if ( ! BillingResponseValidator::isPresentation( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
@@ -784,7 +795,14 @@ final class ModaApiClient {
 		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'operationId', 'state', 'confirmationUrl' ) ) );
 	}
 
-	private function billingRequest( array $connection, string $path, string $method, ?array $payload = null, ?string $action_id = null ): array {
+	private function billingRequest(
+		array $connection,
+		string $path,
+		string $method,
+		?array $payload = null,
+		?string $action_id = null,
+		int $timeout = self::DEFAULT_TIMEOUT_SECONDS
+	): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) {
 			throw new ModaApiClientException( 'local_state_invalid' );
 		}
@@ -803,7 +821,7 @@ final class ModaApiClient {
 		if ( null !== $action_id ) {
 			$headers['Idempotency-Key'] = $action_id;
 		}
-		$response = $this->request( $path, $method, $headers, $body );
+		$response = $this->request( $path, $method, $headers, $body, $timeout );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) {
 			throw new ModaApiClientException( 'unauthorized', $status );
@@ -1160,10 +1178,11 @@ final class ModaApiClient {
 		if ( null !== $data && ( ! is_string( $body ) || strlen( $body ) > $max_request ) ) throw new ModaApiClientException( 'invalid_request' );
 		$headers = self::installationHeaders( $connection );
 		if ( null !== $body ) $headers['Content-Type'] = 'application/json';
-		// Scope the longer HTTP transport deadline to knowledge routes only. Do not
-		// alter Prisma transaction deadlines or unrelated merchant API requests.
 		$timeout = str_starts_with( $path, '/v1/merchant/merchant-knowledge' )
 			? self::KNOWLEDGE_TIMEOUT_SECONDS : self::DEFAULT_TIMEOUT_SECONDS;
+		if ( '/v1/merchant/feature-preferences' === $path && 'PUT' === $method ) {
+			$timeout = self::FEATURE_PREFERENCES_WRITE_TIMEOUT_SECONDS;
+		}
 		if ( '/v1/merchant/feature-preferences' === $path && 'GET' === $method &&
 			null !== $checkout_timeout ) {
 			$timeout = max( 1, min( self::DEFAULT_TIMEOUT_SECONDS, $checkout_timeout ) );

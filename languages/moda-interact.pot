@@ -2734,3 +2734,20 @@ msgstr ""
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr ""
+
+msgid "Reply language"
+msgstr ""
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr ""
+
+msgid "Translating…"
+msgstr ""
+
+msgid "Use translation"
+msgstr ""
+
+msgid "Translation unavailable. The original text is still available."
+msgstr ""

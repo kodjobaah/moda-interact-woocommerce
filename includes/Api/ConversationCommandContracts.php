@@ -36,6 +36,13 @@ final class ConversationCommandContracts {
 			return self::keys( $payload, array( 'targetMode', 'expectedControlRevision' ) ) &&
 				in_array( $payload['targetMode'], array( 'HUMAN', 'AI' ), true ) && self::revision( $payload['expectedControlRevision'] );
 		}
+		if ( 'translation' === $operation ) {
+			return self::keys( $payload, array( 'text', 'targetLanguage' ) ) &&
+				is_string( $payload['text'] ) && '' !== trim( $payload['text'] ) &&
+				self::clean( $payload['text'] ) && preg_match_all( '/./us', $payload['text'] ) <= 4000 &&
+				is_string( $payload['targetLanguage'] ) &&
+				1 === preg_match( '/^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/D', $payload['targetLanguage'] );
+		}
 		if ( 'messages' !== $operation || ! is_array( $payload ) || ! isset( $payload['kind'] ) ) return false;
 		if ( ! self::revision( $payload['expectedControlRevision'] ?? null ) ||
 			! is_string( $payload['idempotencyKey'] ?? null ) ||
@@ -69,6 +76,10 @@ final class ConversationCommandContracts {
 		}
 		if ( ! is_array( $value ) || ( $value['schemaVersion'] ?? null ) !== 1 ||
 			( $value['conversationId'] ?? null ) !== $conversation_id ) return false;
+		if ( 'translation-context' === $operation ) return self::keys( $value, array( 'schemaVersion', 'conversationId', 'languageTag' ) ) &&
+			( null === $value['languageTag'] || ( is_string( $value['languageTag'] ) && strlen( $value['languageTag'] ) <= 64 ) );
+		if ( 'translation' === $operation ) return self::keys( $value, array( 'schemaVersion', 'conversationId', 'text', 'translated' ) ) &&
+			is_bool( $value['translated'] ) && is_string( $value['text'] ) && self::clean( $value['text'] );
 		if ( 'control' === $operation ) return self::keys( $value, array( 'schemaVersion', 'conversationId', 'controlMode', 'controlRevision', 'controlChangedAt' ) ) &&
 			in_array( $value['controlMode'], array( 'AI', 'HUMAN' ), true ) && self::revision( $value['controlRevision'] ) &&
 			( null === $value['controlChangedAt'] || self::date( $value['controlChangedAt'] ) );

@@ -1,4 +1,5 @@
 import { createElement, useState } from '@wordpress/element';
+import { MessageTranslation } from '../conversation/message-translation';
 import { __ } from '@wordpress/i18n';
 import { humanActionAvailability } from './conversation-command-contract';
 
@@ -81,6 +82,15 @@ export function HumanReplyComposer({ summary, human }) {
 						disabled: !actions.canText || pending,
 						onChange: (event) => setDraft(event.target.value),
 					}),
+					human?.onTranslate && actions.canText
+						? createElement(MessageTranslation, {
+								text: draft,
+								suggestedLanguage: human.replyLanguageTag,
+								translate: human.onTranslate,
+								onUse: setDraft,
+								disabled: pending,
+							})
+						: null,
 					createElement(
 						'div',
 						{ className: 'moda-recovery-detail__composer-actions' },

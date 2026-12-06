@@ -2745,3 +2745,20 @@ msgstr "WhatsApp-leverans"
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr "Moda Interact hanterar behöriga nya försök automatiskt. Registrerade tider garanterar inte utskick."
+
+msgid "Reply language"
+msgstr "Svarsspråk"
+
+#. translators: %s is a language name.
+#, php-format
+msgid "Translate to %s"
+msgstr "Översätt till %s"
+
+msgid "Translating…"
+msgstr "Översätter…"
+
+msgid "Use translation"
+msgstr "Använd översättningen"
+
+msgid "Translation unavailable. The original text is still available."
+msgstr "Översättningen är inte tillgänglig. Originaltexten finns kvar."

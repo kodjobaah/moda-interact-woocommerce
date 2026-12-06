@@ -113,7 +113,8 @@ export class FeaturePreferencesController {
 					expectedRevision: snapshot.revision,
 					changes: [{ featureId, enabled }],
 				}),
-			'SAVED'
+			'SAVED',
+			snapshot
 		);
 	}
 
@@ -125,7 +126,7 @@ export class FeaturePreferencesController {
 		);
 	}
 
-	perform(epoch, operation, successStatus) {
+	perform(epoch, operation, successStatus, lastConfirmed = null) {
 		const request = Promise.resolve()
 			.then(operation)
 			.then(parseFeaturePreferences)
@@ -154,7 +155,7 @@ export class FeaturePreferencesController {
 					}
 					this.publish({
 						status,
-						data: status === 'CONFLICT' ? this.state.data : null,
+						data: lastConfirmed,
 					});
 				}
 				return this.state;

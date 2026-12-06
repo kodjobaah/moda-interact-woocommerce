@@ -77,6 +77,25 @@ export function useHumanConversation(recoveryId, summary, onRefresh) {
 			abort.abort();
 		};
 	}, [canRequest, recoveryId, controller, summary, state.command]);
+	const [translationContext, setTranslationContext] = useState(null);
+	const conversationId = summary?.conversation?.id;
+	const canTranslateReply = humanActionAvailability(summary).canText;
+	useEffect(() => {
+		if (!conversationId || !canTranslateReply) return;
+		const abort = new AbortController();
+		controller.client
+			.translationLanguage(recoveryId, conversationId, abort.signal)
+			.then(
+				(languageTag) => {
+					if (!abort.signal.aborted)
+						setTranslationContext({ conversationId, languageTag });
+				},
+				() => {
+					if (!abort.signal.aborted) setTranslationContext(null);
+				}
+			);
+		return () => abort.abort();
+	}, [recoveryId, controller, conversationId, canTranslateReply]);
 	const choices =
 		canRequest && catalogue?.summary === summary ? catalogue.templates : [];
 	return {
@@ -108,6 +127,12 @@ export function useHumanConversation(recoveryId, summary, onRefresh) {
 				onRefresh();
 			}
 		},
+		replyLanguageTag:
+			translationContext?.conversationId === conversationId
+				? translationContext?.languageTag
+				: null,
+		onTranslate: (text, targetLanguage) =>
+			controller.client.translate(recoveryId, text, targetLanguage),
 		onSendText: async (text) => {
 			const accepted = await controller.sendText(text);
 			if (accepted) {

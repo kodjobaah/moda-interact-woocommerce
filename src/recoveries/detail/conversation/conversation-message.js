@@ -1,4 +1,5 @@
 import { createElement } from '@wordpress/element';
+import { MessageTranslation } from './message-translation';
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -68,7 +69,7 @@ function senderLabel(sender) {
  * @param {Object} root0
  * @param {Object} root0.message
  */
-export function ConversationMessage({ message }) {
+export function ConversationMessage({ message, translate }) {
 	const direction =
 		message?.direction === 'outbound' ? 'outbound' : 'inbound';
 	let content = createElement(SafeMessageText, { text: message.text ?? '' });
@@ -110,6 +111,15 @@ export function ConversationMessage({ message }) {
 				: null
 		),
 		content,
+		translate &&
+			message.sender === 'customer' &&
+			message.contentType === 'TEXT' &&
+			message.text
+			? createElement(MessageTranslation, {
+					text: message.text,
+					translate,
+				})
+			: null,
 		message.moderationStatus === 'BLOCK'
 			? createElement(
 					'p',
