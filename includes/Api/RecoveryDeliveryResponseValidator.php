@@ -46,7 +46,11 @@ final class RecoveryDeliveryResponseValidator {
 		foreach ( array( 'sentAt', 'deliveredAt', 'readAt', 'failedAt' ) as $key ) {
 			if ( ! self::dateOrNull( $value[ $key ] ) ) return false;
 		}
-		return 'FAILED' === $value['deliveryState'] ? in_array( $value['failureReason'], self::FAILURE_REASONS, true ) : null === $value['failureReason'];
+		if ( 'FAILED' === $value['deliveryState'] ) {
+			return in_array( $value['failureReason'], self::FAILURE_REASONS, true );
+		}
+		return null === $value['failureReason'] ||
+			( 'NO_RECORDED_SUBMISSION' === $value['deliveryState'] && in_array( $value['failureReason'], array( 'RECOVERY_ACCESS_UNAVAILABLE', 'RECOVERY_SETTING_DISABLED' ), true ) );
 	}
 
 	private static function slot( mixed $value, int $original ): bool {

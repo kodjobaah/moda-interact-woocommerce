@@ -64,6 +64,10 @@ export function retryStatusLabel(state) {
 
 export function failureReasonLabel(state) {
 	switch (state) {
+		case 'RECOVERY_SETTING_DISABLED':
+			return __('Checkout Recovery was switched off for this store.', 'moda-interact');
+		case 'RECOVERY_ACCESS_UNAVAILABLE':
+			return __('Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan.', 'moda-interact');
 		case 'MARKETING_RESTRICTED':
 			return __("WhatsApp temporarily restricted marketing delivery.", 'moda-interact');
 		case 'RECIPIENT_UNDELIVERABLE':

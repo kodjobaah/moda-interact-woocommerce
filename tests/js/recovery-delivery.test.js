@@ -119,3 +119,22 @@ describe('read-only WooCommerce recovery delivery', () => {
 		expect(view.props.children[2].type).toBe(RecoveryDeliveryPanel);
 	});
 });
+
+it('explains an initial preparation denial without showing an unused retry budget', async () => {
+	const denied = structuredClone(dto);
+	Object.assign(denied.initial, { retryStatus: 'NONE', recordedNotBeforeAt: null });
+	Object.assign(denied.initial.history[0], {
+		attemptStatus: 'PENDING',
+		deliveryState: 'NO_RECORDED_SUBMISSION',
+		sentAt: null,
+		failedAt: null,
+		failureReason: 'RECOVERY_ACCESS_UNAVAILABLE',
+		credit: { state: 'NOT_RECORDED', compensatedAt: null },
+	});
+	const client = createRecoveryDetailClient(vi.fn(async () => denied));
+	const data = await client.delivery('rec_1');
+	const { text } = render(data);
+	expect(text).toContain('Checkout Recovery was unavailable for this store');
+	expect(text).toContain('No retry pending');
+	expect(text).not.toContain('Remaining retry budget');
+});

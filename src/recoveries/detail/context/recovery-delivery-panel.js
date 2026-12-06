@@ -83,7 +83,7 @@ function DeliverySlot({ slot, heading, stamp, locale }) {
 						field(__('Retry status', 'moda-interact'), retryStatusLabel(slot.retryStatus)),
 						slot.recordedNotBeforeAt && field(__('Recorded earliest reconsideration', 'moda-interact'), stamp(slot.recordedNotBeforeAt)),
 						field(__('Additional attempts recorded', 'moda-interact'), count(slot.additionalAttemptsRecorded)),
-						field(__('Remaining retry budget', 'moda-interact'), count(slot.additionalAttemptsRemaining))
+						!(current?.deliveryState === 'NO_RECORDED_SUBMISSION' && !current.retry) && field(__('Remaining retry budget', 'moda-interact'), count(slot.additionalAttemptsRemaining))
 					),
 					slot.state === 'CURRENT' && slot.history.length > 0 &&
 						createElement(

@@ -71,7 +71,7 @@ function validAttempt(item) {
 		[null, 'HUMAN', 'AGENT', 'AUTOMATION'].includes(item.initiatedBy) &&
 		ATTEMPT_STATUSES.includes(item.attemptStatus) && DELIVERY_STATES.includes(item.deliveryState) &&
 		[item.sentAt, item.deliveredAt, item.readAt, item.failedAt].every(dateOrNull) &&
-		(item.deliveryState === 'FAILED' ? FAILURE_REASONS.includes(item.failureReason) : item.failureReason === null) &&
+		(item.deliveryState === 'FAILED' ? FAILURE_REASONS.includes(item.failureReason) : (item.failureReason === null || (item.deliveryState === 'NO_RECORDED_SUBMISSION' && ['RECOVERY_ACCESS_UNAVAILABLE', 'RECOVERY_SETTING_DISABLED'].includes(item.failureReason)))) &&
 		exact(item.credit, ['state', 'compensatedAt']) && CREDIT_STATES.includes(item.credit.state) && dateOrNull(item.credit.compensatedAt) &&
 		(['RESTORED_SPENDABLE', 'HELD_FOR_REFUND', 'HISTORICAL_ONLY'].includes(item.credit.state) === (item.credit.compensatedAt !== null));
 }
