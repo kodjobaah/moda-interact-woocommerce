@@ -1,3 +1,5 @@
+import { safeRecoveryMessageUrl } from './recovery-message-url';
+
 const ID = /^[A-Za-z0-9_-]{1,191}$/;
 const CURSOR = /^[A-Za-z0-9_-]{1,1024}$/;
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
@@ -219,7 +221,39 @@ function summary(value) {
 	);
 }
 
+function templatePreview(value) {
+	return (
+		object(value, [
+			'headerText',
+			'imageUrl',
+			'body',
+			'footer',
+			'buttons',
+		]) &&
+		text(value.headerText, 32000) &&
+		(value.imageUrl === null ||
+			safeRecoveryMessageUrl(value.imageUrl, true)) &&
+		typeof value.body === 'string' &&
+		text(value.body, 32000) &&
+		text(value.footer, 32000) &&
+		Array.isArray(value.buttons) &&
+		value.buttons.length <= 10 &&
+		value.buttons.every(
+			(button) =>
+				object(button, ['label', 'url']) &&
+				typeof button.label === 'string' &&
+				text(button.label, 512) &&
+				(button.url === null || safeRecoveryMessageUrl(button.url))
+		)
+	);
+}
+
 function message(value) {
+	const fields = ['type', 'text', 'transcriptionStatus'];
+	const hasTemplate = Object.hasOwn(value?.content ?? {}, 'template');
+	if (hasTemplate) {
+		fields.push('template');
+	}
 	if (
 		!object(value, [
 			'id',
@@ -235,7 +269,10 @@ function message(value) {
 		!time(value.createdAt) ||
 		(value.direction !== null && !DIRECTION.includes(value.direction)) ||
 		(value.sender !== null && !SENDER.includes(value.sender)) ||
-		!object(value.content, ['type', 'text', 'transcriptionStatus']) ||
+		!object(value.content, fields) ||
+		(hasTemplate &&
+			(value.direction !== 'OUTBOUND' ||
+				!templatePreview(value.content.template))) ||
 		!CONTENT.includes(value.content.type) ||
 		!text(value.content.text, 32000) ||
 		!MODERATION.includes(value.moderationStatus) ||

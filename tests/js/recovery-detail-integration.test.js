@@ -1,4 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
+import { createElement } from '@wordpress/element';
+import { createRequire } from 'node:module';
+import { ConversationMessage } from '../../src/recoveries/detail/conversation/conversation-message';
 import delivery from '../fixtures/recovery-delivery.json';
 import { createRecoveryDetailClient } from '../../src/recoveries/detail/api/recovery-detail-client';
 import { parseRecoveryDetailResponse } from '../../src/recoveries/detail/api/recovery-detail-contract';
@@ -10,6 +13,11 @@ import {
 	detailMessagesDisplay,
 	detailRelatedDisplay,
 } from '../../src/recoveries/detail/recovery-detail-presentation';
+
+const wordpressRequire = createRequire(
+	createRequire(import.meta.url).resolve('@wordpress/element')
+);
+const { renderToStaticMarkup } = wordpressRequire('react-dom/server');
 
 const summary = {
 	schemaVersion: 1,
@@ -297,4 +305,33 @@ describe('ARCH-035 API-013 WordPress detail integration', () => {
 		expect(controller.state.summary.status).toBe('NOT_FOUND');
 		expect(client.summary).not.toHaveBeenCalled();
 	});
+});
+
+it('passes the recorded template preview through to the conversation and rejects unsafe media', () => {
+	const template = {
+		headerText: null,
+		imageUrl: 'https://media.example.com/outreach-composite.jpg',
+		body: 'Your Snowboard is waiting.',
+		footer: 'Reply STOP to opt out.',
+		buttons: [
+			{ label: 'Resume', url: 'https://store.example.com/checkout' },
+		],
+	};
+	const page = {
+		...messages,
+		items: [{ ...message, content: { ...message.content, template } }],
+	};
+	const parsed = parseRecoveryDetailResponse('messages', page);
+	const displayed = detailMessagesDisplay(parsed.items, 'Europe/London')[0];
+	expect(displayed.template).toEqual(template);
+	const markup = renderToStaticMarkup(
+		createElement(ConversationMessage, { message: displayed })
+	);
+	expect(markup).toContain(`src="${template.imageUrl}"`);
+	expect(markup).toContain(template.body);
+	expect(markup).toContain(template.footer);
+	expect(markup).toContain(`href="${template.buttons[0].url}"`);
+	expect(markup).not.toContain(message.content.text);
+	template.imageUrl = 'javascript:alert(1)';
+	expect(() => parseRecoveryDetailResponse('messages', page)).toThrow();
 });

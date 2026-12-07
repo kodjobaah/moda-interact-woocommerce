@@ -1,6 +1,7 @@
 import { createElement } from '@wordpress/element';
 import { MessageTranslation } from './message-translation';
 import { __ } from '@wordpress/i18n';
+import { safeRecoveryMessageUrl } from '../api/recovery-message-url';
 
 /**
  * Escape all message content using React text nodes; link only safe HTTP(S) URLs.
@@ -15,17 +16,7 @@ export function SafeMessageText({ text }) {
 			? text.split(/(https?:\/\/[^\s<>]+)/giu)
 			: []
 		).map((part, index) => {
-			let valid = false;
-			try {
-				const url = new URL(part);
-				valid =
-					['http:', 'https:'].includes(url.protocol) &&
-					!url.username &&
-					!url.password;
-			} catch {
-				// Non-URL segments remain escaped text.
-			}
-			return valid
+			return safeRecoveryMessageUrl(part)
 				? createElement(
 						'a',
 						{
@@ -38,6 +29,45 @@ export function SafeMessageText({ text }) {
 					)
 				: part;
 		})
+	);
+}
+
+function SentTemplate({ template }) {
+	return createElement(
+		'div',
+		{ className: 'moda-recovery-detail__sent-template' },
+		safeRecoveryMessageUrl(template.imageUrl, true)
+			? createElement('img', {
+					src: template.imageUrl,
+					alt: '',
+					loading: 'lazy',
+					referrerPolicy: 'no-referrer',
+				})
+			: null,
+		template.headerText
+			? createElement('strong', { dir: 'auto' }, template.headerText)
+			: null,
+		createElement(SafeMessageText, { text: template.body }),
+		template.footer
+			? createElement(SafeMessageText, { text: template.footer })
+			: null,
+		...template.buttons.map(({ label, url }, index) =>
+			createElement(
+				safeRecoveryMessageUrl(url) ? 'a' : 'span',
+				{
+					key: index,
+					className: 'moda-recovery-detail__sent-template-button',
+					...(safeRecoveryMessageUrl(url)
+						? {
+								href: url,
+								target: '_blank',
+								rel: 'noopener noreferrer',
+							}
+						: {}),
+				},
+				label
+			)
+		)
 	);
 }
 
@@ -73,7 +103,9 @@ export function ConversationMessage({ message, translate }) {
 	const direction =
 		message?.direction === 'outbound' ? 'outbound' : 'inbound';
 	let content = createElement(SafeMessageText, { text: message.text ?? '' });
-	if (message.contentType === 'AUDIO') {
+	if (direction === 'outbound' && message.template) {
+		content = createElement(SentTemplate, { template: message.template });
+	} else if (message.contentType === 'AUDIO') {
 		content = createElement(
 			'div',
 			null,

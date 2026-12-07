@@ -108,12 +108,38 @@ final class RecoveryDetailResponseValidator {
 			self::nullableTimestamp( $m['expiredAt'] );
 	}
 
+	private static function previewUrl( mixed $value, bool $image = false ): bool {
+		if ( null === $value ) return true;
+		if ( ! is_string( $value ) || strlen( $value ) > 16384 || preg_match( '/[\x00-\x20\x7f]/', $value ) || str_contains( $value, '\\' ) ) return false;
+		$parts = parse_url( $value );
+		return is_array( $parts ) && ! empty( $parts['host'] ) && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) &&
+			in_array( strtolower( $parts['scheme'] ?? '' ), $image ? array( 'https' ) : array( 'https', 'http' ), true );
+	}
+
+	private static function templatePreview( mixed $value ): bool {
+		if ( ! self::exact( $value, array( 'headerText', 'imageUrl', 'body', 'footer', 'buttons' ) ) ||
+			! self::nullableText( $value['headerText'], 32000 ) || ! self::previewUrl( $value['imageUrl'], true ) ||
+			! is_string( $value['body'] ) || ! self::nullableText( $value['body'], 32000 ) ||
+			! self::nullableText( $value['footer'], 32000 ) ||
+			! is_array( $value['buttons'] ) || ! array_is_list( $value['buttons'] ) || count( $value['buttons'] ) > 10 ) return false;
+		foreach ( $value['buttons'] as $button ) {
+			if ( ! self::exact( $button, array( 'label', 'url' ) ) || ! is_string( $button['label'] ) ||
+				! self::nullableText( $button['label'], 512 ) || ! self::previewUrl( $button['url'] ) ) return false;
+		}
+		return true;
+	}
+
 	private static function message( mixed $item ): bool {
 		if ( ! self::exact( $item, array( 'id', 'createdAt', 'direction', 'sender', 'content', 'delivery', 'moderationStatus', 'moderationReasonCode' ) ) ||
 			! self::identity( $item['id'] ) || ! self::timestamp( $item['createdAt'] ) ||
 			( null !== $item['direction'] && ! in_array( $item['direction'], self::DIRECTION, true ) ) ||
 			( null !== $item['sender'] && ! in_array( $item['sender'], self::SENDER, true ) ) ||
-			! self::exact( $item['content'], array( 'type', 'text', 'transcriptionStatus' ) ) ||
+			! is_array( $item['content'] ) ||
+			! self::exact( $item['content'], array_key_exists( 'template', $item['content'] )
+				? array( 'type', 'text', 'transcriptionStatus', 'template' )
+				: array( 'type', 'text', 'transcriptionStatus' ) ) ||
+			( array_key_exists( 'template', $item['content'] ) &&
+				( 'OUTBOUND' !== $item['direction'] || ! self::templatePreview( $item['content']['template'] ) ) ) ||
 			! in_array( $item['content']['type'], self::TYPE, true ) ||
 			! self::nullableText( $item['content']['text'], 32000 ) ||
 			! in_array( $item['moderationStatus'], array( 'PENDING', 'ALLOW', 'BLOCK', 'REVIEW_REQUIRED', 'RETRYABLE_ERROR' ), true ) ||

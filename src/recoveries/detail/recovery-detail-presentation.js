@@ -153,6 +153,9 @@ export function detailMessagesDisplay(
 			sender,
 			contentType: item.content.type,
 			text: item.content.text,
+			...(item.content.template
+				? { template: item.content.template }
+				: {}),
 			createdAt: formatDateTime(item.createdAt, zone, locale),
 			day: formatConversationDay(item.createdAt, zone, locale),
 			time: formatConversationTime(item.createdAt, zone, locale),

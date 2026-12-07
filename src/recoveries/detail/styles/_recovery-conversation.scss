@@ -82,6 +82,32 @@
 	font-size: 12px;
 }
 
+.moda-recovery-detail__sent-template {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.moda-recovery-detail__sent-template img {
+	display: block;
+	width: 100%;
+	max-width: 400px;
+	height: auto;
+	border-radius: 8px;
+}
+
+.moda-recovery-detail__sent-template .moda-recovery-detail__message-text {
+	margin: 0;
+	white-space: pre-wrap;
+}
+
+.moda-recovery-detail__sent-template-button {
+	padding: 8px;
+	border-top: 1px solid var(--moda-border);
+	text-align: center;
+}
+
 .moda-recovery-detail__message-text a {
 	overflow-wrap: anywhere;
 }
