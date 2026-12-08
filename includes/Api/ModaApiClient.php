@@ -459,7 +459,10 @@ final class ModaApiClient {
 			default => 8192,
 		};
 		$headers = self::installationHeaders( $connection );
-		if ( 'messages' === $section ) $headers['X-Moda-Recovery-Template-Preview'] = '1';
+		if ( 'messages' === $section ) {
+			$headers['X-Moda-Recovery-Template-Preview'] = '1';
+			$headers['X-Moda-Recovery-Message-Media'] = '1';
+		}
 		$response = $this->request( $path, 'GET', $headers, null, self::DEFAULT_TIMEOUT_SECONDS, $limit + 1 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );

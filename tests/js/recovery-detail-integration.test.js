@@ -335,3 +335,55 @@ it('passes the recorded template preview through to the conversation and rejects
 	template.imageUrl = 'javascript:alert(1)';
 	expect(() => parseRecoveryDetailResponse('messages', page)).toThrow();
 });
+
+it('shows delivered WhatsApp parts in order and labels a cancelled part without displaying its content', () => {
+	const imageUrl = 'https://media.example.com/snowboard.jpg';
+	const delivered = {
+		state: 'DELIVERED',
+		sentAt: null,
+		deliveredAt: message.createdAt,
+		readAt: null,
+	};
+	const parts = [
+		{
+			...delivered,
+			ordinal: 0,
+			body: 'Snowboard photo',
+			imageUrl,
+			hasImage: true,
+		},
+		{
+			...delivered,
+			ordinal: 1,
+			body: 'Available colours',
+			imageUrl: null,
+			hasImage: false,
+		},
+		{
+			...delivered,
+			ordinal: 2,
+			state: 'CANCELLED',
+			deliveredAt: null,
+			body: 'Unsent offer',
+			imageUrl: null,
+			hasImage: false,
+		},
+	];
+	const page = {
+		...messages,
+		items: [{ ...message, content: { ...message.content, parts } }],
+	};
+	const parsed = parseRecoveryDetailResponse('messages', page);
+	const [displayed] = detailMessagesDisplay(parsed.items, 'Europe/London');
+	const markup = renderToStaticMarkup(
+		createElement(ConversationMessage, { message: displayed })
+	);
+	expect(markup).toContain(`src="${imageUrl}"`);
+	expect(markup.indexOf('Snowboard photo')).toBeLessThan(
+		markup.indexOf('Available colours')
+	);
+	expect(markup).toContain('Not sent');
+	expect(markup).not.toContain('Unsent offer');
+	parts[0].imageUrl = 'http://media.example.com/insecure.jpg';
+	expect(() => parseRecoveryDetailResponse('messages', page)).toThrow();
+});

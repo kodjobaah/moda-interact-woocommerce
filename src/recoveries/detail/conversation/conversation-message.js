@@ -32,18 +32,68 @@ export function SafeMessageText({ text }) {
 	);
 }
 
+function messageImage(url) {
+	return safeRecoveryMessageUrl(url, true)
+		? createElement('img', {
+				src: url,
+				alt: '',
+				loading: 'lazy',
+				referrerPolicy: 'no-referrer',
+			})
+		: null;
+}
+
+function receipt({ deliveryStatus, sentAt, deliveredAt, readAt }) {
+	return deliveryStatus
+		? createElement(
+				'div',
+				{ className: 'moda-recovery-detail__receipt' },
+				deliveryStatus,
+				...[sentAt, deliveredAt, readAt].map((date, index) =>
+					date
+						? createElement('span', { key: index }, ` · ${date}`)
+						: null
+				)
+			)
+		: null;
+}
+
+function SentParts({ parts }) {
+	return createElement(
+		'div',
+		{ className: 'moda-recovery-detail__sent-template' },
+		...parts.map((part) => {
+			const sent = ['ACKNOWLEDGED', 'DELIVERED', 'READ'].includes(
+				part.state
+			);
+			return createElement(
+				'div',
+				{
+					key: part.ordinal,
+					className: 'moda-recovery-detail__sent-template',
+				},
+				sent && part.hasImage
+					? (messageImage(part.imageUrl) ??
+							createElement(
+								'p',
+								null,
+								__('Image unavailable', 'moda-interact')
+							))
+					: null,
+				sent && part.body
+					? createElement(SafeMessageText, { text: part.body })
+					: null,
+				receipt(part)
+			);
+		})
+	);
+}
+
 function SentTemplate({ template }) {
 	return createElement(
 		'div',
 		{ className: 'moda-recovery-detail__sent-template' },
-		safeRecoveryMessageUrl(template.imageUrl, true)
-			? createElement('img', {
-					src: template.imageUrl,
-					alt: '',
-					loading: 'lazy',
-					referrerPolicy: 'no-referrer',
-				})
-			: null,
+		messageImage(template.imageUrl),
 		template.headerText
 			? createElement('strong', { dir: 'auto' }, template.headerText)
 			: null,
@@ -103,8 +153,18 @@ export function ConversationMessage({ message, translate }) {
 	const direction =
 		message?.direction === 'outbound' ? 'outbound' : 'inbound';
 	let content = createElement(SafeMessageText, { text: message.text ?? '' });
-	if (direction === 'outbound' && message.template) {
+	const parts = direction === 'outbound' ? message.parts : null;
+	if (parts?.length) {
+		content = createElement(SentParts, { parts });
+	} else if (direction === 'outbound' && message.template) {
 		content = createElement(SentTemplate, { template: message.template });
+	} else if (direction === 'outbound' && message.imageUrl) {
+		content = createElement(
+			'div',
+			{ className: 'moda-recovery-detail__sent-template' },
+			messageImage(message.imageUrl),
+			content
+		);
 	} else if (message.contentType === 'AUDIO') {
 		content = createElement(
 			'div',
@@ -173,25 +233,6 @@ export function ConversationMessage({ message, translate }) {
 					__('Moderation temporarily unavailable.', 'moda-interact')
 				)
 			: null,
-		message.deliveryStatus
-			? createElement(
-					'div',
-					{ className: 'moda-recovery-detail__receipt' },
-					message.deliveryStatus,
-					message.sentAt
-						? createElement('span', null, ` · ${message.sentAt}`)
-						: null,
-					message.deliveredAt
-						? createElement(
-								'span',
-								null,
-								` · ${message.deliveredAt}`
-							)
-						: null,
-					message.readAt
-						? createElement('span', null, ` · ${message.readAt}`)
-						: null
-				)
-			: null
+		parts?.length ? null : receipt(message)
 	);
 }

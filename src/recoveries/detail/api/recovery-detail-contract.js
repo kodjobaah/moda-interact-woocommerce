@@ -248,12 +248,43 @@ function templatePreview(value) {
 	);
 }
 
+function deliveryPart(part, index) {
+	return (
+		object(part, [
+			'ordinal',
+			'state',
+			'body',
+			'imageUrl',
+			'hasImage',
+			'sentAt',
+			'deliveredAt',
+			'readAt',
+		]) &&
+		part.ordinal === index &&
+		[
+			'PREPARED',
+			'ADMITTED',
+			'ACKNOWLEDGED',
+			'DELIVERED',
+			'READ',
+			'FAILED',
+			'UNKNOWN',
+			'CANCELLED',
+		].includes(part.state) &&
+		text(part.body, 32000) &&
+		typeof part.hasImage === 'boolean' &&
+		(part.imageUrl === null ||
+			(part.hasImage && safeRecoveryMessageUrl(part.imageUrl, true))) &&
+		[part.sentAt, part.deliveredAt, part.readAt].every(nullableTime)
+	);
+}
+
 function message(value) {
 	const fields = ['type', 'text', 'transcriptionStatus'];
-	const hasTemplate = Object.hasOwn(value?.content ?? {}, 'template');
-	if (hasTemplate) {
-		fields.push('template');
-	}
+	const optional = ['template', 'imageUrl', 'parts'].filter((key) =>
+		Object.hasOwn(value?.content ?? {}, key)
+	);
+	fields.push(...optional);
 	if (
 		!object(value, [
 			'id',
@@ -270,9 +301,15 @@ function message(value) {
 		(value.direction !== null && !DIRECTION.includes(value.direction)) ||
 		(value.sender !== null && !SENDER.includes(value.sender)) ||
 		!object(value.content, fields) ||
-		(hasTemplate &&
-			(value.direction !== 'OUTBOUND' ||
-				!templatePreview(value.content.template))) ||
+		(optional.length > 0 && value.direction !== 'OUTBOUND') ||
+		(optional.includes('template') &&
+			!templatePreview(value.content.template)) ||
+		(optional.includes('imageUrl') &&
+			!safeRecoveryMessageUrl(value.content.imageUrl, true)) ||
+		(optional.includes('parts') &&
+			(!Array.isArray(value.content.parts) ||
+				!value.content.parts.length ||
+				!value.content.parts.every(deliveryPart))) ||
 		!CONTENT.includes(value.content.type) ||
 		!text(value.content.text, 32000) ||
 		!MODERATION.includes(value.moderationStatus) ||

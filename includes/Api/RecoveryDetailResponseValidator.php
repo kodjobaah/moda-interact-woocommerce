@@ -129,17 +129,41 @@ final class RecoveryDetailResponseValidator {
 		return true;
 	}
 
+	private static function deliveryParts( mixed $parts ): bool {
+		if ( ! is_array( $parts ) || ! array_is_list( $parts ) || empty( $parts ) ) return false;
+		foreach ( $parts as $index => $part ) {
+			if ( ! self::exact( $part, array( 'ordinal', 'state', 'body', 'imageUrl', 'hasImage', 'sentAt', 'deliveredAt', 'readAt' ) ) ||
+				$index !== $part['ordinal'] ||
+				! in_array( $part['state'], array( 'PREPARED', 'ADMITTED', 'ACKNOWLEDGED', 'DELIVERED', 'READ', 'FAILED', 'UNKNOWN', 'CANCELLED' ), true ) ||
+				! self::nullableText( $part['body'], 32000 ) || ! is_bool( $part['hasImage'] ) ||
+				( null !== $part['imageUrl'] && ( ! $part['hasImage'] || ! self::previewUrl( $part['imageUrl'], true ) ) ) ||
+				! self::nullableTimestamp( $part['sentAt'] ) || ! self::nullableTimestamp( $part['deliveredAt'] ) ||
+				! self::nullableTimestamp( $part['readAt'] ) ) return false;
+		}
+		return true;
+	}
+
+	private static function messageContent( array $content, mixed $direction ): bool {
+		$fields = array( 'type', 'text', 'transcriptionStatus' );
+		foreach ( array( 'template', 'imageUrl', 'parts' ) as $key ) {
+			if ( array_key_exists( $key, $content ) ) {
+				if ( 'OUTBOUND' !== $direction ) return false;
+				$fields[] = $key;
+			}
+		}
+		return self::exact( $content, $fields ) &&
+			( ! array_key_exists( 'template', $content ) || self::templatePreview( $content['template'] ) ) &&
+			( ! array_key_exists( 'imageUrl', $content ) || ( is_string( $content['imageUrl'] ) && self::previewUrl( $content['imageUrl'], true ) ) ) &&
+			( ! array_key_exists( 'parts', $content ) || self::deliveryParts( $content['parts'] ) );
+	}
+
 	private static function message( mixed $item ): bool {
 		if ( ! self::exact( $item, array( 'id', 'createdAt', 'direction', 'sender', 'content', 'delivery', 'moderationStatus', 'moderationReasonCode' ) ) ||
 			! self::identity( $item['id'] ) || ! self::timestamp( $item['createdAt'] ) ||
 			( null !== $item['direction'] && ! in_array( $item['direction'], self::DIRECTION, true ) ) ||
 			( null !== $item['sender'] && ! in_array( $item['sender'], self::SENDER, true ) ) ||
 			! is_array( $item['content'] ) ||
-			! self::exact( $item['content'], array_key_exists( 'template', $item['content'] )
-				? array( 'type', 'text', 'transcriptionStatus', 'template' )
-				: array( 'type', 'text', 'transcriptionStatus' ) ) ||
-			( array_key_exists( 'template', $item['content'] ) &&
-				( 'OUTBOUND' !== $item['direction'] || ! self::templatePreview( $item['content']['template'] ) ) ) ||
+			! self::messageContent( $item['content'], $item['direction'] ) ||
 			! in_array( $item['content']['type'], self::TYPE, true ) ||
 			! self::nullableText( $item['content']['text'], 32000 ) ||
 			! in_array( $item['moderationStatus'], array( 'PENDING', 'ALLOW', 'BLOCK', 'REVIEW_REQUIRED', 'RETRYABLE_ERROR' ), true ) ||

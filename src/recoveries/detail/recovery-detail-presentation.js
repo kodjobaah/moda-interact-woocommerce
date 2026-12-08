@@ -72,8 +72,11 @@ export function formatDetailMoney(value, locale = resolveBillingLocale()) {
 
 function deliveryLabel(status) {
 	switch (status) {
+		case 'PREPARED':
+		case 'ADMITTED':
 		case 'PENDING':
 			return __('Pending', 'moda-interact');
+		case 'ACKNOWLEDGED':
 		case 'SENT':
 			return __('Sent', 'moda-interact');
 		case 'DELIVERED':
@@ -82,6 +85,10 @@ function deliveryLabel(status) {
 			return __('Read', 'moda-interact');
 		case 'FAILED':
 			return __('Failed', 'moda-interact');
+		case 'CANCELLED':
+			return __('Not sent', 'moda-interact');
+		case 'UNKNOWN':
+			return __('Delivery not confirmed', 'moda-interact');
 		default:
 			return null;
 	}
@@ -155,6 +162,24 @@ export function detailMessagesDisplay(
 			text: item.content.text,
 			...(item.content.template
 				? { template: item.content.template }
+				: {}),
+			...(item.content.imageUrl
+				? { imageUrl: item.content.imageUrl }
+				: {}),
+			...(item.content.parts
+				? {
+						parts: item.content.parts.map((part) => ({
+							...part,
+							deliveryStatus: deliveryLabel(part.state),
+							sentAt: formatDateTime(part.sentAt, zone, locale),
+							deliveredAt: formatDateTime(
+								part.deliveredAt,
+								zone,
+								locale
+							),
+							readAt: formatDateTime(part.readAt, zone, locale),
+						})),
+					}
 				: {}),
 			createdAt: formatDateTime(item.createdAt, zone, locale),
 			day: formatConversationDay(item.createdAt, zone, locale),
