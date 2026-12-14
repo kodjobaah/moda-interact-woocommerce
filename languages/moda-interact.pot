@@ -1795,7 +1795,7 @@ msgid "Frequently asked questions"
 msgstr ""
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
 msgstr ""
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
@@ -2067,8 +2067,16 @@ msgstr ""
 msgid "WhatsApp checkout-recovery permission"
 msgstr ""
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr ""
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr ""
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
 msgstr ""
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59

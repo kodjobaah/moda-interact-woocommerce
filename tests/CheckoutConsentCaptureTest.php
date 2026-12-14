@@ -41,6 +41,7 @@ final class CheckoutConsentCaptureTest extends TestCase {
 			'shopId' => 'shop-a', 'canonicalSiteUrl' => 'https://merchant.example',
 			'credential' => Base64Url::encode( str_repeat( 'a', 32 ) ),
 			'credentialVersion' => 1, 'connectedAt' => '2026-10-23T10:00:00Z' );
+		$GLOBALS['moda_interact_options'][ CheckoutConsentEligibility::OPTION_NAME ] = '1';
 		$GLOBALS['moda_interact_options'][ InstallationStore::OPTION_NAME ] = $record;
 		$this->requests = array();
 		$this->feature = true;

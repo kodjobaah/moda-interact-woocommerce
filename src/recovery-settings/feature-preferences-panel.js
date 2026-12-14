@@ -88,15 +88,18 @@ function FeatureCard({ feature, busy, onToggle }) {
  * Shopify-aligned view, with no fabricated catalogue or plan entitlements.
  * @param {Object}                                        props
  * @param {Object}                                        props.state
+ * @param {string}                                        [props.featureKey] Preferences shown within their own settings panel.
  * @param {() => void}                                    props.onRefresh
  * @param {(featureId: string, enabled: boolean) => void} props.onToggle
  */
 export function FeaturePreferencesPanel(props) {
-	const { state, onRefresh, onToggle } = props;
+	const { state, featureKey, onRefresh, onToggle } = props;
 	const status = state?.status ?? 'IDLE';
 	const busy = status === 'LOADING' || status === 'SAVING';
-	const features = (state?.data?.features ?? []).filter(
-		(feature) => feature.key !== 'checkout_recovery'
+	const features = (state?.data?.features ?? []).filter((feature) =>
+		featureKey
+			? feature.key === featureKey
+			: !['checkout_recovery', 'merchant_knowledge'].includes(feature.key)
 	);
 	const showFeatures =
 		!!state?.data &&
@@ -104,31 +107,39 @@ export function FeaturePreferencesPanel(props) {
 	const unavailable = ['ERROR', 'CONFLICT', 'DENIED', 'UNAVAILABLE'].includes(
 		status
 	);
+	if (featureKey && !features.length && !busy && !unavailable) {
+		return null;
+	}
 	return createElement(
-		'section',
+		featureKey ? 'div' : 'section',
 		{
-			id: 'conversation-features',
-			className: 'moda-interact-recovery__panel moda-interact-features',
-			'aria-labelledby': 'moda-interact-features-title',
+			id: featureKey ? undefined : 'conversation-features',
+			className: featureKey
+				? 'moda-interact-features'
+				: 'moda-interact-recovery__panel moda-interact-features',
+			'aria-labelledby': featureKey
+				? undefined
+				: 'moda-interact-features-title',
 			'aria-busy': busy,
 		},
-		createElement(
-			'div',
-			{ className: 'moda-interact-features__heading' },
+		!featureKey &&
 			createElement(
-				'h2',
-				{ id: 'moda-interact-features-title' },
-				__('Conversation features', 'moda-interact')
-			),
-			createElement(
-				'p',
-				null,
-				__(
-					'Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only.',
-					'moda-interact'
+				'div',
+				{ className: 'moda-interact-features__heading' },
+				createElement(
+					'h2',
+					{ id: 'moda-interact-features-title' },
+					__('Conversation features', 'moda-interact')
+				),
+				createElement(
+					'p',
+					null,
+					__(
+						'Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only.',
+						'moda-interact'
+					)
 				)
-			)
-		),
+			),
 		busy
 			? createElement(
 					'p',
@@ -151,7 +162,7 @@ export function FeaturePreferencesPanel(props) {
 					featurePreferencesErrorMessage(status)
 				)
 			: null,
-		showFeatures && !features.length
+		!featureKey && showFeatures && !features.length
 			? createElement(
 					'p',
 					{

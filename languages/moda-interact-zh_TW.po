@@ -1734,8 +1734,8 @@ msgid "Frequently asked questions"
 msgstr "常見問題"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "在「對話功能」中啟用商店知識之前，內容擷取和檢索將維持停用。已設定的來源會保留。"
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "啟用商店知識之前，內容擷取和檢索將維持停用。已設定的來源會保留。"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2011,9 +2011,17 @@ msgstr "透過 WhatsApp 傳送購物資訊、提醒及優惠給我。"
 msgid "WhatsApp checkout-recovery permission"
 msgstr "WhatsApp 未完成結帳提醒同意"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "當 Checkout Recovery 可用時，Moda 會自動加入一個預設未勾選的選用核取方塊，用於接收未完成結帳的 WhatsApp 行銷提醒。無須手動安裝。傳統結帳：在帳單電話號碼之後。Blocks：位於「訂單資訊」中。"
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "在結帳時顯示 WhatsApp 同意核取方塊"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "選擇是否在結帳時顯示選填的 WhatsApp 同意核取方塊。尚未同意的顧客預設不勾選。"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "為已驗證同意的顧客啟用 WhatsApp 未完成結帳挽回。"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

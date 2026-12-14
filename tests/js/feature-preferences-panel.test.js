@@ -55,6 +55,38 @@ const fixture = {
 };
 
 describe('WooCommerce Conversation features Shopify parity', () => {
+	it('shows the Merchant Knowledge switch only in its own panel', () => {
+		const onToggle = vi.fn();
+		const state = {
+			status: 'READY',
+			data: {
+				...fixture,
+				features: [
+					...fixture.features,
+					{
+						...fixture.features[1],
+						id: 'knowledge',
+						key: 'merchant_knowledge',
+						name: 'Merchant Knowledge',
+					},
+				],
+			},
+		};
+		const conversation = makeView(state, onToggle);
+		expect(text(conversation)).not.toContain('Merchant Knowledge');
+		const knowledge = FeaturePreferencesPanel({
+			state,
+			onToggle,
+			featureKey: 'merchant_knowledge',
+		});
+		expect(text(knowledge)).toContain('Merchant Knowledge');
+		expect(nodes(knowledge, 'input')).toHaveLength(1);
+		nodes(knowledge, 'input')[0].props.onChange({
+			target: { checked: true },
+		});
+		expect(onToggle).toHaveBeenCalledWith('knowledge', true);
+	});
+
 	it('uses the canonical heading, description and required/optional card semantics', () => {
 		const onToggle = vi.fn();
 		const view = makeView({ status: 'READY', data: fixture }, onToggle);

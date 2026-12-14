@@ -307,6 +307,37 @@ describe('ARCH-035 API-013 WordPress detail integration', () => {
 	});
 });
 
+it('shows the shop logo on text-only outbound replies in the conversation', () => {
+	const brand = {
+		name: 'Moda Fashion',
+		logoUrl: 'https://media.example.com/shop-logo.png',
+	};
+	const [reply] = detailMessagesDisplay([message], 'Europe/London');
+	const render = (displayed, shopBrand = brand) =>
+		renderToStaticMarkup(
+			createElement(ConversationMessage, {
+				message: displayed,
+				brand: shopBrand,
+			})
+		);
+
+	const markup = render(reply);
+	expect(markup).toContain(`src="${brand.logoUrl}"`);
+	expect(markup.indexOf(brand.name)).toBeLessThan(markup.indexOf('Hi, see'));
+	expect(
+		render({ ...reply, direction: 'inbound', sender: 'customer' })
+	).not.toContain(brand.logoUrl);
+	expect(
+		render({ ...reply, imageUrl: 'https://media.example.com/product.png' })
+	).not.toContain(brand.logoUrl);
+	expect(
+		render(reply, {
+			...brand,
+			logoUrl: 'http://media.example.com/logo.png',
+		})
+	).not.toContain(brand.name);
+});
+
 it('passes the recorded template preview through to the conversation and rejects unsafe media', () => {
 	const template = {
 		headerText: null,

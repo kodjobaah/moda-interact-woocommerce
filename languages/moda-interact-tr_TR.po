@@ -1794,8 +1794,8 @@ msgid "Frequently asked questions"
 msgstr "Sık sorulan sorular"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "Mağaza bilgisi Sohbet özelliklerinde etkinleştirilene kadar alma ve erişim devre dışıdır. Yapılandırılmış kaynaklar korunur."
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "Mağaza bilgisi etkinleştirilene kadar alma ve erişim devre dışıdır. Yapılandırılmış kaynaklar korunur."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2071,9 +2071,17 @@ msgstr "Bana WhatsApp üzerinden alışveriş güncellemeleri, hatırlatmalar ve
 msgid "WhatsApp checkout-recovery permission"
 msgstr "WhatsApp yarım kalan ödeme hatırlatmaları için izin"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "Checkout Recovery kullanılabildiğinde Moda, tamamlanmamış ödeme işlemleri için WhatsApp pazarlama hatırlatmalarına yönelik isteğe bağlı ve varsayılan olarak işaretlenmemiş bir onay kutusunu otomatik ekler. Elle kurulum gerekmez. Klasik ödeme: fatura telefonundan sonra. Blocks: Sipariş Bilgileri altında."
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "Ödeme sırasında WhatsApp onay kutusunu göster"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "Ödeme sırasında isteğe bağlı WhatsApp onay kutusunun gösterilip gösterilmeyeceğini seçin. Henüz onay vermemiş müşteriler için kutu başlangıçta işaretli değildir."
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "Onayı doğrulanmış müşterilerin yarım kalan alışverişleri için WhatsApp üzerinden kurtarmayı etkinleştirin."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

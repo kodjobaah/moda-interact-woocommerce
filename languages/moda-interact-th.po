@@ -1748,8 +1748,8 @@ msgid "Frequently asked questions"
 msgstr "คำถามที่พบบ่อย"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "การนำเข้าและการค้นคืนจะถูกปิดจนกว่าจะเปิดใช้ความรู้ของร้านค้าในฟีเจอร์การสนทนา แหล่งข้อมูลที่กำหนดค่าไว้จะถูกเก็บรักษา"
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "การนำเข้าและการค้นคืนจะถูกปิดจนกว่าจะเปิดใช้ความรู้ของร้านค้า แหล่งข้อมูลที่กำหนดค่าไว้จะถูกเก็บรักษา"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2025,9 +2025,17 @@ msgstr "ส่งข่าวสารการช้อปปิ้ง กา�
 msgid "WhatsApp checkout-recovery permission"
 msgstr "ความยินยอมสำหรับการเตือนการชำระเงินค้างผ่าน WhatsApp"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "เมื่อ Checkout Recovery พร้อมใช้งาน Moda จะเพิ่มช่องทำเครื่องหมายแบบไม่บังคับที่ไม่ได้เลือกไว้ล่วงหน้าโดยอัตโนมัติ สำหรับรับข้อความการตลาดทาง WhatsApp เพื่อเตือนเกี่ยวกับการชำระเงินที่ยังไม่เสร็จ ไม่ต้องติดตั้งเอง เช็กเอาต์แบบคลาสสิก: หลังหมายเลขโทรศัพท์สำหรับเรียกเก็บเงิน Blocks: ในส่วนข้อมูลคำสั่งซื้อ"
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "แสดงช่องให้ความยินยอมรับข้อความ WhatsApp ในหน้าชำระเงิน"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "เลือกว่าจะแสดงช่องให้ความยินยอมรับข้อความ WhatsApp ในหน้าชำระเงินหรือไม่ ช่องนี้เป็นตัวเลือกและจะไม่ถูกติ๊กไว้สำหรับลูกค้าที่ยังไม่ได้ให้ความยินยอม"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "เปิดการส่งข้อความ WhatsApp เพื่อกู้คืนการชำระเงินที่ยังไม่เสร็จสำหรับลูกค้าที่ได้รับการยืนยันความยินยอมแล้ว"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

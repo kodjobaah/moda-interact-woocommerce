@@ -83,7 +83,7 @@ final class CheckoutConsentCheckbox {
 
 	/**
 	 * Register early using the local installation and last confirmed merchant
-	 * preference. A slow hosted feature request must never prevent checkout
+	 * checkbox setting. A slow hosted feature request must never prevent checkout
 	 * rendering. The URL comparison uses the configured Woo checkout permalink before
 	 * WordPress has resolved the main query; is_checkout()/has_block() are not
 	 * reliable yet at woocommerce_init.
@@ -92,8 +92,8 @@ final class CheckoutConsentCheckbox {
 		if ( $this->registered || ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) return;
 		if ( self::isStoreApiRequest() ) {
 			// Store API routes must have the same field identity even without a
-			// frontend query. Presentation still follows the merchant's confirmed
-			// Checkout Recovery preference.
+			// frontend query. Presentation still follows the merchant's local
+			// checkbox setting.
 			try {
 				if ( ( $this->eligible )() ) $this->registerBlocksField();
 			} catch ( \Throwable $error ) {

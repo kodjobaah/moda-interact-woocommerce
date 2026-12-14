@@ -43,6 +43,25 @@ function messageImage(url) {
 		: null;
 }
 
+function StoreBrandHeader({ brand }) {
+	if (
+		typeof brand?.name !== 'string' ||
+		!brand.name.trim() ||
+		!safeRecoveryMessageUrl(brand.logoUrl, true)
+	) {
+		return null;
+	}
+	return createElement(
+		'div',
+		{ className: 'moda-recovery-detail__brand-header' },
+		messageImage(brand.logoUrl),
+		createElement('strong', { dir: 'auto' }, brand.name)
+	);
+}
+
+const wasSent = (part) =>
+	['ACKNOWLEDGED', 'DELIVERED', 'READ'].includes(part.state);
+
 function receipt({ deliveryStatus, sentAt, deliveredAt, readAt }) {
 	return deliveryStatus
 		? createElement(
@@ -63,9 +82,7 @@ function SentParts({ parts }) {
 		'div',
 		{ className: 'moda-recovery-detail__sent-template' },
 		...parts.map((part) => {
-			const sent = ['ACKNOWLEDGED', 'DELIVERED', 'READ'].includes(
-				part.state
-			);
+			const sent = wasSent(part);
 			return createElement(
 				'div',
 				{
@@ -148,12 +165,24 @@ function senderLabel(sender) {
  * Testable message bubble; input is presentation data, not an API contract.
  * @param {Object} root0
  * @param {Object} root0.message
+ * @param {Object} root0.brand
  */
-export function ConversationMessage({ message, translate }) {
+export function ConversationMessage({ message, translate, brand }) {
 	const direction =
 		message?.direction === 'outbound' ? 'outbound' : 'inbound';
 	let content = createElement(SafeMessageText, { text: message.text ?? '' });
 	const parts = direction === 'outbound' ? message.parts : null;
+	const hasImage = parts?.length
+		? parts.some(
+				(part) =>
+					wasSent(part) &&
+					part.hasImage &&
+					safeRecoveryMessageUrl(part.imageUrl, true)
+			)
+		: safeRecoveryMessageUrl(
+				message.template ? message.template.imageUrl : message.imageUrl,
+				true
+			);
 	if (parts?.length) {
 		content = createElement(SentParts, { parts });
 	} else if (direction === 'outbound' && message.template) {
@@ -202,6 +231,15 @@ export function ConversationMessage({ message, translate }) {
 					)
 				: null
 		),
+		brand &&
+			direction === 'outbound' &&
+			!hasImage &&
+			message.moderationStatus !== 'BLOCK' &&
+			(message.contentType === 'TEXT' ||
+				message.template ||
+				parts?.length)
+			? createElement(StoreBrandHeader, { brand })
+			: null,
 		content,
 		translate &&
 			message.sender === 'customer' &&

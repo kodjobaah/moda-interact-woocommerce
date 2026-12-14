@@ -8,6 +8,24 @@ use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 
 final class MerchantKnowledgeControllerTest extends MerchantKnowledgeTestBase {
+	public function test_checkout_consent_setting_is_local_opt_in_and_requires_a_valid_nonce(): void {
+		$controller = new \ModaInteract\WooCommerce\Rest\MerchantKnowledgeController();
+		$read = new \WP_REST_Request();
+		$enable = new \WP_REST_Request( 'PUT', array(), array( 'enabled' => true ) );
+		$disable = new \WP_REST_Request( 'PUT', array(), array( 'enabled' => false ) );
+		$invalid = new \WP_REST_Request( 'PUT', array(), array( 'enabled' => 'false' ) );
+
+		self::assertSame( array( 'enabled' => false ), $controller->checkoutConsentCheckbox( $read )->get_data() );
+		self::assertSame( array( 'enabled' => true ), $controller->checkoutConsentCheckbox( $enable )->get_data() );
+
+		$unauthorized = clone $disable;
+		$unauthorized->set_header( 'X-WP-Nonce', 'invalid' );
+		self::assertSame( 403, $controller->checkoutConsentCheckbox( $unauthorized )->get_status() );
+		self::assertSame( 400, $controller->checkoutConsentCheckbox( $invalid )->get_status() );
+		self::assertSame( array( 'enabled' => true ), $controller->checkoutConsentCheckbox( $read )->get_data() );
+		self::assertSame( array( 'enabled' => false ), $controller->checkoutConsentCheckbox( $disable )->get_data() );
+	}
+
 
 	public function test_route_auth_and_installed_identity(): void {
 		$sent = array();
@@ -16,7 +34,7 @@ final class MerchantKnowledgeControllerTest extends MerchantKnowledgeTestBase {
 			return self::response( 200, self::feature() );
 		} );
 		$controller->registerRoutes();
-		self::assertCount( 10, $GLOBALS['moda_interact_registered_rest_routes'] );
+		self::assertCount( 11, $GLOBALS['moda_interact_registered_rest_routes'] );
 		$read = self::request( 'feature-preferences' );
 		$GLOBALS['moda_interact_can_manage_woocommerce'] = false;
 		self::assertSame( 403, $controller->handle( $read )->get_status() );

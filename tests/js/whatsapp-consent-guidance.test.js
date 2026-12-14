@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { WhatsAppConsentGuidance } from '../../src/recovery-settings/whatsapp-consent-guidance';
+import {
+	CheckoutConsentCheckboxSetting,
+	WhatsAppConsentGuidance,
+} from '../../src/recovery-settings/whatsapp-consent-guidance';
 
 function text(node) {
 	if (node === null || node === undefined || typeof node === 'boolean') {
@@ -11,6 +14,9 @@ function text(node) {
 	}
 	if (typeof node !== 'object') {
 		return String(node);
+	}
+	if (node.type === CheckoutConsentCheckboxSetting) {
+		return '';
 	}
 	if (typeof node.type === 'function') {
 		return text(node.type(node.props));
@@ -34,7 +40,7 @@ function locateClassNode(node, className) {
 }
 
 describe('Woo WhatsApp Recovery Settings disclosure', () => {
-	it('explains automatic setup and verified consent', () => {
+	it('renders an independent checkbox setting and explains verified consent', () => {
 		const view = WhatsAppConsentGuidance();
 		const copy = text(view);
 		const [consent, activation] = view.props.children;
@@ -43,10 +49,12 @@ describe('Woo WhatsApp Recovery Settings disclosure', () => {
 			'aria-labelledby': 'moda-interact-woo-whatsapp-consent-title',
 		});
 		expect(activation.props.id).toBe('checkout-recovery');
-		expect(copy).toContain('automatically adds');
-		expect(copy).toContain('No manual installation');
-		expect(copy).toContain('Classic: after billing phone');
-		expect(copy).toContain('Blocks: under Order Information');
+		expect(
+			consent.props.children.some(
+				(child) => child.type === CheckoutConsentCheckboxSetting
+			)
+		).toBe(true);
+		expect(text(activation)).toContain('Turn on WhatsApp recovery');
 		expect(copy).toContain('unchecked');
 		expect(copy).toContain('verified customer choice');
 		expect(copy).toContain('withdraw');

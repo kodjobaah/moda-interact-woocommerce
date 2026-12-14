@@ -4,6 +4,8 @@ namespace ModaInteract\WooCommerce\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+use ModaInteract\WooCommerce\ShopBrand\SourceReader;
+
 /**
  * ModaInteract Setup Class
  */
@@ -64,6 +66,16 @@ class Setup {
 			'window.modaInteractLocale = ' . wp_json_encode( $presentation_locales, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT ) . ';',
 			'before'
 		);
+		$store_brand = ( new SourceReader() )->read();
+		$logo_url = $store_brand['logo']['url'] ?? $store_brand['siteIcon']['url'] ?? null;
+		if ( null !== $store_brand['brandName'] && null !== $logo_url ) {
+			$recovery_brand = array( 'name' => $store_brand['brandName'], 'logoUrl' => $logo_url );
+			wp_add_inline_script(
+				'moda-interact',
+				'window.modaInteractRecoveryBrand = ' . wp_json_encode( $recovery_brand, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT ) . ';',
+				'before'
+			);
+		}
 		wp_set_script_translations( 'moda-interact', 'moda-interact', $plugin_path . '/languages' );
 
 		wp_register_style(

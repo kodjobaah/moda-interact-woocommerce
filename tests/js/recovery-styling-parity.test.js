@@ -5,6 +5,7 @@ import { CategoryProfileSummary } from '../../src/recovery-settings/category-pro
 import { RecoverySettingsScreen } from '../../src/recovery-settings/recovery-settings-screen';
 import { RecoveryBehaviourPanel } from '../../src/recovery-settings/recovery-behaviour-panel';
 import { AiResponseDelayPanel } from '../../src/recovery-settings/ai-response-delay-panel';
+import { CheckoutConsentCheckboxSetting } from '../../src/recovery-settings/whatsapp-consent-guidance';
 import { categoriesFixture } from './store-category-fixtures';
 
 function walk(node, visitor) {
@@ -17,7 +18,8 @@ function walk(node, visitor) {
 	}
 	if (
 		node.type === RecoveryBehaviourPanel ||
-		node.type === AiResponseDelayPanel
+		node.type === AiResponseDelayPanel ||
+		node.type === CheckoutConsentCheckboxSetting
 	) {
 		return;
 	}

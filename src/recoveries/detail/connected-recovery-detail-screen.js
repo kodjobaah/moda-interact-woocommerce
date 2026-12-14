@@ -47,6 +47,7 @@ export function ConnectedRecoveryDetailScreen({ route }) {
 				? detailSummaryDisplay(summary.data)
 				: null,
 		conversation: {
+			brand: globalThis.modaInteractRecoveryBrand,
 			summary: summary.status === 'READY' ? summary.data : null,
 			human,
 			state: summary.status === 'READY' ? messages.status : 'UNAVAILABLE',
@@ -80,7 +81,11 @@ export function ConnectedRecoveryDetailScreen({ route }) {
 		},
 		delivery:
 			summary.status === 'READY'
-				? { ...delivery, timeZone, onRefresh: controller.refreshDelivery }
+				? {
+						...delivery,
+						timeZone,
+						onRefresh: controller.refreshDelivery,
+					}
 				: null,
 		related: {
 			state: summary.status === 'READY' ? related.status : 'UNAVAILABLE',

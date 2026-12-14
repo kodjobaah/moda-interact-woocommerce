@@ -7,7 +7,7 @@ import { HumanReplyComposer } from '../human/human-reply-composer';
 import { HumanCommandStatus } from '../human/human-command-status';
 
 // Show day breaks only for actual API-backed conversation messages.
-function messageTimeline(messages, translate) {
+function messageTimeline(messages, translate, brand) {
 	const entries = [];
 	let lastDay = null;
 	for (const message of messages) {
@@ -29,6 +29,7 @@ function messageTimeline(messages, translate) {
 				key: message.id,
 				message,
 				translate,
+				brand,
 			})
 		);
 	}
@@ -49,6 +50,7 @@ function messageTimeline(messages, translate) {
  * @param {(() => void)|undefined} root0.onRefresh
  * @param {Object|null}            root0.summary
  * @param {Object|null}            root0.human
+ * @param {Object|null}            root0.brand
  */
 export function ConversationPanel({
 	state = 'UNAVAILABLE',
@@ -62,6 +64,7 @@ export function ConversationPanel({
 	onRefresh,
 	summary = null,
 	human = null,
+	brand = null,
 }) {
 	const busy = state === 'LOADING';
 	return createElement(
@@ -106,7 +109,7 @@ export function ConversationPanel({
 			? createElement(
 					'ol',
 					{ className: 'moda-recovery-detail__messages' },
-					...messageTimeline(messages, human?.onTranslate)
+					...messageTimeline(messages, human?.onTranslate, brand)
 				)
 			: createElement(DetailSectionState, {
 					state: state === 'READY' ? 'EMPTY' : state,

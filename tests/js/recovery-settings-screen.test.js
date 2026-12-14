@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { RecoverySettingsScreen } from '../../src/recovery-settings/recovery-settings-screen';
 import { RecoveryBehaviourPanel } from '../../src/recovery-settings/recovery-behaviour-panel';
 import {
@@ -7,7 +7,10 @@ import {
 } from '../../src/recovery-settings/ai-response-delay-panel';
 import { FeaturePreferencesPanel } from '../../src/recovery-settings/feature-preferences-panel';
 import { StoreBrandPanel } from '../../src/recovery-settings/store-brand-panel';
-import { WhatsAppConsentGuidance } from '../../src/recovery-settings/whatsapp-consent-guidance';
+import {
+	CheckoutConsentCheckboxSetting,
+	WhatsAppConsentGuidance,
+} from '../../src/recovery-settings/whatsapp-consent-guidance';
 import { MerchantKnowledgePanel } from '../../src/recovery-settings/merchant-knowledge/knowledge-panel';
 import { StoreAssistantContext } from '../../src/recovery-settings/store-assistant-context';
 import { StoreProfileAccordion } from '../../src/recovery-settings/store-profile-accordion';
@@ -26,7 +29,8 @@ function flatten(node) {
 	}
 	if (
 		node.type === RecoveryBehaviourPanel ||
-		node.type === AiResponseDelayPanel
+		node.type === AiResponseDelayPanel ||
+		node.type === CheckoutConsentCheckboxSetting
 	) {
 		return ''; // React hook owner is tested through its pure view.
 	}
@@ -46,7 +50,8 @@ function buttons(node, found = []) {
 	}
 	if (
 		node.type === RecoveryBehaviourPanel ||
-		node.type === AiResponseDelayPanel
+		node.type === AiResponseDelayPanel ||
+		node.type === CheckoutConsentCheckboxSetting
 	) {
 		return found;
 	}
@@ -101,6 +106,34 @@ describe('Woo Recovery Settings category presentation', () => {
 		expect(input.props).toMatchObject({ min: 0, max: 30, step: 1 });
 		expect(flatten(fields)).toContain('AI response delay (minutes)');
 		expect(flatten(fields)).toContain('Human replies are immediate.');
+	});
+
+	it('refreshes knowledge sources after a confirmed switch change', async () => {
+		const save = vi
+			.fn()
+			.mockResolvedValueOnce({ status: 'SAVED' })
+			.mockResolvedValueOnce({ status: 'CONFLICT' });
+		const refresh = vi.fn();
+		const screen = RecoverySettingsScreen({
+			state: { status: 'IDLE', data: null },
+			onToggleFeature: save,
+			onRefreshKnowledge: refresh,
+		});
+		const context = screen.props.children.find(
+			(node) => node.type === StoreAssistantContext
+		);
+		const panel = MerchantKnowledgePanel(
+			context.props.merchantKnowledge.props
+		);
+		const preference = panel.props.children[1].props.children[0];
+		expect(preference.props.featureKey).toBe('merchant_knowledge');
+		await preference.props.onToggle('knowledge', true);
+		await preference.props.onToggle('knowledge', false);
+		expect(save.mock.calls).toEqual([
+			['knowledge', true],
+			['knowledge', false],
+		]);
+		expect(refresh).toHaveBeenCalledTimes(1);
 	});
 
 	it('matches Shopify conceptual hierarchy with a separate navigation and explicit save', () => {

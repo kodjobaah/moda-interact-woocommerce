@@ -68,6 +68,23 @@
 	color: var(--moda-muted);
 }
 
+.moda-recovery-detail__brand-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 10px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: var(--moda-surface);
+}
+
+.moda-recovery-detail__brand-header img {
+	flex: none;
+	width: 64px;
+	height: 36px;
+	object-fit: contain;
+}
+
 .moda-recovery-detail__message-text {
 	margin: 10px 0 0;
 	font-size: 13px;

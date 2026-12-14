@@ -30,6 +30,14 @@
 	gap: 12px;
 }
 
+.moda-interact-recovery .moda-knowledge__body > .moda-interact-features {
+	padding: 0;
+}
+
+.moda-knowledge__body .moda-interact-features__grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
 .moda-interact-features__card {
 	min-width: 0;
 	min-height: 88px;

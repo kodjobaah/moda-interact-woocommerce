@@ -1731,8 +1731,8 @@ msgid "Frequently asked questions"
 msgstr "常见问题"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "在“对话功能”中启用店铺知识之前，内容摄取和检索将保持停用。已配置的来源会保留。"
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "启用店铺知识之前，内容摄取和检索将保持停用。已配置的来源会保留。"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2008,9 +2008,17 @@ msgstr "通过 WhatsApp 向我发送购物动态、提醒和优惠信息。"
 msgid "WhatsApp checkout-recovery permission"
 msgstr "WhatsApp 未完成结账提醒同意"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "当 Checkout Recovery 可用时，Moda 会自动添加一个默认未勾选的可选复选框，用于接收有关未完成结账的 WhatsApp 营销提醒。无需手动安装。经典结账：位于账单电话号码之后。Blocks：位于“订单信息”中。"
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "在结账时显示 WhatsApp 同意复选框"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "选择是否在结账时显示可选的 WhatsApp 同意复选框。对于尚未同意的顾客，该复选框默认不勾选。"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "为已验证同意的顾客启用 WhatsApp 弃单挽回。"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

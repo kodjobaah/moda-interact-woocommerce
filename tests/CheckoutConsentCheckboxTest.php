@@ -86,9 +86,41 @@ final class CheckoutConsentCheckboxTest extends TestCase {
 		);
 	}
 
-	private function connectedReader(): CheckoutConsentEligibility {
+	private function connectedReader( ?bool $enabled = true ): CheckoutConsentEligibility {
 		$GLOBALS['moda_interact_options'][ InstallationStore::OPTION_NAME ] = $this->connection();
+		if ( null === $enabled ) {
+			unset( $GLOBALS['moda_interact_options'][ CheckoutConsentEligibility::OPTION_NAME ] );
+		} else {
+			$GLOBALS['moda_interact_options'][ CheckoutConsentEligibility::OPTION_NAME ] = $enabled ? '1' : '0';
+		}
 		return new CheckoutConsentEligibility( new InstallationStore() );
+	}
+
+	public function test_merchant_choice_controls_checkbox_on_classic_and_blocks_checkout(): void {
+		$base_fields = array( 'billing' => array( 'billing_phone' => array( 'priority' => 50 ) ) );
+		$_SERVER['REQUEST_URI'] = '/checkout/';
+		foreach ( array( null, true, false ) as $enabled ) {
+			$GLOBALS['arch046_checkbox_blocks'] = array();
+			$reader = $this->connectedReader( $enabled );
+			$GLOBALS['moda_interact_options']['moda_interact_checkout_recovery_preference'] = array(
+				'installationId' => 'installation-a',
+				'credentialVersion' => 1,
+				'enabled' => true !== $enabled,
+			);
+			self::assertSame( true === $enabled, $reader->eligible() );
+			$checkbox = new CheckoutConsentCheckbox( static fn(): bool => $reader->eligibleForPresentation() );
+			$fields = $checkbox->classicFields( $base_fields );
+			$checkbox->registerBlocksAtInit();
+			if ( true === $enabled ) {
+				$field = $fields['billing'][ CheckoutConsentCheckbox::CLASSIC_FIELD ];
+				self::assertFalse( $field['required'] );
+				self::assertSame( 0, $field['default'] );
+				self::assertCount( 1, $GLOBALS['arch046_checkbox_blocks'] );
+			} else {
+				self::assertSame( $base_fields, $fields );
+				self::assertSame( array(), $GLOBALS['arch046_checkbox_blocks'] );
+			}
+		}
 	}
 
 	public function test_local_installation_is_rechecked_on_explicit_action(): void {
@@ -278,7 +310,7 @@ final class CheckoutConsentCheckboxTest extends TestCase {
 		self::assertSame( array(), $GLOBALS['arch046_checkbox_blocks'] );
 	}
 
-	public function test_native_store_api_registration_is_early_and_never_calls_remote_features(): void {
+	public function test_native_store_api_registration_uses_the_local_checkbox_setting(): void {
 		$reads = 0;
 		$checkbox = new CheckoutConsentCheckbox( static function () use ( &$reads ): bool {
 			++$reads;
@@ -286,9 +318,11 @@ final class CheckoutConsentCheckboxTest extends TestCase {
 		} );
 		$_SERVER['REQUEST_URI'] = '/wp-json/wc/store/v1/cart/extensions';
 		$checkbox->registerBlocksAtInit();
-		self::assertCount( 1, $GLOBALS['arch046_checkbox_blocks'] );
-		self::assertSame( 0, $reads );
-		$checkbox->registerBlocksAtInit();
+		self::assertSame( 0, count( $GLOBALS['arch046_checkbox_blocks'] ) );
+		self::assertSame( 1, $reads );
+		$enabled = new CheckoutConsentCheckbox( static fn(): bool => true );
+		$enabled->registerBlocksAtInit();
+		$enabled->registerBlocksAtInit();
 		self::assertCount( 1, $GLOBALS['arch046_checkbox_blocks'] );
 	}
 
@@ -307,7 +341,7 @@ final class CheckoutConsentCheckboxTest extends TestCase {
 		self::assertCount( 1, $GLOBALS['arch046_checkbox_blocks'] );
 		// A fresh instance with only an API route, no queried WP page.
 		$GLOBALS['arch046_checkbox_blocks'] = array();
-		$second = new CheckoutConsentCheckbox( static fn(): bool => false );
+		$second = new CheckoutConsentCheckbox( static fn(): bool => true );
 		$_SERVER['REQUEST_URI'] = '/?rest_route=%2Fwc%2Fstore%2Fv1%2Fcheckout';
 		$second->registerBlocksAtInit();
 		self::assertCount( 1, $GLOBALS['arch046_checkbox_blocks'] );

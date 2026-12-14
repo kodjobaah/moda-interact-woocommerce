@@ -408,7 +408,7 @@ final class CheckoutConsentCapture {
 		$key = CheckoutKey::current( true );
 		$principal = $this->currentPrincipal();
 		// A customer's withdrawal must remain possible even if this merchant
-		// later disables Checkout Recovery. This is not a new GRANT.
+		// later hides the consent checkbox. This is not a new GRANT.
 		if ( ! $session ) return $this->rejected( 'capture_withdraw_session_unavailable' );
 		if ( null === $key ) return $this->rejected( 'capture_withdraw_checkout_key_unavailable' );
 		if ( null === $principal ) return $this->rejected( 'capture_withdraw_principal_unavailable' );

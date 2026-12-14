@@ -1786,8 +1786,8 @@ msgid "Frequently asked questions"
 msgstr "よくある質問"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "会話機能でストアナレッジを有効にするまで、取り込みと検索は無効です。設定済みのソースは保持されます。"
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "ストアナレッジを有効にするまで、取り込みと検索は無効です。設定済みのソースは保持されます。"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2063,9 +2063,17 @@ msgstr "WhatsAppでお買い物に関するお知らせ、リマインダー、�
 msgid "WhatsApp checkout-recovery permission"
 msgstr "WhatsApp での未完了チェックアウト通知への同意"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "Checkout Recovery が利用可能な場合、Moda は未完了の購入手続きに関する WhatsApp マーケティング通知用の任意チェックボックスを未選択の状態で自動追加します。手動インストールは不要です。従来のチェックアウト：請求先電話番号の後。Blocks：注文情報のセクション。"
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "購入手続きで WhatsApp の同意チェックボックスを表示する"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "購入手続きで任意の WhatsApp 同意チェックボックスを表示するか選択します。まだ同意していない購入者には、未選択の状態で表示されます。"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "購入者の同意が確認されている場合に、中断された購入手続きへの WhatsApp リマインダーを有効にします。"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

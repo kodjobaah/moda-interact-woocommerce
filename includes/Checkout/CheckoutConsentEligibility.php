@@ -10,17 +10,21 @@ use ModaInteract\WooCommerce\Connection\InstallationStore;
  * Local checkout-field presentation gate. A shopper's opt-in is passive
  * evidence, not a request to start recovery or send WhatsApp messages.
  *
- * The locally cached merchant preference controls field visibility; hosted
+ * The local checkout checkbox setting controls consent collection; hosted
  * recovery admission and send-time gates remain authoritative for entitlement.
  * The hosted consent writer authenticates the installation and records evidence.
  */
 final class CheckoutConsentEligibility {
-	private const RECOVERY_PREFERENCE_OPTION = 'moda_interact_checkout_recovery_preference';
+	public const OPTION_NAME = 'moda_interact_checkout_consent_checkbox';
 	private readonly InstallationStore $installation;
 	private ?bool $presentationDecision = null;
 
 	public function __construct( ?InstallationStore $installation = null ) {
 		$this->installation = $installation ?? new InstallationStore();
+	}
+
+	public static function checkboxEnabled(): bool {
+		return '1' === get_option( self::OPTION_NAME, '0' );
 	}
 
 	/**
@@ -35,7 +39,7 @@ final class CheckoutConsentEligibility {
 	}
 
 	/**
-	 * Recheck the local installation, site and confirmed preference for every
+	 * Recheck the local installation, site and checkbox setting for every
 	 * explicit positive action. The v2 consent writer performs the final
 	 * remote installation/tenant check.
 	 */
@@ -60,13 +64,7 @@ final class CheckoutConsentEligibility {
 				CheckoutConsentDiagnostics::warn( 'eligibility_site_identity_mismatch' );
 				return false;
 			}
-			$preference = get_option( self::RECOVERY_PREFERENCE_OPTION, array() );
-			return is_array( $preference ) &&
-				( $preference['installationId'] ?? null ) ===
-					$connection['record']['installationId'] &&
-				( $preference['credentialVersion'] ?? null ) ===
-					$connection['record']['credentialVersion'] &&
-				true === ( $preference['enabled'] ?? false );
+			return self::checkboxEnabled();
 		} catch ( \Throwable $exception ) {
 			CheckoutConsentDiagnostics::warn( 'eligibility_local_check_failed', $exception );
 			return false;

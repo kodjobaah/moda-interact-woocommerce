@@ -753,6 +753,7 @@ export async function assertCheckoutConsentWordPress({
 		$previous_guest_checkout = get_option('woocommerce_enable_guest_checkout', null);
 		$previous_checkout_login = get_option('woocommerce_enable_signup_and_login_from_checkout', null);
 		$previous_coming_soon = get_option('woocommerce_coming_soon', null);
+		$previous_consent_checkbox = get_option('moda_interact_checkout_consent_checkbox', null);
 		// Fresh WooCommerce installs can hide checkout behind Coming Soon.
 		// A guest HTTP test must exercise the real checkout, not that template.
 		update_option('woocommerce_coming_soon', 'no');
@@ -772,7 +773,8 @@ export async function assertCheckoutConsentWordPress({
 			'classic' => $classic, 'blocks' => $blocks,
 			'previousGuestCheckout' => $previous_guest_checkout,
 			'previousCheckoutLogin' => $previous_checkout_login,
-			'previousComingSoon' => $previous_coming_soon));
+			'previousComingSoon' => $previous_coming_soon,
+			'previousConsentCheckbox' => $previous_consent_checkbox));
 	`
 		)
 	);
@@ -789,6 +791,7 @@ export async function assertCheckoutConsentWordPress({
 	fixture.consent.setFeatureEnabled(false);
 	let probeInstalled = false;
 	try {
+		wp('option', 'update', 'moda_interact_checkout_consent_checkbox', '1');
 		// The mu-plugin reports only whether the PHP checkout had a cart and
 		// reached Woo's shortcode hooks. Never replace a different MU plugin.
 		wp(
@@ -901,6 +904,7 @@ export async function assertCheckoutConsentWordPress({
 				woocommerce_enable_signup_and_login_from_checkout:
 					pages.previousCheckoutLogin,
 				woocommerce_coming_soon: pages.previousComingSoon,
+				moda_interact_checkout_consent_checkbox: pages.previousConsentCheckbox,
 			})
 		).toString('base64');
 		wp(

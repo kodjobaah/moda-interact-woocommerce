@@ -286,6 +286,14 @@ function wc_get_base_location() {
 	return $GLOBALS['moda_interact_base_location'];
 }
 
+function get_bloginfo( $key ) {
+	return 'name' === $key ? get_option( 'blogname', '' ) : '';
+}
+
+function get_theme_mod( $key, $default = false ) {
+	return $GLOBALS['arch049_theme_mods'][ $key ] ?? $default;
+}
+
 function get_option( $option, $default = false ) {
 	return $GLOBALS['moda_interact_options'][ $option ] ?? $default;
 }

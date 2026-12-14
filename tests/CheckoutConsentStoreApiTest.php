@@ -33,6 +33,7 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 			'customer' => new Arch046Customer(), 'countries' => new Arch046Countries(),
 		);
 		$GLOBALS['arch035_wc'] = $GLOBALS['arch046_woo'];
+		$GLOBALS['moda_interact_options'][ CheckoutConsentEligibility::OPTION_NAME ] = '1';
 		$GLOBALS['moda_interact_options'][ InstallationStore::OPTION_NAME ] = array(
 			'schemaVersion' => 1, 'installationId' => 'installation-a',
 			'shopId' => 'shop-a', 'canonicalSiteUrl' => 'https://merchant.example',

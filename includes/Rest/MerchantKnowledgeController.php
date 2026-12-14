@@ -9,6 +9,7 @@ use ModaInteract\WooCommerce\Api\ModaApiClientException;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Api\ModaApiConfigurationException;
 use ModaInteract\WooCommerce\Api\MerchantKnowledgeContracts as Contract;
+use ModaInteract\WooCommerce\Checkout\CheckoutConsentEligibility;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Connection\SiteIdentity;
 use ModaInteract\WooCommerce\Connection\SiteIdentityException;
@@ -32,6 +33,11 @@ final class MerchantKnowledgeController {
 
 	public function register(): void { add_action( 'rest_api_init', array( $this, 'registerRoutes' ) ); }
 	public function registerRoutes(): void {
+		register_rest_route( 'moda-interact/v1', '/merchant/checkout-consent-checkbox', array(
+			'methods' => array( 'GET', 'PUT' ),
+			'callback' => array( $this, 'checkoutConsentCheckbox' ),
+			'permission_callback' => array( $this, 'authorizeAdministrator' ),
+		) );
 		$routes = array(
 			'/merchant/feature-preferences' => array( 'GET', 'PUT' ),
 			'/merchant/merchant-knowledge' => array( 'GET' ),
@@ -57,6 +63,24 @@ final class MerchantKnowledgeController {
 		return current_user_can( 'manage_woocommerce' ) &&
 			(bool) wp_verify_nonce( (string) $request->get_header( 'X-WP-Nonce' ), 'wp_rest' )
 			? true : new \WP_Error( 'rest_forbidden', 'Forbidden.', array( 'status' => 403 ) );
+	}
+
+	public function checkoutConsentCheckbox( \WP_REST_Request $request ): \WP_REST_Response {
+		if ( true !== $this->authorizeAdministrator( $request ) ) {
+			return self::error( 'FORBIDDEN', 403 );
+		}
+		if ( 'PUT' === $request->get_method() ) {
+			$data = $request->get_json_params();
+			if ( ! is_array( $data ) || array_keys( $data ) !== array( 'enabled' ) || ! is_bool( $data['enabled'] ) ) {
+				return self::error( 'INVALID_REQUEST', 400 );
+			}
+			update_option( CheckoutConsentEligibility::OPTION_NAME, $data['enabled'] ? '1' : '0' );
+			if ( $data['enabled'] !== CheckoutConsentEligibility::checkboxEnabled() ) {
+				return self::error( 'CHECKOUT_CONSENT_SETTING_UNAVAILABLE', 503 );
+			}
+			return self::respond( array( 'enabled' => $data['enabled'] ), 200 );
+		}
+		return self::respond( array( 'enabled' => CheckoutConsentEligibility::checkboxEnabled() ), 200 );
 	}
 
 	public function handle( \WP_REST_Request $request ): \WP_REST_Response {
@@ -149,9 +173,6 @@ final class MerchantKnowledgeController {
 				self::traceUploadIntent( $trace_id, $started_at, 'intent_response_invalid', 502 );
 				return self::error( 'REMOTE_RESPONSE_INVALID', 502 );
 			}
-			if ( in_array( $op, array( 'features_read', 'features_update' ), true ) ) {
-				$this->syncCheckoutRecoveryPreference( $record, $result );
-			}
 			self::traceUploadIntent( $trace_id, $started_at, 'intent_response_accepted' );
 			$status = 'web_create' === $op && ( $result['created'] ?? false ) ? 201 : 200;
 			// Prepared is not proof that Nginx or Cloudflare delivered the response.
@@ -172,24 +193,6 @@ final class MerchantKnowledgeController {
 			self::traceUploadIntent( $trace_id, $started_at, 'unexpected_exception', 503 );
 			return self::error( 'REMOTE_UNAVAILABLE', 503 );
 		}
-	}
-
-	/** Keep the local checkout renderer aligned with the confirmed hosted preference. */
-	private function syncCheckoutRecoveryPreference( array $record, array $result ): void {
-		foreach ( $result['features'] as $feature ) {
-			if ( 'checkout_recovery' !== $feature['key'] ) continue;
-			update_option( 'moda_interact_checkout_recovery_preference', array(
-				'installationId' => $record['installationId'],
-				'credentialVersion' => $record['credentialVersion'],
-				'enabled' => $feature['effective'],
-			), false );
-			return;
-		}
-		update_option( 'moda_interact_checkout_recovery_preference', array(
-			'installationId' => $record['installationId'],
-			'credentialVersion' => $record['credentialVersion'],
-			'enabled' => false,
-		), false );
 	}
 
 	private static function uploadTraceEnabled(): bool {

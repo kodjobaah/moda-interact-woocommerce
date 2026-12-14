@@ -22,12 +22,6 @@ if ( ! function_exists( 'did_action' ) ) {
 		return 'action_scheduler_init' === $hook && ! empty( $GLOBALS['arch049_scheduler_ready'] ) ? 1 : 0;
 	}
 }
-if ( ! function_exists( 'get_bloginfo' ) ) {
-	function get_bloginfo( $key ) { return 'name' === $key ? get_option( 'blogname', '' ) : ''; }
-}
-if ( ! function_exists( 'get_theme_mod' ) ) {
-	function get_theme_mod( $key, $default = false ) { return $GLOBALS['arch049_theme_mods'][ $key ] ?? $default; }
-}
 if ( ! function_exists( 'wp_is_block_theme' ) ) {
 	function wp_is_block_theme() { return $GLOBALS['arch049_block_theme'] ?? false; }
 }

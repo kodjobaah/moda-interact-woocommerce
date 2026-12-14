@@ -133,6 +133,20 @@ export function RecoverySettingsScreen(props) {
 				state: knowledgeState,
 				onRefresh: onRefreshKnowledge,
 				onAction: onKnowledgeAction,
+				featurePreference: createElement(FeaturePreferencesPanel, {
+					state: featurePreferencesState,
+					featureKey: 'merchant_knowledge',
+					onRefresh: onRefreshFeatures,
+					onToggle: async (featureId, enabled) => {
+						const saved = await onToggleFeature?.(
+							featureId,
+							enabled
+						);
+						if (saved?.status === 'SAVED') {
+							await onRefreshKnowledge?.();
+						}
+					},
+				}),
 			}),
 		})
 	);

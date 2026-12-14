@@ -44,6 +44,7 @@ export function MerchantKnowledgePanel({
 	state = { status: 'IDLE', data: null },
 	onRefresh = () => {},
 	onAction = () => {},
+	featurePreference,
 }) {
 	const { status, data } = state;
 	const busy = status === 'LOADING' || status === 'SAVING';
@@ -82,12 +83,13 @@ export function MerchantKnowledgePanel({
 		createElement(
 			'div',
 			{ className: 'moda-knowledge__body' },
+			featurePreference,
 			entitled && data.merchantEnabled === false
 				? createElement(
 						'p',
 						{ className: 'moda-knowledge__notice', role: 'status' },
 						__(
-							'Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained.',
+							'Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained.',
 							'moda-interact'
 						)
 					)

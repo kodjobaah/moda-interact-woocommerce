@@ -1809,8 +1809,8 @@ msgid "Frequently asked questions"
 msgstr "Ofte stillede spørgsmål"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "Indlæsning og opslag er deaktiveret, indtil Butiksviden aktiveres under Samtalefunktioner. Konfigurerede kilder bevares."
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "Indlæsning og opslag er deaktiveret, indtil Butiksviden aktiveres. Konfigurerede kilder bevares."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2086,9 +2086,17 @@ msgstr "Send mig shoppingopdateringer, påmindelser og tilbud via WhatsApp."
 msgid "WhatsApp checkout-recovery permission"
 msgstr "Samtykke til WhatsApp-påmindelser om uafsluttet betaling"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "Moda tilføjer automatisk et valgfrit, ikke-forhåndsmarkeret felt til WhatsApp-markedsføringspåmindelser om uafsluttede køb, når Checkout Recovery er tilgængelig. Ingen manuel installation er nødvendig. Klassisk checkout: efter faktureringstelefonen. Blocks: under Ordreoplysninger."
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "Vis afkrydsningsfelt til WhatsApp-samtykke ved betaling"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "Vælg, om der skal vises et valgfrit afkrydsningsfelt til WhatsApp-samtykke ved betaling. Feltet er som udgangspunkt ikke markeret for kunder, der endnu ikke har givet samtykke."
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "Aktivér gendannelse af forladte køb via WhatsApp for kunder med bekræftet samtykke."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

@@ -211,23 +211,15 @@ Page construction invokes multiple Woo hooks: Classic field registration,
 Classic asset enqueue and Blocks field/asset registration. These hooks share
 one `CheckoutConsentEligibility` instance and one memoized **local-only**
 presentation decision per PHP request. The display check verifies the locally
-configured installation and current site URL; it does not call the hosted
-feature-preferences API or perform DNS resolution. A connected checkout can
-therefore show the **unchecked** consent field even when the hosted API is
-slow or temporarily unavailable. Missing/invalid installations and local
-canonical-site mismatches still fail closed for presentation.
+configured installation, current site URL and the merchant’s WordPress
+setting for the checkout checkbox. The setting defaults to off. Rendering
+uses these local values without a hosted feature-preferences or DNS lookup.
 
-This is **not consent authorisation**. A locally valid installation does not
-prove the hosted feature is enabled or the plan is eligible. Capture's actual
-GRANT command continues calling `eligible()` to fetch the current authenticated
-`checkout_recovery` decision, and the hosted API/recovery worker must remain
-authoritative. If a feature is disabled while the local site is still connected,
-the display-only checkbox may be visible, but checking it cannot create consent.
-Never interpret WooCommerce's saved checkout-field value as permission.
-A failed hosted lookup is logged internally, never shown as an error banner or
-checkout notice. A remote outage must not block rendering, payment or order
-submission. A future server-pushed/local feature snapshot would be needed to
-hide a disabled feature reliably _without_ a synchronous remote read.
+Positive consent actions recheck the same local criteria and publish evidence
+to the authenticated hosted consent writer. The separate Checkout Recovery
+preference controls recovery admission and outreach. A store can collect new
+consent while recovery is paused. Hiding the checkbox stops new checkout
+opt-ins and leaves previously recorded consent decisions in effect.
 
 When consent HTML assertions fail, the Node integration runner now reports
 only bounded signals (whether Classic/Blocks scripts, the status configuration

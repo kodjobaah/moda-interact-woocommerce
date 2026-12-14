@@ -1825,8 +1825,8 @@ msgid "Frequently asked questions"
 msgstr "Domande frequenti"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "Acquisizione e recupero sono disattivati finché Conoscenza del negozio non viene abilitata nelle Funzioni di conversazione. Le fonti configurate vengono conservate."
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "Acquisizione e recupero sono disattivati finché Conoscenza del negozio non viene abilitata. Le fonti configurate vengono conservate."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2102,9 +2102,17 @@ msgstr "Inviatemi su WhatsApp aggiornamenti sugli acquisti, promemoria e offerte
 msgid "WhatsApp checkout-recovery permission"
 msgstr "Consenso ai promemoria WhatsApp per checkout incompleti"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "Moda aggiunge automaticamente una casella facoltativa, inizialmente deselezionata, per i promemoria promozionali WhatsApp sui checkout non completati quando Checkout Recovery è disponibile. Non è richiesta alcuna installazione manuale. Checkout classico: dopo il telefono di fatturazione. Blocks: nella sezione Informazioni sull’ordine."
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "Mostra la casella di consenso WhatsApp al checkout"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "Scegli se mostrare una casella facoltativa per il consenso a WhatsApp al checkout. Per chi non ha ancora dato il consenso, la casella è inizialmente deselezionata."
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "Attiva il recupero via WhatsApp degli acquisti abbandonati con il consenso verificato del cliente."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

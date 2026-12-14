@@ -1828,8 +1828,8 @@ msgid "Frequently asked questions"
 msgstr "Veelgestelde vragen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
-msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled in Conversation Features. Configured sources are retained."
-msgstr "Inname en ophalen zijn uitgeschakeld totdat Winkelkennis is ingeschakeld bij Gespreksfuncties. Geconfigureerde bronnen blijven behouden."
+msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
+msgstr "Inname en ophalen zijn uitgeschakeld totdat Winkelkennis is ingeschakeld. Geconfigureerde bronnen blijven behouden."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
@@ -2105,9 +2105,17 @@ msgstr "Stuur mij via WhatsApp winkelupdates, herinneringen en aanbiedingen."
 msgid "WhatsApp checkout-recovery permission"
 msgstr "Toestemming voor WhatsApp-herinneringen bij onafgeronde bestellingen"
 
-#: src/recovery-settings/whatsapp-consent-guidance.js:37
-msgid "Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information."
-msgstr "Moda voegt automatisch een optioneel, standaard niet-aangevinkt selectievakje toe voor WhatsApp-marketingherinneringen over onafgeronde aankopen wanneer Checkout Recovery beschikbaar is. Handmatige installatie is niet nodig. Klassieke checkout: na het factuurtelefoonnummer. Blocks: onder Bestelinformatie."
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Show WhatsApp consent checkbox at checkout"
+msgstr "Selectievakje voor WhatsApp-toestemming weergeven bij het afrekenen"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
+msgstr "Kies of je bij het afrekenen een optioneel selectievakje voor WhatsApp-toestemming wilt weergeven. Het is uitgeschakeld voor klanten die nog geen toestemming hebben gegeven."
+
+#: src/recovery-settings/whatsapp-consent-guidance.js
+msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
+msgstr "Schakel herstel via WhatsApp in voor afgebroken aankopen met geverifieerde toestemming van de klant."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."

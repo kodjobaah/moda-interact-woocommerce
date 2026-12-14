@@ -1,13 +1,130 @@
-import { createElement } from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
+import { createElement, useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { featurePreferencesErrorMessage } from './feature-preferences-panel';
+
+const CONSENT_CHECKBOX_PATH =
+	'/moda-interact/v1/merchant/checkout-consent-checkbox';
+
+export function CheckoutConsentCheckboxSetting() {
+	const [enabled, setEnabled] = useState(null);
+	const [saving, setSaving] = useState(false);
+	const [failed, setFailed] = useState(false);
+	const [reload, setReload] = useState(0);
+
+	useEffect(() => {
+		const controller = new AbortController();
+		apiFetch({ path: CONSENT_CHECKBOX_PATH, signal: controller.signal })
+			.then((result) => {
+				if (typeof result?.enabled !== 'boolean') throw new Error();
+				if (!controller.signal.aborted) setEnabled(result.enabled);
+			})
+			.catch(() => {
+				if (!controller.signal.aborted) setFailed(true);
+			});
+		return () => controller.abort();
+	}, [reload]);
+
+	async function save(event) {
+		const checked = event.target.checked;
+		setSaving(true);
+		setFailed(false);
+		try {
+			const result = await apiFetch({
+				path: CONSENT_CHECKBOX_PATH,
+				method: 'PUT',
+				data: { enabled: checked },
+			});
+			if (result?.enabled !== checked) throw new Error();
+			setEnabled(result.enabled);
+		} catch {
+			setEnabled(null);
+			setFailed(true);
+		} finally {
+			setSaving(false);
+		}
+	}
+
+	return createElement(
+		'div',
+		{ 'aria-busy': saving || (enabled === null && !failed) },
+		enabled !== null
+			? createElement(
+					'label',
+					{
+						className:
+							'moda-interact-woo-consent__feature moda-interact-features__card' +
+							(enabled ? ' is-selected' : ''),
+					},
+					createElement('input', {
+						type: 'checkbox',
+						checked: enabled,
+						disabled: saving,
+						'aria-label': __(
+							'Show WhatsApp consent checkbox at checkout',
+							'moda-interact'
+						),
+						onChange: save,
+					}),
+					createElement(
+						'strong',
+						{ className: 'moda-interact-features__copy' },
+						__(
+							'Show WhatsApp consent checkbox at checkout',
+							'moda-interact'
+						)
+					),
+					createElement(
+						'span',
+						{
+							className: 'moda-interact-features__switch',
+							'aria-hidden': true,
+						},
+						createElement('span', null)
+					)
+				)
+			: null,
+		saving || (enabled === null && !failed)
+			? createElement(
+					'p',
+					{ role: 'status' },
+					saving
+						? __('Saving…', 'moda-interact')
+						: __('Loading…', 'moda-interact')
+				)
+			: null,
+		failed
+			? createElement(
+					'div',
+					null,
+					createElement(
+						'p',
+						{ role: 'alert' },
+						__('Unavailable', 'moda-interact')
+					),
+					createElement(
+						'button',
+						{
+							type: 'button',
+							className: 'button',
+							onClick: () => {
+								setFailed(false);
+								setReload((attempt) => attempt + 1);
+							},
+						},
+						__('Retry', 'moda-interact')
+					)
+				)
+			: null
+	);
+}
 
 export function WhatsAppConsentDescription() {
 	return createElement(
 		'p',
 		{ className: 'moda-interact-woo-consent__intro' },
 		__(
-			'Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information.',
+			'Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in.',
 			'moda-interact'
 		)
 	);
@@ -48,6 +165,7 @@ export function WhatsAppConsentGuidance({
 				__('WhatsApp checkout-recovery permission', 'moda-interact')
 			),
 			createElement(WhatsAppConsentDescription),
+			createElement(CheckoutConsentCheckboxSetting),
 			createElement(
 				'p',
 				{ className: 'moda-interact-woo-consent__note' },
@@ -70,6 +188,14 @@ export function WhatsAppConsentGuidance({
 				'h3',
 				{ id: 'moda-interact-woo-checkout-recovery-title' },
 				__('Checkout Recovery', 'moda-interact')
+			),
+			createElement(
+				'p',
+				null,
+				__(
+					'Turn on WhatsApp recovery for abandoned checkouts with verified customer consent.',
+					'moda-interact'
+				)
 			),
 			checkoutRecovery && status !== 'LOADING' && status !== 'IDLE'
 				? createElement(
