@@ -2745,3 +2745,87 @@ msgstr "결제 이벤트 재전송이 대기열에 추가되었습니다."
 
 msgid "Checkout replay could not be queued."
 msgstr "결제 이벤트 재전송을 대기열에 추가할 수 없습니다."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "Checkout Recovery was switched off for this store."
+msgstr "이 스토어의 결제 복구 기능이 꺼져 있었습니다."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
+msgstr "Moda가 메시지를 준비하려고 할 때 이 스토어에서 결제 복구 기능을 사용할 수 없었습니다. 기능이 활성화되어 있고 이용 중인 요금제에 포함되어 있는지 확인하세요."
+
+#: src/recoveries/detail/conversation/conversation-message.js:80
+msgid "Image unavailable"
+msgstr "이미지를 사용할 수 없음"
+
+#: src/recoveries/detail/recovery-detail-presentation.js:89
+msgid "Not sent"
+msgstr "전송되지 않음"
+
+#: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
+msgid "Setup"
+msgstr "설정"
+
+#: src/recovery-settings/recovery-settings-screen.js:76
+msgid "Activation"
+msgstr "활성화"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
+msgid "Checkout Recovery"
+msgstr "결제 복구"
+
+#: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
+msgid "Recovery messages"
+msgstr "복구 메시지"
+
+#: src/recovery-settings/ai-response-delay-panel.js:148
+msgid "AI response delay"
+msgstr "AI 응답 지연"
+
+#: src/setup/setup-screen.js:59
+msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
+msgstr "스토어를 연결하고 WhatsApp 복구를 설정한 다음 테스트 결제로 확인하세요."
+
+#: src/setup/setup-screen.js:196
+msgid "Test checkout recovery"
+msgstr "결제 복구 테스트"
+
+#: src/setup/setup-screen.js:204
+msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
+msgstr "테스트 결제를 시작하고 WhatsApp 메시지 수신에 동의한 뒤 결제를 완료하지 마세요. 복구가 표시되는지 확인하고 메시지에 답장해 대화를 테스트하세요."
+
+#: src/support/support-screen.js:56 src/support/support-thread.js:12
+msgid "System updates"
+msgstr "시스템 알림"
+
+#: src/support/support-thread.js:33
+msgid "No active system updates."
+msgstr "현재 표시할 시스템 알림이 없습니다."
+
+#: src/support/support-thread.js:85
+msgid "Archive read updates"
+msgstr "읽은 알림 보관"
+
+#: src/support/support-thread.js:10 src/support/support-thread.js:74
+msgid "Archived updates"
+msgstr "보관된 알림"
+
+#: src/support/support-thread.js:31
+msgid "No archived updates yet."
+msgstr "아직 보관된 알림이 없습니다."
+
+#: src/support/support-thread.js:73
+msgid "Back to system updates"
+msgstr "시스템 알림으로 돌아가기"
+
+#: src/support/support-thread.js:142
+msgid "Newer"
+msgstr "최신 알림"
+
+#: src/support/support-thread.js:162
+msgid "Older"
+msgstr "이전 알림"
+
+#: src/support/support-thread.js:94
+msgid "Could not archive updates. Please try again."
+msgstr "알림을 보관할 수 없습니다. 다시 시도해 주세요."

@@ -30,11 +30,11 @@ final class BillingResponseValidator {
 	}
 
 	public static function isConfirmation( array $value ): bool {
-		return self::keys( $value, array( 'schemaVersion', 'operationId', 'kind', 'state', 'confirmationUrl' ) ) &&
+		return self::confirmationKeys( $value, array( 'schemaVersion', 'operationId', 'kind', 'state', 'confirmationUrl' ) ) &&
 			1 === $value['schemaVersion'] && self::text( $value['operationId'], 128 ) &&
 			in_array( $value['kind'], array( 'SUBSCRIPTION_CREATE', 'PLAN_SWITCH' ), true ) &&
 			in_array( $value['state'], array( 'AWAITING_CONFIRMATION', 'CONFIRMED' ), true ) &&
-			self::confirmationUrl( $value['confirmationUrl'] );
+			self::confirmationUrl( $value['confirmationUrl'], $value['confirmationOrigin'] ?? null );
 	}
 
 	public static function isCancellation( array $value ): bool {
@@ -44,21 +44,36 @@ final class BillingResponseValidator {
 	}
 
 	public static function isRecoveryCreditPurchase( array $value ): bool {
-		return self::keys( $value, array( 'schemaVersion', 'purchaseId', 'operationId', 'state', 'confirmationUrl' ) ) &&
+		return self::confirmationKeys( $value, array( 'schemaVersion', 'purchaseId', 'operationId', 'state', 'confirmationUrl' ) ) &&
 			1 === $value['schemaVersion'] && self::nonBlankText( $value['purchaseId'], 128 ) && self::nonBlankText( $value['operationId'], 128 ) &&
-			'AWAITING_CONFIRMATION' === $value['state'] && self::confirmationUrl( $value['confirmationUrl'] );
+			'AWAITING_CONFIRMATION' === $value['state'] && self::confirmationUrl( $value['confirmationUrl'], $value['confirmationOrigin'] ?? null );
 	}
 
-	public static function confirmationUrl( mixed $value ): bool {
-		if ( ! is_string( $value ) || strlen( $value ) > 2048 ) {
+	public static function confirmationUrl( mixed $value, ?string $confirmationOrigin = null ): bool {
+		if ( ! is_string( $value ) || strlen( $value ) > 2048 || str_contains( $value, '\\' ) ) {
 			return false;
 		}
 		$parts = parse_url( $value );
-		return is_array( $parts ) &&
-			'https' === strtolower( (string) ( $parts['scheme'] ?? '' ) ) &&
-			in_array( strtolower( (string) ( $parts['host'] ?? '' ) ), array( 'woocommerce.com', 'sandbox.woocommerce.com' ), true ) &&
-			! isset( $parts['user'] ) && ! isset( $parts['pass'] ) &&
-			! isset( $parts['fragment'] );
+		if ( ! is_array( $parts ) ||
+			'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) ) ||
+			( isset( $parts['port'] ) && 443 !== $parts['port'] ) ||
+			isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['fragment'] ) ) {
+			return false;
+		}
+		$host = strtolower( (string) ( $parts['host'] ?? '' ) );
+		return '' !== $host && ( null !== $confirmationOrigin
+			? 'https://' . $host === $confirmationOrigin
+			: in_array( $host, array( 'woocommerce.com', 'sandbox.woocommerce.com' ), true ) );
+	}
+
+	private static function confirmationKeys( array $value, array $keys ): bool {
+		if ( array_key_exists( 'confirmationOrigin', $value ) ) {
+			if ( ! is_string( $value['confirmationOrigin'] ) ) {
+				return false;
+			}
+			$keys[] = 'confirmationOrigin';
+		}
+		return self::keys( $value, $keys );
 	}
 
 	public static function keys( mixed $value, array $expected ): bool {

@@ -37,9 +37,12 @@ describe('Woo WhatsApp Recovery Settings disclosure', () => {
 	it('explains automatic setup and verified consent', () => {
 		const view = WhatsAppConsentGuidance();
 		const copy = text(view);
-		expect(view.props['aria-labelledby']).toBe(
-			'moda-interact-woo-whatsapp-consent-title'
-		);
+		const [consent, activation] = view.props.children;
+		expect(consent.props).toMatchObject({
+			id: 'whatsapp-consent',
+			'aria-labelledby': 'moda-interact-woo-whatsapp-consent-title',
+		});
+		expect(activation.props.id).toBe('checkout-recovery');
 		expect(copy).toContain('automatically adds');
 		expect(copy).toContain('No manual installation');
 		expect(copy).toContain('Classic: after billing phone');
@@ -89,7 +92,7 @@ describe('Woo WhatsApp Recovery Settings disclosure', () => {
 			'utf8'
 		);
 		expect(stylesheet).toContain(
-			'.moda-interact-woo-consent .moda-interact-recovery__body'
+			'.moda-interact-woo-consent.moda-interact-recovery__body'
 		);
 		expect(stylesheet).toMatch(
 			/\.moda-interact-woo-consent__note\s*\{[^}]*padding:\s*12px 14px/s

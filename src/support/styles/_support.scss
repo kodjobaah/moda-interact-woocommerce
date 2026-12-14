@@ -50,6 +50,16 @@
 		color: var(--moda-forest-700);
 	}
 
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.moda-support__panel > .moda-support__actions {
+		margin-top: 12px;
+	}
+
 	&__thread {
 		display: flex;
 		flex-direction: column;

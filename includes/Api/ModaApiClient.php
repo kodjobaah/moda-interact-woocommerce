@@ -738,7 +738,7 @@ final class ModaApiClient {
 		if ( ! BillingResponseValidator::isRecoveryCreditPurchase( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
-		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'purchaseId', 'operationId', 'state', 'confirmationUrl' ) ) );
+		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'purchaseId', 'operationId', 'state', 'confirmationUrl', 'confirmationOrigin' ) ) );
 	}
 
 	/** WooCommerce read-only consent: the browser receives a bounded native approval URL only. */
@@ -797,7 +797,7 @@ final class ModaApiClient {
 		if ( ! BillingResponseValidator::isConfirmation( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
-		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'operationId', 'state', 'confirmationUrl' ) ) );
+		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'operationId', 'state', 'confirmationUrl', 'confirmationOrigin' ) ) );
 	}
 
 	private function billingRequest(
@@ -1074,12 +1074,14 @@ final class ModaApiClient {
 	}
 
 	/** API-020: installation-scoped Support history and two-way commands. */
-	public function merchantSupportHistory( array $connection, int $page, int $page_size ): array {
+	public function merchantSupportHistory( array $connection, int $page, int $page_size, ?string $view = null ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) || $page < 1 || $page > 999999 ||
-			! in_array( $page_size, array( 10, 25, 50 ), true ) ) {
+			! in_array( $page_size, array( 10, 25, 50 ), true ) ||
+			( null !== $view && ! SupportResponseValidator::view( $view ) ) ) {
 			throw new ModaApiClientException( 'invalid_request' );
 		}
 		$path = '/v1/merchant/support/messages?page=' . $page . '&pageSize=' . $page_size;
+		if ( null !== $view ) $path .= '&view=' . rawurlencode( $view );
 		$payload = $this->supportRequest( $connection, $path, 'GET', null, array( 200 ), 262144 );
 		if ( ! SupportResponseValidator::history( $payload, $page, $page_size ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
@@ -1109,6 +1111,14 @@ final class ModaApiClient {
 		$payload = $this->supportRequest( $connection, '/v1/merchant/support/messages/' . rawurlencode( $message_id ) . '/read',
 			'POST', null, array( 200 ) );
 		if ( ! SupportResponseValidator::readReceipt( $payload, $message_id ) ) {
+			throw new ModaApiClientException( 'remote_response_invalid', 200 );
+		}
+		return $payload;
+	}
+
+	public function merchantSupportArchiveReadUpdates( array $connection ): array {
+		$payload = $this->supportRequest( $connection, '/v1/merchant/support/messages/archive-read', 'POST', null, array( 200 ) );
+		if ( ! SupportResponseValidator::archiveReceipt( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
 		return $payload;

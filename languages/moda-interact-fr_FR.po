@@ -2797,3 +2797,87 @@ msgstr "Le renvoi de l’événement a été mis en file d’attente."
 
 msgid "Checkout replay could not be queued."
 msgstr "Impossible de mettre le renvoi de l’événement en file d’attente."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "Checkout Recovery was switched off for this store."
+msgstr "La récupération de commande était désactivée pour cette boutique."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
+msgstr "La récupération de commande n’était pas disponible pour cette boutique lorsque Moda a tenté de préparer le message. Vérifiez qu’elle est activée et comprise dans votre forfait."
+
+#: src/recoveries/detail/conversation/conversation-message.js:80
+msgid "Image unavailable"
+msgstr "Image indisponible"
+
+#: src/recoveries/detail/recovery-detail-presentation.js:89
+msgid "Not sent"
+msgstr "Non envoyé"
+
+#: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
+msgid "Setup"
+msgstr "Configuration initiale"
+
+#: src/recovery-settings/recovery-settings-screen.js:76
+msgid "Activation"
+msgstr "Mise en service"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
+msgid "Checkout Recovery"
+msgstr "Récupération de commande"
+
+#: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
+msgid "Recovery messages"
+msgstr "Messages de récupération"
+
+#: src/recovery-settings/ai-response-delay-panel.js:148
+msgid "AI response delay"
+msgstr "Délai de réponse de l’IA"
+
+#: src/setup/setup-screen.js:59
+msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
+msgstr "Connectez votre boutique, configurez la récupération par WhatsApp et vérifiez-la avec une commande test."
+
+#: src/setup/setup-screen.js:196
+msgid "Test checkout recovery"
+msgstr "Tester la récupération de commande"
+
+#: src/setup/setup-screen.js:204
+msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
+msgstr "Commencez une commande test, acceptez les messages WhatsApp et laissez-la inachevée. Vérifiez que la récupération s’affiche et répondez au message pour tester la conversation."
+
+#: src/support/support-screen.js:56 src/support/support-thread.js:12
+msgid "System updates"
+msgstr "Notifications système"
+
+#: src/support/support-thread.js:33
+msgid "No active system updates."
+msgstr "Aucune notification système active."
+
+#: src/support/support-thread.js:85
+msgid "Archive read updates"
+msgstr "Archiver les notifications lues"
+
+#: src/support/support-thread.js:10 src/support/support-thread.js:74
+msgid "Archived updates"
+msgstr "Notifications archivées"
+
+#: src/support/support-thread.js:31
+msgid "No archived updates yet."
+msgstr "Aucune notification archivée pour le moment."
+
+#: src/support/support-thread.js:73
+msgid "Back to system updates"
+msgstr "Retour aux notifications système"
+
+#: src/support/support-thread.js:142
+msgid "Newer"
+msgstr "Plus récentes"
+
+#: src/support/support-thread.js:162
+msgid "Older"
+msgstr "Plus anciennes"
+
+#: src/support/support-thread.js:94
+msgid "Could not archive updates. Please try again."
+msgstr "Impossible d’archiver les notifications. Réessayez."

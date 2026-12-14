@@ -107,6 +107,21 @@ export function parseReadReceipt(value, messageId) {
 	return value;
 }
 
+export function parseArchiveReceipt(value) {
+	if (
+		!exact(value, ['schemaVersion', 'archived']) ||
+		value.schemaVersion !== 1 ||
+		!Number.isSafeInteger(value.archived) ||
+		value.archived < 0
+	) {
+		throw new Error('remote_response_invalid');
+	}
+	return value;
+}
+
+export const validSupportView = (view) =>
+	['conversation', 'updates', 'archived'].includes(view);
+
 export const validMessageId = (id) => identifier(id, MESSAGE_ID);
 export const validActionId = (id) => identifier(id, ACTION_ID);
 export const validSupportPageRequest = (page, pageSize) =>

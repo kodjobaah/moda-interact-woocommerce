@@ -91,7 +91,10 @@ export function RecoveryBehaviourFields({
 		{ className: 'moda-recovery-behaviour__sections' },
 		createElement(
 			'section',
-			{ className: 'moda-recovery-behaviour__section' },
+			{
+				id: 'recovery-offer',
+				className: 'moda-recovery-behaviour__section',
+			},
 			createElement(StepHeading, {
 				number: 1,
 				title: __('Recovery offer', 'moda-interact'),

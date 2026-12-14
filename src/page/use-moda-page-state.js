@@ -107,7 +107,11 @@ export function useModaPageState() {
 		sessionRef.current?.controllers.recoverySummary.setActive(active);
 		sessionRef.current?.controllers.recoveryPolicy.setActive(active);
 		sessionRef.current?.controllers.aiResponseDelay.setActive(active);
-		sessionRef.current?.controllers.featurePreferences.setActive(active);
+		sessionRef.current?.controllers.featurePreferences.setActive(
+			active ||
+				(connectionState.connection.status === 'CONNECTED' &&
+					activeSurface === 'SETUP')
+		);
 		sessionRef.current?.controllers.merchantKnowledge.setActive(active);
 		sessionRef.current?.controllers.shopBrandSync.setActive(active);
 	}, [activeSurface, connectionState.connection.status]);

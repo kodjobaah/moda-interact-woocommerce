@@ -41,6 +41,10 @@ final class SupportController {
 			array( 'methods' => 'POST', 'callback' => array( $this, 'compose' ),
 				'permission_callback' => array( $this, 'authorizeAdministrator' ) ),
 		) );
+		register_rest_route( 'moda-interact/v1', '/merchant/support/messages/archive-read', array(
+			'methods' => 'POST', 'callback' => array( $this, 'archiveReadUpdates' ),
+			'permission_callback' => array( $this, 'authorizeAdministrator' ),
+		) );
 		register_rest_route( 'moda-interact/v1', '/merchant/support/messages/(?P<messageId>[A-Za-z0-9_-]{1,191})/read', array(
 			'methods' => 'POST', 'callback' => array( $this, 'markRead' ),
 			'permission_callback' => array( $this, 'authorizeAdministrator' ),
@@ -57,15 +61,17 @@ final class SupportController {
 		if ( true !== $this->authorizeAdministrator( $request ) ) return self::error( 'FORBIDDEN', 403 );
 		if ( 'GET' !== $request->get_method() || ! self::bodyEmpty( $request ) ) return self::error( 'INVALID_REQUEST', 400 );
 		$query = $request->get_query_params();
-		if ( ! self::queryAllowed( $query, array( 'page', 'pageSize' ) ) ) return self::error( 'INVALID_REQUEST', 400 );
+		if ( ! self::queryAllowed( $query, array( 'page', 'pageSize', 'view' ) ) ) return self::error( 'INVALID_REQUEST', 400 );
 		$page = $query['page'] ?? '1';
-		$size = $query['pageSize'] ?? '25';
+		$view = $query['view'] ?? null;
+		if ( null !== $view && ! SupportResponseValidator::view( $view ) ) return self::error( 'INVALID_REQUEST', 400 );
+		$size = $query['pageSize'] ?? ( in_array( $view, array( 'updates', 'archived' ), true ) ? '10' : '25' );
 		if ( ! is_scalar( $page ) || ! preg_match( '/^[1-9][0-9]{0,5}$/D', (string) $page ) ||
 			! is_scalar( $size ) || ! in_array( (string) $size, array( '10', '25', '50' ), true ) ) {
 			return self::error( 'INVALID_REQUEST', 400 );
 		}
 		return $this->forward( static fn( ModaApiClient $client, array $connection ) =>
-			$client->merchantSupportHistory( $connection, (int) $page, (int) $size ) );
+			$client->merchantSupportHistory( $connection, (int) $page, (int) $size, $view ) );
 	}
 
 	public function compose( \WP_REST_Request $request ): \WP_REST_Response {
@@ -77,6 +83,14 @@ final class SupportController {
 		$input = $request->get_json_params();
 		return $this->forward( static fn( ModaApiClient $client, array $connection ) =>
 			$client->merchantSupportCompose( $connection, $input ) );
+	}
+
+	public function archiveReadUpdates( \WP_REST_Request $request ): \WP_REST_Response {
+		if ( true !== $this->authorizeAdministrator( $request ) ) return self::error( 'FORBIDDEN', 403 );
+		if ( 'POST' !== $request->get_method() || ! self::queryAllowed( $request->get_query_params() ) ||
+			! self::bodyEmpty( $request ) ) return self::error( 'INVALID_REQUEST', 400 );
+		return $this->forward( static fn( ModaApiClient $client, array $connection ) =>
+			$client->merchantSupportArchiveReadUpdates( $connection ) );
 	}
 
 	public function markRead( \WP_REST_Request $request ): \WP_REST_Response {

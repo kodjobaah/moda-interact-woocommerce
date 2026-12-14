@@ -2,8 +2,22 @@ import { createElement } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { SupportMessageCard } from './support-message-card';
 
-export function SupportThread({ state, onRefresh, onPage, canRead }) {
-	const { status, items, page, totalPages } = state;
+export function SupportThread({
+	state,
+	onRefresh,
+	onPage,
+	canRead,
+	onView,
+	onArchive,
+}) {
+	const { status, items, page, totalPages, view, archiveStatus } = state;
+	const archived = view === 'archived';
+	const updates = archived || view === 'updates';
+	const heading = archived
+		? __('Archived updates', 'moda-interact')
+		: updates
+			? __('System updates', 'moda-interact')
+			: __('Support thread', 'moda-interact');
 	let notice = null;
 	if (status === 'UNAVAILABLE') {
 		notice = __(
@@ -20,7 +34,11 @@ export function SupportThread({ state, onRefresh, onPage, canRead }) {
 	} else if (status === 'ERROR') {
 		notice = __('Support messages could not be loaded.', 'moda-interact');
 	} else if (status === 'READY' && items.length === 0) {
-		notice = __('No messages yet.', 'moda-interact');
+		notice = archived
+			? __('No archived updates yet.', 'moda-interact')
+			: updates
+				? __('No active system updates.', 'moda-interact')
+				: __('No messages yet.', 'moda-interact');
 	}
 	return createElement(
 		'section',
@@ -31,11 +49,7 @@ export function SupportThread({ state, onRefresh, onPage, canRead }) {
 		createElement(
 			'div',
 			{ className: 'moda-support__section-title' },
-			createElement(
-				'h2',
-				{ id: 'moda-support-thread' },
-				__('Support thread', 'moda-interact')
-			),
+			createElement('h2', { id: 'moda-support-thread' }, heading),
 			createElement(
 				'button',
 				{
@@ -47,6 +61,49 @@ export function SupportThread({ state, onRefresh, onPage, canRead }) {
 				__('Refresh', 'moda-interact')
 			)
 		),
+		updates && canRead
+			? createElement(
+					'div',
+					{ className: 'moda-support__actions' },
+					createElement(
+						'button',
+						{
+							type: 'button',
+							className: 'button',
+							onClick: () =>
+								onView(archived ? 'updates' : 'archived'),
+						},
+						archived
+							? __('Back to system updates', 'moda-interact')
+							: __('Archived updates', 'moda-interact')
+					),
+					!archived &&
+						onArchive &&
+						status === 'READY' &&
+						items.length > 0
+						? createElement(
+								'button',
+								{
+									type: 'button',
+									className: 'button',
+									onClick: onArchive,
+									disabled: archiveStatus === 'ARCHIVING',
+								},
+								__('Archive read updates', 'moda-interact')
+							)
+						: null
+				)
+			: null,
+		view === 'updates' && archiveStatus === 'ERROR'
+			? createElement(
+					'p',
+					{ role: 'alert' },
+					__(
+						'Could not archive updates. Please try again.',
+						'moda-interact'
+					)
+				)
+			: null,
 		notice
 			? createElement(
 					'p',
@@ -92,7 +149,9 @@ export function SupportThread({ state, onRefresh, onPage, canRead }) {
 							disabled: page <= 1,
 							onClick: () => onPage(page - 1),
 						},
-						__('Previous', 'moda-interact')
+						updates
+							? __('Newer', 'moda-interact')
+							: __('Previous', 'moda-interact')
 					),
 					createElement(
 						'span',
@@ -112,7 +171,9 @@ export function SupportThread({ state, onRefresh, onPage, canRead }) {
 							disabled: page >= totalPages,
 							onClick: () => onPage(page + 1),
 						},
-						__('Next', 'moda-interact')
+						updates
+							? __('Older', 'moda-interact')
+							: __('Next', 'moda-interact')
 					)
 				)
 			: null

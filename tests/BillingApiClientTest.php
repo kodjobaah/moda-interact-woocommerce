@@ -108,6 +108,21 @@ final class BillingApiClientTest extends TestCase {
 		self::assertTrue( BillingResponseValidator::confirmationUrl( 'https://sandbox.woocommerce.com/confirm?token=opaque' ) );
 	}
 
+	public function test_custom_billing_confirmation_origin_is_preserved_and_enforced(): void {
+		$confirmation = array_replace(
+			self::confirmation(),
+			array( 'confirmationUrl' => 'https://wiremock.example.com/checkout/1', 'confirmationOrigin' => 'https://wiremock.example.com' )
+		);
+		$purchase = array_diff_key( $confirmation, array( 'kind' => true ) ) + array( 'purchaseId' => 'purchase_1' );
+		$client = $this->client( static fn( string $url ) => self::response( 202, str_ends_with( $url, '/recovery-credit-purchases' ) ? $purchase : $confirmation ) );
+		$action_id = '550e8400-e29b-41d4-a716-446655440000';
+
+		self::assertSame( $confirmation['confirmationOrigin'], $client->createSubscription( self::connection(), 'plan_1', $action_id )['confirmationOrigin'] );
+		self::assertSame( $purchase, $client->purchaseRecoveryCredits( self::connection(), 'usage_bronze', $action_id ) );
+		$confirmation['confirmationUrl'] = 'https://other.example.com/checkout/1';
+		self::assertFalse( BillingResponseValidator::isConfirmation( $confirmation ) );
+	}
+
 	public function test_client_rejects_an_invalid_billing_schema_as_a_bounded_error(): void {
 		$payload = self::billingPresentation();
 		$payload['schemaVersion'] = 2;

@@ -2790,3 +2790,87 @@ msgstr "De nieuwe verzending is in de wachtrij geplaatst."
 
 msgid "Checkout replay could not be queued."
 msgstr "De nieuwe verzending kon niet in de wachtrij worden geplaatst."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "Checkout Recovery was switched off for this store."
+msgstr "Afrekenherstel was uitgeschakeld voor deze winkel."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
+msgstr "Afrekenherstel was niet beschikbaar voor deze winkel toen Moda het bericht probeerde voor te bereiden. Controleer of de functie is ingeschakeld en bij je abonnement is inbegrepen."
+
+#: src/recoveries/detail/conversation/conversation-message.js:80
+msgid "Image unavailable"
+msgstr "Afbeelding niet beschikbaar"
+
+#: src/recoveries/detail/recovery-detail-presentation.js:89
+msgid "Not sent"
+msgstr "Niet verzonden"
+
+#: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
+msgid "Setup"
+msgstr "Installatie"
+
+#: src/recovery-settings/recovery-settings-screen.js:76
+msgid "Activation"
+msgstr "Activering"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
+msgid "Checkout Recovery"
+msgstr "Afrekenherstel"
+
+#: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
+msgid "Recovery messages"
+msgstr "Herstelberichten"
+
+#: src/recovery-settings/ai-response-delay-panel.js:148
+msgid "AI response delay"
+msgstr "Vertraging van AI-reacties"
+
+#: src/setup/setup-screen.js:59
+msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
+msgstr "Verbind je winkel, stel WhatsApp-herstel in en controleer het met een testbestelling."
+
+#: src/setup/setup-screen.js:196
+msgid "Test checkout recovery"
+msgstr "Afrekenherstel testen"
+
+#: src/setup/setup-screen.js:204
+msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
+msgstr "Start een testbestelling, geef toestemming voor WhatsApp-berichten en rond de bestelling niet af. Controleer of het herstel verschijnt en beantwoord het bericht om het gesprek te testen."
+
+#: src/support/support-screen.js:56 src/support/support-thread.js:12
+msgid "System updates"
+msgstr "Systeemmeldingen"
+
+#: src/support/support-thread.js:33
+msgid "No active system updates."
+msgstr "Geen actieve systeemmeldingen."
+
+#: src/support/support-thread.js:85
+msgid "Archive read updates"
+msgstr "Gelezen meldingen archiveren"
+
+#: src/support/support-thread.js:10 src/support/support-thread.js:74
+msgid "Archived updates"
+msgstr "Gearchiveerde meldingen"
+
+#: src/support/support-thread.js:31
+msgid "No archived updates yet."
+msgstr "Er zijn nog geen gearchiveerde meldingen."
+
+#: src/support/support-thread.js:73
+msgid "Back to system updates"
+msgstr "Terug naar systeemmeldingen"
+
+#: src/support/support-thread.js:142
+msgid "Newer"
+msgstr "Nieuwer"
+
+#: src/support/support-thread.js:162
+msgid "Older"
+msgstr "Ouder"
+
+#: src/support/support-thread.js:94
+msgid "Could not archive updates. Please try again."
+msgstr "De meldingen konden niet worden gearchiveerd. Probeer het opnieuw."

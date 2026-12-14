@@ -145,7 +145,7 @@ export function AiResponseDelayPanel({ state, onRefresh, onSave }) {
 			createElement(
 				'h2',
 				{ id: 'woo-ai-response-delay-title' },
-				__('Recovery Settings', 'moda-interact')
+				__('AI response delay', 'moda-interact')
 			),
 			createElement(DelayNotice, { status }),
 			createElement(AiResponseDelayFields, {

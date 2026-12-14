@@ -135,6 +135,39 @@ describe('Support native merchant presentation', () => {
 		);
 	});
 
+	it('shows archive actions and newest-first navigation for system updates', () => {
+		const onArchive = vi.fn();
+		const onView = vi.fn();
+		const updates = SupportThread({
+			state: {
+				...state('READY', [{ id: 'update' }], 1, 2),
+				view: 'updates',
+			},
+			canRead: true,
+			onView,
+			onArchive,
+		});
+		const buttons = find(updates, 'button');
+		buttons
+			.find((button) => words(button) === 'Archived updates')
+			.props.onClick();
+		buttons
+			.find((button) => words(button) === 'Archive read updates')
+			.props.onClick();
+		expect(onView).toHaveBeenCalledWith('archived');
+		expect(onArchive).toHaveBeenCalledOnce();
+		expect(words(updates)).toContain('Older');
+		expect(words(updates)).toContain('Newer');
+		const archive = SupportThread({
+			state: { ...state('READY'), view: 'archived' },
+			canRead: true,
+			onView,
+			onArchive,
+		});
+		expect(words(archive)).toContain('No archived updates yet.');
+		expect(words(archive)).not.toContain('Archive read updates');
+	});
+
 	it('never inserts untrusted system URLs into a support card action', () => {
 		expect(
 			supportSystemHref({

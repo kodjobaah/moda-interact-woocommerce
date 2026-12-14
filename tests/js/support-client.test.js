@@ -109,6 +109,34 @@ describe('ARCH-035-WOOCOMMERCE-016 privileged Support client', () => {
 		);
 	});
 
+	it('uses a scoped update view and sends a bodyless archive command', async () => {
+		const request = vi
+			.fn()
+			.mockResolvedValueOnce({
+				...page([message('SYSTEM')]),
+				pageSize: 10,
+			})
+			.mockResolvedValueOnce({ schemaVersion: 1, archived: 1 })
+			.mockResolvedValueOnce({ schemaVersion: 1, archived: -1 });
+		const client = createSupportClient(request);
+		await client.list({ page: 1, pageSize: 10, view: 'archived' });
+		expect(request.mock.calls[0][0].path).toBe(
+			`${SUPPORT_PATH}?page=1&pageSize=10&view=archived`
+		);
+		await expect(client.archiveReadUpdates()).resolves.toEqual({
+			schemaVersion: 1,
+			archived: 1,
+		});
+		expect(request.mock.calls[1][0]).toEqual({
+			path: `${SUPPORT_PATH}/archive-read`,
+			method: 'POST',
+			signal: undefined,
+		});
+		await expect(client.archiveReadUpdates()).rejects.toThrow(
+			'remote_response_invalid'
+		);
+	});
+
 	it('rejects unexpected hosted attributes, malformed messages and forged ACKs', async () => {
 		for (const invalid of [
 			{ ...page(), credential: 'secret' },

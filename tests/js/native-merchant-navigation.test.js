@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { SetupScreen } from '../../src/setup/setup-screen';
 import { ConnectedWorkspace } from '../../src/page/connected-workspace';
 import { mountNativeAdmin } from '../../src/native-admin/mount';
 import {
@@ -28,9 +29,26 @@ const actions = {
 	saveCategory: vi.fn(),
 };
 
+function renderedNodes(node) {
+	if (Array.isArray(node)) {
+		return node.flatMap(renderedNodes);
+	}
+	if (node == null || typeof node === 'boolean') {
+		return [];
+	}
+	if (typeof node !== 'object') {
+		return [node];
+	}
+	if (typeof node.type === 'function') {
+		return renderedNodes(node.type(node.props));
+	}
+	return [node, ...renderedNodes(node.props?.children)];
+}
+
 describe('native merchant navigation', () => {
 	it.each([
 		['?page=moda-interact', 'OVERVIEW'],
+		['?page=moda-interact-setup', 'SETUP'],
 		['?page=moda-interact-recoveries', 'RECOVERIES'],
 		['?page=moda-interact-billing', 'BILLING'],
 		['?page=moda-interact-usage-history', 'USAGE'],
@@ -44,6 +62,68 @@ describe('native merchant navigation', () => {
 			expect(initialMerchantSurface(search)).toBe(surface);
 		}
 	);
+
+	it('guides disconnected merchants to connect and connected merchants to the established settings', () => {
+		const props = {
+			connectionState: {
+				connection: { status: 'DISCONNECTED' },
+				pendingAction: null,
+			},
+			readAccessState: { status: 'READY', grantStatus: 'CONNECTED' },
+			featurePreferencesState: {
+				status: 'READY',
+				data: {
+					features: [{ key: 'checkout_recovery', effective: false }],
+				},
+			},
+			actions: {},
+		};
+		const disconnected = renderedNodes(SetupScreen(props));
+		expect(disconnected).toContain('Connect Moda Interact');
+		expect(
+			disconnected.some((node) =>
+				node.props?.href?.endsWith('#checkout-recovery')
+			)
+		).toBe(false);
+
+		const connected = renderedNodes(
+			SetupScreen({
+				...props,
+				connectionState: {
+					...props.connectionState,
+					connection: {
+						status: 'CONNECTED',
+						canonicalSiteUrl: 'https://store.example.test',
+					},
+				},
+			})
+		);
+		expect(connected).toContain('Read access approved');
+		expect(connected).toContain('Currently disabled');
+		for (const section of [
+			'whatsapp-consent',
+			'checkout-recovery',
+			'recovery-offer',
+			'recovery-messages',
+			'conversation-settings',
+			'store-assistant-context',
+		]) {
+			expect(
+				connected.some(
+					(node) =>
+						node.props?.href ===
+						'admin.php?page=moda-interact-recovery-settings#' +
+							section
+				)
+			).toBe(true);
+		}
+		expect(
+			connected.some(
+				(node) =>
+					node.type === 'input' && node.props.type === 'checkbox'
+			)
+		).toBe(false);
+	});
 
 	it('keeps the legacy WooCommerce route and billing return behavior', () => {
 		expect(isNativeMerchantPage('?page=wc-admin&path=/moda-interact')).toBe(

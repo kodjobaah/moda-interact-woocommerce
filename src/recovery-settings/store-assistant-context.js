@@ -14,6 +14,7 @@ export function StoreAssistantContext(props) {
 		{
 			className:
 				'moda-interact-recovery__panel moda-interact-store-context',
+			id: 'store-assistant-context',
 			'aria-labelledby': 'moda-interact-store-context-title',
 		},
 		createElement(

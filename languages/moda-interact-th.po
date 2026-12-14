@@ -2710,3 +2710,87 @@ msgstr "เพิ่มการส่งเหตุการณ์การช
 
 msgid "Checkout replay could not be queued."
 msgstr "ไม่สามารถเพิ่มการส่งเหตุการณ์การชำระเงินอีกครั้งลงในคิวได้"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "Checkout Recovery was switched off for this store."
+msgstr "การกู้คืนการชำระเงินถูกปิดใช้งานสำหรับร้านค้านี้"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
+msgstr "ร้านค้านี้ไม่สามารถใช้การกู้คืนการชำระเงินได้เมื่อ Moda พยายามเตรียมข้อความ โปรดตรวจสอบว่าเปิดใช้งานและรวมอยู่ในแผนของคุณ"
+
+#: src/recoveries/detail/conversation/conversation-message.js:80
+msgid "Image unavailable"
+msgstr "ไม่สามารถแสดงรูปภาพได้"
+
+#: src/recoveries/detail/recovery-detail-presentation.js:89
+msgid "Not sent"
+msgstr "ไม่ได้ส่ง"
+
+#: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
+msgid "Setup"
+msgstr "การตั้งค่า"
+
+#: src/recovery-settings/recovery-settings-screen.js:76
+msgid "Activation"
+msgstr "การเปิดใช้งาน"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
+msgid "Checkout Recovery"
+msgstr "การกู้คืนการชำระเงิน"
+
+#: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
+msgid "Recovery messages"
+msgstr "ข้อความกู้คืน"
+
+#: src/recovery-settings/ai-response-delay-panel.js:148
+msgid "AI response delay"
+msgstr "การหน่วงเวลาตอบกลับของ AI"
+
+#: src/setup/setup-screen.js:59
+msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
+msgstr "เชื่อมต่อร้านค้า ตั้งค่าการกู้คืนผ่าน WhatsApp แล้วตรวจสอบด้วยการชำระเงินทดสอบ"
+
+#: src/setup/setup-screen.js:196
+msgid "Test checkout recovery"
+msgstr "ทดสอบการกู้คืนการชำระเงิน"
+
+#: src/setup/setup-screen.js:204
+msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
+msgstr "เริ่มการชำระเงินทดสอบ ยินยอมรับข้อความ WhatsApp และออกโดยไม่ชำระเงินให้เสร็จ ตรวจสอบว่ารายการกู้คืนแสดงขึ้น แล้วตอบกลับข้อความเพื่อทดสอบการสนทนา"
+
+#: src/support/support-screen.js:56 src/support/support-thread.js:12
+msgid "System updates"
+msgstr "การแจ้งเตือนของระบบ"
+
+#: src/support/support-thread.js:33
+msgid "No active system updates."
+msgstr "ไม่มีการแจ้งเตือนของระบบที่แสดงอยู่"
+
+#: src/support/support-thread.js:85
+msgid "Archive read updates"
+msgstr "เก็บการแจ้งเตือนที่อ่านแล้วลงในคลัง"
+
+#: src/support/support-thread.js:10 src/support/support-thread.js:74
+msgid "Archived updates"
+msgstr "การแจ้งเตือนในคลัง"
+
+#: src/support/support-thread.js:31
+msgid "No archived updates yet."
+msgstr "ยังไม่มีการแจ้งเตือนในคลัง"
+
+#: src/support/support-thread.js:73
+msgid "Back to system updates"
+msgstr "กลับไปที่การแจ้งเตือนของระบบ"
+
+#: src/support/support-thread.js:142
+msgid "Newer"
+msgstr "ใหม่กว่า"
+
+#: src/support/support-thread.js:162
+msgid "Older"
+msgstr "เก่ากว่า"
+
+#: src/support/support-thread.js:94
+msgid "Could not archive updates. Please try again."
+msgstr "เก็บการแจ้งเตือนลงในคลังไม่ได้ โปรดลองอีกครั้ง"

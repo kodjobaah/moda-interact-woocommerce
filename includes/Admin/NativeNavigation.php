@@ -38,6 +38,7 @@ final class NativeNavigation {
 			array( $this, 'render_application' )
 		);
 
+		$this->register_application( 'moda-interact-setup', __( 'Setup', 'moda-interact' ) );
 		$this->register_application( 'moda-interact-recoveries', __( 'Recoveries', 'moda-interact' ) );
 		$this->register_application( 'moda-interact-billing', __( 'Billing', 'moda-interact' ) );
 		$this->register_application( 'moda-interact-usage-history', __( 'Usage history', 'moda-interact' ) );

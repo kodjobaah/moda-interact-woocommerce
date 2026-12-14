@@ -2788,3 +2788,87 @@ msgstr "Il nuovo invio dell’evento è in coda."
 
 msgid "Checkout replay could not be queued."
 msgstr "Non è stato possibile mettere in coda il nuovo invio dell’evento."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "Checkout Recovery was switched off for this store."
+msgstr "Il recupero del checkout era disattivato per questo negozio."
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
+msgstr "Il recupero del checkout non era disponibile per questo negozio quando Moda ha provato a preparare il messaggio. Verifica che la funzione sia attiva e inclusa nel tuo piano."
+
+#: src/recoveries/detail/conversation/conversation-message.js:80
+msgid "Image unavailable"
+msgstr "Immagine non disponibile"
+
+#: src/recoveries/detail/recovery-detail-presentation.js:89
+msgid "Not sent"
+msgstr "Non inviato"
+
+#: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
+msgid "Setup"
+msgstr "Configurazione"
+
+#: src/recovery-settings/recovery-settings-screen.js:76
+msgid "Activation"
+msgstr "Attivazione"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
+msgid "Checkout Recovery"
+msgstr "Recupero del checkout"
+
+#: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
+msgid "Recovery messages"
+msgstr "Messaggi di recupero"
+
+#: src/recovery-settings/ai-response-delay-panel.js:148
+msgid "AI response delay"
+msgstr "Ritardo della risposta IA"
+
+#: src/setup/setup-screen.js:59
+msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
+msgstr "Collega il negozio, configura il recupero tramite WhatsApp e verificalo con un checkout di prova."
+
+#: src/setup/setup-screen.js:196
+msgid "Test checkout recovery"
+msgstr "Prova il recupero del checkout"
+
+#: src/setup/setup-screen.js:204
+msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
+msgstr "Avvia un checkout di prova, accetta i messaggi WhatsApp e lascialo incompleto. Verifica che il recupero compaia e rispondi al messaggio per provare la conversazione."
+
+#: src/support/support-screen.js:56 src/support/support-thread.js:12
+msgid "System updates"
+msgstr "Notifiche di sistema"
+
+#: src/support/support-thread.js:33
+msgid "No active system updates."
+msgstr "Nessuna notifica di sistema attiva."
+
+#: src/support/support-thread.js:85
+msgid "Archive read updates"
+msgstr "Archivia le notifiche lette"
+
+#: src/support/support-thread.js:10 src/support/support-thread.js:74
+msgid "Archived updates"
+msgstr "Notifiche archiviate"
+
+#: src/support/support-thread.js:31
+msgid "No archived updates yet."
+msgstr "Non ci sono ancora notifiche archiviate."
+
+#: src/support/support-thread.js:73
+msgid "Back to system updates"
+msgstr "Torna alle notifiche di sistema"
+
+#: src/support/support-thread.js:142
+msgid "Newer"
+msgstr "Più recenti"
+
+#: src/support/support-thread.js:162
+msgid "Older"
+msgstr "Meno recenti"
+
+#: src/support/support-thread.js:94
+msgid "Could not archive updates. Please try again."
+msgstr "Impossibile archiviare le notifiche. Riprova."

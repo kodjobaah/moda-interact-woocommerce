@@ -40,11 +40,13 @@ final class SupportControllerTest extends TestCase {
 		$controller = $this->controller( static fn() => self::response( 200, self::page() ) );
 		$controller->registerRoutes();
 		self::assertCount( 2, $GLOBALS['moda_interact_registered_rest_routes']['moda-interact/v1/merchant/support/messages'] );
+		self::assertArrayHasKey( 'moda-interact/v1/merchant/support/messages/archive-read', $GLOBALS['moda_interact_registered_rest_routes'] );
 		self::assertArrayHasKey( 'moda-interact/v1/merchant/support/messages/(?P<messageId>[A-Za-z0-9_-]{1,191})/read', $GLOBALS['moda_interact_registered_rest_routes'] );
 		$GLOBALS['moda_interact_can_manage_woocommerce'] = false;
 		self::assertSame( 403, $controller->history( new WP_REST_Request( 'GET' ) )->get_status() );
 		self::assertSame( 403, $controller->compose( self::compose( 'Hello', 'action-1' ) )->get_status() );
 		self::assertSame( 403, $controller->markRead( self::markRead( 'message-1' ) )->get_status() );
+		self::assertSame( 403, $controller->archiveReadUpdates( new WP_REST_Request( 'POST' ) )->get_status() );
 		$GLOBALS['moda_interact_can_manage_woocommerce'] = true;
 		$GLOBALS['moda_interact_valid_rest_nonce'] = false;
 		self::assertSame( 403, $controller->history( new WP_REST_Request( 'GET' ) )->get_status() );

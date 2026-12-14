@@ -4,11 +4,27 @@ import { ReadAccessPanel } from './read-access/read-access-panel';
 import { ConnectedWorkspace } from './page/connected-workspace';
 import { ConnectionPanel } from './page/connection-panel';
 import { useModaPageState } from './page/use-moda-page-state';
-import { isNativeMerchantPage } from './native-admin/page-surface';
+import { isNativeMerchantPage, SETUP_URL } from './native-admin/page-surface';
+import { SetupScreen } from './setup/setup-screen';
 
 /** Top-level composition only; each feature owns its controller and presentation. */
 function ModaInteractPage() {
 	const page = useModaPageState();
+	if (page.activeSurface === 'SETUP') {
+		return createElement(
+			'main',
+			{
+				className:
+					'moda-interact-page moda-interact-page--recovery-settings',
+			},
+			createElement(SetupScreen, {
+				connectionState: page.connectionState,
+				readAccessState: page.readAccessState,
+				featurePreferencesState: page.featurePreferencesState,
+				actions: page.actions,
+			})
+		);
+	}
 	const connectedRecoveries =
 		page.activeSurface === 'RECOVERIES' &&
 		page.connectionState.connection.status === 'CONNECTED';
@@ -70,6 +86,18 @@ function ModaInteractPage() {
 		createElement(
 			'div',
 			{ className: 'moda-interact-page__content' },
+			page.activeSurface === 'OVERVIEW' ||
+				(page.activeSurface === 'RECOVERY' &&
+					!connectedRecoverySettings)
+				? createElement(
+						'a',
+						{
+							className: 'button moda-interact-setup-link',
+							href: SETUP_URL,
+						},
+						__('Setup', 'moda-interact')
+					)
+				: null,
 			connectedBilling ||
 				connectedRecoveries ||
 				connectedRecoverySettings ||

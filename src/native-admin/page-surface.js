@@ -1,6 +1,11 @@
 import { isBillingReturn } from '../billing-controller';
 
+export const SETUP_URL = 'admin.php?page=moda-interact-setup';
+export const RECOVERY_SETTINGS_URL =
+	'admin.php?page=moda-interact-recovery-settings';
+
 const nativeSurfaces = {
+	'moda-interact-setup': 'SETUP',
 	'moda-interact': 'OVERVIEW',
 	'moda-interact-recoveries': 'RECOVERIES',
 	'moda-interact-billing': 'BILLING',

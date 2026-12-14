@@ -2693,3 +2693,87 @@ msgstr "结账事件重发已加入队列。"
 
 msgid "Checkout replay could not be queued."
 msgstr "无法将结账事件重发加入队列。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:68
+msgid "Checkout Recovery was switched off for this store."
+msgstr "此店铺已关闭结账挽回功能。"
+
+#: src/recoveries/detail/context/recovery-delivery-copy.js:70
+msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
+msgstr "Moda 尝试准备消息时，此店铺无法使用结账挽回功能。请确认该功能已启用且包含在您的套餐中。"
+
+#: src/recoveries/detail/conversation/conversation-message.js:80
+msgid "Image unavailable"
+msgstr "图片不可用"
+
+#: src/recoveries/detail/recovery-detail-presentation.js:89
+msgid "Not sent"
+msgstr "未发送"
+
+#: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
+msgid "Setup"
+msgstr "设置指南"
+
+#: src/recovery-settings/recovery-settings-screen.js:76
+msgid "Activation"
+msgstr "启用"
+
+#: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
+msgid "Checkout Recovery"
+msgstr "结账挽回"
+
+#: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
+msgid "Recovery messages"
+msgstr "挽回消息"
+
+#: src/recovery-settings/ai-response-delay-panel.js:148
+msgid "AI response delay"
+msgstr "AI 回复延迟"
+
+#: src/setup/setup-screen.js:59
+msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
+msgstr "连接店铺，配置 WhatsApp 挽回，并通过一次测试结账验证效果。"
+
+#: src/setup/setup-screen.js:196
+msgid "Test checkout recovery"
+msgstr "测试结账挽回"
+
+#: src/setup/setup-screen.js:204
+msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
+msgstr "发起一次测试结账，同意接收 WhatsApp 消息，然后离开而不完成结账。确认挽回记录已出现，再回复消息以测试对话。"
+
+#: src/support/support-screen.js:56 src/support/support-thread.js:12
+msgid "System updates"
+msgstr "系统通知"
+
+#: src/support/support-thread.js:33
+msgid "No active system updates."
+msgstr "没有当前的系统通知。"
+
+#: src/support/support-thread.js:85
+msgid "Archive read updates"
+msgstr "归档已读通知"
+
+#: src/support/support-thread.js:10 src/support/support-thread.js:74
+msgid "Archived updates"
+msgstr "已归档的通知"
+
+#: src/support/support-thread.js:31
+msgid "No archived updates yet."
+msgstr "暂无已归档的通知。"
+
+#: src/support/support-thread.js:73
+msgid "Back to system updates"
+msgstr "返回系统通知"
+
+#: src/support/support-thread.js:142
+msgid "Newer"
+msgstr "较新"
+
+#: src/support/support-thread.js:162
+msgid "Older"
+msgstr "较早"
+
+#: src/support/support-thread.js:94
+msgid "Could not archive updates. Please try again."
+msgstr "无法归档通知，请重试。"

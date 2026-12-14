@@ -2,9 +2,20 @@ import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { featurePreferencesErrorMessage } from './feature-preferences-panel';
 
+export function WhatsAppConsentDescription() {
+	return createElement(
+		'p',
+		{ className: 'moda-interact-woo-consent__intro' },
+		__(
+			'Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information.',
+			'moda-interact'
+		)
+	);
+}
+
 /**
- * Explain checkout consent and place its merchant control in this permission
- * card. The feature state is shown only after a confirmed server response.
+ * Present checkout permission and merchant activation together.
+ * The feature state is shown only after a confirmed server response.
  */
 export function WhatsAppConsentGuidance({
 	featurePreferencesState,
@@ -21,30 +32,46 @@ export function WhatsAppConsentGuidance({
 	);
 
 	return createElement(
-		'section',
-		{
-			className:
-				'moda-interact-recovery__panel moda-interact-woo-consent',
-			'aria-labelledby': 'moda-interact-woo-whatsapp-consent-title',
-			'aria-busy': status === 'LOADING' || status === 'SAVING',
-		},
+		'div',
+		{ className: 'moda-interact-recovery__activation-grid' },
 		createElement(
-			'div',
-			{ className: 'moda-interact-recovery__body' },
+			'section',
+			{
+				id: 'whatsapp-consent',
+				className:
+					'moda-interact-recovery__panel moda-interact-woo-consent moda-interact-recovery__body',
+				'aria-labelledby': 'moda-interact-woo-whatsapp-consent-title',
+			},
 			createElement(
-				'h2',
+				'h3',
 				{ id: 'moda-interact-woo-whatsapp-consent-title' },
 				__('WhatsApp checkout-recovery permission', 'moda-interact')
 			),
+			createElement(WhatsAppConsentDescription),
 			createElement(
 				'p',
-				{ className: 'moda-interact-woo-consent__intro' },
+				{ className: 'moda-interact-woo-consent__note' },
 				__(
-					'Moda automatically adds an optional, unchecked WhatsApp marketing checkbox for unfinished-checkout reminders when Checkout Recovery is eligible. No manual installation is needed. Classic: after billing phone. Blocks: under Order Information.',
+					'Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw.',
 					'moda-interact'
 				)
+			)
+		),
+		createElement(
+			'section',
+			{
+				id: 'checkout-recovery',
+				className:
+					'moda-interact-recovery__panel moda-interact-woo-consent moda-interact-recovery__body',
+				'aria-labelledby': 'moda-interact-woo-checkout-recovery-title',
+				'aria-busy': status === 'LOADING' || status === 'SAVING',
+			},
+			createElement(
+				'h3',
+				{ id: 'moda-interact-woo-checkout-recovery-title' },
+				__('Checkout Recovery', 'moda-interact')
 			),
-			checkoutRecovery
+			checkoutRecovery && status !== 'LOADING' && status !== 'IDLE'
 				? createElement(
 						'label',
 						{
@@ -92,7 +119,11 @@ export function WhatsAppConsentGuidance({
 					)
 				: null,
 			status === 'SAVING'
-				? createElement('p', { role: 'status' }, __('Saving…', 'moda-interact'))
+				? createElement(
+						'p',
+						{ role: 'status' },
+						__('Saving…', 'moda-interact')
+					)
 				: null,
 			failed
 				? createElement(
@@ -101,23 +132,33 @@ export function WhatsAppConsentGuidance({
 						createElement(
 							'p',
 							{ role: 'alert' },
-							featurePreferencesErrorMessage(status === 'UNAVAILABLE' && checkoutRecovery ? 'ERROR' : status)
+							featurePreferencesErrorMessage(
+								status === 'UNAVAILABLE' && checkoutRecovery
+									? 'ERROR'
+									: status
+							)
 						),
 						createElement(
 							'button',
-							{ type: 'button', className: 'button', onClick: onRefreshFeatures },
+							{
+								type: 'button',
+								className: 'button',
+								onClick: onRefreshFeatures,
+							},
 							__('Refresh features', 'moda-interact')
 						)
 					)
 				: null,
-			createElement(
-				'p',
-				{ className: 'moda-interact-woo-consent__note' },
-				__(
-					'Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw.',
-					'moda-interact'
-				)
-			)
+			(!checkoutRecovery || status === 'LOADING' || status === 'IDLE') &&
+				!failed
+				? createElement(
+						'p',
+						{ role: 'status' },
+						status === 'READY' || status === 'SAVED'
+							? __('Unavailable', 'moda-interact')
+							: __('Loading…', 'moda-interact')
+					)
+				: null
 		)
 	);
 }

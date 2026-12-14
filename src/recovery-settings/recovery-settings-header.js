@@ -1,5 +1,6 @@
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { SETUP_URL } from '../native-admin/page-surface';
 import { RecoveryEffectiveSummary } from './recovery-effective-summary';
 
 // Shopify-style hero with an independently loaded read-only summary.
@@ -11,19 +12,17 @@ export function RecoverySettingsHeader({ summaryState, onRefreshSummary }) {
 			'div',
 			{ className: 'moda-interact-recovery__hero-copy' },
 			createElement(
-				'span',
-				{ className: 'moda-interact-recovery__eyebrow' },
-				__('Recovery settings', 'moda-interact')
-			),
-			createElement(
 				'h2',
 				{ id: 'moda-interact-recovery-heading' },
 				__('Recovery Settings', 'moda-interact')
 			),
 			createElement(
-				'span',
-				{ className: 'moda-interact-status' },
-				__('Connected', 'moda-interact')
+				'a',
+				{
+					className: 'button moda-interact-setup-link',
+					href: SETUP_URL,
+				},
+				__('Setup', 'moda-interact')
 			)
 		),
 		createElement(RecoveryEffectiveSummary, {

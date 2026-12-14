@@ -350,7 +350,7 @@ export function parseBillingPlans(payload) {
 	return payload;
 }
 
-export function isWooConfirmationUrl(value) {
+export function isWooConfirmationUrl(value, confirmationOrigin) {
 	if (typeof value !== 'string' || value.length > 2048) {
 		return false;
 	}
@@ -358,9 +358,10 @@ export function isWooConfirmationUrl(value) {
 		const url = new URL(value);
 		return (
 			url.protocol === 'https:' &&
-			['woocommerce.com', 'sandbox.woocommerce.com'].includes(
-				url.hostname.toLowerCase()
-			) &&
+			url.port === '' &&
+			(confirmationOrigin === undefined
+				? ['woocommerce.com', 'sandbox.woocommerce.com'].includes(url.hostname)
+				: url.origin === confirmationOrigin) &&
 			url.username === '' &&
 			url.password === '' &&
 			url.hash === ''
@@ -370,20 +371,28 @@ export function isWooConfirmationUrl(value) {
 	}
 }
 
+function hasConfirmationKeys(payload, keys) {
+	if (isRecord(payload) && Object.hasOwn(payload, 'confirmationOrigin')) {
+		return (
+			typeof payload.confirmationOrigin === 'string' &&
+			hasExactKeys(payload, [...keys, 'confirmationOrigin'])
+		);
+	}
+	return hasExactKeys(payload, keys);
+}
+
 function parseCommand(payload, cancellation = false) {
+	const keys = ['schemaVersion', 'operationId', 'state', 'confirmationUrl'];
 	const valid =
-		hasExactKeys(payload, [
-			'schemaVersion',
-			'operationId',
-			'state',
-			'confirmationUrl',
-		]) &&
+		(cancellation
+			? hasExactKeys(payload, keys)
+			: hasConfirmationKeys(payload, keys)) &&
 		payload.schemaVersion === 1 &&
 		isText(payload.operationId, 128) &&
 		(cancellation
 			? payload.state === 'CONFIRMED' && payload.confirmationUrl === null
 			: ['AWAITING_CONFIRMATION', 'CONFIRMED'].includes(payload.state) &&
-				isWooConfirmationUrl(payload.confirmationUrl));
+				isWooConfirmationUrl(payload.confirmationUrl, payload.confirmationOrigin));
 	if (!valid) {
 		throw new Error('remote_response_invalid');
 	}
@@ -392,7 +401,7 @@ function parseCommand(payload, cancellation = false) {
 
 function parseTopUpPurchaseCommand(payload) {
 	if (
-		!hasExactKeys(payload, [
+		!hasConfirmationKeys(payload, [
 			'schemaVersion',
 			'purchaseId',
 			'operationId',
@@ -405,7 +414,7 @@ function parseTopUpPurchaseCommand(payload) {
 		!isText(payload.operationId, 128) ||
 		!payload.operationId.trim() ||
 		payload.state !== 'AWAITING_CONFIRMATION' ||
-		!isWooConfirmationUrl(payload.confirmationUrl)
+		!isWooConfirmationUrl(payload.confirmationUrl, payload.confirmationOrigin)
 	) {
 		throw new Error('remote_response_invalid');
 	}

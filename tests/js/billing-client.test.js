@@ -154,6 +154,36 @@ describe('billing local REST client', () => {
 		});
 	});
 
+	it('opens a configured provider checkout for plans and credit packs', async () => {
+		const checkout = {
+			schemaVersion: 1,
+			operationId: 'operation_1',
+			state: 'AWAITING_CONFIRMATION',
+			confirmationUrl: 'https://wiremock.example.com/checkout/1',
+			confirmationOrigin: 'https://wiremock.example.com',
+		};
+		const actionId = '550e8400-e29b-41d4-a716-446655440000';
+		const purchase = { ...checkout, purchaseId: 'purchase_1' };
+		const request = vi
+			.fn()
+			.mockResolvedValueOnce(checkout)
+			.mockResolvedValueOnce(purchase)
+			.mockResolvedValueOnce({
+				...checkout,
+				confirmationUrl: 'https://other.example.com/checkout/1',
+			});
+		const client = createBillingClient(request);
+		await expect(client.createSubscription('plan', actionId)).resolves.toEqual(
+			checkout
+		);
+		await expect(
+			client.purchaseRecoveryCredits('usage_bronze', actionId)
+		).resolves.toEqual(purchase);
+		await expect(client.switchSubscription('plan', actionId)).rejects.toThrow(
+			'remote_response_invalid'
+		);
+	});
+
 	it('sends one opaque top-up offer and accepts only a safe exact purchase response', async () => {
 		const purchase = {
 			schemaVersion: 1,

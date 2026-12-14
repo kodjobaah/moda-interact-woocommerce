@@ -184,53 +184,31 @@ final class PluginTest extends TestCase {
 		self::assertSame( 'manage_woocommerce', $GLOBALS['moda_interact_native_menu'][0]['capability'] );
 		self::assertSame( 'dashicons-store', $GLOBALS['moda_interact_native_menu'][0]['icon'] );
 		self::assertSame(
-			array( 'Overview', 'Recoveries', 'Billing', 'Usage history', 'Promotions', 'Support', 'Recovery settings' ),
+			array( 'Overview', 'Setup', 'Recoveries', 'Billing', 'Usage history', 'Promotions', 'Support', 'Recovery settings' ),
 			array_column( $GLOBALS['moda_interact_native_submenus'], 'menu_title' )
 		);
 		self::assertSame(
-			array( 'moda-interact', 'moda-interact-recoveries', 'moda-interact-billing', 'moda-interact-usage-history', 'moda-interact-promotions', 'moda-interact-support', 'moda-interact-recovery-settings' ),
+			array( 'moda-interact', 'moda-interact-setup', 'moda-interact-recoveries', 'moda-interact-billing', 'moda-interact-usage-history', 'moda-interact-promotions', 'moda-interact-support', 'moda-interact-recovery-settings' ),
 			array_column( $GLOBALS['moda_interact_native_submenus'], 'slug' )
 		);
 		foreach ( $GLOBALS['moda_interact_native_submenus'] as $submenu ) {
 			self::assertSame( 'moda-interact', $submenu['parent'] );
 			self::assertSame( 'manage_woocommerce', $submenu['capability'] );
+			ob_start();
+			call_user_func( $submenu['callback'] );
+			self::assertStringContainsString( 'id="moda-interact-native-root"', ob_get_clean(), $submenu['slug'] );
 		}
-
-		ob_start();
-		call_user_func( $GLOBALS['moda_interact_native_submenus'][2]['callback'] );
-		$app = ob_get_clean();
-		self::assertStringContainsString( 'id="moda-interact-native-root"', $app );
-
-		ob_start();
-		call_user_func( $GLOBALS['moda_interact_native_submenus'][1]['callback'] );
-		$recoveries = ob_get_clean();
-		self::assertStringContainsString( 'id="moda-interact-native-root"', $recoveries );
-
-		ob_start();
-		call_user_func( $GLOBALS['moda_interact_native_submenus'][3]['callback'] );
-		$usage = ob_get_clean();
-		self::assertStringContainsString( 'id="moda-interact-native-root"', $usage );
-
-		ob_start();
-		call_user_func( $GLOBALS['moda_interact_native_submenus'][4]['callback'] );
-		$promotions = ob_get_clean();
-		self::assertStringContainsString( 'id="moda-interact-native-root"', $promotions );
-
-		ob_start();
-		call_user_func( $GLOBALS['moda_interact_native_submenus'][5]['callback'] );
-		$support = ob_get_clean();
-		self::assertStringContainsString( 'id="moda-interact-native-root"', $support );
 	}
 
 	public function test_native_navigation_checks_merchant_capability_and_only_loads_app_assets(): void {
 		$setup = new Setup();
 		$setup->register_page();
 
-		foreach ( array( 'toplevel_page_moda-interact', 'moda-interact_page_moda-interact-billing', 'moda-interact_page_moda-interact-recoveries', 'moda-interact_page_moda-interact-recovery-settings', 'moda-interact_page_moda-interact-promotions', 'moda-interact_page_moda-interact-support', 'moda-interact_page_moda-interact-usage-history' ) as $screen ) {
+		foreach ( array( 'toplevel_page_moda-interact', 'moda-interact_page_moda-interact-setup', 'moda-interact_page_moda-interact-billing', 'moda-interact_page_moda-interact-recoveries', 'moda-interact_page_moda-interact-recovery-settings', 'moda-interact_page_moda-interact-promotions', 'moda-interact_page_moda-interact-support', 'moda-interact_page_moda-interact-usage-history' ) as $screen ) {
 			$GLOBALS['moda_interact_current_screen_id'] = $screen;
 			$setup->register_scripts();
 		}
-		self::assertCount( 7, $GLOBALS['moda_interact_enqueued_scripts'] );
+		self::assertCount( 8, $GLOBALS['moda_interact_enqueued_scripts'] );
 
 		$GLOBALS['moda_interact_can_manage_woocommerce'] = false;
 		ob_start();

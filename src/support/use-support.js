@@ -22,6 +22,8 @@ export function useSupport() {
 		capabilities: controllerRef.current.capabilities,
 		refresh: () => controllerRef.current.refresh(),
 		page: (number) => controllerRef.current.goToPage(number),
+		view: (name) => controllerRef.current.goToView(name),
+		archive: () => controllerRef.current.archiveReadUpdates(),
 		send: (body) => controllerRef.current.send(body),
 	};
 }

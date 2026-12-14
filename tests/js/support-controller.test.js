@@ -69,6 +69,7 @@ describe('Support controller and Woo transport boundary', () => {
 			read: true,
 			send: true,
 			markRead: true,
+			archive: true,
 		});
 		controller.setActive(true);
 		await settle();
@@ -86,13 +87,52 @@ describe('Support controller and Woo transport boundary', () => {
 		await controller.goToPage(2);
 		expect(controller.state.page).toBe(2);
 		expect(client.list).toHaveBeenCalledWith(
-			{ page: 2, pageSize: 25 },
+			{ page: 2, pageSize: 25, view: 'conversation' },
 			expect.anything()
 		);
 		controller.goToPage(3);
 		expect(client.list).toHaveBeenCalledTimes(2);
 		controller.setActive(false);
 		expect(controller.state.items).toEqual([]);
+	});
+
+	it('archives read system updates and reloads the correct paginated view', async () => {
+		const update = {
+			...message('update', 'SYSTEM'),
+			readAt: '2026-10-21T10:00:00Z',
+		};
+		let archived = false;
+		const client = fixtureClient({
+			capabilities: { read: true, archive: true },
+			list: vi.fn(async ({ page, view }) => ({
+				page,
+				items:
+					(view === 'updates' && !archived) ||
+					(view === 'archived' && archived)
+						? [update]
+						: [],
+				totalPages: 1,
+				unread: 0,
+			})),
+			archiveReadUpdates: vi.fn(async () => {
+				archived = true;
+				return { schemaVersion: 1, archived: 1 };
+			}),
+		});
+		const controller = new SupportController(client);
+		controller.setActive(true);
+		await controller.goToView('updates');
+		expect(controller.state.items).toEqual([update]);
+		expect(await controller.archiveReadUpdates()).toBe(true);
+		expect(controller.state.items).toEqual([]);
+		await controller.goToView('archived');
+		expect(client.list).toHaveBeenLastCalledWith(
+			{ page: 1, pageSize: 10, view: 'archived' },
+			expect.anything()
+		);
+		expect(controller.state.items).toEqual([update]);
+		expect(await controller.archiveReadUpdates()).toBe(false);
+		controller.setActive(false);
 	});
 
 	it('handles empty, malformed and failed reads without inventing success', async () => {

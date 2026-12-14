@@ -1,17 +1,19 @@
 import { createSupportClient } from './support-client';
 import { newSupportActionId } from './support-action-id';
-import { validActionId } from './support-contract';
+import { validActionId, validSupportView } from './support-contract';
 import { validSupportBody } from './support-validation';
 
 function initialState(readEnabled) {
 	return {
 		status: readEnabled ? 'IDLE' : 'UNAVAILABLE',
 		items: [],
+		view: 'conversation',
 		page: 1,
 		totalPages: 0,
 		unread: 0,
 		sendStatus: 'IDLE',
 		sendBlocked: false,
+		archiveStatus: 'IDLE',
 		error: null,
 	};
 }
@@ -33,6 +35,7 @@ export class SupportController {
 		this.abort = null;
 		this.markAbort = null;
 		this.sendAbort = null;
+		this.archiveAbort = null;
 		this.sending = false;
 		this.pendingSend = null;
 		this.reading = new Set();
@@ -66,9 +69,11 @@ export class SupportController {
 			this.abort?.abort();
 			this.markAbort?.abort();
 			this.sendAbort?.abort();
+			this.archiveAbort?.abort();
 			this.abort = null;
 			this.markAbort = null;
 			this.sendAbort = null;
+			this.archiveAbort = null;
 			this.pendingSend = null;
 			this.sending = false;
 			this.reading.clear();
@@ -76,7 +81,7 @@ export class SupportController {
 		}
 	}
 
-	async refresh(page = this.state.page) {
+	async refresh(page = this.state.page, view = this.state.view) {
 		if (
 			!this.active ||
 			!this.capabilities.read ||
@@ -86,7 +91,12 @@ export class SupportController {
 		) {
 			return false;
 		}
-		if (!Number.isSafeInteger(page) || page < 1 || page > 999999) {
+		if (
+			!Number.isSafeInteger(page) ||
+			page < 1 ||
+			page > 999999 ||
+			!validSupportView(view)
+		) {
 			return false;
 		}
 		const revision = ++this.revision;
@@ -96,10 +106,16 @@ export class SupportController {
 		const request = new AbortController();
 		this.abort = request;
 		this.markAbort = new AbortController();
-		this.publish({ ...this.state, status: 'LOADING', error: null });
+		this.publish({
+			...this.state,
+			view,
+			page,
+			status: 'LOADING',
+			error: null,
+		});
 		try {
 			const result = await this.client.list(
-				{ page, pageSize: 25 },
+				{ page, pageSize: view === 'conversation' ? 25 : 10, view },
 				request.signal
 			);
 			if (!this.active || revision !== this.revision) {
@@ -111,11 +127,13 @@ export class SupportController {
 				result.page !== page ||
 				!Number.isSafeInteger(result?.totalPages) ||
 				result.totalPages < 1 ||
-				result.page > result.totalPages ||
 				!Number.isSafeInteger(result?.unread) ||
 				result.unread < 0
 			) {
 				throw new Error('remote_response_invalid');
+			}
+			if (page > result.totalPages) {
+				return this.refresh(result.totalPages, view);
 			}
 			this.publish({
 				...this.state,
@@ -168,6 +186,50 @@ export class SupportController {
 		return this.refresh(page);
 	}
 
+	goToView(view) {
+		if (view === this.state.view) return false;
+		return this.refresh(1, view);
+	}
+
+	async archiveReadUpdates() {
+		if (
+			!this.active ||
+			!this.capabilities.archive ||
+			!this.client.archiveReadUpdates ||
+			this.archiveAbort ||
+			this.state.view !== 'updates' ||
+			this.state.status !== 'READY'
+		)
+			return false;
+		const request = new AbortController();
+		this.archiveAbort = request;
+		this.publish({ ...this.state, archiveStatus: 'ARCHIVING' });
+		try {
+			await this.client.archiveReadUpdates(request.signal);
+			if (request.signal.aborted) return false;
+			this.publish({ ...this.state, archiveStatus: 'IDLE' });
+			if (this.state.view !== 'conversation') {
+				await this.refresh(1);
+			}
+			return true;
+		} catch (error) {
+			if (!request.signal.aborted) {
+				if (
+					['forbidden', 'connection_unavailable'].includes(
+						error?.code
+					)
+				) {
+					this.blockSession(error);
+				} else {
+					this.publish({ ...this.state, archiveStatus: 'ERROR' });
+				}
+			}
+			return false;
+		} finally {
+			if (this.archiveAbort === request) this.archiveAbort = null;
+		}
+	}
+
 	async markUnread(revision, items, signal) {
 		if (!this.capabilities.markRead || !this.client.markRead) {
 			return;
@@ -208,8 +270,11 @@ export class SupportController {
 			} catch (error) {
 				// A failed mark is still unread; never claim a local acknowledgment.
 				if (
-					error?.code === 'forbidden' ||
-					error?.code === 'connection_unavailable'
+					this.revision === revision &&
+					!signal.aborted &&
+					['forbidden', 'connection_unavailable'].includes(
+						error?.code
+					)
 				) {
 					this.blockSession(error);
 					return;
@@ -228,12 +293,14 @@ export class SupportController {
 		this.abort?.abort();
 		this.markAbort?.abort();
 		this.sendAbort?.abort();
+		this.archiveAbort?.abort();
 		this.publish({
 			...this.state,
 			status: error?.code === 'forbidden' ? 'DENIED' : 'UNAVAILABLE',
 			items: [],
 			unread: 0,
 			sendStatus: 'ERROR',
+			archiveStatus: 'IDLE',
 		});
 	}
 
@@ -243,6 +310,7 @@ export class SupportController {
 			!this.capabilities.send ||
 			!this.client.send ||
 			this.sending ||
+			this.state.view !== 'conversation' ||
 			this.state.sendBlocked ||
 			this.state.status !== 'READY'
 		) {
@@ -293,7 +361,7 @@ export class SupportController {
 			}
 			this.pendingSend = null;
 			this.publish({ ...this.state, sendStatus: 'SENT' });
-			void this.refresh();
+			if (this.state.view === 'conversation') void this.refresh(1);
 			return true;
 		} catch (error) {
 			if (

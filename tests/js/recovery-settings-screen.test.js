@@ -61,7 +61,7 @@ function buttons(node, found = []) {
 }
 
 describe('Woo Recovery Settings category presentation', () => {
-	it('orders cards: summary, recovery controls, WhatsApp consent guidance, store branding, features, then store context', () => {
+	it('groups activation, recovery messaging, conversations and store context in that order', () => {
 		const featurePreferencesState = {
 			status: 'UNAVAILABLE',
 			data: null,
@@ -71,17 +71,22 @@ describe('Woo Recovery Settings category presentation', () => {
 			featurePreferencesState,
 		});
 		const children = view.props.children;
-		expect(children[1].type).toBe(RecoveryBehaviourPanel);
-		expect(children[2].type).toBe(AiResponseDelayPanel);
-		expect(children[3].type).toBe(WhatsAppConsentGuidance);
-		expect(children[3].props.featurePreferencesState).toBe(
+		const activation = children[1].props.children[1];
+		expect(activation.type).toBe(WhatsAppConsentGuidance);
+		expect(activation.props.featurePreferencesState).toBe(
 			featurePreferencesState
 		);
+		expect(children[2].props.id).toBe('recovery-messages');
+		expect(children[2].props.children[1].type).toBe(RecoveryBehaviourPanel);
+		expect(children[3].props.id).toBe('conversation-settings');
+		expect(children[3].props.children[0].type).toBe(
+			FeaturePreferencesPanel
+		);
+		expect(children[3].props.children[1].type).toBe(AiResponseDelayPanel);
 		expect(children[4].type).toBe(StoreBrandPanel);
-		expect(children[5].type).toBe(FeaturePreferencesPanel);
-		expect(children[6].type).toBe(StoreAssistantContext);
-		expect(children[6].props.storeProfile.type).toBe(StoreProfileAccordion);
-		expect(children[6].props.merchantKnowledge.type).toBe(
+		expect(children[5].type).toBe(StoreAssistantContext);
+		expect(children[5].props.storeProfile.type).toBe(StoreProfileAccordion);
+		expect(children[5].props.merchantKnowledge.type).toBe(
 			MerchantKnowledgePanel
 		);
 	});

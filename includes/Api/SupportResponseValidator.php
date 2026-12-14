@@ -27,6 +27,15 @@ final class SupportResponseValidator {
 		return false !== $count && 1 <= $count && $count <= 500;
 	}
 
+	public static function view( mixed $value ): bool {
+		return in_array( $value, array( 'conversation', 'updates', 'archived' ), true );
+	}
+
+	public static function archiveReceipt( mixed $value ): bool {
+		return self::exact( $value, array( 'schemaVersion', 'archived' ) ) &&
+			1 === $value['schemaVersion'] && self::nonnegative( $value['archived'] );
+	}
+
 	public static function history( mixed $value, int $page, int $page_size ): bool {
 		if ( ! self::exact( $value, array( 'schemaVersion', 'page', 'pageSize', 'total', 'totalPages', 'unread', 'items' ) ) ||
 			2 !== $value['schemaVersion'] || $page !== $value['page'] || $page_size !== $value['pageSize'] ||

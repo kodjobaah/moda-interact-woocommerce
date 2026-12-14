@@ -1,6 +1,8 @@
 import apiFetch from '@wordpress/api-fetch';
 import {
 	SUPPORT_PATH,
+	parseArchiveReceipt,
+	validSupportView,
 	parseSupportPage,
 	parseComposeReceipt,
 	parseReadReceipt,
@@ -52,9 +54,17 @@ export function supportTransportError(error) {
 /** WordPress apiFetch supplies the REST nonce; no hosted credentials enter JavaScript. */
 export function createSupportClient(request = apiFetch) {
 	return Object.freeze({
-		capabilities: Object.freeze({ read: true, send: true, markRead: true }),
-		async list({ page = 1, pageSize = 25 }, signal) {
-			if (!validSupportPageRequest(page, pageSize)) {
+		capabilities: Object.freeze({
+			read: true,
+			send: true,
+			markRead: true,
+			archive: true,
+		}),
+		async list({ page = 1, pageSize = 25, view }, signal) {
+			if (
+				!validSupportPageRequest(page, pageSize) ||
+				(view !== undefined && !validSupportView(view))
+			) {
 				throw new Error('invalid_request');
 			}
 			try {
@@ -62,6 +72,7 @@ export function createSupportClient(request = apiFetch) {
 					page: String(page),
 					pageSize: String(pageSize),
 				});
+				if (view) params.set('view', view);
 				return parseSupportPage(
 					await request({
 						path: `${SUPPORT_PATH}?${params}`,
@@ -85,6 +96,19 @@ export function createSupportClient(request = apiFetch) {
 						path: SUPPORT_PATH,
 						method: 'POST',
 						data: { body, actionId },
+						signal,
+					})
+				);
+			} catch (error) {
+				throw supportTransportError(error);
+			}
+		},
+		async archiveReadUpdates(signal) {
+			try {
+				return parseArchiveReceipt(
+					await request({
+						path: SUPPORT_PATH + '/archive-read',
+						method: 'POST',
 						signal,
 					})
 				);
