@@ -60,6 +60,9 @@ final class CheckoutResumeController {
 				$nonce = \ModaInteract\WooCommerce\Security\Base64Url::encode( random_bytes( 32 ) );
 				$session->set( self::NONCE_SESSION_FIELD, array( 'digest' => hash( 'sha256', $nonce ), 'issuedAt' => time() ) );
 				if ( method_exists( $session, 'set_customer_session_cookie' ) ) $session->set_customer_session_cookie( true );
+				// A native form POST from a no-referrer document can send Origin: null.
+				// Retain the origin for the POST check without including the token-bearing URL.
+				$headers['Referrer-Policy'] = 'strict-origin';
 				return array( 'status' => 200, 'headers' => $headers + array( 'Content-Type' => 'text/html; charset=utf-8' ),
 					'body' => self::confirmationPage( $query['r'], $query['t'], $nonce ) );
 			} catch ( \Throwable $error ) {
@@ -153,7 +156,7 @@ final class CheckoutResumeController {
 	private static function confirmationPage( string $recovery_id, string $token, string $nonce ): string {
 		$action = self::escapeAttribute( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
-		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm basket replacement</title></head><body><main><h1>Restore your basket?</h1><p>Continuing will replace the items currently in this basket.</p><form method="post" action="' . $action . '"><input type="hidden" name="moda_interact_resume" value="1"><input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '"><input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '"><input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '"><button type="submit" name="confirm" value="replace">Replace current basket and continue</button></form></main></body></html>';
+		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm basket replacement</title></head><body><main><h1>Restore your basket?</h1><p>Continuing will replace the items currently in this basket.</p><form method="post" action="' . $action . '"><input type="hidden" name="moda_interact_resume" value="1"><input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '"><input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '"><input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '"><button type="submit" name="confirm" value="replace">Replace current basket and continue</button></form></main></body></html>';
 	}
 
 	private static function escapeAttribute( string $value ): string {

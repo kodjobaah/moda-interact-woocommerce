@@ -122,6 +122,8 @@ final class CheckoutResumeControllerTest extends TestCase {
 		$get = $this->controller->handleRequest( 'GET', '/shop/', $query, array(), array() );
 		self::assertSame( 200, $get['status'] );
 		self::assertSame( 'text/html; charset=utf-8', $get['headers']['Content-Type'] );
+		self::assertSame( 'strict-origin', $get['headers']['Referrer-Policy'] );
+		self::assertStringNotContainsString( 'name="referrer"', $get['body'] );
 		self::assertStringContainsString( 'Replace current basket and continue', $get['body'] );
 		self::assertStringContainsString( str_repeat( 'A', 43 ), $get['body'] );
 		self::assertStringNotContainsString( 'woo-example-checkout', $get['body'] );
@@ -141,6 +143,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 			'HTTP_ORIGIN' => 'https://attacker.example', 'CONTENT_LENGTH' => '250',
 		) );
 		self::assertSame( 'https://merchant.example/shop', $response['redirect'] );
+		self::assertSame( 'no-referrer', $response['headers']['Referrer-Policy'] );
 		self::assertSame( 0, $this->resolve_count );
 	}
 

@@ -563,8 +563,9 @@ async function assertConfirmedRestore({
 	response = await browser.request(link);
 	assert.equal(response.status, 200, 'customer receives a confirmation page');
 	assert.equal(response.headers.get('cache-control'), 'no-store');
-	assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+	assert.equal(response.headers.get('referrer-policy'), 'strict-origin');
 	const confirmation = await response.text();
+	assert.doesNotMatch(confirmation, /<meta[^>]+name="referrer"/i);
 	assert.match(confirmation, /Replace current basket and continue/);
 	assert.doesNotMatch(confirmation, /<script/i);
 	for (const [, absoluteUrl] of confirmation.matchAll(
