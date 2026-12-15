@@ -120,6 +120,7 @@ export function BillingScreen({
 			data: state.data,
 			state,
 			onPurchase: onPurchaseTopUp,
+			onRefresh,
 			locale,
 		});
 	} else {

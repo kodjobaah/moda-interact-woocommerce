@@ -7,14 +7,16 @@ import { formatMoney, formatQuantity } from './presentation-formatters';
 /** @typedef {{ configured: boolean, purchaseEligible: boolean, offers: TopUpOffer[], unresolvedPurchases: UnresolvedPurchase[] }} TopUps */
 /** @typedef {{ status: string, command: string | null, feedbackContext?: string | null, notice?: string | null, error?: string | null, blockedTopUpEventId?: string | null }} BillingState */
 
+const UNKNOWN_PURCHASE_COPY = __(
+	'We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help.',
+	'moda-interact'
+);
+
 /** @type {Record<string, string>} */
 const PURCHASE_STATUS = {
 	INITIATING: __('Starting purchase', 'moda-interact'),
 	AWAITING_CONFIRMATION: __('Waiting for Woo confirmation', 'moda-interact'),
-	OUTCOME_UNKNOWN: __(
-		'Confirmation needs reconciliation. Do not retry this bundle yet.',
-		'moda-interact'
-	),
+	OUTCOME_UNKNOWN: UNKNOWN_PURCHASE_COPY,
 	CONFIRMED: __(
 		'Payment confirmed. Credits are being activated.',
 		'moda-interact'
@@ -27,8 +29,13 @@ const NOTICE_COPY = {
 		'This bundle already has a pending purchase. Refresh the billing summary before trying again.',
 		'moda-interact'
 	),
-	billing_provider_outcome_unknown: __(
-		'Confirmation needs reconciliation. Do not retry this bundle yet.',
+	billing_provider_outcome_unknown: UNKNOWN_PURCHASE_COPY,
+	billing_provider_unavailable: __(
+		'We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment.',
+		'moda-interact'
+	),
+	billing_provider_rejected: __(
+		'WooCommerce declined the request to start this purchase.',
 		'moda-interact'
 	),
 	billing_operation_in_progress: __(
@@ -82,9 +89,9 @@ function offerStatus(offer, unresolved, topUps, state) {
 }
 
 /**
- * @param {{ data: { topUps: TopUps }, state: BillingState, onPurchase: (usageEventId: string) => unknown, locale: string }} props
+ * @param {{ data: { topUps: TopUps }, state: BillingState, onPurchase: (usageEventId: string) => unknown, onRefresh: () => unknown, locale: string }} props
  */
-export function TopUpSection({ data, state, onPurchase, locale }) {
+export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 	const topUps = data.topUps;
 	const notice =
 		state.feedbackContext === 'TOP_UP'
@@ -176,6 +183,13 @@ export function TopUpSection({ data, state, onPurchase, locale }) {
 							state.command !== null ||
 							state.status !== 'READY'
 						);
+						const outcomeUnknown =
+							unresolved?.operationState === 'OUTCOME_UNKNOWN' ||
+							(!unresolved &&
+								state.blockedTopUpEventId ===
+									offer.merchantPricingUsageEventId &&
+								state.notice ===
+									'billing_provider_outcome_unknown');
 
 						return createElement(
 							'article',
@@ -204,66 +218,108 @@ export function TopUpSection({ data, state, onPurchase, locale }) {
 									locale
 								)
 							),
-							pending
+							outcomeUnknown
 								? createElement(
-										'p',
-										{
-											className:
-												'moda-interact-top-up__status',
-											role: 'status',
-										},
-										status
-									)
-								: createElement(
 										'div',
 										{
 											className:
 												'moda-interact-top-up__actions',
 										},
-										status
-											? createElement(
-													'p',
-													{
-														className:
-															'moda-interact-top-up__status',
-														role: 'status',
-													},
-													status
-												)
-											: null,
+										createElement(
+											'p',
+											{
+												className:
+													'moda-interact-top-up__status',
+												role: 'status',
+											},
+											status
+										),
 										createElement(
 											'button',
 											{
 												type: 'button',
-												className:
-													'button button-primary',
-												disabled,
-												'aria-busy':
-													state.command ===
-													'SUBMITTING',
-												onClick: () =>
-													onPurchase(
-														offer.merchantPricingUsageEventId
-													),
+												className: 'button',
+												disabled:
+													state.command !== null,
+												onClick: onRefresh,
 											},
-											state.command === 'SUBMITTING'
-												? __(
-														'Submitting…',
-														'moda-interact'
-													)
-												: sprintf(
-														/* translators: %s: recovery-credit quantity. */
-														__(
-															'Buy %s credits',
-															'moda-interact'
-														),
-														formatQuantity(
-															offer.creditsGranted,
-															locale
-														)
-													)
+											__(
+												'Check purchase status',
+												'moda-interact'
+											)
+										),
+										createElement(
+											'a',
+											{
+												className: 'button',
+												href: 'admin.php?page=moda-interact-support',
+											},
+											__(
+												'Contact support',
+												'moda-interact'
+											)
 										)
 									)
+								: pending
+									? createElement(
+											'p',
+											{
+												className:
+													'moda-interact-top-up__status',
+												role: 'status',
+											},
+											status
+										)
+									: createElement(
+											'div',
+											{
+												className:
+													'moda-interact-top-up__actions',
+											},
+											status
+												? createElement(
+														'p',
+														{
+															className:
+																'moda-interact-top-up__status',
+															role: 'status',
+														},
+														status
+													)
+												: null,
+											createElement(
+												'button',
+												{
+													type: 'button',
+													className:
+														'button button-primary',
+													disabled,
+													'aria-busy':
+														state.command ===
+														'SUBMITTING',
+													onClick: () =>
+														onPurchase(
+															offer.merchantPricingUsageEventId
+														),
+												},
+												state.command === 'SUBMITTING'
+													? __(
+															'Submitting…',
+															'moda-interact'
+														)
+													: sprintf(
+															/* translators: %s: recovery-credit quantity. */
+															__(
+																'Buy %s credits',
+																'moda-interact'
+															),
+															formatQuantity(
+																offer.creditsGranted,
+																locale
+															)
+														)
+											)
+										)
 						);
 					})
 				)

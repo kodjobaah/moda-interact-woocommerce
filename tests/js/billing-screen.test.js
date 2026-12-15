@@ -213,6 +213,7 @@ describe('Billing screen', () => {
 	});
 
 	it('shows per-bundle pending and unknown states without blocking other offers', () => {
+		const onRefresh = vi.fn();
 		const data = topUpData({
 			offers: [
 				{
@@ -233,16 +234,29 @@ describe('Billing screen', () => {
 			data,
 			state: readyState(data),
 			onPurchase: vi.fn(),
+			onRefresh,
 			locale: 'en-US',
 		});
 		const buttons = findElements(section, (node) => node.type === 'button');
 		const content = textContent(section);
 
 		expect(content).toContain(
-			'Confirmation needs reconciliation. Do not retry this bundle yet.'
+			'We couldn’t confirm whether WooCommerce started this purchase.'
 		);
-		expect(buttons).toHaveLength(1);
+		expect(buttons).toHaveLength(2);
 		expect(buttons[0].props.disabled).toBe(false);
+		expect(textContent(buttons[0])).toBe('Check purchase status');
+		buttons[0].props.onClick();
+		expect(onRefresh).toHaveBeenCalledOnce();
+		expect(textContent(buttons[1])).toBe(
+			`Buy ${data.topUps.offers[1].creditsGranted} credits`
+		);
+		expect(
+			findElements(section, (node) => node.type === 'a').some(
+				(node) =>
+					node.props.href === 'admin.php?page=moda-interact-support'
+			)
+		).toBe(true);
 	});
 
 	it.each([
@@ -250,7 +264,7 @@ describe('Billing screen', () => {
 		['AWAITING_CONFIRMATION', 'Waiting for Woo confirmation'],
 		[
 			'OUTCOME_UNKNOWN',
-			'Confirmation needs reconciliation. Do not retry this bundle yet.',
+			'We couldn’t confirm whether WooCommerce started this purchase.',
 		],
 		['CONFIRMED', 'Payment confirmed. Credits are being activated.'],
 	])(
@@ -280,7 +294,12 @@ describe('Billing screen', () => {
 
 			expect(textContent(section)).toContain(message);
 			expect(
-				findElements(section, (node) => node.type === 'button')
+				findElements(
+					section,
+					(node) =>
+						node.type === 'button' &&
+						textContent(node).startsWith('Buy ')
+				)
 			).toHaveLength(0);
 		}
 	);
