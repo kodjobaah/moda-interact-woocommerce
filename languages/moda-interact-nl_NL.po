@@ -2882,3 +2882,7 @@ msgstr "Ouder"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "De meldingen konden niet worden gearchiveerd. Probeer het opnieuw."
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "Geen hersteltegoeden beschikbaar"

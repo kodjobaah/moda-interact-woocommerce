@@ -2863,3 +2863,7 @@ msgstr "Eldre"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "Kunne ikke arkivere meldingene. Prøv igjen."
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "Ingen gjenopprettingskreditter tilgjengelig"

@@ -39,7 +39,11 @@ function timestamp(value) {
 }
 
 function recoveryItem(value) {
+	if (!record(value)) return false;
+	const hasCapacityBlock = Object.hasOwn(value, 'capacityBlocked');
 	if (
+		(hasCapacityBlock &&
+			(value.capacityBlocked !== true || value.status !== 'DETECTED')) ||
 		!exact(value, [
 			'id',
 			'status',
@@ -48,6 +52,7 @@ function recoveryItem(value) {
 			'totalPrice',
 			'currency',
 			'customer',
+			...(hasCapacityBlock ? ['capacityBlocked'] : []),
 		]) ||
 		typeof value.id !== 'string' ||
 		!/^[A-Za-z0-9_-]{1,191}$/.test(value.id) ||

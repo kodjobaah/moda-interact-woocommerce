@@ -2802,3 +2802,7 @@ msgstr "เก่ากว่า"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "เก็บการแจ้งเตือนลงในคลังไม่ได้ โปรดลองอีกครั้ง"
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "ไม่มีเครดิตสำหรับกู้คืนการชำระเงิน"

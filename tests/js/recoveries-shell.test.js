@@ -214,3 +214,16 @@ describe('Recoveries UI-only shell', () => {
 		expect(listingScss).toContain('@media (max-width: 600px)');
 	});
 });
+
+it('shows the credit shortage and Billing link only for a blocked recovery', () => {
+	const item = { id: 'recovery_1', status: 'DETECTED' };
+	const pending = RecoveryRow({ item });
+	const blocked = RecoveryRow({ item: { ...item, capacityBlocked: true } });
+
+	expect(words(pending)).not.toContain('No recovery credits available');
+	expect(words(blocked)).toContain('No recovery credits available');
+	expect(words(blocked)).toContain('Add top-up');
+	expect(JSON.stringify(blocked)).toContain(
+		'admin.php?page=moda-interact-billing'
+	);
+});

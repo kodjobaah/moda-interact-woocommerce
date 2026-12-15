@@ -2891,3 +2891,7 @@ msgstr "Ältere"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "Die Meldungen konnten nicht archiviert werden. Bitte versuche es erneut."
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "Keine Wiederherstellungsguthaben verfügbar"

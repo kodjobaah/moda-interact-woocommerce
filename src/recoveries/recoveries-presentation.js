@@ -41,6 +41,7 @@ export function recoveryDisplayRows(data, locale = resolveBillingLocale()) {
 			customerEmail: item.customer?.email ?? null,
 			checkoutDate: startedAt,
 			status: item.status,
+			capacityBlocked: item.capacityBlocked === true,
 			checkoutValue,
 			startedAt,
 		};

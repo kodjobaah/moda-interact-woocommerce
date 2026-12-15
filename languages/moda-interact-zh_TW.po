@@ -2788,3 +2788,7 @@ msgstr "較早"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "無法封存通知，請再試一次。"
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "沒有可用的恢復點數"

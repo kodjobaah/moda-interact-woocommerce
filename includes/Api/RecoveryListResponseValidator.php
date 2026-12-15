@@ -28,7 +28,12 @@ final class RecoveryListResponseValidator {
 	}
 
 	private static function item( mixed $item ): bool {
-		if ( ! self::exact( $item, array( 'id', 'status', 'detectedAt', 'lastActivityAt', 'totalPrice', 'currency', 'customer' ) ) ) return false;
+		$fields = array( 'id', 'status', 'detectedAt', 'lastActivityAt', 'totalPrice', 'currency', 'customer' );
+		if ( is_array( $item ) && array_key_exists( 'capacityBlocked', $item ) ) {
+			if ( true !== $item['capacityBlocked'] || 'DETECTED' !== ( $item['status'] ?? null ) ) return false;
+			$fields[] = 'capacityBlocked';
+		}
+		if ( ! self::exact( $item, $fields ) ) return false;
 		if ( ! is_string( $item['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{1,191}$/D', $item['id'] ) ||
 			! in_array( $item['status'], self::STATUSES, true ) || ! self::timestamp( $item['detectedAt'] ) ||
 			! self::timestamp( $item['lastActivityAt'] ) ||

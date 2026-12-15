@@ -2785,3 +2785,7 @@ msgstr "较早"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "无法归档通知，请重试。"
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "没有可用的恢复额度"

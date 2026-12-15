@@ -2865,3 +2865,7 @@ msgstr "Starsze"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "Nie udało się zarchiwizować powiadomień. Spróbuj ponownie."
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "Brak dostępnych kredytów na odzyskiwanie"

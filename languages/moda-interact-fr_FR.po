@@ -2889,3 +2889,7 @@ msgstr "Plus anciennes"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "Impossible d’archiver les notifications. Réessayez."
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "Aucun crédit de récupération disponible"

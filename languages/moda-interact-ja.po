@@ -2840,3 +2840,7 @@ msgstr "古い通知"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "通知をアーカイブできませんでした。もう一度お試しください。"
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "利用できるリカバリークレジットがありません"

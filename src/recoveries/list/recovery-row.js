@@ -58,7 +58,36 @@ export function RecoveryRow({ item, detailHref = null }) {
 			createElement(
 				Detail,
 				{ label: __('Status', 'moda-interact') },
-				createElement(RecoveryStatusBadge, { status: item.status })
+				item.capacityBlocked
+					? createElement(
+							'div',
+							null,
+							createElement(
+								'span',
+								{
+									className:
+										'moda-recoveries__badge moda-recoveries__badge--DETECTED',
+								},
+								__(
+									'No recovery credits available',
+									'moda-interact'
+								)
+							),
+							createElement(
+								'div',
+								null,
+								createElement(
+									'a',
+									{
+										href: 'admin.php?page=moda-interact-billing',
+									},
+									__('Add top-up', 'moda-interact')
+								)
+							)
+						)
+					: createElement(RecoveryStatusBadge, {
+							status: item.status,
+						})
 			),
 			createElement(
 				Detail,

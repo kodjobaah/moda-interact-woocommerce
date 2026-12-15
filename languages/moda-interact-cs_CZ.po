@@ -2846,3 +2846,7 @@ msgstr "Starší"
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
 msgstr "Oznámení se nepodařilo archivovat. Zkuste to znovu."
+
+#: src/recoveries/list/recovery-row.js
+msgid "No recovery credits available"
+msgstr "Nejsou k dispozici žádné kredity na obnovu"

@@ -416,7 +416,9 @@ final class ModaApiClient {
 			throw new ModaApiClientException( 'local_state_invalid' );
 		}
 		$path = '/v1/merchant/recoveries?' . http_build_query( $filters, '', '&', PHP_QUERY_RFC3986 );
-		$response = $this->request( $path, 'GET', self::installationHeaders( $connection ), null, self::DEFAULT_TIMEOUT_SECONDS, 131073 );
+		$headers = self::installationHeaders( $connection );
+		$headers['X-Moda-Recovery-Capacity'] = '1';
+		$response = $this->request( $path, 'GET', $headers, null, self::DEFAULT_TIMEOUT_SECONDS, 131073 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
 		if ( 400 === $status ) throw new ModaApiClientException( 'invalid_request', $status );
