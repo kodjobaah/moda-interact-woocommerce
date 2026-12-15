@@ -25,5 +25,7 @@ export function useSupport() {
 		view: (name) => controllerRef.current.goToView(name),
 		archive: () => controllerRef.current.archiveReadUpdates(),
 		send: (body) => controllerRef.current.send(body),
+		translate: (messageId, language) =>
+			controllerRef.current.client.translate(messageId, language),
 	};
 }

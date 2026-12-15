@@ -39,6 +39,31 @@ const page = (
 });
 
 describe('ARCH-035-WOOCOMMERCE-016 privileged Support client', () => {
+	it('requests the translation of a stored Support message without sending its body', async () => {
+		const preview = {
+			schemaVersion: 1,
+			messageId: 'msg-1',
+			translated: true,
+			text: 'Bonjour',
+		};
+		const request = vi
+			.fn()
+			.mockResolvedValueOnce(preview)
+			.mockResolvedValueOnce({
+				...preview,
+				messageId: 'other-message',
+			});
+		const client = createSupportClient(request);
+		await expect(client.translate('msg-1', 'fr')).resolves.toEqual(preview);
+		expect(request).toHaveBeenCalledWith({
+			path: `${SUPPORT_PATH}/msg-1/translation?targetLanguage=fr`,
+			method: 'POST',
+		});
+		await expect(client.translate('msg-1', 'fr')).rejects.toThrow(
+			'remote_response_invalid'
+		);
+	});
+
 	it('reads paginated MERCHANT/ADMIN/SYSTEM history from WordPress REST only', async () => {
 		const request = vi.fn(async () => page());
 		const client = createSupportClient(request);

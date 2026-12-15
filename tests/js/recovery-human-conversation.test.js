@@ -37,6 +37,17 @@ const status = {
 afterEach(() => vi.useRealTimers());
 
 describe('ARCH-040 WooCommerce recovery human commands', () => {
+	it('uses the stored message identifier for conversation translations and text for reply drafts', async () => {
+		const request = vi.fn();
+		const client = createConversationCommandClient(request);
+		await client.translate('rec_1', 'Hello', 'fr', 'msg_1');
+		await client.translate('rec_1', 'A draft', 'fr');
+		expect(request.mock.calls.map(([args]) => args.data)).toEqual([
+			{ messageId: 'msg_1', targetLanguage: 'fr' },
+			{ text: 'A draft', targetLanguage: 'fr' },
+		]);
+	});
+
 	it('enforces strict bounded hosted response contracts', () => {
 		expect(
 			parseCommandResponse('status', status, 'conv_1', 'cmd_1')

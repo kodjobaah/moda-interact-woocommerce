@@ -1,6 +1,10 @@
 import { createElement, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { recoveryConversationHref } from '../recoveries/detail/detail-navigation';
+import {
+	isMessageInMerchantLanguage,
+	MessageTranslation,
+} from '../recoveries/detail/conversation/message-translation';
 
 const systemActions = Object.freeze({
 	BILLING_FREE_ALLOWANCE_WARNING: 'moda-interact-billing',
@@ -37,7 +41,7 @@ export function supportSystemActionLabel(message) {
 		: __('View billing', 'moda-interact');
 }
 
-export function SupportMessageCard({ message }) {
+export function SupportMessageCard({ message, onTranslate }) {
 	const [original, setOriginal] = useState(false);
 	let sender = __('Moda Support', 'moda-interact');
 	if (message.kind === 'MERCHANT') {
@@ -111,6 +115,20 @@ export function SupportMessageCard({ message }) {
 						? __('View translation', 'moda-interact')
 						: __('View original', 'moda-interact')
 				)
+			: null,
+		onTranslate &&
+			message.kind !== 'MERCHANT' &&
+			message.state === 'AVAILABLE' &&
+			typeof message.originalBody === 'string' &&
+			message.originalBody.trim() &&
+			!isMessageInMerchantLanguage(message.sourceLanguageTag) &&
+			(!translated ||
+				!isMessageInMerchantLanguage(message.displayLanguageTag))
+			? createElement(MessageTranslation, {
+					text: message.originalBody,
+					translate: (_text, language) =>
+						onTranslate(message.id, language),
+				})
 			: null,
 		href ? createElement('a', { href }, hrefLabel) : null
 	);

@@ -116,6 +116,32 @@ export function createSupportClient(request = apiFetch) {
 				throw supportTransportError(error);
 			}
 		},
+		async translate(messageId, targetLanguage) {
+			if (
+				!validMessageId(messageId) ||
+				!/^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/.test(targetLanguage)
+			) {
+				throw new Error('invalid_request');
+			}
+			try {
+				const params = new URLSearchParams({ targetLanguage });
+				const result = await request({
+					path: `${SUPPORT_PATH}/${encodeURIComponent(messageId)}/translation?${params}`,
+					method: 'POST',
+				});
+				if (
+					result?.schemaVersion !== 1 ||
+					result.messageId !== messageId ||
+					typeof result.text !== 'string' ||
+					typeof result.translated !== 'boolean'
+				) {
+					throw new Error('remote_response_invalid');
+				}
+				return result;
+			} catch (error) {
+				throw supportTransportError(error);
+			}
+		},
 		async markRead(messageId, signal) {
 			if (!validMessageId(messageId)) {
 				throw new Error('invalid_request');

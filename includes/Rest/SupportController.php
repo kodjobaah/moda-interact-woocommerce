@@ -49,6 +49,10 @@ final class SupportController {
 			'methods' => 'POST', 'callback' => array( $this, 'markRead' ),
 			'permission_callback' => array( $this, 'authorizeAdministrator' ),
 		) );
+		register_rest_route( 'moda-interact/v1', '/merchant/support/messages/(?P<messageId>[A-Za-z0-9_-]{1,191})/translation', array(
+			'methods' => 'POST', 'callback' => array( $this, 'translate' ),
+			'permission_callback' => array( $this, 'authorizeAdministrator' ),
+		) );
 	}
 
 	public function authorizeAdministrator( \WP_REST_Request $request ): bool|\WP_Error {
@@ -102,6 +106,19 @@ final class SupportController {
 		$message_id = $params['messageId'];
 		return $this->forward( static fn( ModaApiClient $client, array $connection ) =>
 			$client->merchantSupportMarkRead( $connection, $message_id ) );
+	}
+
+	public function translate( \WP_REST_Request $request ): \WP_REST_Response {
+		if ( true !== $this->authorizeAdministrator( $request ) ) return self::error( 'FORBIDDEN', 403 );
+		$params = $request->get_url_params();
+		$query = $request->get_query_params();
+		$language = $query['targetLanguage'] ?? null;
+		if ( 'POST' !== $request->get_method() || ! self::bodyEmpty( $request ) ||
+			! self::queryAllowed( $query, array( 'targetLanguage' ) ) ||
+			! SupportResponseValidator::messageId( $params['messageId'] ?? null ) ||
+			! SupportResponseValidator::translationLanguage( $language ) ) return self::error( 'INVALID_REQUEST', 400 );
+		return $this->forward( static fn( ModaApiClient $client, array $connection ) =>
+			$client->merchantSupportTranslation( $connection, $params['messageId'], $language ) );
 	}
 
 	/** Never return a remote ACK from credentials that were rotated while the HTTP request ran. */

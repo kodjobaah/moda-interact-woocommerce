@@ -6,12 +6,21 @@ const languages =
 		' '
 	);
 
-function targetLocale(locale) {
-	const normalized = locale?.replaceAll('_', '-') ?? 'en';
+function supportedLocale(locale) {
+	const normalized = locale?.replaceAll('_', '-').toLowerCase() ?? '';
 	if (normalized.startsWith('zh'))
 		return /(?:TW|HK|Hant)/i.test(normalized) ? 'zh-TW' : 'zh-CN';
 	const base = normalized.split('-')[0];
-	return languages.includes(base) ? base : 'en';
+	if (base === 'no') return 'nb';
+	return languages.includes(base) ? base : null;
+}
+
+export function merchantTranslationLanguage() {
+	return supportedLocale(globalThis.document?.documentElement.lang) ?? 'en';
+}
+
+export function isMessageInMerchantLanguage(language) {
+	return supportedLocale(language) === merchantTranslationLanguage();
 }
 
 export function MessageTranslation({
@@ -24,7 +33,9 @@ export function MessageTranslation({
 	const merchantLocale = globalThis.document?.documentElement.lang || 'en';
 	const [selection, select] = useState('');
 	const target =
-		selection || targetLocale(suggestedLanguage ?? merchantLocale);
+		selection ||
+		supportedLocale(suggestedLanguage) ||
+		merchantTranslationLanguage();
 	const labels = new Intl.DisplayNames(
 		[merchantLocale.replaceAll('_', '-'), 'en'],
 		{ type: 'language' }

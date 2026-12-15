@@ -1124,13 +1124,25 @@ final class ModaApiClient {
 		return $payload;
 	}
 
-	private function supportRequest( array $connection, string $path, string $method, ?string $body, array $success, int $max_response = 8192 ): array {
+	public function merchantSupportTranslation( array $connection, string $message_id, string $language ): array {
+		if ( ! SupportResponseValidator::messageId( $message_id ) || ! SupportResponseValidator::translationLanguage( $language ) ) {
+			throw new ModaApiClientException( 'invalid_request' );
+		}
+		$path = '/v1/merchant/support/messages/' . rawurlencode( $message_id ) . '/translation?targetLanguage=' . rawurlencode( $language );
+		$payload = $this->supportRequest( $connection, $path, 'POST', null, array( 200 ), 32768, 8 );
+		if ( ! SupportResponseValidator::translationReceipt( $payload, $message_id ) ) {
+			throw new ModaApiClientException( 'remote_response_invalid', 200 );
+		}
+		return $payload;
+	}
+
+	private function supportRequest( array $connection, string $path, string $method, ?string $body, array $success, int $max_response = 8192, int $timeout = self::DEFAULT_TIMEOUT_SECONDS ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) {
 			throw new ModaApiClientException( 'local_state_invalid' );
 		}
 		$headers = self::installationHeaders( $connection );
 		if ( null !== $body ) $headers['Content-Type'] = 'application/json';
-		$response = $this->request( $path, $method, $headers, $body, self::DEFAULT_TIMEOUT_SECONDS, $max_response + 1 );
+		$response = $this->request( $path, $method, $headers, $body, $timeout, $max_response + 1 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
 		if ( 403 === $status ) throw new ModaApiClientException( 'support_unavailable', $status );

@@ -12,6 +12,17 @@ final class SupportResponseValidator {
 		return is_string( $value ) && 1 === preg_match( '/^[A-Za-z0-9_-]{1,191}$/D', $value );
 	}
 
+	public static function translationLanguage( mixed $value ): bool {
+		return is_string( $value ) && 1 === preg_match( '/^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/D', $value );
+	}
+
+	public static function translationReceipt( mixed $value, string $message_id ): bool {
+		return self::exact( $value, array( 'schemaVersion', 'messageId', 'text', 'translated' ) ) &&
+			1 === $value['schemaVersion'] && $message_id === $value['messageId'] &&
+			self::bounded( $value['text'], 32768 ) && is_bool( $value['translated'] ) &&
+			( $value['translated'] ? '' !== trim( $value['text'] ) : '' === $value['text'] );
+	}
+
 	public static function composeInput( mixed $value ): bool {
 		return self::exact( $value, array( 'body', 'actionId' ) ) &&
 			self::body( $value['body'] ) &&

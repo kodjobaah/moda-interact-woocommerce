@@ -75,6 +75,7 @@ export function SupportScreen() {
 			canRead: support.capabilities.read,
 			onRefresh: support.refresh,
 			onPage: support.page,
+			onTranslate: support.translate,
 			onView: support.view,
 			onArchive: support.capabilities.archive
 				? support.archive

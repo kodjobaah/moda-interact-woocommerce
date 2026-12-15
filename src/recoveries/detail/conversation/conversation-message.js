@@ -243,11 +243,12 @@ export function ConversationMessage({ message, translate, brand }) {
 		content,
 		translate &&
 			message.sender === 'customer' &&
-			message.contentType === 'TEXT' &&
+			['TEXT', 'AUDIO'].includes(message.contentType) &&
 			message.text
 			? createElement(MessageTranslation, {
 					text: message.text,
-					translate,
+					translate: (text, language) =>
+						translate(text, language, message.id),
 				})
 			: null,
 		message.moderationStatus === 'BLOCK'

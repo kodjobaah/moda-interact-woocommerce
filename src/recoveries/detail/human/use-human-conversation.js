@@ -131,8 +131,13 @@ export function useHumanConversation(recoveryId, summary, onRefresh) {
 			translationContext?.conversationId === conversationId
 				? translationContext?.languageTag
 				: null,
-		onTranslate: (text, targetLanguage) =>
-			controller.client.translate(recoveryId, text, targetLanguage),
+		onTranslate: (text, targetLanguage, messageId) =>
+			controller.client.translate(
+				recoveryId,
+				text,
+				targetLanguage,
+				messageId
+			),
 		onSendText: async (text) => {
 			const accepted = await controller.sendText(text);
 			if (accepted) {

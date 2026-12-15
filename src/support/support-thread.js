@@ -9,6 +9,7 @@ export function SupportThread({
 	canRead,
 	onView,
 	onArchive,
+	onTranslate,
 }) {
 	const { status, items, page, totalPages, view, archiveStatus } = state;
 	const archived = view === 'archived';
@@ -130,6 +131,7 @@ export function SupportThread({
 						createElement(SupportMessageCard, {
 							key: message.id,
 							message,
+							onTranslate,
 						})
 					)
 				)

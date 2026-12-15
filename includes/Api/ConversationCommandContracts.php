@@ -37,6 +37,10 @@ final class ConversationCommandContracts {
 				in_array( $payload['targetMode'], array( 'HUMAN', 'AI' ), true ) && self::revision( $payload['expectedControlRevision'] );
 		}
 		if ( 'translation' === $operation ) {
+			if ( self::keys( $payload, array( 'messageId', 'targetLanguage' ) ) ) {
+				return self::identifier( $payload['messageId'] ) &&
+					SupportResponseValidator::translationLanguage( $payload['targetLanguage'] );
+			}
 			return self::keys( $payload, array( 'text', 'targetLanguage' ) ) &&
 				is_string( $payload['text'] ) && '' !== trim( $payload['text'] ) &&
 				self::clean( $payload['text'] ) && preg_match_all( '/./us', $payload['text'] ) <= 4000 &&
