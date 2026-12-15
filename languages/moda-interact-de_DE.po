@@ -200,11 +200,21 @@ msgstr ""
 msgid "Confirm cancellation"
 msgstr "Kündigung bestätigen"
 
-#: src/billing/top-up-section.js
-msgid "Confirmation needs reconciliation. Do not retry this bundle yet."
-msgstr ""
-"Die Bestätigung muss abgeglichen werden. Versuchen Sie dieses Paket noch "
-"nicht erneut."
+#: src/billing/top-up-section.js:247
+msgid "Check purchase status"
+msgstr "Kaufstatus prüfen"
+
+#: src/billing/top-up-section.js:11
+msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
+msgstr "Wir konnten nicht bestätigen, ob WooCommerce diesen Kauf gestartet hat. Prüfen Sie hier den Status. Wenden Sie sich an den Support, falls der Kauf weiterhin aussteht."
+
+#: src/billing/top-up-section.js:34
+msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
+msgstr "Wir konnten keine Verbindung zu WooCommerce herstellen, um den Kauf zu starten. Versuchen Sie in Kürze erneut, dieses Paket zu kaufen."
+
+#: src/billing/top-up-section.js:38
+msgid "WooCommerce declined the request to start this purchase."
+msgstr "WooCommerce hat die Anfrage zum Starten dieses Kaufs abgelehnt."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"

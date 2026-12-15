@@ -387,8 +387,20 @@ msgstr ""
 msgid "Starting purchase"
 msgstr ""
 
-#: src/billing/top-up-section.js:14 src/billing/top-up-section.js:30
-msgid "Confirmation needs reconciliation. Do not retry this bundle yet."
+#: src/billing/top-up-section.js:247
+msgid "Check purchase status"
+msgstr ""
+
+#: src/billing/top-up-section.js:11
+msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
+msgstr ""
+
+#: src/billing/top-up-section.js:34
+msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
+msgstr ""
+
+#: src/billing/top-up-section.js:38
+msgid "WooCommerce declined the request to start this purchase."
 msgstr ""
 
 #: src/billing/top-up-section.js:18

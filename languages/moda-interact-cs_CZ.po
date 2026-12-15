@@ -194,9 +194,21 @@ msgstr ""
 msgid "Confirm cancellation"
 msgstr "Potvrdit zrušení"
 
-#: src/billing/top-up-section.js
-msgid "Confirmation needs reconciliation. Do not retry this bundle yet."
-msgstr "Potvrzení je třeba prověřit. Tento balíček zatím nezkoušejte znovu."
+#: src/billing/top-up-section.js:247
+msgid "Check purchase status"
+msgstr "Zkontrolovat stav nákupu"
+
+#: src/billing/top-up-section.js:11
+msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
+msgstr "Nepodařilo se ověřit, zda WooCommerce tento nákup zahájil. Zkontrolujte jeho stav zde. Pokud zůstane nevyřízený, obraťte se na podporu."
+
+#: src/billing/top-up-section.js:34
+msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
+msgstr "Nepodařilo se připojit k WooCommerce a zahájit nákup. Za chvíli zkuste tento balíček koupit znovu."
+
+#: src/billing/top-up-section.js:38
+msgid "WooCommerce declined the request to start this purchase."
+msgstr "WooCommerce odmítl požadavek na zahájení tohoto nákupu."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"

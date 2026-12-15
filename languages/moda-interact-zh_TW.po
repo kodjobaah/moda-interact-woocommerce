@@ -181,9 +181,21 @@ msgstr ""
 msgid "Confirm cancellation"
 msgstr "確認取消"
 
-#: src/billing/top-up-section.js
-msgid "Confirmation needs reconciliation. Do not retry this bundle yet."
-msgstr "確認結果需要核對。請暫時不要重試此組合。"
+#: src/billing/top-up-section.js:247
+msgid "Check purchase status"
+msgstr "查看購買狀態"
+
+#: src/billing/top-up-section.js:11
+msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
+msgstr "我們無法確認 WooCommerce 是否已開始處理這筆購買。請在此查看狀態。如果仍顯示待處理，請聯絡支援團隊。"
+
+#: src/billing/top-up-section.js:34
+msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
+msgstr "我們無法連線至 WooCommerce 以開始購買。請稍後再試著購買此套組。"
+
+#: src/billing/top-up-section.js:38
+msgid "WooCommerce declined the request to start this purchase."
+msgstr "WooCommerce 拒絕了開始處理這筆購買的要求。"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
