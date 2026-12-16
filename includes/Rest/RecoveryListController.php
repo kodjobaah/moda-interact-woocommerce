@@ -48,6 +48,57 @@ final class RecoveryListController {
 			'callback' => array( $this, 'read' ),
 			'permission_callback' => array( $this, 'authorizeAdministrator' ),
 		) );
+		register_rest_route( 'moda-interact/v1', '/merchant/recoveries/manual-approval', array(
+			'methods' => array( 'GET', 'PUT', 'POST' ),
+			'callback' => array( $this, 'manualApproval' ),
+			'permission_callback' => array( $this, 'authorizeAdministrator' ),
+		) );
+	}
+
+	public function manualApproval( \WP_REST_Request $request ): \WP_REST_Response {
+		$method = $request->get_method();
+		$query = $request->get_query_params();
+		if ( 'user' === ( $query['_locale'] ?? null ) ) unset( $query['_locale'] );
+		$input = $request->get_json_params();
+		if ( 'GET' === $method ) {
+			$page = $query['page'] ?? '1';
+			if ( array_diff( array_keys( $query ), array( 'page' ) ) || ! is_string( $page ) ||
+				! preg_match( '/^[1-9]\d{0,3}$/D', $page ) || '' !== $request->get_body() ) return self::error( 'INVALID_REQUEST', 400 );
+			$input = array( 'page' => (int) $page );
+		} elseif ( $query || ! is_array( $input ) || 1 !== count( $input ) ) {
+			return self::error( 'INVALID_REQUEST', 400 );
+		} elseif ( 'PUT' === $method ) {
+			if ( ! is_bool( $input['enabled'] ?? null ) ) return self::error( 'INVALID_REQUEST', 400 );
+		} elseif ( 'POST' === $method ) {
+			$ids = $input['recoveryIds'] ?? null;
+			if ( ! is_array( $ids ) || ! array_is_list( $ids ) || ! $ids || count( $ids ) > 25 ) return self::error( 'INVALID_REQUEST', 400 );
+			foreach ( $ids as $id ) {
+				if ( ! is_string( $id ) || ! preg_match( '/^[A-Za-z0-9_-]{1,128}$/D', $id ) ) return self::error( 'INVALID_REQUEST', 400 );
+			}
+		} else {
+			return self::error( 'INVALID_REQUEST', 400 );
+		}
+
+		if ( null === $this->api_client ) return self::error( 'API_NOT_CONFIGURED', 503 );
+		$local = $this->installation_store->read();
+		if ( 'valid' !== $local['state'] ) return self::error( 'RECONNECT_REQUIRED', 401 );
+		try {
+			$record = $local['record'];
+			if ( $this->site_identity->currentCanonicalUrl() !== $record['canonicalSiteUrl'] ) return self::error( 'SITE_URL_CHANGED', 409 );
+			$data = $this->api_client->merchantRecoveryApprovals( $record, $method, $input );
+			$after = $this->installation_store->read();
+			if ( 'valid' !== $after['state'] || $after['record'] !== $record ||
+				$this->site_identity->currentCanonicalUrl() !== $record['canonicalSiteUrl'] ) return self::error( 'RECONNECT_REQUIRED', 409 );
+			return self::respond( $data, 'POST' === $method ? 202 : 200 );
+		} catch ( ModaApiClientException $error ) {
+			return match ( $error->getMessage() ) {
+				'unauthorized' => self::error( 'RECONNECT_REQUIRED', 401 ),
+				'recovery_unavailable' => self::error( 'RECOVERY_UNAVAILABLE', 409 ),
+				default => self::error( 'REMOTE_UNAVAILABLE', 503 ),
+			};
+		} catch ( \Throwable $error ) {
+			return self::error( 'REMOTE_UNAVAILABLE', 503 );
+		}
 	}
 
 	public function authorizeAdministrator(): bool|\WP_Error {

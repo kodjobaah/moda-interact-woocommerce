@@ -2892,3 +2892,39 @@ msgstr "テスト用の購入リカバリーがキャンセルされました"
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "購入者が購入手続きに戻ったため、自動リマインダーは停止しました。"
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "承認待ち"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "リマインダーを送信"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "選択したリマインダーを送信"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "送信前に承認を求める"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "自動リマインダーを許可"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "連絡するカートを選択します。承認ごとに最初のメッセージだけが送信されます。"
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "承認待ちのカートはありません。"
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "保存しました。"
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "変更を保存できませんでした。ページを更新して再試行してください。"

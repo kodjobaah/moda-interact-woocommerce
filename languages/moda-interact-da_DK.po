@@ -2916,3 +2916,39 @@ msgstr "Testgendannelse annulleret"
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "Kunden vendte tilbage til betalingen, så de automatiske påmindelser blev stoppet."
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "Afventer godkendelse"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "Send påmindelse"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "Send valgte påmindelser"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "Kræv godkendelse før afsendelse"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "Tillad automatiske påmindelser"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "Vælg, hvilke kurve du vil følge op på. Hver godkendelse gælder kun den første besked."
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "Ingen kurve afventer godkendelse."
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "Gemt."
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "Ændringen kunne ikke gemmes. Opdater siden, og prøv igen."

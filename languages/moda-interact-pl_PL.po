@@ -2915,3 +2915,39 @@ msgstr "Anulowano odzyskiwanie testowe"
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "Klient wrócił do kasy, więc automatyczne przypomnienia zostały wstrzymane."
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "Oczekuje na zatwierdzenie"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "Wyślij przypomnienie"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "Wyślij wybrane przypomnienia"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "Wymagaj zatwierdzenia przed wysłaniem"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "Zezwalaj na automatyczne przypomnienia"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "Wybierz koszyki, o których chcesz przypomnieć. Każde zatwierdzenie dotyczy tylko pierwszej wiadomości."
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "Żaden koszyk nie oczekuje na zatwierdzenie."
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "Zapisano."
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "Nie udało się zapisać zmiany. Odśwież stronę i spróbuj ponownie."

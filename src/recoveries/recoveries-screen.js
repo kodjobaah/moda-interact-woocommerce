@@ -1,4 +1,6 @@
-import { createElement } from '@wordpress/element';
+import { createElement, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import { ManualApprovalPanel } from './manual-approval-panel';
 import { RecoveryFilterPanel } from './filters/recovery-filter-panel';
 import { presetDates } from './filters/recovery-date-presets';
 import { useRecoveryFilters } from './filters/use-recovery-filters';
@@ -25,6 +27,7 @@ import { CustomerRecoverySelectionPanel } from './customer-selection/selection-p
  * @return {Object} Screen element.
  */
 function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
+	const [awaitingApproval, setAwaitingApproval] = useState(false);
 	const recoveries = useRecoveries();
 	const { status, data } = recoveries.state;
 	const timeZone = data?.timeZone ?? bootstrapTimeZone;
@@ -76,31 +79,64 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 			onRefresh: recoveries.refresh,
 			disabled: busy,
 		}),
-		createElement(CustomerRecoverySelectionPanel),
-		createElement(RecoveryFilterPanel, {
-			filters: filters.filters,
-			today: filters.today,
-			error: filters.error,
-			busy,
-			timeZone,
-			onChange: filters.update,
-			onPreset,
-			onClear,
-			onSubmit,
-		}),
-		createElement(RecoveryList, {
-			state: listState,
-			items: status === 'READY' && data ? recoveryDisplayRows(data) : [],
-			dateRangeLabel:
-				status === 'READY' && data ? recoveryRangeLabel(data) : null,
-			getDetailHref:
-				status === 'READY' && data
-					? (id) => recoveryDetailHref(id, data)
-					: null,
-			pagination,
-			onRetry: recoveries.refresh,
-			onClear,
-		})
+		createElement(
+			'nav',
+			{ 'aria-label': __('Recoveries', 'moda-interact') },
+			createElement(
+				'button',
+				{
+					type: 'button',
+					'aria-pressed': !awaitingApproval,
+					onClick: () => setAwaitingApproval(false),
+				},
+				__('Recoveries', 'moda-interact')
+			),
+			createElement(
+				'button',
+				{
+					type: 'button',
+					'aria-pressed': awaitingApproval,
+					onClick: () => setAwaitingApproval(true),
+				},
+				__('Awaiting approval', 'moda-interact')
+			)
+		),
+		awaitingApproval
+			? createElement(ManualApprovalPanel)
+			: createElement(
+					'div',
+					null,
+					createElement(CustomerRecoverySelectionPanel),
+					createElement(RecoveryFilterPanel, {
+						filters: filters.filters,
+						today: filters.today,
+						error: filters.error,
+						busy,
+						timeZone,
+						onChange: filters.update,
+						onPreset,
+						onClear,
+						onSubmit,
+					}),
+					createElement(RecoveryList, {
+						state: listState,
+						items:
+							status === 'READY' && data
+								? recoveryDisplayRows(data)
+								: [],
+						dateRangeLabel:
+							status === 'READY' && data
+								? recoveryRangeLabel(data)
+								: null,
+						getDetailHref:
+							status === 'READY' && data
+								? (id) => recoveryDetailHref(id, data)
+								: null,
+						pagination,
+						onRetry: recoveries.refresh,
+						onClear,
+					})
+				)
 	);
 }
 

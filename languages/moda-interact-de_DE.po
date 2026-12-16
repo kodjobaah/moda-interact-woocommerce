@@ -2941,3 +2941,39 @@ msgstr "Test-Wiederherstellung abgebrochen"
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "Der Kunde hat den Kaufvorgang fortgesetzt. Die automatischen Erinnerungen wurden beendet."
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "Wartet auf Freigabe"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "Erinnerung senden"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "Ausgewählte Erinnerungen senden"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "Freigabe vor dem Senden verlangen"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "Automatische Erinnerungen erlauben"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "Wählen Sie aus, welche Warenkörbe Sie nachverfolgen möchten. Jede Freigabe erlaubt nur die erste Nachricht."
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "Keine Warenkörbe warten auf Freigabe."
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "Gespeichert."
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "Die Änderung konnte nicht gespeichert werden. Aktualisieren Sie die Seite und versuchen Sie es erneut."

@@ -2915,3 +2915,39 @@ msgstr "Teståterställningen avbröts"
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "Kunden återvände till kassan, så de automatiska påminnelserna stoppades."
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "Väntar på godkännande"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "Skicka påminnelse"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "Skicka valda påminnelser"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "Kräv godkännande före utskick"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "Tillåt automatiska påminnelser"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "Välj vilka varukorgar du vill följa upp. Varje godkännande gäller bara det första meddelandet."
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "Inga varukorgar väntar på godkännande."
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "Sparat."
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "Ändringen kunde inte sparas. Uppdatera sidan och försök igen."

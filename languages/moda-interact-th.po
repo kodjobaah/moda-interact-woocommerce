@@ -2854,3 +2854,39 @@ msgstr "ยกเลิกการกู้คืนทดสอบแล้ว
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "ผู้ซื้อกลับไปที่หน้าชำระเงิน ระบบจึงหยุดส่งข้อความเตือนอัตโนมัติ"
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "รออนุมัติ"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "ส่งข้อความเตือน"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "ส่งข้อความเตือนที่เลือก"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "ต้องอนุมัติก่อนส่ง"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "อนุญาตให้ส่งข้อความเตือนอัตโนมัติ"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "เลือกตะกร้าที่ต้องการติดต่อลูกค้า การอนุมัติแต่ละครั้งอนุญาตให้ส่งเฉพาะข้อความแรก"
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "ไม่มีตะกร้าที่รออนุมัติ"
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "บันทึกแล้ว"
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "ไม่สามารถบันทึกการเปลี่ยนแปลงได้ โปรดรีเฟรชแล้วลองอีกครั้ง"

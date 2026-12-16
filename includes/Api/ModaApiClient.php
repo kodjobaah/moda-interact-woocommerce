@@ -443,6 +443,49 @@ final class ModaApiClient {
 	}
 
 
+	/** Read or update the installation-scoped manual approval queue. */
+	public function merchantRecoveryApprovals( array $connection, string $method, array $input ): array {
+		if ( ! InstallationStore::isValidRecord( $connection ) ) throw new ModaApiClientException( 'local_state_invalid' );
+		$path = '/v1/merchant/recoveries/manual-approval';
+		$headers = self::installationHeaders( $connection );
+		$body = null;
+		if ( 'GET' === $method ) {
+			$path .= '?page=' . (int) $input['page'];
+		} else {
+			$body = wp_json_encode( $input );
+			if ( ! is_string( $body ) ) throw new ModaApiClientException( 'invalid_request' );
+			$headers['Content-Type'] = 'application/json';
+		}
+		$response = $this->request( $path, $method, $headers, $body, self::DEFAULT_TIMEOUT_SECONDS, 1048577 );
+		$status = wp_remote_retrieve_response_code( $response );
+		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
+		if ( 409 === $status ) throw new ModaApiClientException( 'recovery_unavailable', $status );
+		if ( ( 'POST' === $method ? 202 : 200 ) !== $status ) throw new ModaApiClientException( 'remote_unavailable', $status );
+		$data = $this->jsonBody( $response, 1048576 );
+		if ( 'GET' === $method ) {
+			if ( ! self::hasExactKeys( $data, array( 'enabled', 'page', 'hasNext', 'items' ) ) ||
+				! is_bool( $data['enabled'] ) || $data['page'] !== (int) $input['page'] ||
+				! is_bool( $data['hasNext'] ) || ! is_array( $data['items'] ) || ! array_is_list( $data['items'] ) ||
+				count( $data['items'] ) > 25 ) throw new ModaApiClientException( 'remote_response_invalid', $status );
+			foreach ( $data['items'] as $item ) {
+				if ( ! is_array( $item ) || ! self::hasExactKeys( $item, array( 'id', 'detectedAt', 'amount', 'currency', 'titles' ) ) ||
+					! is_string( $item['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{1,128}$/D', $item['id'] ) ||
+					! self::isDateTime( $item['detectedAt'] ) ||
+					( null !== $item['amount'] && ( ! is_string( $item['amount'] ) || ! preg_match( '/^-?\d{1,40}(?:\.\d{1,30})?$/D', $item['amount'] ) ) ) ||
+					( null !== $item['currency'] && ( ! is_string( $item['currency'] ) || ! preg_match( '/^[A-Z]{3}$/D', $item['currency'] ) ) ) ||
+					! is_array( $item['titles'] ) || ! array_is_list( $item['titles'] ) || count( $item['titles'] ) > 100 ||
+					array_filter( $item['titles'], static fn( $title ) => ! self::isBoundedString( $title, 175 ) ) ) {
+					throw new ModaApiClientException( 'remote_response_invalid', $status );
+				}
+			}
+		} elseif ( 'PUT' === $method ? $data !== array( 'updated' => true ) :
+			( ! self::hasExactKeys( $data, array( 'approved' ) ) || ! is_int( $data['approved'] ) ||
+				$data['approved'] < 1 || $data['approved'] > count( $input['recoveryIds'] ) ) ) {
+			throw new ModaApiClientException( 'remote_response_invalid', $status );
+		}
+		return $data;
+	}
+
 	/** Merchant detail reads: summary, bounded cursor page or delivery history. */
 	public function merchantRecoveryDetail( array $connection, string $id, string $section = 'summary', array $query = array() ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) throw new ModaApiClientException( 'local_state_invalid' );

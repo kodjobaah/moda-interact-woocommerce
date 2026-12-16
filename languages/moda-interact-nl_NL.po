@@ -2932,3 +2932,39 @@ msgstr "Testherstel geannuleerd"
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
 msgstr "De klant is teruggekeerd naar de kassa. De automatische herinneringen zijn gestopt."
+
+#: src/recoveries/manual-approval-panel.js:55
+msgid "Awaiting approval"
+msgstr "Wacht op goedkeuring"
+
+#: src/recoveries/manual-approval-panel.js:74
+msgid "Send recovery"
+msgstr "Herinnering sturen"
+
+#: src/recoveries/manual-approval-panel.js:78
+msgid "Send selected recoveries"
+msgstr "Geselecteerde herinneringen sturen"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Require approval before sending"
+msgstr "Goedkeuring vereisen vóór verzending"
+
+#: src/recoveries/manual-approval-panel.js:62
+msgid "Allow automatic outreach"
+msgstr "Automatische herinneringen toestaan"
+
+#: src/recoveries/manual-approval-panel.js:63
+msgid "Choose which checkouts to contact. Each approval allows only the first message."
+msgstr "Kies welke winkelwagens je wilt opvolgen. Elke goedkeuring geldt alleen voor het eerste bericht."
+
+#: src/recoveries/manual-approval-panel.js:64
+msgid "No checkouts are awaiting approval."
+msgstr "Geen winkelwagens wachten op goedkeuring."
+
+#: src/recoveries/manual-approval-panel.js:57
+msgid "Saved."
+msgstr "Opgeslagen."
+
+#: src/recoveries/manual-approval-panel.js:58
+msgid "The change could not be saved. Refresh and try again."
+msgstr "De wijziging kon niet worden opgeslagen. Vernieuw de pagina en probeer het opnieuw."
