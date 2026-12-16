@@ -2862,3 +2862,11 @@ msgstr "Oznámení se nepodařilo archivovat. Zkuste to znovu."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Nejsou k dispozici žádné kredity na obnovu"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Pomocí tohoto odkazu už nelze obnovit váš košík."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Zavřít"

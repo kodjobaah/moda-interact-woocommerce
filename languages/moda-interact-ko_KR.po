@@ -2853,3 +2853,11 @@ msgstr "알림을 보관할 수 없습니다. 다시 시도해 주세요."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "사용 가능한 복구 크레딧이 없습니다"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "이 복구 링크로는 더 이상 장바구니를 복원할 수 없습니다."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "닫기"

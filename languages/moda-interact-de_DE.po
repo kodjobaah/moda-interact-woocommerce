@@ -2905,3 +2905,11 @@ msgstr "Die Meldungen konnten nicht archiviert werden. Bitte versuche es erneut.
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Keine Wiederherstellungsguthaben verfügbar"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Mit diesem Wiederherstellungslink lässt sich Ihr Warenkorb nicht mehr wiederherstellen."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Schließen"

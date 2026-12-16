@@ -2895,3 +2895,11 @@ msgstr "Impossibile archiviare le notifiche. Riprova."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Nessun credito di recupero disponibile"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Questo link di recupero non può più ripristinare il tuo carrello."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Chiudi"

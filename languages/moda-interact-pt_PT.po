@@ -2892,3 +2892,11 @@ msgstr "Não foi possível arquivar os avisos. Tente novamente."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Não há créditos de recuperação disponíveis"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Já não é possível restaurar o seu carrinho com esta ligação de recuperação."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Fechar"

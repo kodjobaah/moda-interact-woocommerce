@@ -2818,3 +2818,11 @@ msgstr "เก็บการแจ้งเตือนลงในคลัง
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "ไม่มีเครดิตสำหรับกู้คืนการชำระเงิน"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "ลิงก์กู้คืนนี้ไม่สามารถกู้คืนตะกร้าสินค้าของคุณได้อีกต่อไป"
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "ปิด"

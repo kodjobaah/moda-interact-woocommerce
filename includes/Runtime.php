@@ -28,6 +28,7 @@ require_once __DIR__ . '/Checkout/CheckoutDiagnosticLogger.php';
 require_once __DIR__ . '/Checkout/CheckoutSnapshot.php';
 require_once __DIR__ . '/Checkout/CheckoutActivityPublisher.php';
 require_once __DIR__ . '/Admin/CheckoutActivityReplay.php';
+require_once __DIR__ . '/Checkout/CheckoutResumeContact.php';
 require_once __DIR__ . '/Checkout/CheckoutCapture.php';
 require_once __DIR__ . '/Checkout/CheckoutConsentDiagnostics.php';
 require_once __DIR__ . '/Checkout/CheckoutCartRestorer.php';

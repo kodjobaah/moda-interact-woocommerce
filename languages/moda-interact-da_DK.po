@@ -2880,3 +2880,11 @@ msgstr "Opdateringerne kunne ikke arkiveres. Prøv igen."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Ingen gendannelseskreditter tilgængelige"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Dette gendannelseslink kan ikke længere gendanne din kurv."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Luk"

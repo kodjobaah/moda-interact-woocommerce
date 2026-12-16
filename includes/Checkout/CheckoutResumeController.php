@@ -5,6 +5,7 @@ namespace ModaInteract\WooCommerce\Checkout;
 defined( 'ABSPATH' ) || exit;
 
 use ModaInteract\WooCommerce\Api\ModaApiClient;
+use ModaInteract\WooCommerce\Api\ModaApiClientException;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Api\WooRestoreResolveResponseValidator;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
@@ -14,6 +15,7 @@ final class CheckoutResumeController {
 	private const NONCE_SESSION_FIELD = 'moda_interact_restore_nonce_v1';
 	private const COMPLETED_SESSION_FIELD = 'moda_interact_restore_completed_v1';
 	private const NONCE_TTL_SECONDS = 900;
+	private const UNAVAILABLE_NOTICE_QUERY = 'moda_interact_restore_unavailable';
 	private readonly ?\Closure $resolver;
 
 	public function __construct(
@@ -28,6 +30,7 @@ final class CheckoutResumeController {
 
 	public function register(): void {
 		add_action( 'template_redirect', array( $this, 'dispatch' ), 0, 0 );
+		add_action( 'wp_footer', array( $this, 'renderUnavailableNotice' ), 10, 0 );
 	}
 
 	public function dispatch(): void {
@@ -36,7 +39,10 @@ final class CheckoutResumeController {
 		$method = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
 		$query = isset( $_SERVER['QUERY_STRING'] ) ? self::parseQuery( (string) $_SERVER['QUERY_STRING'] ) : array();
 		$result = $this->handleRequest( $method, $path, $query, $_POST, $_SERVER );
-		if ( null === $result ) return;
+		if ( null === $result ) {
+			if ( '1' === ( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null ) ) nocache_headers();
+			return;
+		}
 		foreach ( $result['headers'] as $name => $value ) header( $name . ': ' . $value, true );
 		if ( isset( $result['redirect'] ) ) {
 			wp_safe_redirect( $result['redirect'], $result['status'] );
@@ -108,7 +114,9 @@ final class CheckoutResumeController {
 				return self::redirect( $headers, self::safeReturnUrl() );
 			}
 			if ( null !== $existing_key && $existing_key !== $response['checkoutKey'] ) return self::redirect( $headers, self::safeReturnUrl() );
-			$restored = $this->restorer->restore( $response['snapshot'], function () use ( $session, $response, $post, $prior_session_state ): bool {
+			$customer = WC()->customer ?? null;
+			$contact = CheckoutResumeContact::missingFields( $session, $customer, $existing_key, $response['checkoutKey'] );
+			$restored = $this->restorer->restore( $response['snapshot'], function () use ( $session, $response, $post, $prior_session_state, $contact ): bool {
 				try {
 					$session->set( CheckoutKey::SESSION_FIELD, $response['checkoutKey'] );
 					$session->set( self::COMPLETED_SESSION_FIELD, array( 'recoveryId' => $post['r'], 'completedAt' => time() ) );
@@ -128,7 +136,7 @@ final class CheckoutResumeController {
 					}
 				}
 				try {
-					if ( ! $this->capture->captureResumption( $response['checkoutKey'] ) ) throw new \RuntimeException( 'restore_capture_rejected' );
+					if ( ! $this->capture->captureResumption( $response['checkoutKey'], $contact ) ) throw new \RuntimeException( 'restore_capture_rejected' );
 				} catch ( \Throwable $error ) {
 					self::log( 'restore_capture_failed', $error );
 					self::rollbackSessionState( $session, $prior_session_state );
@@ -137,10 +145,21 @@ final class CheckoutResumeController {
 				return true;
 			}, $response['outreachOffer'] );
 			if ( ! $restored ) return self::redirect( $headers, self::safeReturnUrl() );
+			try {
+				CheckoutResumeContact::apply( $customer, $contact );
+			} catch ( \Throwable $error ) {
+				// Contact prefill is optional after the basket restore has committed.
+				self::log( 'restore_contact_prefill_failed', $error );
+			}
 			( new CheckoutCouponOutcomeHandler() )->handle( $restored );
 			( new CheckoutOutreachCouponChoice() )->record( $restored['outreachOffer'] ?? null, $post['r'], $response['checkoutKey'] );
 			return self::redirect( $headers, self::checkoutUrl() );
 		} catch ( \Throwable $error ) {
+			if ( $error instanceof ModaApiClientException && 404 === $error->http_status &&
+				'restore_unavailable' === $error->remote_error ) {
+				$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+				return self::redirect( $headers, add_query_arg( self::UNAVAILABLE_NOTICE_QUERY, '1', $shop_url ) );
+			}
 			self::log( 'restore_confirmation_failed', $error );
 			return self::redirect( $headers, self::safeReturnUrl() );
 		}
@@ -157,6 +176,30 @@ final class CheckoutResumeController {
 		$action = self::escapeAttribute( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
 		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm basket replacement</title></head><body><main><h1>Restore your basket?</h1><p>Continuing will replace the items currently in this basket.</p><form method="post" action="' . $action . '"><input type="hidden" name="moda_interact_resume" value="1"><input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '"><input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '"><input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '"><button type="submit" name="confirm" value="replace">Replace current basket and continue</button></form></main></body></html>';
+	}
+
+	public function renderUnavailableNotice(): void {
+		if ( '1' !== ( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null ) ) return;
+		?>
+		<aside id="moda-interact-restore-notice"
+			data-query-key="<?php echo self::escapeAttribute( self::UNAVAILABLE_NOTICE_QUERY ); ?>"
+			style="position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:1000;box-sizing:border-box;width:min(24rem,calc(100% - 2rem));padding:1rem;background:#fff;color:#1d2327;border:1px solid #767676;border-radius:.5rem;box-shadow:0 .25rem 1rem #0003;">
+			<p role="alert" style="margin:0 0 .5rem;"><?php echo esc_html__( 'This recovery link can no longer restore your basket.', 'moda-interact' ); ?></p>
+			<button type="button" hidden><?php echo esc_html__( 'Close', 'moda-interact' ); ?></button>
+		</aside>
+		<script>
+			(() => {
+				const notice = document.getElementById('moda-interact-restore-notice');
+				const close = notice.querySelector('button');
+				close.addEventListener('click', () => notice.remove());
+				close.hidden = false;
+
+				const url = new URL(window.location.href);
+				url.searchParams.delete(notice.dataset.queryKey);
+				window.history.replaceState(window.history.state, '', url);
+			})();
+		</script>
+		<?php
 	}
 
 	private static function escapeAttribute( string $value ): string {

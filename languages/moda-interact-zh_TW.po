@@ -2804,3 +2804,11 @@ msgstr "無法封存通知，請再試一次。"
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "沒有可用的恢復點數"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "此恢復連結已無法還原您的購物車。"
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "關閉"

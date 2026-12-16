@@ -296,6 +296,7 @@ final class CheckoutCapture {
 			if ( CheckoutKey::valid( $key ) && $key === $order->get_meta( CheckoutKey::ORDER_META, true ) ) {
 				$session->set( CheckoutKey::SESSION_FIELD, null );
 				$session->set( self::LAST_CAPTURE_SESSION_FIELD, null );
+				$session->set( CheckoutResumeContact::SESSION_FIELD, null );
 				CheckoutKey::checkoutObserved();
 			}
 		} catch ( \Throwable $error ) {
@@ -319,16 +320,16 @@ final class CheckoutCapture {
 	}
 
 	/** Bind the original key and bypass fingerprint dedupe for confirmed resumption. */
-	public function captureResumption( string $checkout_key ): bool {
+	public function captureResumption( string $checkout_key, array $contact = array() ): bool {
 		$session = WC()->session ?? null;
 		if ( ! $session || ! CheckoutKey::valid( $checkout_key ) ) return false;
 		$session->set( CheckoutKey::SESSION_FIELD, $checkout_key );
 		$session->set( self::LAST_CAPTURE_SESSION_FIELD, null );
-		return $this->captureSnapshot( true );
+		return $this->captureSnapshot( true, $contact );
 	}
 
 	/** Publish a fresh event only after a nonce-verified return or confirmed resumption. */
-	private function captureSnapshot( bool $force = false ): bool {
+	private function captureSnapshot( bool $force = false, array $resume_contact = array() ): bool {
 		try {
 			$commerce = WC();
 			$session = $commerce->session ?? null;
@@ -351,6 +352,11 @@ final class CheckoutCapture {
 				$key = $force ? $session->get( CheckoutKey::SESSION_FIELD ) : CheckoutKey::current();
 				if ( ! CheckoutKey::valid( $key ) ) return false;
 				if ( $this->classicContact ) $snapshot['contact'] = array_merge( $snapshot['contact'] ?? array(), $this->classicContact );
+				if ( $force && $resume_contact ) {
+					$snapshot['contact'] = ( $snapshot['contact'] ?? array() ) + $resume_contact;
+				} elseif ( ! $force ) {
+					CheckoutResumeContact::remember( $session, $commerce->customer ?? null, $key, $snapshot['contact'] ?? array() );
+				}
 			}
 			$encoded = wp_json_encode( $snapshot );
 			if ( ! is_string( $encoded ) ) {

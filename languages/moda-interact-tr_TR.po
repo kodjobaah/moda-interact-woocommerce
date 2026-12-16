@@ -2864,3 +2864,11 @@ msgstr "Bildirimler arşivlenemedi. Lütfen tekrar deneyin."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Kullanılabilir kurtarma kredisi yok"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Bu kurtarma bağlantısıyla sepetiniz artık geri yüklenemiyor."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Kapat"

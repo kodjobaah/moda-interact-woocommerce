@@ -2879,3 +2879,11 @@ msgstr "Nie udało się zarchiwizować powiadomień. Spróbuj ponownie."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Brak dostępnych kredytów na odzyskiwanie"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Za pomocą tego linku nie można już przywrócić koszyka."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Zamknij"

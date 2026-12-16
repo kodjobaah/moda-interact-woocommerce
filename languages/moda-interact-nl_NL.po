@@ -2896,3 +2896,11 @@ msgstr "De meldingen konden niet worden gearchiveerd. Probeer het opnieuw."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Geen hersteltegoeden beschikbaar"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Met deze herstellink kun je je winkelwagen niet meer herstellen."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Sluiten"

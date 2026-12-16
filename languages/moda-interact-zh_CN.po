@@ -2801,3 +2801,11 @@ msgstr "无法归档通知，请重试。"
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "没有可用的恢复额度"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "此恢复链接已无法恢复您的购物车。"
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "关闭"

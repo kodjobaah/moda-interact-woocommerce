@@ -2871,3 +2871,11 @@ msgstr "Ilmoituksia ei voitu arkistoida. Yritä uudelleen."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Palautushyvityksiä ei ole saatavilla"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Ostoskoriasi ei voi enää palauttaa tällä linkillä."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Sulje"

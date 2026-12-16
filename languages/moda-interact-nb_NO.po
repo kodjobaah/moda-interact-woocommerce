@@ -2879,3 +2879,11 @@ msgstr "Kunne ikke arkivere meldingene. Prøv igjen."
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "Ingen gjenopprettingskreditter tilgjengelig"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "Denne gjenopprettingslenken kan ikke lenger gjenopprette handlekurven din."
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "Lukk"

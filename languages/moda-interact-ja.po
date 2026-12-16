@@ -2856,3 +2856,11 @@ msgstr "通知をアーカイブできませんでした。もう一度お試し
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
 msgstr "利用できるリカバリークレジットがありません"
+
+#: includes/Checkout/CheckoutResumeController.php:187
+msgid "This recovery link can no longer restore your basket."
+msgstr "この復元リンクでは、カートの内容を復元できなくなりました。"
+
+#: includes/Checkout/CheckoutResumeController.php:188
+msgid "Close"
+msgstr "閉じる"

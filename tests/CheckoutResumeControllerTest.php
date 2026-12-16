@@ -4,12 +4,16 @@ use ModaInteract\WooCommerce\Checkout\CheckoutActivityPublisher;
 use ModaInteract\WooCommerce\Checkout\CheckoutCapture;
 use ModaInteract\WooCommerce\Checkout\CheckoutCartRestorer;
 use ModaInteract\WooCommerce\Checkout\CheckoutResumeController;
+use ModaInteract\WooCommerce\Checkout\CheckoutResumeContact;
 use ModaInteract\WooCommerce\Checkout\CheckoutKey;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Connection\SiteIdentity;
+use ModaInteract\WooCommerce\Api\ModaApiClientException;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Security\Base64Url;
 use PHPUnit\Framework\TestCase;
+
+require_once dirname( __DIR__ ) . '/includes/Api/ModaApiClient.php';
 
 if ( ! class_exists( '\WC_Cart' ) ) { class WC_Cart {} }
 if ( ! function_exists( 'WC' ) ) { function WC() { return $GLOBALS['arch035_wc'] ?? null; } }
@@ -32,6 +36,12 @@ if ( ! function_exists( 'wc_get_product' ) ) {
 if ( ! function_exists( 'get_woocommerce_currency' ) ) { function get_woocommerce_currency() { return 'GBP'; } }
 if ( ! function_exists( 'wc_format_decimal' ) ) { function wc_format_decimal( $amount, $decimals = 2 ) { return number_format( (float) $amount, $decimals, '.', '' ); } }
 if ( ! function_exists( 'wc_get_checkout_url' ) ) { function wc_get_checkout_url() { return 'https://merchant.example/shop/checkout'; } }
+if ( ! function_exists( 'wc_get_page_permalink' ) ) {
+	function wc_get_page_permalink( $page ) { return home_url( '/catalogue/' ); }
+}
+if ( ! function_exists( 'add_query_arg' ) ) {
+	function add_query_arg( $key, $value, $url ) { return $url . '?' . http_build_query( array( $key => $value ) ); }
+}
 if ( ! function_exists( 'wc_get_cart_url' ) ) { function wc_get_cart_url() { return home_url( '/' ); } }
 if ( ! function_exists( 'as_enqueue_async_action' ) ) {
 	function as_enqueue_async_action( $hook, $args, $group, $unique ) {
@@ -46,6 +56,8 @@ final class ResumeControllerSession {
 	public bool $cookie_set = false;
 	public bool $fail_next_save = false;
 	public int $save_calls = 0;
+	public string $customer_id = 'guest-session';
+	public function get_customer_id(): string { return $this->customer_id; }
 	public function get( string $key ): mixed { return $this->values[ $key ] ?? null; }
 	public function set( string $key, mixed $value ): void { $this->values[ $key ] = $value; }
 	public function set_customer_session_cookie( bool $set ): void { $this->cookie_set = $set; }
@@ -56,6 +68,17 @@ final class ResumeControllerSession {
 			throw new RuntimeException( 'session persistence failed' );
 		}
 	}
+}
+
+final class ResumeControllerCustomer {
+	public int $save_calls = 0;
+	public function __construct( public int $id = 0, public string $email = '', public string $phone = '' ) {}
+	public function get_id(): int { return $this->id; }
+	public function get_billing_email(): string { return $this->email; }
+	public function get_billing_phone(): string { return $this->phone; }
+	public function set_billing_email( string $email ): void { $this->email = $email; }
+	public function set_billing_phone( string $phone ): void { $this->phone = $phone; }
+	public function save(): void { ++$this->save_calls; }
 }
 
 final class ResumeControllerCart extends WC_Cart {
@@ -264,6 +287,99 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( home_url( '/' ), $result['redirect'] );
 		self::assertSame( $before_lines, $cart->lines );
 		self::assertSame( array( 'save10', 'extra15' ), $cart->coupons );
+	}
+
+	public function test_restores_missing_contact_only_for_the_original_guest_checkout(): void {
+		$key = 'woo-restored-checkout';
+		$cart = new ResumeControllerCart();
+		$post = $this->prepareRestorePost( $cart, str_repeat( 'B', 43 ) );
+		$cart->add_to_cart( 101, 1 );
+		$this->session->set( CheckoutKey::SESSION_FIELD, $key );
+		$customer = new ResumeControllerCustomer( 0, 'shopper@example.test', '+447700900123' );
+		$GLOBALS['arch035_wc']->customer = $customer;
+		( new CheckoutCapture( new CheckoutActivityPublisher() ) )->capture();
+		self::assertSame( array( 'email' => $customer->email, 'phone' => $customer->phone ),
+			$this->session->get( CheckoutResumeContact::SESSION_FIELD )['contact'] );
+
+		$customer->email = 'updated@example.test';
+		$customer->phone = '';
+		self::assertSame( array( 'phone' => '+447700900123' ),
+			CheckoutResumeContact::missingFields( $this->session, $customer, $key, $key ) );
+		$customer->email = '';
+		$result = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, array(
+			'HTTP_ORIGIN' => 'https://merchant.example', 'CONTENT_LENGTH' => '512',
+		) );
+
+		self::assertSame( wc_get_checkout_url(), $result['redirect'] );
+		self::assertSame( 'shopper@example.test', $customer->email );
+		self::assertSame( '+447700900123', $customer->phone );
+		self::assertSame( 1, $customer->save_calls );
+	}
+
+	public function test_recovery_link_alone_does_not_authorize_guest_contact_prefill(): void {
+		$key = 'woo-restored-checkout';
+		$post = $this->prepareRestorePost( new ResumeControllerCart(), str_repeat( 'B', 43 ) );
+		$customer = new ResumeControllerCustomer();
+		$GLOBALS['arch035_wc']->customer = $customer;
+		CheckoutResumeContact::remember( $this->session, $customer, $key, array(
+			'email' => 'shopper@example.test', 'phone' => '+447700900123',
+		) );
+		$result = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, array(
+			'HTTP_ORIGIN' => 'https://merchant.example', 'CONTENT_LENGTH' => '512',
+		) );
+
+		self::assertSame( wc_get_checkout_url(), $result['redirect'] );
+		self::assertSame( '', $customer->email );
+		self::assertSame( '', $customer->phone );
+		self::assertSame( 0, $customer->save_calls );
+	}
+
+	public function test_saved_guest_contact_is_unavailable_after_session_or_account_change(): void {
+		$key = 'woo-restored-checkout';
+		$guest = new ResumeControllerCustomer();
+		CheckoutResumeContact::remember( $this->session, $guest, $key, array(
+			'email' => 'shopper@example.test', 'phone' => '+447700900123',
+		) );
+		self::assertSame( array(), CheckoutResumeContact::missingFields( $this->session, new ResumeControllerCustomer( 5 ), $key, $key ) );
+		$this->session->customer_id = 'different-session';
+		self::assertSame( array(), CheckoutResumeContact::missingFields( $this->session, $guest, $key, $key ) );
+	}
+
+	public function test_unavailable_recovery_link_redirects_to_the_shop_with_a_public_notice_marker(): void {
+		$cart = new ResumeControllerCart();
+		$post = $this->prepareRestorePost( $cart, str_repeat( 'C', 43 ), array(), null, static function (): array {
+			throw new ModaApiClientException( 'not_found', 404, 'restore_unavailable' );
+		} );
+		$result = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, array(
+			'HTTP_ORIGIN' => 'https://merchant.example',
+			'CONTENT_LENGTH' => '512',
+		) );
+
+		self::assertSame( 303, $result['status'] );
+		self::assertSame( wc_get_page_permalink( 'shop' ) . '?moda_interact_restore_unavailable=1', $result['redirect'] );
+		self::assertSame( 'no-store', $result['headers']['Cache-Control'] );
+		self::assertSame( 'no-referrer', $result['headers']['Referrer-Policy'] );
+		self::assertSame( array(), $cart->lines );
+		self::assertSame( array(), $GLOBALS['arch035_queued'] );
+	}
+
+	public function test_shop_notice_only_renders_for_the_unavailable_link_marker(): void {
+		$previous_query = $_GET;
+		ob_start();
+		try {
+			$_GET = array();
+			$this->controller->renderUnavailableNotice();
+			self::assertSame( '', ob_get_contents() );
+
+			$_GET = array( 'moda_interact_restore_unavailable' => '1' );
+			$this->controller->renderUnavailableNotice();
+			$notice = ob_get_contents();
+			self::assertStringContainsString( 'This recovery link can no longer restore your basket.', $notice );
+			self::assertStringContainsString( '<button type="button" hidden>Close</button>', $notice );
+		} finally {
+			ob_end_clean();
+			$_GET = $previous_query;
+		}
 	}
 
 	private function prepareRestorePost( ResumeControllerCart $cart, string $nonce, array $coupon_codes = array(), ?array $offer = null, ?callable $resolver = null ): array {

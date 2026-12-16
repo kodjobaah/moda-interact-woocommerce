@@ -440,6 +440,7 @@ require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 // Vendor's committed Composer autoloader is class-map authoritative. New checkout
 // diagnostics must be loadable by PHPUnit before any runtime boot hook fires.
 require_once dirname( __DIR__ ) . '/includes/Checkout/CheckoutConsentDiagnostics.php';
+require_once dirname( __DIR__ ) . '/includes/Checkout/CheckoutResumeContact.php';
 require_once dirname( __DIR__ ) . '/includes/Api/DiscountOffersContracts.php';
 require_once dirname( __DIR__ ) . '/includes/Api/UsageHistoryResponseValidator.php';
 require_once dirname( __DIR__ ) . '/includes/Rest/UsageHistoryController.php';
