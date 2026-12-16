@@ -1,4 +1,5 @@
-import { createElement, useState } from '@wordpress/element';
+import { createBillingClient } from '../billing-client';
+import { createElement, useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { ManualApprovalPanel } from './manual-approval-panel';
 import { RecoveryFilterPanel } from './filters/recovery-filter-panel';
@@ -30,6 +31,26 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 	const [awaitingApproval, setAwaitingApproval] = useState(false);
 	const recoveries = useRecoveries();
 	const { status, data } = recoveries.state;
+	const [hasRecoveryCredits, setHasRecoveryCredits] = useState(null);
+	useEffect(() => {
+		setHasRecoveryCredits(null);
+		if (!data?.items.some((item) => item.capacityBlocked)) return;
+
+		let active = true;
+		createBillingClient().getBilling().then(({ capacity, experienceState }) => {
+			if (active && capacity) {
+				setHasRecoveryCredits(
+					capacity.purchased.available > 0 ||
+					capacity.freeLifetime.remaining > 0 ||
+					capacity.promotional.remaining > 0 ||
+					(experienceState !== 'FROZEN' && (capacity.paidIncluded?.remaining ?? 0) > 0)
+				);
+			}
+		}, () => {
+			// Keep the checkout visible if Billing cannot verify availability.
+		});
+		return () => { active = false; };
+	}, [data]);
 	const timeZone = data?.timeZone ?? bootstrapTimeZone;
 	const filters = useRecoveryFilters(timeZone, data);
 	const busy = status === 'LOADING';
@@ -120,6 +141,7 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 					}),
 					createElement(RecoveryList, {
 						state: listState,
+						hasRecoveryCredits,
 						items:
 							status === 'READY' && data
 								? recoveryDisplayRows(data)

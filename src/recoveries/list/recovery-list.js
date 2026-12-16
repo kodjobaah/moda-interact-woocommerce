@@ -19,6 +19,7 @@ import { RecoveryResultsState } from '../states/recovery-results-state';
  */
 export function RecoveryList({
 	state = 'UNAVAILABLE',
+	hasRecoveryCredits = null,
 	items = [],
 	dateRangeLabel,
 	pagination = {},
@@ -52,6 +53,7 @@ export function RecoveryList({
 						createElement(RecoveryRow, {
 							key: item.id,
 							item,
+							hasRecoveryCredits,
 							detailHref: getDetailHref?.(item.id) ?? null,
 						})
 					)

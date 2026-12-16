@@ -4,6 +4,10 @@ import { __ } from '@wordpress/i18n';
 
 const path = '/moda-interact/v1/merchant/recoveries/manual-approval';
 
+export function sendRecoveryApproval(recoveryIds) {
+	return apiFetch({ path, method: 'POST', data: { recoveryIds } });
+}
+
 export function ManualApprovalPanel() {
 	const [page, setPage] = useState(1);
 	const [result, setResult] = useState(null);
@@ -11,18 +15,20 @@ export function ManualApprovalPanel() {
 	const [busy, setBusy] = useState(false);
 	const [revision, setRevision] = useState(0);
 	const [notice, setNotice] = useState(null);
+	const [loadFailed, setLoadFailed] = useState(false);
 
 	useEffect(() => {
 		const abort = new AbortController();
 		apiFetch({ path: path + '?page=' + page, signal: abort.signal })
 			.then((data) => {
+				setLoadFailed(false);
 				setResult(data);
 				setSelected([]);
 			})
 			.catch(() => {
 				if (!abort.signal.aborted) {
 					setResult(null);
-					setNotice(false);
+					setLoadFailed(true);
 				}
 			});
 		return () => abort.abort();
@@ -59,6 +65,16 @@ export function ManualApprovalPanel() {
 		'section',
 		{ 'aria-busy': busy },
 		createElement('h2', null, __('Awaiting approval', 'moda-interact')),
+		loadFailed && createElement(
+			'p',
+			{ role: 'status' },
+			__('Recoveries could not be loaded.', 'moda-interact'),
+			' ',
+			createElement('button', {
+				type: 'button',
+				onClick: () => setRevision((prior) => prior + 1),
+			}, __('Retry', 'moda-interact'))
+		),
 		notice !== null &&
 			createElement(
 				'p',

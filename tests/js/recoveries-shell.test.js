@@ -16,6 +16,12 @@ import { RecoveryRow } from '../../src/recoveries/list/recovery-row';
 import { RecoveryResultsState } from '../../src/recoveries/states/recovery-results-state';
 import { RecoveryPagination } from '../../src/recoveries/list/recovery-pagination';
 
+vi.mock('@wordpress/element', async (importOriginal) => ({
+	...(await importOriginal()),
+	// This presentation suite traverses element trees without mounting React.
+	useState: (initial) => [initial, vi.fn()],
+}));
+
 function descendants(node, type) {
 	if (Array.isArray(node)) {
 		return node.flatMap((child) => descendants(child, type));
@@ -218,11 +224,17 @@ describe('Recoveries UI-only shell', () => {
 it('shows the credit shortage and Billing link only for a blocked recovery', () => {
 	const item = { id: 'recovery_1', status: 'DETECTED' };
 	const pending = RecoveryRow({ item });
-	const blocked = RecoveryRow({ item: { ...item, capacityBlocked: true } });
+	const blockedItem = { ...item, capacityBlocked: true };
+	const blocked = RecoveryRow({ item: blockedItem, hasRecoveryCredits: false });
+	const funded = RecoveryRow({ item: blockedItem, hasRecoveryCredits: true });
 
 	expect(words(pending)).not.toContain('No recovery credits available');
 	expect(words(blocked)).toContain('No recovery credits available');
 	expect(words(blocked)).toContain('Add top-up');
+	expect(descendants(funded, 'button').map(words)).toEqual(['Retry']);
+	expect(words(funded)).not.toContain('No recovery credits available');
+	expect(words(funded)).not.toContain('Add top-up');
+	expect(descendants(pending, 'button')).toHaveLength(0);
 	expect(JSON.stringify(blocked)).toContain(
 		'admin.php?page=moda-interact-billing'
 	);
