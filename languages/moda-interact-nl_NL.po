@@ -2904,3 +2904,31 @@ msgstr "Met deze herstellink kun je je winkelwagen niet meer herstellen."
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Sluiten"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Afrekenen hervat"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Bestelling geannuleerd"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Afrekenen al voltooid"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Afrekenproces niet meer gevonden"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Afrekenproces kon niet worden geverifieerd"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Testherstel geannuleerd"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "De klant is teruggekeerd naar de kassa. De automatische herinneringen zijn gestopt."

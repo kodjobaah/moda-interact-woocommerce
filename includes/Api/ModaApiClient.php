@@ -418,6 +418,7 @@ final class ModaApiClient {
 		$path = '/v1/merchant/recoveries?' . http_build_query( $filters, '', '&', PHP_QUERY_RFC3986 );
 		$headers = self::installationHeaders( $connection );
 		$headers['X-Moda-Recovery-Capacity'] = '1';
+		$headers['X-Moda-Recovery-Cancellation-Reason'] = '1';
 		$response = $this->request( $path, 'GET', $headers, null, self::DEFAULT_TIMEOUT_SECONDS, 131073 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
@@ -461,6 +462,9 @@ final class ModaApiClient {
 			default => 8192,
 		};
 		$headers = self::installationHeaders( $connection );
+		if ( 'summary' === $section ) {
+			$headers['X-Moda-Recovery-Cancellation-Reason'] = '1';
+		}
 		if ( 'messages' === $section ) {
 			$headers['X-Moda-Recovery-Template-Preview'] = '1';
 			$headers['X-Moda-Recovery-Message-Media'] = '1';

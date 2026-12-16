@@ -176,3 +176,19 @@ describe('ARCH-040 Woo Recovery Detail visual parity with Shopify', () => {
 		expect(takeOver.props.onClick).toBe(onTakeOver);
 	});
 });
+
+it('explains why reminders stopped after the shopper resumed checkout', () => {
+	const detail = detailSummaryDisplay(
+		{
+			...summary,
+			status: 'CANCELLED',
+			cancellationReason: 'CHECKOUT_RESUMED',
+		},
+		'en-GB'
+	);
+	const header = RecoveryDetailHeader({ detail });
+	expect(words(header)).toContain('Checkout resumed');
+	expect(words(header)).toContain(
+		'The shopper returned to checkout, so automated reminders stopped.'
+	);
+});

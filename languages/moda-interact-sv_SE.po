@@ -2887,3 +2887,31 @@ msgstr "Det går inte längre att återställa din varukorg med den här länken
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Stäng"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Kassaflödet återupptogs"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Beställningen avbröts"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Kassaflödet är redan slutfört"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Kassaflödet hittades inte längre"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Kassaflödet kunde inte verifieras"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Teståterställningen avbröts"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Kunden återvände till kassan, så de automatiska påminnelserna stoppades."

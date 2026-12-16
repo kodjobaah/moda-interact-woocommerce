@@ -2826,3 +2826,31 @@ msgstr "ลิงก์กู้คืนนี้ไม่สามารถก
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "ปิด"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "กลับมาดำเนินการชำระเงินต่อ"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "ยกเลิกคำสั่งซื้อแล้ว"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "ดำเนินการชำระเงินเสร็จแล้ว"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "ไม่พบรายการชำระเงินอีกต่อไป"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "ไม่สามารถตรวจสอบรายการชำระเงินได้"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "ยกเลิกการกู้คืนทดสอบแล้ว"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "ผู้ซื้อกลับไปที่หน้าชำระเงิน ระบบจึงหยุดส่งข้อความเตือนอัตโนมัติ"

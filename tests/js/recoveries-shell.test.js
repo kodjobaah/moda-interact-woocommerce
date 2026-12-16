@@ -227,3 +227,13 @@ it('shows the credit shortage and Billing link only for a blocked recovery', () 
 		'admin.php?page=moda-interact-billing'
 	);
 });
+
+it.each([
+	['CHECKOUT_RESUMED', 'Checkout resumed'],
+	['ORDER_CANCELLED', 'Order cancelled'],
+	['CHECKOUT_NOT_FOUND', 'Checkout no longer found'],
+	[undefined, 'Cancelled'],
+])('shows the cancellation outcome for %s', (cancellationReason, label) => {
+	const item = { id: 'recovery_1', status: 'CANCELLED', cancellationReason };
+	expect(words(RecoveryRow({ item }))).toContain(label);
+});

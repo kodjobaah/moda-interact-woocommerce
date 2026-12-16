@@ -2913,3 +2913,31 @@ msgstr "Mit diesem Wiederherstellungslink lässt sich Ihr Warenkorb nicht mehr w
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Schließen"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Kaufvorgang fortgesetzt"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Bestellung storniert"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Kaufvorgang bereits abgeschlossen"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Kaufvorgang nicht mehr gefunden"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Kaufvorgang konnte nicht überprüft werden"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Test-Wiederherstellung abgebrochen"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Der Kunde hat den Kaufvorgang fortgesetzt. Die automatischen Erinnerungen wurden beendet."

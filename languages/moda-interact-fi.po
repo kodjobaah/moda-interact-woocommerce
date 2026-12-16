@@ -2879,3 +2879,31 @@ msgstr "Ostoskoriasi ei voi enää palauttaa tällä linkillä."
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Sulje"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Kassalle palattu"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Tilaus peruutettu"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Kassatapahtuma jo suoritettu"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Kassatapahtumaa ei enää löydy"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Kassatapahtumaa ei voitu vahvistaa"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Testipalautus peruutettu"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Asiakas palasi kassalle, joten automaattiset muistutukset lopetettiin."

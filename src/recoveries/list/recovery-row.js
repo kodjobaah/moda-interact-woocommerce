@@ -87,6 +87,7 @@ export function RecoveryRow({ item, detailHref = null }) {
 						)
 					: createElement(RecoveryStatusBadge, {
 							status: item.status,
+							cancellationReason: item.cancellationReason,
 						})
 			),
 			createElement(

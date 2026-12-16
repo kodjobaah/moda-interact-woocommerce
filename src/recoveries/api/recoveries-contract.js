@@ -38,12 +38,22 @@ function timestamp(value) {
 	);
 }
 
+export function hasValidCancellationReason(value) {
+	return (
+		!Object.hasOwn(value, 'cancellationReason') ||
+		(value.status === 'CANCELLED' &&
+			typeof value.cancellationReason === 'string' &&
+			/^[A-Z][A-Z0-9_]{0,63}$/.test(value.cancellationReason))
+	);
+}
+
 function recoveryItem(value) {
 	if (!record(value)) return false;
 	const hasCapacityBlock = Object.hasOwn(value, 'capacityBlocked');
 	if (
 		(hasCapacityBlock &&
 			(value.capacityBlocked !== true || value.status !== 'DETECTED')) ||
+		!hasValidCancellationReason(value) ||
 		!exact(value, [
 			'id',
 			'status',
@@ -53,6 +63,9 @@ function recoveryItem(value) {
 			'currency',
 			'customer',
 			...(hasCapacityBlock ? ['capacityBlocked'] : []),
+			...(Object.hasOwn(value, 'cancellationReason')
+				? ['cancellationReason']
+				: []),
 		]) ||
 		typeof value.id !== 'string' ||
 		!/^[A-Za-z0-9_-]{1,191}$/.test(value.id) ||

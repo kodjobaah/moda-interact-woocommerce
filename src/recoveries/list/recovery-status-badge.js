@@ -10,7 +10,19 @@ const labels = {
 	CANCELLED: () => __('Cancelled', 'moda-interact'),
 };
 
-export function RecoveryStatusBadge({ status }) {
+const cancellationLabels = {
+	CHECKOUT_RESUMED: () => __('Checkout resumed', 'moda-interact'),
+	ORDER_CANCELLED: () => __('Order cancelled', 'moda-interact'),
+	CHECKOUT_ALREADY_COMPLETED: () =>
+		__('Checkout already completed', 'moda-interact'),
+	CHECKOUT_NOT_FOUND: () => __('Checkout no longer found', 'moda-interact'),
+	CHECKOUT_VERIFICATION_EXHAUSTED: () =>
+		__('Checkout could not be verified', 'moda-interact'),
+	TEST_RECOVERY_CANCELLED: () =>
+		__('Test recovery cancelled', 'moda-interact'),
+};
+
+export function RecoveryStatusBadge({ status, cancellationReason }) {
 	if (!Object.hasOwn(labels, status)) {
 		return createElement('span', null, __('Unavailable', 'moda-interact'));
 	}
@@ -19,6 +31,9 @@ export function RecoveryStatusBadge({ status }) {
 		{
 			className: `moda-recoveries__badge moda-recoveries__badge--${status}`,
 		},
-		labels[status]()
+		status === 'CANCELLED' &&
+			Object.hasOwn(cancellationLabels, cancellationReason)
+			? cancellationLabels[cancellationReason]()
+			: labels[status]()
 	);
 }

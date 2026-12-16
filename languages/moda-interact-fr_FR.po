@@ -2913,3 +2913,31 @@ msgstr "Ce lien de récupération ne permet plus de restaurer votre panier."
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Fermer"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Paiement repris"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Commande annulée"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Paiement déjà terminé"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Paiement introuvable"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Impossible de vérifier le paiement"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Relance de test annulée"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Le client a repris son paiement. Les rappels automatiques se sont arrêtés."

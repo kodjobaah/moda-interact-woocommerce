@@ -127,6 +127,9 @@ export function detailSummaryDisplay(dto, locale = resolveBillingLocale()) {
 		customerSite: heading.store,
 		customerEmail: dto.customer?.email ?? null,
 		status: dto.status,
+		...(dto.cancellationReason
+			? { cancellationReason: dto.cancellationReason }
+			: {}),
 		checkoutValue: formatDetailMoney(dto.value, locale),
 		startedAt: at(dto.milestones.detectedAt),
 		basket: dto.basket,

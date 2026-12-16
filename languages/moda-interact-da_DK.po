@@ -2888,3 +2888,31 @@ msgstr "Dette gendannelseslink kan ikke længere gendanne din kurv."
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Luk"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Betaling genoptaget"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Ordre annulleret"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Betaling allerede gennemført"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Betalingen blev ikke længere fundet"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Betalingen kunne ikke bekræftes"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Testgendannelse annulleret"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Kunden vendte tilbage til betalingen, så de automatiske påmindelser blev stoppet."

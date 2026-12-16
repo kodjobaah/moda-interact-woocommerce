@@ -2903,3 +2903,31 @@ msgstr "Questo link di recupero non può più ripristinare il tuo carrello."
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Chiudi"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Acquisto ripreso"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Ordine annullato"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Acquisto già completato"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Acquisto non più trovato"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Impossibile verificare l’acquisto"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Recupero di prova annullato"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Il cliente è tornato alla cassa, quindi i promemoria automatici sono stati interrotti."

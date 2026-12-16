@@ -2864,3 +2864,31 @@ msgstr "この復元リンクでは、カートの内容を復元できなくな
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "閉じる"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "購入手続き再開"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "注文キャンセル"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "購入手続きは完了済み"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "購入手続きが見つかりません"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "購入手続きを確認できませんでした"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "テスト用の購入リカバリーがキャンセルされました"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "購入者が購入手続きに戻ったため、自動リマインダーは停止しました。"

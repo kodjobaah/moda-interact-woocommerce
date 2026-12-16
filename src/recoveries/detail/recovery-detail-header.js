@@ -1,4 +1,4 @@
-import { createElement } from '@wordpress/element';
+import { createElement, Fragment } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { RecoveryStatusBadge } from '../list/recovery-status-badge';
 
@@ -55,9 +55,25 @@ export function RecoveryDetailHeader({ detail = null }) {
 			createElement(SummaryField, {
 				label: __('Status', 'moda-interact'),
 				value: detail?.status
-					? createElement(RecoveryStatusBadge, {
-							status: detail.status,
-						})
+					? createElement(
+							Fragment,
+							null,
+							createElement(RecoveryStatusBadge, {
+								status: detail.status,
+								cancellationReason: detail.cancellationReason,
+							}),
+							detail.status === 'CANCELLED' &&
+								detail.cancellationReason === 'CHECKOUT_RESUMED'
+								? createElement(
+										'p',
+										null,
+										__(
+											'The shopper returned to checkout, so automated reminders stopped.',
+											'moda-interact'
+										)
+									)
+								: null
+						)
 					: null,
 			}),
 			createElement(SummaryField, {

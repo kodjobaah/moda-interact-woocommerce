@@ -2870,3 +2870,31 @@ msgstr "Pomocí tohoto odkazu už nelze obnovit váš košík."
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "Zavřít"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "Nákup u pokladny obnoven"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "Objednávka zrušena"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "Nákup u pokladny již dokončen"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "Nákup u pokladny již nebyl nalezen"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "Nákup u pokladny se nepodařilo ověřit"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "Testovací obnovení zrušeno"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "Zákazník se vrátil k pokladně, takže automatické připomínky byly zastaveny."

@@ -9,6 +9,13 @@ final class RecoveryListResponseValidator {
 	private const STATUSES = array( 'DETECTED', 'MESSAGE_SENT', 'ENGAGED', 'COMPLETED', 'EXPIRED', 'CANCELLED' );
 	private const FILTERS = array( 'all', 'ongoing', 'DETECTED', 'MESSAGE_SENT', 'ENGAGED', 'COMPLETED', 'EXPIRED', 'CANCELLED' );
 
+	public static function hasValidCancellationReason( array $row ): bool {
+		return ! array_key_exists( 'cancellationReason', $row ) ||
+			( 'CANCELLED' === ( $row['status'] ?? null ) &&
+				is_string( $row['cancellationReason'] ) &&
+				1 === preg_match( '/^[A-Z][A-Z0-9_]{0,63}$/D', $row['cancellationReason'] ) );
+	}
+
 	private static function exact( mixed $value, array $fields ): bool {
 		if ( ! is_array( $value ) || array_is_list( $value ) ) return false;
 		$actual = array_keys( $value );
@@ -32,6 +39,10 @@ final class RecoveryListResponseValidator {
 		if ( is_array( $item ) && array_key_exists( 'capacityBlocked', $item ) ) {
 			if ( true !== $item['capacityBlocked'] || 'DETECTED' !== ( $item['status'] ?? null ) ) return false;
 			$fields[] = 'capacityBlocked';
+		}
+		if ( is_array( $item ) && array_key_exists( 'cancellationReason', $item ) ) {
+			if ( ! self::hasValidCancellationReason( $item ) ) return false;
+			$fields[] = 'cancellationReason';
 		}
 		if ( ! self::exact( $item, $fields ) ) return false;
 		if ( ! is_string( $item['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{1,191}$/D', $item['id'] ) ||

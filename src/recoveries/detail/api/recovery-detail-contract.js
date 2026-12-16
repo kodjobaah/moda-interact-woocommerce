@@ -1,3 +1,4 @@
+import { hasValidCancellationReason } from '../../api/recoveries-contract';
 import { safeRecoveryMessageUrl } from './recovery-message-url';
 
 const ID = /^[A-Za-z0-9_-]{1,191}$/;
@@ -176,7 +177,11 @@ function summary(value) {
 			'humanMessagingAllowed',
 			'humanMessagingStatus',
 			'milestones',
+			...(value && Object.hasOwn(value, 'cancellationReason')
+				? ['cancellationReason']
+				: []),
 		]) ||
+		!hasValidCancellationReason(value) ||
 		value.schemaVersion !== 1 ||
 		!validRecoveryId(value.id) ||
 		!STATUS.includes(value.status) ||

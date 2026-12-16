@@ -2812,3 +2812,31 @@ msgstr "此恢復連結已無法還原您的購物車。"
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
 msgstr "關閉"
+
+#: src/recoveries/list/recovery-status-badge.js:14
+msgid "Checkout resumed"
+msgstr "已繼續結帳"
+
+#: src/recoveries/list/recovery-status-badge.js:15
+msgid "Order cancelled"
+msgstr "訂單已取消"
+
+#: src/recoveries/list/recovery-status-badge.js:16
+msgid "Checkout already completed"
+msgstr "結帳已完成"
+
+#: src/recoveries/list/recovery-status-badge.js:17
+msgid "Checkout no longer found"
+msgstr "找不到該結帳記錄"
+
+#: src/recoveries/list/recovery-status-badge.js:18
+msgid "Checkout could not be verified"
+msgstr "無法驗證結帳記錄"
+
+#: src/recoveries/list/recovery-status-badge.js:19
+msgid "Test recovery cancelled"
+msgstr "測試復原已取消"
+
+#: src/recoveries/detail/recovery-detail-header.js:66
+msgid "The shopper returned to checkout, so automated reminders stopped."
+msgstr "購物者已返回結帳頁面，因此系統停止傳送自動提醒。"

@@ -87,7 +87,12 @@ final class RecoveryDetailResponseValidator {
 	}
 
 	public static function isSummary( mixed $data ): bool {
-		if ( ! self::exact( $data, array( 'schemaVersion', 'timeZone', 'id', 'status', 'value', 'customer', 'hasConversation', 'basket', 'conversation', 'humanMessagingAllowed', 'humanMessagingStatus', 'milestones' ) ) ||
+		$fields = array( 'schemaVersion', 'timeZone', 'id', 'status', 'value', 'customer', 'hasConversation', 'basket', 'conversation', 'humanMessagingAllowed', 'humanMessagingStatus', 'milestones' );
+		if ( is_array( $data ) && array_key_exists( 'cancellationReason', $data ) ) {
+			if ( ! RecoveryListResponseValidator::hasValidCancellationReason( $data ) ) return false;
+			$fields[] = 'cancellationReason';
+		}
+		if ( ! self::exact( $data, $fields ) ||
 			1 !== $data['schemaVersion'] || ! self::identity( $data['id'] ) ||
 			! in_array( $data['status'], self::STATUS, true ) || ! self::value( $data['value'] ) ||
 			! is_string( $data['timeZone'] ) || '' === $data['timeZone'] || strlen( $data['timeZone'] ) > 128 ||
