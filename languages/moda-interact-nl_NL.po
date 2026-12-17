@@ -2968,3 +2968,19 @@ msgstr "Opgeslagen."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "De wijziging kon niet worden opgeslagen. Vernieuw de pagina en probeer het opnieuw."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Vervanging van winkelwagen bevestigen"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Wil je je winkelwagen herstellen?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Als je doorgaat, worden de artikelen in je huidige winkelwagen vervangen."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Huidige winkelwagen vervangen en doorgaan"

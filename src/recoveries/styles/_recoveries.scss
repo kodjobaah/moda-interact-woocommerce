@@ -75,3 +75,97 @@
 		padding: 14px;
 	}
 }
+
+.moda-recoveries__view {
+	max-width: 100%;
+	padding: 10px 16px 9px;
+	border: 0;
+	color: var(--moda-forest-900);
+	cursor: pointer;
+	font: inherit;
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+
+.moda-recoveries__view[aria-pressed='false']:hover {
+	color: var(--moda-forest-700);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+	.moda-recoveries__view[aria-pressed='true'] {
+		border-bottom-color: Highlight !important;
+	}
+}
+
+.moda-recoveries__approval-paging {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.moda-recoveries__approvals .moda-recoveries__approval-heading,
+.moda-recoveries__approvals .moda-recoveries__approval-footer {
+	flex-wrap: wrap;
+}
+
+.moda-recoveries__approval-heading p,
+.moda-recoveries__approval-notice {
+	margin: 6px 0 0;
+	color: var(--moda-muted);
+}
+
+.moda-recoveries__approval-select {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.moda-recoveries__approval-select input {
+	flex: none;
+	margin: 0;
+}
+
+.moda-recoveries__approvals .moda-recoveries__approval-row {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+}
+
+.moda-recoveries__approval-checkout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 3px 10px;
+}
+
+.moda-recoveries__approval-checkout time {
+	color: var(--moda-muted);
+	font-size: 12px;
+}
+
+.moda-recoveries__approval-checkout > span {
+	flex-basis: 100%;
+}
+
+.moda-recoveries__approval-customer {
+	flex-basis: 100%;
+	color: var(--moda-forest-800);
+}
+
+.moda-recoveries__approval-email {
+	color: var(--moda-muted);
+	font-size: 12px;
+}
+
+.moda-recoveries__approvals .moda-recoveries__state .button {
+	margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+	.moda-recoveries__approvals .moda-recoveries__approval-row {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+	}
+}

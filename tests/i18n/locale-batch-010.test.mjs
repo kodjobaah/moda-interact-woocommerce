@@ -152,19 +152,17 @@ test('WOO-010 emits complete PHP gettext and WordPress JavaScript catalogues', (
 			);
 			assert.equal(json.locale_data.messages['Save category'][0], save);
 			assert.equal(json.locale_data.messages.Billing[0], billing);
+			assert.equal(json.locale_data.messages.Support[0], support);
 			assert.equal(
-				json.locale_data.messages.Support,
-				undefined,
-				'PHP-only navigation labels must not appear in JavaScript assets'
+				json.locale_data.messages.Recoveries[0],
+				mo.get('Recoveries')
 			);
 			assert.match(
 				json.locale_data.messages['Effective value: %d minutes'][0],
 				/%d/
 			);
 			assert.equal(
-				json.locale_data.messages[
-					'This section is not yet available for WooCommerce.'
-				],
+				json.locale_data.messages['Restore your basket?'],
 				undefined,
 				'PHP-only strings must not be duplicated into JavaScript'
 			);

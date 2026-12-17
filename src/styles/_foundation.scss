@@ -149,7 +149,8 @@
 }
 
 .moda-interact-surfaces__tabs,
-.moda-interact-billing__tabs {
+.moda-interact-billing__tabs,
+.moda-recoveries__views {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -158,7 +159,8 @@
 }
 
 .moda-interact-surfaces__tab,
-.moda-interact-billing__tab {
+.moda-interact-billing__tab,
+.moda-recoveries__view {
 	min-height: 40px;
 	border-bottom: 3px solid transparent !important;
 	background: transparent !important;
@@ -166,7 +168,8 @@
 }
 
 .moda-interact-surfaces__tab.is-active,
-.moda-interact-billing__tab.is-active {
+.moda-interact-billing__tab.is-active,
+.moda-recoveries__view[aria-pressed='true'] {
 	border-bottom-color: var(--moda-forest-700) !important;
 	color: var(--moda-forest-800) !important;
 	font-weight: 650;

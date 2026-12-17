@@ -2951,3 +2951,19 @@ msgstr "Sparat."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Ändringen kunde inte sparas. Uppdatera sidan och försök igen."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Bekräfta att varukorgen ska ersättas"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Vill du återställa din varukorg?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Om du fortsätter ersätts varorna i din nuvarande varukorg."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Ersätt den nuvarande varukorgen och fortsätt"

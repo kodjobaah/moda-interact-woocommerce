@@ -2967,3 +2967,19 @@ msgstr "Salvato."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Impossibile salvare la modifica. Aggiorna la pagina e riprova."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Conferma la sostituzione del carrello"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Vuoi ripristinare il carrello?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Se continui, i prodotti attualmente nel carrello verranno sostituiti."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Sostituisci il carrello attuale e continua"

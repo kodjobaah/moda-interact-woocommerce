@@ -8,99 +8,100 @@ export function sendRecoveryApproval(recoveryIds) {
 	return apiFetch({ path, method: 'POST', data: { recoveryIds } });
 }
 
-export function ManualApprovalPanel() {
+function checkoutAmount(item) {
+	if (item.amount === null || !item.currency) {
+		return __('Unavailable', 'moda-interact');
+	}
+	try {
+		return new Intl.NumberFormat(undefined, {
+			style: 'currency',
+			currency: item.currency,
+		}).format(item.amount);
+	} catch {
+		return __('Unavailable', 'moda-interact');
+	}
+}
+
+export function ManualApprovalPanel({ refreshVersion = 0 } = {}) {
 	const [page, setPage] = useState(1);
 	const [result, setResult] = useState(null);
 	const [selected, setSelected] = useState([]);
-	const [busy, setBusy] = useState(false);
+	const [saving, setSaving] = useState(false);
+	const [loading, setLoading] = useState(true);
 	const [revision, setRevision] = useState(0);
 	const [notice, setNotice] = useState(null);
 	const [loadFailed, setLoadFailed] = useState(false);
 
+	const busy = loading || saving;
+	const refresh = () => setRevision((current) => current + 1);
+
 	useEffect(() => {
 		const abort = new AbortController();
+		setLoading(true);
+		setLoadFailed(false);
 		apiFetch({ path: path + '?page=' + page, signal: abort.signal })
 			.then((data) => {
-				setLoadFailed(false);
+				if (abort.signal.aborted) return;
 				setResult(data);
-				setSelected([]);
+				setSelected((prior) =>
+					prior.filter((id) =>
+						data.items.some((item) => item.id === id)
+					)
+				);
 			})
 			.catch(() => {
-				if (!abort.signal.aborted) {
-					setResult(null);
-					setLoadFailed(true);
-				}
+				if (abort.signal.aborted) return;
+				setResult(null);
+				setLoadFailed(true);
+			})
+			.finally(() => {
+				if (!abort.signal.aborted) setLoading(false);
 			});
 		return () => abort.abort();
-	}, [page, revision]);
+	}, [page, revision, refreshVersion]);
 
-	async function change(method, data) {
+	async function save(action) {
 		if (busy) return;
-		setBusy(true);
+		setSaving(true);
+		setNotice(null);
 		try {
-			await apiFetch({ path, method, data });
+			await action();
 			setNotice(true);
 		} catch {
 			setNotice(false);
 		} finally {
-			setRevision((prior) => prior + 1);
-			setBusy(false);
+			setLoading(true);
+			refresh();
+			setSaving(false);
 		}
 	}
 
-	const amount = (item) => {
-		if (item.amount === null || !item.currency)
-			return __('Unavailable', 'moda-interact');
-		try {
-			return new Intl.NumberFormat(undefined, {
-				style: 'currency',
-				currency: item.currency,
-			}).format(item.amount);
-		} catch {
-			return __('Unavailable', 'moda-interact');
-		}
-	};
+	function changePage(targetPage) {
+		setLoading(true);
+		setSelected([]);
+		setPage(targetPage);
+	}
 
 	return createElement(
 		'section',
-		{ 'aria-busy': busy },
-		createElement('h2', null, __('Awaiting approval', 'moda-interact')),
-		loadFailed && createElement(
-			'p',
-			{ role: 'status' },
-			__('Recoveries could not be loaded.', 'moda-interact'),
-			' ',
-			createElement('button', {
-				type: 'button',
-				onClick: () => setRevision((prior) => prior + 1),
-			}, __('Retry', 'moda-interact'))
-		),
-		notice !== null &&
-			createElement(
-				'p',
-				{ role: 'status' },
-				notice
-					? __('Saved.', 'moda-interact')
-					: __(
-							'The change could not be saved. Refresh and try again.',
-							'moda-interact'
-						)
-			),
-		result &&
+		{
+			className: 'moda-recoveries__panel moda-recoveries__approvals',
+			'aria-labelledby': 'moda-recoveries-approvals-heading',
+			'aria-busy': busy,
+		},
+		createElement(
+			'div',
+			{
+				className:
+					'moda-recoveries__results-heading moda-recoveries__approval-heading',
+			},
 			createElement(
 				'div',
 				null,
 				createElement(
-					'button',
-					{
-						type: 'button',
-						disabled: busy,
-						onClick: () =>
-							change('PUT', { enabled: !result.enabled }),
-					},
-					result.enabled
-						? __('Allow automatic outreach', 'moda-interact')
-						: __('Require approval before sending', 'moda-interact')
+					'h2',
+					{ id: 'moda-recoveries-approvals-heading' },
+					__('Awaiting approval', 'moda-interact')
 				),
 				createElement(
 					'p',
@@ -109,94 +110,210 @@ export function ManualApprovalPanel() {
 						'Choose which checkouts to contact. Each approval allows only the first message.',
 						'moda-interact'
 					)
-				),
-				result.items.length === 0 &&
-					createElement(
-						'p',
-						null,
-						__(
-							'No checkouts are awaiting approval.',
+				)
+			),
+			result &&
+				createElement(
+					'button',
+					{
+						type: 'button',
+						className: 'button',
+						disabled: busy,
+						onClick: () =>
+							save(() =>
+								apiFetch({
+									path,
+									method: 'PUT',
+									data: { enabled: !result.enabled },
+								})
+							),
+					},
+					result.enabled
+						? __('Allow automatic outreach', 'moda-interact')
+						: __('Require approval before sending', 'moda-interact')
+				)
+		),
+		notice !== null &&
+			createElement(
+				'p',
+				{
+					className: 'moda-recoveries__approval-notice',
+					role: notice ? 'status' : 'alert',
+				},
+				notice
+					? __('Saved.', 'moda-interact')
+					: __(
+							'The change could not be saved. Refresh and try again.',
 							'moda-interact'
 						)
-					),
+			),
+		loadFailed &&
+			createElement(
+				'div',
+				{ className: 'moda-recoveries__state' },
 				createElement(
-					'ul',
+					'p',
+					{ role: 'alert' },
+					__('Recoveries could not be loaded.', 'moda-interact')
+				),
+				createElement(
+					'button',
+					{
+						type: 'button',
+						className: 'button',
+						onClick: refresh,
+					},
+					__('Retry', 'moda-interact')
+				)
+			),
+		loading &&
+			!result &&
+			createElement('div', {
+				className: 'moda-recoveries__skeleton',
+				'aria-hidden': true,
+			}),
+		result?.items.length === 0 &&
+			createElement(
+				'div',
+				{ className: 'moda-recoveries__state' },
+				createElement(
+					'p',
 					null,
-					result.items.map((item) =>
+					__('No checkouts are awaiting approval.', 'moda-interact')
+				)
+			),
+		result?.items.length > 0 &&
+			createElement(
+				'ul',
+				{ className: 'moda-recoveries__rows' },
+				result.items.map((item) =>
+					createElement(
+						'li',
+						{
+							key: item.id,
+							className:
+								'moda-recoveries__row moda-recoveries__approval-row',
+						},
 						createElement(
-							'li',
-							{ key: item.id },
-							createElement(
-								'label',
-								null,
-								createElement('input', {
-									type: 'checkbox',
-									checked: selected.includes(item.id),
-									disabled: busy,
-									onChange: (event) =>
-										setSelected((prior) =>
-											event.target.checked
-												? [...prior, item.id]
-												: prior.filter(
-														(id) => id !== item.id
-													)
-										),
-								}),
-								amount(item) +
-									' · ' +
-									new Date(item.detectedAt).toLocaleString()
-							),
-							item.titles.length > 0 &&
-								createElement(
-									'p',
-									null,
-									item.titles.join(', ')
-								),
-							createElement(
-								'button',
-								{
-									type: 'button',
-									disabled: busy,
-									onClick: () =>
-										change('POST', {
-											recoveryIds: [item.id],
-										}),
+							'label',
+							{ className: 'moda-recoveries__approval-select' },
+							createElement('input', {
+								type: 'checkbox',
+								checked: selected.includes(item.id),
+								disabled: busy,
+								onChange: (event) => {
+									const checked = event.target.checked;
+									setSelected((prior) =>
+										checked
+											? [...prior, item.id]
+											: prior.filter(
+													(id) => id !== item.id
+												)
+									);
 								},
-								__('Send recovery', 'moda-interact')
+							}),
+							createElement(
+								'span',
+								{
+									className:
+										'moda-recoveries__approval-checkout',
+								},
+								createElement(
+									'strong',
+									{
+										className:
+											'moda-recoveries__approval-customer',
+										dir: 'auto',
+									},
+									item.customer?.displayName ||
+										__('Guest', 'moda-interact')
+								),
+								item.customer?.email &&
+									createElement(
+										'span',
+										{
+											className:
+												'moda-recoveries__approval-email',
+											dir: 'auto',
+										},
+										item.customer.email
+									),
+								createElement(
+									'strong',
+									null,
+									checkoutAmount(item)
+								),
+								createElement(
+									'time',
+									{ dateTime: item.detectedAt },
+									new Date(item.detectedAt).toLocaleString()
+								),
+								item.titles.length > 0 &&
+									createElement(
+										'span',
+										null,
+										item.titles.join(', ')
+									)
 							)
+						),
+						createElement(
+							'button',
+							{
+								type: 'button',
+								className: 'button',
+								disabled: busy,
+								onClick: () =>
+									save(() => sendRecoveryApproval([item.id])),
+							},
+							__('Send recovery', 'moda-interact')
 						)
 					)
-				),
+				)
+			),
+		result &&
+			(result.items.length > 0 || page > 1 || result.hasNext) &&
+			createElement(
+				'div',
+				{
+					className:
+						'moda-recoveries__pagination moda-recoveries__approval-footer',
+				},
 				result.items.length > 0 &&
 					createElement(
 						'button',
 						{
 							type: 'button',
+							className: 'button button-primary',
 							disabled: busy || selected.length === 0,
 							onClick: () =>
-								change('POST', { recoveryIds: selected }),
+								save(() => sendRecoveryApproval(selected)),
 						},
 						__('Send selected recoveries', 'moda-interact')
 					),
-				page > 1 &&
+				(page > 1 || result.hasNext) &&
 					createElement(
-						'button',
-						{
-							type: 'button',
-							disabled: busy,
-							onClick: () => setPage(page - 1),
-						},
-						__('Previous', 'moda-interact')
-					),
-				result.hasNext &&
-					createElement(
-						'button',
-						{
-							type: 'button',
-							disabled: busy,
-							onClick: () => setPage(page + 1),
-						},
-						__('Next', 'moda-interact')
+						'div',
+						{ className: 'moda-recoveries__approval-paging' },
+						createElement(
+							'button',
+							{
+								type: 'button',
+								className: 'button',
+								disabled: busy || page === 1,
+								onClick: () => changePage(page - 1),
+							},
+							__('Previous', 'moda-interact')
+						),
+						createElement(
+							'button',
+							{
+								type: 'button',
+								className: 'button',
+								disabled: busy || !result.hasNext,
+								onClick: () => changePage(page + 1),
+							},
+							__('Next', 'moda-interact')
+						)
 					)
 			)
 	);

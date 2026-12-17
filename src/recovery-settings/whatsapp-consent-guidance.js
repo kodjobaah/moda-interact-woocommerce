@@ -147,6 +147,7 @@ export function WhatsAppConsentGuidance({
 	const checkoutRecovery = featurePreferencesState?.data?.features?.find(
 		(feature) => feature.key === 'checkout_recovery'
 	);
+	const checkoutRecoveryLabel = __('Checkout Recovery', 'moda-interact');
 
 	return createElement(
 		'div',
@@ -187,7 +188,7 @@ export function WhatsAppConsentGuidance({
 			createElement(
 				'h3',
 				{ id: 'moda-interact-woo-checkout-recovery-title' },
-				__('Checkout Recovery', 'moda-interact')
+				checkoutRecoveryLabel
 			),
 			createElement(
 				'p',
@@ -211,7 +212,7 @@ export function WhatsAppConsentGuidance({
 							type: 'checkbox',
 							checked: checkoutRecovery.effective,
 							disabled: !editable || !checkoutRecovery.editable,
-							'aria-label': checkoutRecovery.name,
+							'aria-label': checkoutRecoveryLabel,
 							onChange: (event) =>
 								onToggleFeature?.(
 									checkoutRecovery.id,
@@ -224,7 +225,7 @@ export function WhatsAppConsentGuidance({
 							createElement(
 								'strong',
 								null,
-								checkoutRecovery.name
+								checkoutRecoveryLabel
 							),
 							createElement(
 								'small',

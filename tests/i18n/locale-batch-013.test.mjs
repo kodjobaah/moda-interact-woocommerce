@@ -168,9 +168,7 @@ test('WOO-013 produces native gettext and WordPress script assets', () => {
 				/%d/
 			);
 			assert.equal(
-				script.locale_data.messages[
-					'This section is not yet available for WooCommerce.'
-				],
+				script.locale_data.messages['Restore your basket?'],
 				undefined,
 				'PHP-only messages must not appear in the JS catalogue'
 			);

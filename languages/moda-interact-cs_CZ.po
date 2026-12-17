@@ -2934,3 +2934,19 @@ msgstr "Uloženo."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Změnu se nepodařilo uložit. Obnovte stránku a zkuste to znovu."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Potvrďte nahrazení košíku"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Chcete obnovit svůj košík?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Pokud budete pokračovat, položky v aktuálním košíku budou nahrazeny."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Nahradit aktuální košík a pokračovat"

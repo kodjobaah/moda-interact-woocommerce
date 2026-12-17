@@ -29,6 +29,7 @@ import { CustomerRecoverySelectionPanel } from './customer-selection/selection-p
  */
 function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 	const [awaitingApproval, setAwaitingApproval] = useState(false);
+	const [approvalRefresh, setApprovalRefresh] = useState(0);
 	const recoveries = useRecoveries();
 	const { status, data } = recoveries.state;
 	const [hasRecoveryCredits, setHasRecoveryCredits] = useState(null);
@@ -97,16 +98,22 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 			'aria-labelledby': 'moda-recoveries-heading',
 		},
 		createElement(RecoveriesHeader, {
-			onRefresh: recoveries.refresh,
-			disabled: busy,
+			onRefresh: awaitingApproval
+				? () => setApprovalRefresh((current) => current + 1)
+				: recoveries.refresh,
+			disabled: !awaitingApproval && busy,
 		}),
 		createElement(
 			'nav',
-			{ 'aria-label': __('Recoveries', 'moda-interact') },
+			{
+				className: 'moda-recoveries__views',
+				'aria-label': __('Recoveries', 'moda-interact'),
+			},
 			createElement(
 				'button',
 				{
 					type: 'button',
+					className: 'moda-recoveries__view',
 					'aria-pressed': !awaitingApproval,
 					onClick: () => setAwaitingApproval(false),
 				},
@@ -116,6 +123,7 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 				'button',
 				{
 					type: 'button',
+					className: 'moda-recoveries__view',
 					'aria-pressed': awaitingApproval,
 					onClick: () => setAwaitingApproval(true),
 				},
@@ -123,7 +131,7 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 			)
 		),
 		awaitingApproval
-			? createElement(ManualApprovalPanel)
+			? createElement(ManualApprovalPanel, { refreshVersion: approvalRefresh })
 			: createElement(
 					'div',
 					null,

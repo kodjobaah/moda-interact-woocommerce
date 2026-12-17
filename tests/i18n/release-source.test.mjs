@@ -32,6 +32,42 @@ test('WOO-014 recognizes new literal labels but rejects unreviewed dynamic calls
 	);
 });
 
+test('WOO-014 rejects a PHP-only POT reference for a label also used in JavaScript', () => {
+	const directory = mkdtempSync(join(tmpdir(), 'moda-woo014-script-'));
+	try {
+		for (const name of ['includes', 'languages', 'src']) {
+			mkdirSync(join(directory, name));
+		}
+		writeFileSync(
+			join(directory, 'moda-interact.php'),
+			'<?php\n/*\n * Description: Test plugin\n */\n'
+		);
+		const gettextCall = "__('Recoveries', 'moda-interact');";
+		writeFileSync(
+			join(directory, 'includes/menu.php'),
+			'<?php\n' + gettextCall
+		);
+		writeFileSync(join(directory, 'src/page.js'), gettextCall);
+		const pot = join(directory, 'languages/moda-interact.pot');
+		const entries =
+			'msgid "Recoveries"\nmsgstr ""\n\nmsgid "Test plugin"\nmsgstr ""\n';
+		const phpReference = '#: includes/menu.php:2\n';
+		writeFileSync(pot, phpReference + entries);
+		assert.throws(
+			() => verifyTranslationSources({ root: directory }),
+			/POT is missing JavaScript references/
+		);
+
+		writeFileSync(pot, phpReference + '#: src/page.js:1\n' + entries);
+		assert.equal(
+			verifyTranslationSources({ root: directory }).sourceMessages,
+			2
+		);
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
+});
+
 test('WOO-014 release gate fails when a new UI button lacks a POT entry', () => {
 	const directory = mkdtempSync(join(tmpdir(), 'moda-woo014-source-'));
 	try {

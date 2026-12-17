@@ -2968,3 +2968,19 @@ msgstr "Guardado."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "No se pudo guardar el cambio. Actualiza la página y vuelve a intentarlo."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Confirmar la sustitución de la cesta"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "¿Quieres restaurar tu cesta?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Si continúas, se sustituirán los productos que tienes en la cesta."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Sustituir la cesta actual y continuar"

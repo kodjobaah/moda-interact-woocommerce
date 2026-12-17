@@ -168,9 +168,7 @@ test('WOO-011 produces real PHP MO and handle-specific JavaScript translations',
 				/%d/
 			);
 			assert.equal(
-				script.locale_data.messages[
-					'This section is not yet available for WooCommerce.'
-				],
+				script.locale_data.messages['Restore your basket?'],
 				undefined
 			);
 		}

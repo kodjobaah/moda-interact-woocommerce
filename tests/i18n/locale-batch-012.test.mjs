@@ -181,9 +181,7 @@ test('WOO-012 compiles PHP gettext and JavaScript assets', () => {
 				/%d/
 			);
 			assert.equal(
-				script.locale_data.messages[
-					'This section is not yet available for WooCommerce.'
-				],
+				script.locale_data.messages['Restore your basket?'],
 				undefined,
 				'PHP-only messages must not be emitted in the JS catalogue'
 			);

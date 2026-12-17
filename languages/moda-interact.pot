@@ -29,6 +29,7 @@ msgid "Overview"
 msgstr ""
 
 #: includes/Admin/NativeNavigation.php:41
+#: src/recoveries/filters/recovery-filter-panel.js:21 src/recoveries/list/recovery-list.js:44 src/recoveries/recoveries-header.js:14 src/recoveries/recoveries-screen.js:110 src/recoveries/recoveries-screen.js:120 src/setup/setup-screen.js:215
 msgid "Recoveries"
 msgstr ""
 
@@ -38,10 +39,12 @@ msgid "Billing"
 msgstr ""
 
 #: includes/Admin/NativeNavigation.php:43
+#: src/promotions/presentation.js:147 src/promotions/promotions-screen.js:128 src/promotions/promotions-screen.js:133 src/promotions/promotions-screen.js:223
 msgid "Promotions"
 msgstr ""
 
 #: includes/Admin/NativeNavigation.php:44
+#: src/support/support-screen.js:11
 msgid "Support"
 msgstr ""
 
@@ -51,6 +54,7 @@ msgid "Recovery settings"
 msgstr ""
 
 #: includes/Admin/NativeNavigation.php:85
+#: src/billing/purchased-credit-history-card.js:61 src/promotions/presentation.js:110 src/recoveries/detail/context/recovery-milestones.js:54 src/recoveries/detail/recovery-detail-screen.js:24 src/recoveries/detail/states/detail-section-state.js:11 src/recovery-settings/merchant-knowledge/knowledge-panel.js:10
 msgid "This section is not yet available for WooCommerce."
 msgstr ""
 
@@ -1591,6 +1595,7 @@ msgstr ""
 msgid "View conversation"
 msgstr ""
 
+#: src/support/support-message-card.js:41
 msgid "View billing"
 msgstr ""
 
@@ -1758,6 +1763,7 @@ msgstr ""
 msgid "%s active content units"
 msgstr ""
 
+#: src/recovery-settings/merchant-knowledge/knowledge-display.js:60
 msgid "CSV spreadsheet"
 msgstr ""
 
@@ -2755,20 +2761,25 @@ msgstr ""
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
 msgstr ""
 
+#: src/recoveries/detail/conversation/message-translation.js:56
 msgid "Reply language"
 msgstr ""
 
 #. translators: %s is a language name.
 #, php-format
+#: src/recoveries/detail/conversation/message-translation.js:105
 msgid "Translate to %s"
 msgstr ""
 
+#: src/recoveries/detail/conversation/message-translation.js:102
 msgid "Translating…"
 msgstr ""
 
+#: src/recoveries/detail/conversation/message-translation.js:129
 msgid "Use translation"
 msgstr ""
 
+#: src/recoveries/detail/conversation/message-translation.js:137
 msgid "Translation unavailable. The original text is still available."
 msgstr ""
 
@@ -2939,4 +2950,20 @@ msgstr ""
 
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
 msgstr ""

@@ -2138,7 +2138,7 @@ msgstr "Activez la récupération des commandes abandonnées via WhatsApp pour l
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."
-msgstr "Checkout Recovery exige un choix vérifié du client, pas seulement un numéro de téléphone. Laisser la case décochée lors d’une visite ultérieure ne retire pas un consentement antérieur ; le client peut contacter la boutique pour le retirer."
+msgstr "La récupération de commande exige un choix vérifié du client, pas seulement un numéro de téléphone. Laisser la case décochée lors d’une visite ultérieure ne retire pas un consentement antérieur ; le client peut contacter la boutique pour le retirer."
 
 #: src/recoveries/customer-selection/selection-messages.js:6
 msgid "Check the phone format or ticket reference."
@@ -2977,3 +2977,19 @@ msgstr "Enregistré."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Impossible d’enregistrer la modification. Actualisez et réessayez."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Confirmer le remplacement du panier"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Restaurer votre panier ?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Si vous continuez, les articles actuellement dans votre panier seront remplacés."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Remplacer le panier actuel et continuer"

@@ -2928,3 +2928,19 @@ msgstr "保存しました。"
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "変更を保存できませんでした。ページを更新して再試行してください。"
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "カートの入れ替えを確認"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "カートを復元しますか？"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "続行すると、現在カートに入っている商品が入れ替わります。"
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "現在のカートを入れ替えて続行"

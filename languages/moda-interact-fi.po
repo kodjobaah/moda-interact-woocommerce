@@ -2943,3 +2943,19 @@ msgstr "Tallennettu."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Muutosta ei voitu tallentaa. Päivitä sivu ja yritä uudelleen."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Vahvista ostoskorin korvaaminen"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Haluatko palauttaa ostoskorisi?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Jos jatkat, nykyisessä ostoskorissasi olevat tuotteet korvataan."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Korvaa nykyinen ostoskori ja jatka"

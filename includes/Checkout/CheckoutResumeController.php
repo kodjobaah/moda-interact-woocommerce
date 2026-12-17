@@ -175,7 +175,20 @@ final class CheckoutResumeController {
 	private static function confirmationPage( string $recovery_id, string $token, string $nonce ): string {
 		$action = self::escapeAttribute( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
-		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm basket replacement</title></head><body><main><h1>Restore your basket?</h1><p>Continuing will replace the items currently in this basket.</p><form method="post" action="' . $action . '"><input type="hidden" name="moda_interact_resume" value="1"><input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '"><input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '"><input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '"><button type="submit" name="confirm" value="replace">Replace current basket and continue</button></form></main></body></html>';
+		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head>'
+			. '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+			. '<title>' . esc_html__( 'Confirm basket replacement', 'moda-interact' ) . '</title>'
+			. '</head><body><main>'
+			. '<h1>' . esc_html__( 'Restore your basket?', 'moda-interact' ) . '</h1>'
+			. '<p>' . esc_html__( 'Continuing will replace the items currently in this basket.', 'moda-interact' ) . '</p>'
+			. '<form method="post" action="' . $action . '">'
+			. '<input type="hidden" name="moda_interact_resume" value="1">'
+			. '<input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '">'
+			. '<input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '">'
+			. '<input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '">'
+			. '<button type="submit" name="confirm" value="replace">'
+			. esc_html__( 'Replace current basket and continue', 'moda-interact' ) . '</button>'
+			. '</form></main></body></html>';
 	}
 
 	public function renderUnavailableNotice(): void {

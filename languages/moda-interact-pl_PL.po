@@ -2951,3 +2951,19 @@ msgstr "Zapisano."
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Nie udało się zapisać zmiany. Odśwież stronę i spróbuj ponownie."
+
+#: includes/Checkout/CheckoutResumeController.php:180
+msgid "Confirm basket replacement"
+msgstr "Potwierdź zastąpienie koszyka"
+
+#: includes/Checkout/CheckoutResumeController.php:182
+msgid "Restore your basket?"
+msgstr "Czy chcesz przywrócić swój koszyk?"
+
+#: includes/Checkout/CheckoutResumeController.php:183
+msgid "Continuing will replace the items currently in this basket."
+msgstr "Jeśli przejdziesz dalej, produkty w obecnym koszyku zostaną zastąpione."
+
+#: includes/Checkout/CheckoutResumeController.php:190
+msgid "Replace current basket and continue"
+msgstr "Zastąp obecny koszyk i kontynuuj"

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { originalKey, poFromFile } from './gettext.mjs';
+import { isJavaScriptMessage, originalKey, poFromFile } from './gettext.mjs';
 
 const project = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const callPattern =
@@ -43,7 +43,7 @@ export function sourceMessages(source, name) {
 
 /**
  * Fail the release if a source literal was added without a regenerated POT,
- * or if the POT no longer corresponds to any actual translation source.
+ * or if the POT lacks the references needed for a script translation.
  *
  * @param {Object} root0      Verifier options.
  * @param {string} root0.root Plugin source-tree root.
@@ -53,25 +53,39 @@ export function verifyTranslationSources({ root = project } = {}) {
 	const jsFiles = walk(join(root, 'src'), '.js');
 	const pluginPath = join(root, 'moda-interact.php');
 	const keys = new Set();
+	const javascriptKeys = new Set();
 	for (const filename of [pluginPath, ...phpFiles, ...jsFiles]) {
 		const content = readFileSync(filename, 'utf8');
+		const isJavaScript = extname(filename) === '.js';
 		for (const key of sourceMessages(content, filename)) {
 			keys.add(key);
+			if (isJavaScript) {
+				javascriptKeys.add(key);
+			}
 		}
 	}
 	const pluginSource = readFileSync(pluginPath, 'utf8');
 	const description = /^\s*\*\s*Description:\s*(.+?)\s*$/m.exec(pluginSource);
 	assert.ok(description, 'WordPress plugin description could not be found');
 	keys.add(description[1]);
-	const template = new Set(
-		poFromFile(join(root, 'languages/moda-interact.pot'))
-			.filter((entry) => entry.id)
-			.map(originalKey)
-	);
+	const template = poFromFile(
+		join(root, 'languages/moda-interact.pot')
+	).filter((entry) => entry.id);
 	assert.deepEqual(
 		keys,
-		template,
+		new Set(template.map(originalKey)),
 		'POT differs from PHP/React gettext literals; regenerate and translate new keys'
+	);
+	const scriptTranslations = new Set(
+		template.filter(isJavaScriptMessage).map(originalKey)
+	);
+	const missingReferences = [...javascriptKeys].filter(
+		(key) => !scriptTranslations.has(key)
+	);
+	assert.deepEqual(
+		missingReferences,
+		[],
+		'POT is missing JavaScript references required to compile script translations'
 	);
 	return { sourceMessages: keys.size };
 }
