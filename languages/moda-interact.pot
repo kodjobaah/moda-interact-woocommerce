@@ -2956,6 +2956,26 @@ msgstr ""
 msgid "Confirm basket replacement"
 msgstr ""
 
+#: includes/Checkout/CheckoutResumeController.php:228
+msgid "Continue to checkout"
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:265
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:266
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:267
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr ""
+
+#: includes/Checkout/CheckoutResumeController.php:268
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr ""
+
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Restore your basket?"
 msgstr ""

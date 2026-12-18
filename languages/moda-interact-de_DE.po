@@ -2983,6 +2983,21 @@ msgid "Confirm basket replacement"
 msgstr "Ersetzen des Warenkorbs bestätigen"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Weiter zur Kasse"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Ihre Sitzung an der Kasse konnte nicht bestätigt werden. Öffnen Sie den Wiederherstellungslink erneut in diesem Browser."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "Dieser Shop kann gespeicherte Warenkörbe derzeit nicht wiederherstellen. Sie können weiter einkaufen oder den Shop kontaktieren."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "Der Shop konnte Ihren gespeicherten Warenkorb nicht wiederherstellen. Prüfen Sie die Verfügbarkeit der Produkte oder wenden Sie sich an den Shop."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "Der Shop konnte die Wiederherstellung Ihres Warenkorbs nicht abschließen. Öffnen Sie den Wiederherstellungslink und versuchen Sie es erneut."
+
 msgid "Restore your basket?"
 msgstr "Möchten Sie Ihren Warenkorb wiederherstellen?"
 

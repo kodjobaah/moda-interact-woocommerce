@@ -2957,6 +2957,21 @@ msgid "Confirm basket replacement"
 msgstr "Bekräfta att varukorgen ska ersättas"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Fortsätt till kassan"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Din kassasession kunde inte bekräftas. Öppna återställningslänken igen i den här webbläsaren."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "Butiken kan inte återställa sparade varukorgar just nu. Du kan fortsätta handla eller kontakta butiken."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "Butiken kunde inte återskapa din sparade varukorg. Kontrollera om varorna finns eller kontakta butiken för hjälp."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "Butiken kunde inte slutföra återställningen av din varukorg. Öppna återställningslänken och försök igen."
+
 msgid "Restore your basket?"
 msgstr "Vill du återställa din varukorg?"
 

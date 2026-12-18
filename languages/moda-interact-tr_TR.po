@@ -2942,6 +2942,21 @@ msgid "Confirm basket replacement"
 msgstr "Sepetin değiştirilmesini onaylayın"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Ödeme sayfasına devam et"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Ödeme oturumunuz doğrulanamadı. Kurtarma bağlantısını bu tarayıcıda yeniden açın."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "Mağaza şu anda kayıtlı sepetleri geri yükleyemiyor. Alışverişe devam edebilir veya mağazayla iletişime geçebilirsiniz."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "Mağaza kayıtlı sepetinizi yeniden oluşturamadı. Ürünlerin stok durumunu kontrol edin veya yardım için mağazayla iletişime geçin."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "Mağaza sepetinizi geri yüklemeyi tamamlayamadı. Kurtarma bağlantısını açıp tekrar deneyin."
+
 msgid "Restore your basket?"
 msgstr "Sepetinizi geri yüklemek ister misiniz?"
 

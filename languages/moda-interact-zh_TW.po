@@ -2882,6 +2882,21 @@ msgid "Confirm basket replacement"
 msgstr "確認取代購物車"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "繼續結帳"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "無法確認您的結帳工作階段。請在此瀏覽器中重新開啟復原連結。"
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "此商店目前無法復原已儲存的購物車。您可以繼續購物或聯絡商店。"
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "商店無法重新建立您儲存的購物車。請確認商品是否有貨，或聯絡商店尋求協助。"
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "商店未能完成購物車復原。請開啟復原連結後再試一次。"
+
 msgid "Restore your basket?"
 msgstr "要還原您的購物車嗎？"
 

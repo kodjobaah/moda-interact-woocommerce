@@ -566,7 +566,8 @@ async function assertConfirmedRestore({
 	assert.equal(response.headers.get('referrer-policy'), 'strict-origin');
 	const confirmation = await response.text();
 	assert.doesNotMatch(confirmation, /<meta[^>]+name="referrer"/i);
-	assert.match(confirmation, /Replace current basket and continue/);
+	assert.match(confirmation, /Continue to checkout/);
+	assert.doesNotMatch(confirmation, /Continuing will replace/);
 	assert.doesNotMatch(confirmation, /<script/i);
 	for (const [, absoluteUrl] of confirmation.matchAll(
 		/(https?:\/\/[^"'\s<>]+)/gi
@@ -600,8 +601,30 @@ async function assertConfirmedRestore({
 		r: recoveryId,
 		t: token,
 		nonce,
-		confirm: 'replace',
+		confirm: 'restore',
 	});
+	const submitRestore = (session, fields) =>
+		session.request('/', {
+			method: 'POST',
+			headers: {
+				'content-type': 'application/x-www-form-urlencoded',
+				origin: new URL(siteUrl).origin,
+			},
+			body: fields.toString(),
+		});
+	const acceptReplacement = async (session, fields, warning) => {
+		assert.equal(warning.status, 200, 'different basket requires a choice');
+		const html = await warning.text();
+		assert.match(html, /Replace current basket and continue/);
+		const replacementNonce = html.match(
+			/name="nonce" value="([A-Za-z0-9_-]{43})"/
+		)?.[1];
+		assert.ok(replacementNonce, 'replacement confirmation has a fresh nonce');
+		const replacement = new URLSearchParams(fields);
+		replacement.set('nonce', replacementNonce);
+		replacement.set('confirm', 'replace');
+		return submitRestore(session, replacement);
+	};
 	response = await browser.request('/', {
 		method: 'POST',
 		headers: {
@@ -628,20 +651,20 @@ async function assertConfirmedRestore({
 	const actionIdsBefore = new Set(
 		getCheckoutActionHistory().map((row) => String(row.id))
 	);
-	response = await browser.request('/', {
-		method: 'POST',
-		headers: {
-			'content-type': 'application/x-www-form-urlencoded',
-			origin: new URL(siteUrl).origin,
-		},
-		body: form.toString(),
-	});
+	const warning = await submitRestore(browser, form);
+	assert.deepEqual(
+		(await (await browser.request('/wp-json/wc/store/v1/cart')).json()).items,
+		before.items,
+		'the visitor basket remains intact before replacement is confirmed'
+	);
+	response = await acceptReplacement(browser, form, warning);
 	assert.equal(
 		response.status,
 		303,
 		'confirmed restoration redirects to checkout'
 	);
 	const redirect = new URL(response.headers.get('location'), siteUrl);
+	assert.equal(redirect.href, wp('eval', 'echo wc_get_checkout_url();').trim());
 	assert.equal(
 		redirect.origin,
 		new URL(siteUrl).origin,
@@ -678,7 +701,7 @@ async function assertConfirmedRestore({
 	);
 	assert.equal(
 		getRestoreResolveRequests().length,
-		resolveCountBeforePreview + 1
+		resolveCountBeforePreview + 2
 	);
 	const resumptionActions = getCheckoutActionHistory().filter(
 		(row) =>
@@ -760,7 +783,7 @@ async function assertConfirmedRestore({
 		r: recoveryId,
 		t: token,
 		nonce: duplicateNonce,
-		confirm: 'replace',
+		confirm: 'restore',
 	});
 	const beforeDuplicateResolve = getRestoreResolveRequests().length;
 	response = await browser.request('/', {
@@ -803,7 +826,7 @@ async function assertConfirmedRestore({
 		r: deniedId,
 		t: 'B'.repeat(43),
 		nonce: deniedNonce,
-		confirm: 'replace',
+		confirm: 'restore',
 	});
 	response = await deniedBrowser.request('/', {
 		method: 'POST',
@@ -814,6 +837,12 @@ async function assertConfirmedRestore({
 		body: deniedForm.toString(),
 	});
 	assert.equal(response.status, 303);
+	assert.equal(
+		new URL(response.headers.get('location'), siteUrl).searchParams.get(
+			'moda_interact_restore_unavailable'
+		),
+		'1'
+	);
 	assert.equal(
 		new URL(response.headers.get('location'), siteUrl).searchParams.has(
 			'error'
@@ -854,7 +883,7 @@ async function assertConfirmedRestore({
 		r: unavailableId,
 		t: 'D'.repeat(43),
 		nonce: unavailableNonce,
-		confirm: 'replace',
+		confirm: 'restore',
 	});
 	response = await unavailableBrowser.request('/', {
 		method: 'POST',
@@ -865,6 +894,12 @@ async function assertConfirmedRestore({
 		body: unavailableForm.toString(),
 	});
 	assert.equal(response.status, 303, 'v1 resolver outage redirects safely');
+	assert.equal(
+		new URL(response.headers.get('location'), siteUrl).searchParams.get(
+			'moda_interact_restore_unavailable'
+		),
+		'temporary'
+	);
 	assert.equal(
 		new URL(response.headers.get('location'), siteUrl).searchParams.has(
 			'error'
@@ -924,16 +959,13 @@ async function assertConfirmedRestore({
 			r: id,
 			t: 'C'.repeat(43),
 			nonce: protectedNonce,
-			confirm: 'replace',
+			confirm: 'restore',
 		});
-		response = await protectedBrowser.request('/', {
-			method: 'POST',
-			headers: {
-				'content-type': 'application/x-www-form-urlencoded',
-				origin: new URL(siteUrl).origin,
-			},
-			body: protectedForm.toString(),
-		});
+		response = await acceptReplacement(
+			protectedBrowser,
+			protectedForm,
+			await submitRestore(protectedBrowser, protectedForm)
+		);
 		assert.equal(response.status, 303);
 		const restoredOfferCart = await (
 			await protectedBrowser.request('/wp-json/wc/store/v1/cart')
@@ -1048,20 +1080,18 @@ async function assertConfirmedRestore({
 			const blocksNonce = (await blocksLanding.text()).match(
 				/name="nonce" value="([A-Za-z0-9_-]{43})"/
 			)?.[1];
-			const blocksConfirm = await blocksRestore.request('/', {
-				method: 'POST',
-				headers: {
-					'content-type': 'application/x-www-form-urlencoded',
-					origin: new URL(siteUrl).origin,
-				},
-				body: new URLSearchParams({
-					moda_interact_resume: '1',
-					r: blocksId,
-					t: 'E'.repeat(43),
-					nonce: blocksNonce,
-					confirm: 'replace',
-				}).toString(),
+			const blocksForm = new URLSearchParams({
+				moda_interact_resume: '1',
+				r: blocksId,
+				t: 'E'.repeat(43),
+				nonce: blocksNonce,
+				confirm: 'restore',
 			});
+			const blocksConfirm = await acceptReplacement(
+				blocksRestore,
+				blocksForm,
+				await submitRestore(blocksRestore, blocksForm)
+			);
 			assert.equal(blocksConfirm.status, 303);
 			const restoredBlocksCart = await (
 				await blocksRestore.request('/wp-json/wc/store/v1/cart')

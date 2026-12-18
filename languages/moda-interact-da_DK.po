@@ -2958,6 +2958,21 @@ msgid "Confirm basket replacement"
 msgstr "Bekræft udskiftning af indkøbskurven"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Fortsæt til kassen"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Din session ved kassen kunne ikke bekræftes. Åbn gendannelseslinket igen i denne browser."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "Butikken kan ikke gendanne gemte kurve lige nu. Du kan handle videre eller kontakte butikken."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "Butikken kunne ikke gendanne din gemte kurv. Tjek, om varerne er tilgængelige, eller kontakt butikken for hjælp."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "Butikken kunne ikke fuldføre gendannelsen af din kurv. Åbn gendannelseslinket og prøv igen."
+
 msgid "Restore your basket?"
 msgstr "Vil du gendanne din indkøbskurv?"
 

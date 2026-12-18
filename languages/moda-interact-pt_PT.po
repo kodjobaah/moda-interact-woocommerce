@@ -2970,6 +2970,21 @@ msgid "Confirm basket replacement"
 msgstr "Confirmar a substituição do carrinho"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Continuar para finalizar a compra"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Não foi possível confirmar a sua sessão de compra. Abra novamente a ligação de recuperação neste navegador."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "De momento, a loja não pode restaurar carrinhos guardados. Pode continuar a comprar ou contactar a loja."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "A loja não conseguiu reconstituir o seu carrinho guardado. Verifique a disponibilidade dos produtos ou contacte a loja para obter ajuda."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "A loja não conseguiu concluir o restauro do seu carrinho. Abra a ligação de recuperação e tente novamente."
+
 msgid "Restore your basket?"
 msgstr "Pretende restaurar o seu carrinho?"
 

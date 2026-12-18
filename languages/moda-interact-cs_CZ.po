@@ -2940,6 +2940,21 @@ msgid "Confirm basket replacement"
 msgstr "Potvrďte nahrazení košíku"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Pokračovat k pokladně"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Relaci nákupu se nepodařilo ověřit. Otevřete odkaz pro obnovení znovu v tomto prohlížeči."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "Tento obchod momentálně nemůže obnovit uložené košíky. Můžete pokračovat v nákupu nebo kontaktovat obchod."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "Obchodu se nepodařilo sestavit uložený košík. Ověřte dostupnost zboží nebo požádejte obchod o pomoc."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "Obchodu se nepodařilo dokončit obnovení košíku. Otevřete odkaz pro obnovení a zkuste to znovu."
+
 msgid "Restore your basket?"
 msgstr "Chcete obnovit svůj košík?"
 

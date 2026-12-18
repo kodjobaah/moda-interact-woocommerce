@@ -2896,6 +2896,21 @@ msgid "Confirm basket replacement"
 msgstr "ยืนยันการแทนที่ตะกร้าสินค้า"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "ดำเนินการชำระเงิน"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "ไม่สามารถยืนยันเซสชันการชำระเงินของคุณได้ โปรดเปิดลิงก์กู้คืนอีกครั้งในเบราว์เซอร์นี้"
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "ร้านค้าไม่สามารถกู้คืนตะกร้าที่บันทึกไว้ได้ในขณะนี้ คุณสามารถเลือกซื้อสินค้าต่อหรือติดต่อร้านค้า"
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "ร้านค้าไม่สามารถสร้างตะกร้าที่คุณบันทึกไว้อีกครั้งได้ โปรดตรวจสอบว่าสินค้ายังมีจำหน่ายหรือติดต่อร้านค้าเพื่อขอความช่วยเหลือ"
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "ร้านค้าไม่สามารถกู้คืนตะกร้าของคุณให้เสร็จสมบูรณ์ได้ โปรดเปิดลิงก์กู้คืนแล้วลองอีกครั้ง"
+
 msgid "Restore your basket?"
 msgstr "ต้องการกู้คืนตะกร้าสินค้าหรือไม่"
 

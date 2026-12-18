@@ -2934,6 +2934,21 @@ msgid "Confirm basket replacement"
 msgstr "カートの入れ替えを確認"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "購入手続きに進む"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "購入手続きのセッションを確認できませんでした。このブラウザーで復元リンクを開き直してください。"
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "現在、このストアでは保存済みのカートを復元できません。お買い物を続けるか、ストアにお問い合わせください。"
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "保存済みのカートを再作成できませんでした。商品の在庫状況をご確認いただくか、ストアにお問い合わせください。"
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "カートの復元を完了できませんでした。復元リンクを開いて、もう一度お試しください。"
+
 msgid "Restore your basket?"
 msgstr "カートを復元しますか？"
 

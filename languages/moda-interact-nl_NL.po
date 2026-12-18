@@ -2974,6 +2974,21 @@ msgid "Confirm basket replacement"
 msgstr "Vervanging van winkelwagen bevestigen"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Doorgaan naar afrekenen"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Je afrekensessie kon niet worden bevestigd. Open de herstellink opnieuw in deze browser."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "De winkel kan opgeslagen winkelwagens op dit moment niet herstellen. Je kunt verder winkelen of contact opnemen met de winkel."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "De winkel kon je opgeslagen winkelwagen niet opnieuw samenstellen. Controleer de beschikbaarheid van de producten of vraag de winkel om hulp."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "De winkel kon het herstel van je winkelwagen niet voltooien. Open de herstellink en probeer het opnieuw."
+
 msgid "Restore your basket?"
 msgstr "Wil je je winkelwagen herstellen?"
 

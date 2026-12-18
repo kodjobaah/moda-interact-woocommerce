@@ -40,7 +40,7 @@ final class CheckoutResumeController {
 		$query = isset( $_SERVER['QUERY_STRING'] ) ? self::parseQuery( (string) $_SERVER['QUERY_STRING'] ) : array();
 		$result = $this->handleRequest( $method, $path, $query, $_POST, $_SERVER );
 		if ( null === $result ) {
-			if ( '1' === ( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null ) ) nocache_headers();
+			if ( null !== self::failureMessage( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null ) ) nocache_headers();
 			return;
 		}
 		foreach ( $result['headers'] as $name => $value ) header( $name . ': ' . $value, true );
@@ -59,21 +59,14 @@ final class CheckoutResumeController {
 		$headers = array( 'Cache-Control' => 'no-store', 'Referrer-Policy' => 'no-referrer' );
 		if ( 'HEAD' === $method ) return array( 'status' => 200, 'headers' => $headers, 'body' => '' );
 		if ( 'GET' === $method ) {
-			if ( ! self::validLinkFields( $query ) ) return self::redirect( $headers, self::safeReturnUrl() );
+			if ( ! self::validLinkFields( $query ) ) return self::notRestored( $headers, '1' );
 			try {
 				$session = self::session();
-				if ( ! $session || ! method_exists( $session, 'set' ) ) return self::redirect( $headers, self::safeReturnUrl() );
-				$nonce = \ModaInteract\WooCommerce\Security\Base64Url::encode( random_bytes( 32 ) );
-				$session->set( self::NONCE_SESSION_FIELD, array( 'digest' => hash( 'sha256', $nonce ), 'issuedAt' => time() ) );
-				if ( method_exists( $session, 'set_customer_session_cookie' ) ) $session->set_customer_session_cookie( true );
-				// A native form POST from a no-referrer document can send Origin: null.
-				// Retain the origin for the POST check without including the token-bearing URL.
-				$headers['Referrer-Policy'] = 'strict-origin';
-				return array( 'status' => 200, 'headers' => $headers + array( 'Content-Type' => 'text/html; charset=utf-8' ),
-					'body' => self::confirmationPage( $query['r'], $query['t'], $nonce ) );
+				if ( ! $session || ! method_exists( $session, 'set' ) ) return self::notRestored( $headers, 'session' );
+				return self::requestConfirmation( $headers, $session, $query['r'], $query['t'] );
 			} catch ( \Throwable $error ) {
 				self::log( 'restore_landing_unavailable', $error );
-				return self::redirect( $headers, self::safeReturnUrl() );
+				return self::notRestored( $headers, 'temporary' );
 			}
 		}
 		if ( 'POST' !== $method ) return self::redirect( $headers, self::safeReturnUrl() );
@@ -82,8 +75,8 @@ final class CheckoutResumeController {
 
 	private function handlePost( array $post, array $server, array $headers ): array {
 		$content_length = $server['CONTENT_LENGTH'] ?? '0';
-		if ( ! self::validPostFields( $post ) || 'replace' !== $post['confirm'] || ! self::sameOrigin( $server ) ||
-			! is_string( $content_length ) || ! ctype_digit( $content_length ) || (int) $content_length > 2048 ) return self::redirect( $headers, self::safeReturnUrl() );
+		if ( ! self::validPostFields( $post ) || ! in_array( $post['confirm'], array( 'restore', 'replace' ), true ) || ! self::sameOrigin( $server ) ||
+			! is_string( $content_length ) || ! ctype_digit( $content_length ) || (int) $content_length > 2048 ) return self::notRestored( $headers, 'session' );
 		try {
 			$session = self::session();
 			$evidence = $session ? $session->get( self::NONCE_SESSION_FIELD ) : null;
@@ -91,35 +84,57 @@ final class CheckoutResumeController {
 			if ( ! is_array( $evidence ) || ! is_string( $evidence['digest'] ?? null ) || ! is_int( $evidence['issuedAt'] ?? null ) ||
 				$evidence['issuedAt'] > time() || time() - $evidence['issuedAt'] > self::NONCE_TTL_SECONDS ||
 				! is_string( $nonce ) || ! preg_match( '/^[A-Za-z0-9_-]{43}$/D', $nonce ) ||
-				! hash_equals( $evidence['digest'], hash( 'sha256', $nonce ) ) ) return self::redirect( $headers, self::safeReturnUrl() );
+				! hash_equals( $evidence['digest'], hash( 'sha256', $nonce ) ) ||
+				( $evidence['link'] ?? null ) !== self::linkFingerprint( $post['r'], $post['t'] ) ) return self::notRestored( $headers, 'session' );
 			$prior_session_state = self::snapshotSessionState( $session );
 			$session->set( self::NONCE_SESSION_FIELD, null );
-			( new CheckoutOutreachCouponChoice() )->invalidate();
-			$completed = $session->get( self::COMPLETED_SESSION_FIELD );
-			if ( is_array( $completed ) && ( $completed['recoveryId'] ?? null ) === $post['r'] ) {
-				return self::redirect( $headers, self::checkoutUrl() );
-			}
 			$store = $this->installations ?? new InstallationStore();
 			$installation = $store->read();
 			if ( 'valid' !== ( $installation['state'] ?? null ) ||
-				! self::siteMatches( $installation['record'] ) ) return self::redirect( $headers, self::safeReturnUrl() );
+				! self::siteMatches( $installation['record'] ) ) return self::notRestored( $headers, 'store' );
 			$existing_key = $session->get( CheckoutKey::SESSION_FIELD );
 			if ( null !== $existing_key && ! CheckoutKey::valid( $existing_key ) ) {
-				return self::redirect( $headers, self::safeReturnUrl() );
+				return self::notRestored( $headers, 'session' );
+			}
+			$cart = WC()->cart ?? null;
+			if ( ! is_callable( array( $cart, 'get_cart' ) ) ) return self::notRestored( $headers, 'session' );
+			$has_items = ! empty( $cart->get_cart() );
+			$completed = $session->get( self::COMPLETED_SESSION_FIELD );
+			// Reopening a restored checkout should preserve the shopper's subsequent edits.
+			if ( $has_items && null !== $existing_key && is_array( $completed ) &&
+				( $completed['checkoutKey'] ?? null ) === $existing_key &&
+				( $completed['link'] ?? null ) === $evidence['link'] ) {
+				return self::redirect( $headers, self::checkoutUrl() );
 			}
 			$response = ( $this->resolver ?? self::defaultResolver() )( $installation['record'], $post['r'], $post['t'] );
 			$encoded = wp_json_encode( $response );
 			$decoded = is_string( $encoded ) ? json_decode( $encoded ) : null;
 			if ( ! WooRestoreResolveResponseValidator::isValid( $decoded, $post['r'] ) ) {
-				return self::redirect( $headers, self::safeReturnUrl() );
+				return self::notRestored( $headers, 'temporary' );
 			}
-			if ( null !== $existing_key && $existing_key !== $response['checkoutKey'] ) return self::redirect( $headers, self::safeReturnUrl() );
+			if ( $has_items && $existing_key === $response['checkoutKey'] &&
+				is_array( $completed ) && ( $completed['recoveryId'] ?? null ) === $post['r'] ) {
+				return self::redirect( $headers, self::checkoutUrl() );
+			}
+			if ( $has_items && $existing_key !== $response['checkoutKey'] ) {
+				$cart_fingerprint = hash( 'sha256', ( $existing_key ?? '' ) . ':' . $cart->get_cart_hash() );
+				if ( 'replace' !== $post['confirm'] || ( $evidence['replacement'] ?? null ) !== $cart_fingerprint ) {
+					return self::requestConfirmation( $headers, $session, $post['r'], $post['t'], $cart_fingerprint );
+				}
+			}
 			$customer = WC()->customer ?? null;
 			$contact = CheckoutResumeContact::missingFields( $session, $customer, $existing_key, $response['checkoutKey'] );
-			$restored = $this->restorer->restore( $response['snapshot'], function () use ( $session, $response, $post, $prior_session_state, $contact ): bool {
+			$reached_commit = false;
+			$restored = $this->restorer->restore( $response['snapshot'], function () use ( $session, $response, $post, $evidence, $prior_session_state, $contact, &$reached_commit ): bool {
+				$reached_commit = true;
 				try {
 					$session->set( CheckoutKey::SESSION_FIELD, $response['checkoutKey'] );
-					$session->set( self::COMPLETED_SESSION_FIELD, array( 'recoveryId' => $post['r'], 'completedAt' => time() ) );
+					$session->set( self::COMPLETED_SESSION_FIELD, array(
+						'recoveryId' => $post['r'],
+						'completedAt' => time(),
+						'checkoutKey' => $response['checkoutKey'],
+						'link' => $evidence['link'],
+					) );
 					if ( method_exists( $session, 'set_customer_session_cookie' ) ) $session->set_customer_session_cookie( true );
 				} catch ( \Throwable $error ) {
 					self::log( 'restore_session_commit_failed', $error );
@@ -144,24 +159,27 @@ final class CheckoutResumeController {
 				}
 				return true;
 			}, $response['outreachOffer'] );
-			if ( ! $restored ) return self::redirect( $headers, self::safeReturnUrl() );
+			if ( ! $restored ) return self::notRestored( $headers, $reached_commit ? 'temporary' : 'basket' );
 			try {
 				CheckoutResumeContact::apply( $customer, $contact );
 			} catch ( \Throwable $error ) {
 				// Contact prefill is optional after the basket restore has committed.
 				self::log( 'restore_contact_prefill_failed', $error );
 			}
-			( new CheckoutCouponOutcomeHandler() )->handle( $restored );
-			( new CheckoutOutreachCouponChoice() )->record( $restored['outreachOffer'] ?? null, $post['r'], $response['checkoutKey'] );
+			try {
+				( new CheckoutCouponOutcomeHandler() )->handle( $restored );
+				( new CheckoutOutreachCouponChoice() )->record( $restored['outreachOffer'] ?? null, $post['r'], $response['checkoutKey'] );
+			} catch ( \Throwable $error ) {
+				self::log( 'restore_coupon_notice_failed', $error );
+			}
 			return self::redirect( $headers, self::checkoutUrl() );
 		} catch ( \Throwable $error ) {
 			if ( $error instanceof ModaApiClientException && 404 === $error->http_status &&
 				'restore_unavailable' === $error->remote_error ) {
-				$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
-				return self::redirect( $headers, add_query_arg( self::UNAVAILABLE_NOTICE_QUERY, '1', $shop_url ) );
+				return self::notRestored( $headers, '1' );
 			}
 			self::log( 'restore_confirmation_failed', $error );
-			return self::redirect( $headers, self::safeReturnUrl() );
+			return self::notRestored( $headers, 'temporary' );
 		}
 	}
 
@@ -172,32 +190,53 @@ final class CheckoutResumeController {
 		};
 	}
 
-	private static function confirmationPage( string $recovery_id, string $token, string $nonce ): string {
+	private static function requestConfirmation( array $headers, object $session, string $recovery_id, string $token, ?string $replacement = null ): array {
+		$nonce = \ModaInteract\WooCommerce\Security\Base64Url::encode( random_bytes( 32 ) );
+		$session->set( self::NONCE_SESSION_FIELD, array(
+			'digest' => hash( 'sha256', $nonce ),
+			'issuedAt' => time(),
+			'link' => self::linkFingerprint( $recovery_id, $token ),
+			'replacement' => $replacement,
+		) );
+		if ( method_exists( $session, 'set_customer_session_cookie' ) ) $session->set_customer_session_cookie( true );
+		// Keep the origin for the native POST without sending the token-bearing URL.
+		$headers['Referrer-Policy'] = 'strict-origin';
+		return array( 'status' => 200, 'headers' => $headers + array( 'Content-Type' => 'text/html; charset=utf-8' ),
+			'body' => self::confirmationPage( $recovery_id, $token, $nonce, null !== $replacement ) );
+	}
+
+	private static function linkFingerprint( string $recovery_id, string $token ): string {
+		return hash( 'sha256', $recovery_id . ':' . $token );
+	}
+
+	private static function confirmationPage( string $recovery_id, string $token, string $nonce, bool $replacing ): string {
 		$action = self::escapeAttribute( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
+		$title = $replacing ? esc_html__( 'Confirm basket replacement', 'moda-interact' ) : esc_html__( 'Restore your basket?', 'moda-interact' );
 		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head>'
 			. '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-			. '<title>' . esc_html__( 'Confirm basket replacement', 'moda-interact' ) . '</title>'
+			. '<title>' . $title . '</title>'
 			. '</head><body><main>'
 			. '<h1>' . esc_html__( 'Restore your basket?', 'moda-interact' ) . '</h1>'
-			. '<p>' . esc_html__( 'Continuing will replace the items currently in this basket.', 'moda-interact' ) . '</p>'
+			. ( $replacing ? '<p>' . esc_html__( 'Continuing will replace the items currently in this basket.', 'moda-interact' ) . '</p>' : '' )
 			. '<form method="post" action="' . $action . '">'
 			. '<input type="hidden" name="moda_interact_resume" value="1">'
 			. '<input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '">'
 			. '<input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '">'
 			. '<input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '">'
-			. '<button type="submit" name="confirm" value="replace">'
-			. esc_html__( 'Replace current basket and continue', 'moda-interact' ) . '</button>'
+			. '<button type="submit" name="confirm" value="' . ( $replacing ? 'replace' : 'restore' ) . '">'
+			. ( $replacing ? esc_html__( 'Replace current basket and continue', 'moda-interact' ) : esc_html__( 'Continue to checkout', 'moda-interact' ) ) . '</button>'
 			. '</form></main></body></html>';
 	}
 
 	public function renderUnavailableNotice(): void {
-		if ( '1' !== ( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null ) ) return;
+		$message = self::failureMessage( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null );
+		if ( null === $message ) return;
 		?>
 		<aside id="moda-interact-restore-notice"
 			data-query-key="<?php echo self::escapeAttribute( self::UNAVAILABLE_NOTICE_QUERY ); ?>"
 			style="position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:1000;box-sizing:border-box;width:min(24rem,calc(100% - 2rem));padding:1rem;background:#fff;color:#1d2327;border:1px solid #767676;border-radius:.5rem;box-shadow:0 .25rem 1rem #0003;">
-			<p role="alert" style="margin:0 0 .5rem;"><?php echo esc_html__( 'This recovery link can no longer restore your basket.', 'moda-interact' ); ?></p>
+			<p role="alert" style="margin:0 0 .5rem;"><?php echo $message; ?></p>
 			<button type="button" hidden><?php echo esc_html__( 'Close', 'moda-interact' ); ?></button>
 		</aside>
 		<script>
@@ -213,6 +252,22 @@ final class CheckoutResumeController {
 			})();
 		</script>
 		<?php
+	}
+
+	private static function notRestored( array $headers, string $reason ): array {
+		$url = '1' === $reason && function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : self::safeReturnUrl();
+		return self::redirect( $headers, add_query_arg( self::UNAVAILABLE_NOTICE_QUERY, $reason, $url ) );
+	}
+
+	private static function failureMessage( mixed $reason ): ?string {
+		return match ( $reason ) {
+			'1' => esc_html__( 'This recovery link can no longer restore your basket.', 'moda-interact' ),
+			'session' => esc_html__( 'Your checkout session could not be confirmed. Open the recovery link again in this browser.', 'moda-interact' ),
+			'store' => esc_html__( 'This store cannot restore saved baskets right now. You can continue shopping or contact the store.', 'moda-interact' ),
+			'basket' => esc_html__( 'The store could not rebuild your saved basket. Check product availability or contact the store for help.', 'moda-interact' ),
+			'temporary' => esc_html__( 'The store could not finish restoring your basket. Please open the recovery link and try again.', 'moda-interact' ),
+			default => null,
+		};
 	}
 
 	private static function escapeAttribute( string $value ): string {

@@ -2983,6 +2983,21 @@ msgid "Confirm basket replacement"
 msgstr "Confirmer le remplacement du panier"
 
 #: includes/Checkout/CheckoutResumeController.php:182
+msgid "Continue to checkout"
+msgstr "Passer à la commande"
+
+msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
+msgstr "Votre session de commande n’a pas pu être confirmée. Rouvrez le lien de récupération dans ce navigateur."
+
+msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
+msgstr "La boutique ne peut pas restaurer les paniers enregistrés pour le moment. Vous pouvez continuer vos achats ou contacter la boutique."
+
+msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
+msgstr "La boutique n’a pas pu reconstituer votre panier enregistré. Vérifiez la disponibilité des articles ou contactez la boutique pour obtenir de l’aide."
+
+msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
+msgstr "La boutique n’a pas pu terminer la restauration de votre panier. Ouvrez le lien de récupération et réessayez."
+
 msgid "Restore your basket?"
 msgstr "Restaurer votre panier ?"
 

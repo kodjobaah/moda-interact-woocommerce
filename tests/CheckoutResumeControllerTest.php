@@ -86,6 +86,7 @@ final class ResumeControllerCart extends WC_Cart {
 	public array $coupons = array();
 	public ?string $throw_coupon_code = null;
 	public function get_cart(): array { return $this->lines; }
+	public function get_cart_hash(): string { return hash( 'sha256', serialize( $this->lines ) ); }
 	public function get_applied_coupons(): array { return $this->coupons; }
 	public function empty_cart(): void { $this->lines = array(); $this->coupons = array(); }
 	public function add_to_cart( int $product_id, int $quantity, int $variation_id = 0, array $variation = array(), array $item_data = array() ): string|false {
@@ -147,7 +148,8 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( 'text/html; charset=utf-8', $get['headers']['Content-Type'] );
 		self::assertSame( 'strict-origin', $get['headers']['Referrer-Policy'] );
 		self::assertStringNotContainsString( 'name="referrer"', $get['body'] );
-		self::assertStringContainsString( 'Replace current basket and continue', $get['body'] );
+		self::assertStringContainsString( 'Continue to checkout', $get['body'] );
+		self::assertStringNotContainsString( 'Continuing will replace', $get['body'] );
 		self::assertStringContainsString( str_repeat( 'A', 43 ), $get['body'] );
 		self::assertStringNotContainsString( 'woo-example-checkout', $get['body'] );
 		self::assertStringNotContainsString( '<script', $get['body'] );
@@ -165,17 +167,17 @@ final class CheckoutResumeControllerTest extends TestCase {
 		$response = $this->controller->handleRequest( 'POST', '/shop/', array(), $body, array(
 			'HTTP_ORIGIN' => 'https://attacker.example', 'CONTENT_LENGTH' => '250',
 		) );
-		self::assertSame( 'https://merchant.example/shop', $response['redirect'] );
+		self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=session', $response['redirect'] );
 		self::assertSame( 'no-referrer', $response['headers']['Referrer-Policy'] );
 		self::assertSame( 0, $this->resolve_count );
 	}
 
-	public function test_malformed_get_redirects_without_error_marker_or_error_html(): void {
+	public function test_malformed_get_explains_why_its_link_cannot_restore(): void {
 		$response = $this->controller->handleRequest( 'GET', '/shop/', array(
 			'moda_interact_resume' => '1', 'r' => 'not valid', 't' => 'short',
 		), array(), array() );
 		self::assertArrayHasKey( 'redirect', $response );
-		self::assertStringNotContainsString( 'error', $response['redirect'] );
+		self::assertSame( wc_get_page_permalink( 'shop' ) . '?moda_interact_restore_unavailable=1', $response['redirect'] );
 		self::assertSame( '', $response['body'] );
 		self::assertSame( 0, $this->resolve_count );
 	}
@@ -186,7 +188,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		$cart->lines = array( array( 'product_id' => 999, 'variation_id' => 0, 'quantity' => 2, 'variation' => array() ) );
 		$GLOBALS['arch035_wc']->cart = $cart;
 		$nonce = str_repeat( 'B', 43 );
-		$prior_nonce = array( 'digest' => hash( 'sha256', $nonce ), 'issuedAt' => time() );
+		$prior_nonce = $this->nonceEvidence( $nonce, $cart );
 		$prior_completed = array( 'recoveryId' => 'previous-recovery', 'completedAt' => 123 );
 		$prior_capture = array( 'checkoutKey' => 'woo-existing-checkout', 'fingerprint' => 'prior-fingerprint' );
 		$this->session->values = array(
@@ -216,7 +218,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 			'HTTP_ORIGIN' => 'https://merchant.example', 'CONTENT_LENGTH' => '512',
 		) );
 
-		self::assertSame( home_url( '/' ), $result['redirect'] );
+		self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=temporary', $result['redirect'] );
 		self::assertSame( array( 999 ), array_column( $cart->lines, 'product_id' ) );
 		self::assertSame( array_column( $before_cart, 'quantity' ), array_column( $cart->lines, 'quantity' ) );
 		self::assertNull( $this->session->get( CheckoutKey::SESSION_FIELD ) );
@@ -240,7 +242,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 			$GLOBALS['arch035_async_fail'] = false;
 		}
 
-		self::assertSame( home_url( '/' ), $result['redirect'] );
+		self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=temporary', $result['redirect'] );
 		self::assertSame( array( 999 ), array_column( $cart->lines, 'product_id' ) );
 		self::assertSame( array( 2 ), array_column( $cart->lines, 'quantity' ) );
 		self::assertNull( $this->session->get( CheckoutKey::SESSION_FIELD ) );
@@ -250,7 +252,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( array(), $GLOBALS['resume_test_actions'] );
 	}
 
-	public function test_coupon_dependency_failure_rolls_back_and_redirects_without_frontend_error(): void {
+	public function test_coupon_dependency_failure_rolls_back_with_a_safe_customer_message(): void {
 		$cart = new ResumeControllerCart();
 		$cart->lines = array( array( 'product_id' => 999, 'variation_id' => 0, 'quantity' => 2, 'variation' => array() ) );
 		$cart->throw_coupon_code = 'SAVE10';
@@ -260,7 +262,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 			'HTTP_ORIGIN' => 'https://merchant.example', 'CONTENT_LENGTH' => '512',
 		) );
 
-		self::assertSame( home_url( '/' ), $result['redirect'] );
+		self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=basket', $result['redirect'] );
 		self::assertStringNotContainsString( 'SAVE10', $result['redirect'] );
 		self::assertStringNotContainsString( '7700 900123', $result['redirect'] );
 		self::assertSame( array( 999 ), array_column( $cart->lines, 'product_id' ) );
@@ -284,7 +286,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		$this->prepareRestorePost( $cart, str_repeat( 'D', 43 ), array(), null, static function (): array { throw new RuntimeException( 'API unavailable' ); } );
 		$post['nonce'] = str_repeat( 'D', 43 );
 		$result = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, array( 'HTTP_ORIGIN' => 'https://merchant.example', 'CONTENT_LENGTH' => '512' ) );
-		self::assertSame( home_url( '/' ), $result['redirect'] );
+		self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=temporary', $result['redirect'] );
 		self::assertSame( $before_lines, $cart->lines );
 		self::assertSame( array( 'save10', 'extra15' ), $cart->coupons );
 	}
@@ -319,6 +321,8 @@ final class CheckoutResumeControllerTest extends TestCase {
 	public function test_recovery_link_alone_does_not_authorize_guest_contact_prefill(): void {
 		$key = 'woo-restored-checkout';
 		$post = $this->prepareRestorePost( new ResumeControllerCart(), str_repeat( 'B', 43 ) );
+		$post['confirm'] = 'restore';
+		$this->session->set( CheckoutKey::SESSION_FIELD, 'woo-empty-old-checkout' );
 		$customer = new ResumeControllerCustomer();
 		$GLOBALS['arch035_wc']->customer = $customer;
 		CheckoutResumeContact::remember( $this->session, $customer, $key, array(
@@ -332,6 +336,42 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( '', $customer->email );
 		self::assertSame( '', $customer->phone );
 		self::assertSame( 0, $customer->save_calls );
+	}
+
+	public function test_a_different_active_basket_requires_confirmation_and_is_rechecked_before_replacement(): void {
+		$cart = new ResumeControllerCart();
+		$cart->add_to_cart( 999, 1 );
+		$post = $this->prepareRestorePost( $cart, str_repeat( 'B', 43 ) );
+		$this->session->set( CheckoutKey::SESSION_FIELD, 'woo-different-checkout' );
+		$query = array_intersect_key( $post, array_flip( array( 'moda_interact_resume', 'r', 't' ) ) );
+		$server = array( 'HTTP_ORIGIN' => 'https://merchant.example', 'CONTENT_LENGTH' => '512' );
+
+		$landing = $this->controller->handleRequest( 'GET', '/shop/', $query, array(), array() );
+		self::assertStringNotContainsString( 'Continuing will replace', $landing['body'] );
+		preg_match( '/name="nonce" value="([^"]+)"/', $landing['body'], $nonce );
+		$post['nonce'] = $nonce[1];
+		$post['confirm'] = 'restore';
+
+		$warning = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, $server );
+		self::assertStringContainsString( 'Replace current basket and continue', $warning['body'] );
+		self::assertSame( array( 999 ), array_column( $cart->lines, 'product_id' ) );
+		self::assertSame( array(), $GLOBALS['resume_test_actions'] );
+		preg_match( '/name="nonce" value="([^"]+)"/', $warning['body'], $nonce );
+		$post['nonce'] = $nonce[1];
+		$post['confirm'] = 'replace';
+		$cart->lines[0]['quantity'] = 2;
+
+		$updated_warning = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, $server );
+		self::assertStringContainsString( 'Replace current basket and continue', $updated_warning['body'] );
+		self::assertSame( array( 2 ), array_column( $cart->lines, 'quantity' ) );
+		preg_match( '/name="nonce" value="([^"]+)"/', $updated_warning['body'], $nonce );
+		$post['nonce'] = $nonce[1];
+
+		$result = $this->controller->handleRequest( 'POST', '/shop/', array(), $post, $server );
+		self::assertSame( wc_get_checkout_url(), $result['redirect'] );
+		self::assertSame( array( 101 ), array_column( $cart->lines, 'product_id' ) );
+		self::assertSame( 'woo-restored-checkout', $this->session->get( CheckoutKey::SESSION_FIELD ) );
+		self::assertCount( 1, array_merge( $GLOBALS['arch035_queued'], $GLOBALS['resume_test_actions'] ) );
 	}
 
 	public function test_saved_guest_contact_is_unavailable_after_session_or_account_change(): void {
@@ -363,7 +403,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( array(), $GLOBALS['arch035_queued'] );
 	}
 
-	public function test_shop_notice_only_renders_for_the_unavailable_link_marker(): void {
+	public function test_shop_notice_only_renders_for_known_failure_reasons(): void {
 		$previous_query = $_GET;
 		ob_start();
 		try {
@@ -376,16 +416,33 @@ final class CheckoutResumeControllerTest extends TestCase {
 			$notice = ob_get_contents();
 			self::assertStringContainsString( 'This recovery link can no longer restore your basket.', $notice );
 			self::assertStringContainsString( '<button type="button" hidden>Close</button>', $notice );
+			ob_clean();
+			$_GET = array( 'moda_interact_restore_unavailable' => 'session' );
+			$this->controller->renderUnavailableNotice();
+			self::assertStringContainsString( 'Your checkout session could not be confirmed.', ob_get_contents() );
+			ob_clean();
+			$_GET = array( 'moda_interact_restore_unavailable' => '<script>' );
+			$this->controller->renderUnavailableNotice();
+			self::assertSame( '', ob_get_contents() );
 		} finally {
 			ob_end_clean();
 			$_GET = $previous_query;
 		}
 	}
 
+	private function nonceEvidence( string $nonce, ResumeControllerCart $cart ): array {
+		return array(
+			'digest' => hash( 'sha256', $nonce ),
+			'issuedAt' => time(),
+			'link' => hash( 'sha256', 'recovery_456:' . str_repeat( 'A', 43 ) ),
+			'replacement' => hash( 'sha256', ':' . $cart->get_cart_hash() ),
+		);
+	}
+
 	private function prepareRestorePost( ResumeControllerCart $cart, string $nonce, array $coupon_codes = array(), ?array $offer = null, ?callable $resolver = null ): array {
 		$GLOBALS['restore_test_products'] = array( 101 => new WC_Product_Simple( 101 ) );
 		$GLOBALS['arch035_wc']->cart = $cart;
-		$prior_nonce = array( 'digest' => hash( 'sha256', $nonce ), 'issuedAt' => time() );
+		$prior_nonce = $this->nonceEvidence( $nonce, $cart );
 		$this->session->values = array(
 			'moda_interact_restore_nonce_v1' => $prior_nonce,
 			'moda_interact_checkout_last_capture_v1' => array( 'checkoutKey' => 'woo-existing-checkout', 'fingerprint' => 'prior-fingerprint' ),
