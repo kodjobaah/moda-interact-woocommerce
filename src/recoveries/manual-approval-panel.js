@@ -1,5 +1,10 @@
 import apiFetch from '@wordpress/api-fetch';
-import { createElement, useEffect, useState } from '@wordpress/element';
+import {
+	createElement,
+	Fragment,
+	useEffect,
+	useState,
+} from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 const path = '/moda-interact/v1/merchant/recoveries/manual-approval';
@@ -20,6 +25,30 @@ function checkoutAmount(item) {
 	} catch {
 		return __('Unavailable', 'moda-interact');
 	}
+}
+
+export function ApprovalCustomer({ customer }) {
+	return createElement(
+		Fragment,
+		null,
+		createElement(
+			'strong',
+			{ className: 'moda-recoveries__approval-customer', dir: 'auto' },
+			customer?.displayName || __('Guest', 'moda-interact')
+		),
+		customer?.email &&
+			createElement(
+				'span',
+				{ className: 'moda-recoveries__approval-contact', dir: 'auto' },
+				customer.email
+			),
+		customer?.phone &&
+			createElement(
+				'span',
+				{ className: 'moda-recoveries__approval-contact', dir: 'ltr' },
+				customer.phone
+			)
+	);
 }
 
 export function ManualApprovalPanel({ refreshVersion = 0 } = {}) {
@@ -218,26 +247,9 @@ export function ManualApprovalPanel({ refreshVersion = 0 } = {}) {
 									className:
 										'moda-recoveries__approval-checkout',
 								},
-								createElement(
-									'strong',
-									{
-										className:
-											'moda-recoveries__approval-customer',
-										dir: 'auto',
-									},
-									item.customer?.displayName ||
-										__('Guest', 'moda-interact')
-								),
-								item.customer?.email &&
-									createElement(
-										'span',
-										{
-											className:
-												'moda-recoveries__approval-email',
-											dir: 'auto',
-										},
-										item.customer.email
-									),
+								createElement(ApprovalCustomer, {
+									customer: item.customer,
+								}),
 								createElement(
 									'strong',
 									null,

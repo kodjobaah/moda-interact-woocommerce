@@ -15,6 +15,7 @@ import { RecoveryList } from '../../src/recoveries/list/recovery-list';
 import { RecoveryRow } from '../../src/recoveries/list/recovery-row';
 import { RecoveryResultsState } from '../../src/recoveries/states/recovery-results-state';
 import { RecoveryPagination } from '../../src/recoveries/list/recovery-pagination';
+import { ApprovalCustomer } from '../../src/recoveries/manual-approval-panel';
 
 vi.mock('@wordpress/element', async (importOriginal) => ({
 	...(await importOriginal()),
@@ -60,6 +61,25 @@ const filters = {
 };
 
 describe('Recoveries UI-only shell', () => {
+	it('shows saved email and phone on the approval row and skips missing details', () => {
+		const customer = {
+			displayName: 'Ada Lovelace',
+			email: 'ada@example.invalid',
+			phone: '+44 7700 900123',
+		};
+		const details = ApprovalCustomer({ customer });
+		expect(words(descendants(details, 'strong')[0])).toBe(
+			customer.displayName
+		);
+		expect(descendants(details, 'span').map(words)).toEqual([
+			customer.email,
+			customer.phone,
+		]);
+		expect(
+			descendants(ApprovalCustomer({ customer: null }), 'span')
+		).toEqual([]);
+	});
+
 	it('keeps From, To, Search customer, Status, Apply filters in one desktop form', () => {
 		const update = vi.fn();
 		const submit = vi.fn();

@@ -65,6 +65,29 @@ final class RecoveryListControllerTest extends TestCase {
 		self::assertSame( array(), $requests );
 	}
 
+	public function test_manual_approval_forwards_customer_contacts_when_available(): void {
+		$customer = array( 'displayName' => 'Ada Lovelace', 'email' => 'ada@example.invalid' );
+		foreach ( array( $customer, $customer + array( 'phone' => '+44 7700 900123' ) ) as $details ) {
+			$requests = array();
+			$payload = array(
+				'enabled' => true, 'page' => 1, 'hasNext' => false,
+				'items' => array( array(
+					'id' => 'recovery_1', 'detectedAt' => '2026-10-10T12:00:00.000Z',
+					'amount' => '51.00', 'currency' => 'GBP', 'titles' => array( '1 × Beanie' ),
+					'customer' => $details,
+				) ),
+			);
+			$controller = $this->controller( $requests, $payload );
+			$response = $controller->manualApproval( new WP_REST_Request( 'GET' ) );
+			self::assertSame( 200, $response->get_status() );
+			self::assertSame( $payload, $response->get_data() );
+			self::assertSame( 'private, no-store', $response->get_headers()['Cache-Control'] );
+			self::assertCount( 1, $requests );
+			self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Recovery-Approval-Customer'] );
+			self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Recovery-Approval-Phone'] );
+		}
+	}
+
 	public function test_rejects_foreign_fields_invalid_pages_and_sensitive_payload(): void {
 		self::assertTrue( RecoveryListResponseValidator::isValid( self::listing() ) );
 		foreach ( array(

@@ -452,6 +452,7 @@ final class ModaApiClient {
 		if ( 'GET' === $method ) {
 			$path .= '?page=' . (int) $input['page'];
 			$headers['X-Moda-Recovery-Approval-Customer'] = '1';
+			$headers['X-Moda-Recovery-Approval-Phone'] = '1';
 		} else {
 			$body = wp_json_encode( $input );
 			if ( ! is_string( $body ) ) throw new ModaApiClientException( 'invalid_request' );
@@ -474,11 +475,16 @@ final class ModaApiClient {
 					$item_keys[] = 'customer';
 				}
 				$customer = $item['customer'] ?? null;
+				$customer_keys = array( 'displayName', 'email' );
+				if ( is_array( $customer ) && array_key_exists( 'phone', $customer ) ) {
+					$customer_keys[] = 'phone';
+				}
 				if ( ! is_array( $item ) || ! self::hasExactKeys( $item, $item_keys ) ||
 					( null !== $customer && ( ! is_array( $customer ) ||
-						! self::hasExactKeys( $customer, array( 'displayName', 'email' ) ) ||
+						! self::hasExactKeys( $customer, $customer_keys ) ||
 						( null !== $customer['displayName'] && ! self::isBoundedString( $customer['displayName'], 160 ) ) ||
-						( null !== $customer['email'] && ! self::isBoundedString( $customer['email'], 320 ) ) ) ) ||
+						( null !== $customer['email'] && ! self::isBoundedString( $customer['email'], 320 ) ) ||
+						( isset( $customer['phone'] ) && ! self::isBoundedString( $customer['phone'], 64 ) ) ) ) ||
 					! is_string( $item['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{1,128}$/D', $item['id'] ) ||
 					! self::isDateTime( $item['detectedAt'] ) ||
 					( null !== $item['amount'] && ( ! is_string( $item['amount'] ) || ! preg_match( '/^-?\d{1,40}(?:\.\d{1,30})?$/D', $item['amount'] ) ) ) ||

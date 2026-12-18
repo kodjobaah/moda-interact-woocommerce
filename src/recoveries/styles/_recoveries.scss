@@ -138,6 +138,7 @@
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 3px 10px;
+	min-width: 0;
 }
 
 .moda-recoveries__approval-checkout time {
@@ -154,9 +155,10 @@
 	color: var(--moda-forest-800);
 }
 
-.moda-recoveries__approval-email {
+.moda-recoveries__approval-contact {
 	color: var(--moda-muted);
 	font-size: 12px;
+	overflow-wrap: anywhere;
 }
 
 .moda-recoveries__approvals .moda-recoveries__state .button {
