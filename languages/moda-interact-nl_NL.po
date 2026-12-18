@@ -2969,10 +2969,6 @@ msgstr "Opgeslagen."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "De wijziging kon niet worden opgeslagen. Vernieuw de pagina en probeer het opnieuw."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Vervanging van winkelwagen bevestigen"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Doorgaan naar afrekenen"
@@ -2992,10 +2988,6 @@ msgstr "De winkel kon het herstel van je winkelwagen niet voltooien. Open de her
 msgid "Restore your basket?"
 msgstr "Wil je je winkelwagen herstellen?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Als je doorgaat, worden de artikelen in je huidige winkelwagen vervangen."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Huidige winkelwagen vervangen en doorgaan"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "De toestemming voor WhatsApp-berichten was vastgelegd toen het herstelbericht werd verzonden."

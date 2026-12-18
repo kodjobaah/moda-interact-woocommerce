@@ -36,6 +36,7 @@ require_once __DIR__ . '/Checkout/CheckoutCouponRestorer.php';
 require_once __DIR__ . '/Checkout/CheckoutCouponOutcomeHandler.php';
 require_once __DIR__ . '/Checkout/CheckoutOutreachCouponChoice.php';
 require_once __DIR__ . '/Checkout/CheckoutOutreachOfferChoicePresenter.php';
+require_once __DIR__ . '/Checkout/CheckoutRecoverySession.php';
 require_once __DIR__ . '/Checkout/CheckoutResumeController.php';
 require_once __DIR__ . '/Checkout/CheckoutConsentEligibility.php';
 require_once __DIR__ . '/Checkout/CheckoutConsentCheckbox.php';
@@ -80,6 +81,7 @@ use ModaInteract\WooCommerce\Rest\ShopBrandSyncController;
 use ModaInteract\WooCommerce\Checkout\CheckoutCapture;
 use ModaInteract\WooCommerce\Checkout\CheckoutCartRestorer;
 use ModaInteract\WooCommerce\Checkout\CheckoutResumeController;
+use ModaInteract\WooCommerce\Checkout\CheckoutRecoverySession;
 use ModaInteract\WooCommerce\Checkout\CheckoutOutreachCouponChoice;
 use ModaInteract\WooCommerce\Checkout\CheckoutConsentCheckbox;
 use ModaInteract\WooCommerce\Checkout\CheckoutConsentEligibility;
@@ -126,6 +128,7 @@ final class Runtime {
 			return;
 		}
 
+		CheckoutRecoverySession::register();
 		add_action( 'woocommerce_init', array( $this, 'initialize' ), 10, 0 );
 	}
 

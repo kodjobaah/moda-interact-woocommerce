@@ -2952,10 +2952,6 @@ msgstr "Lagret."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Endringen kunne ikke lagres. Oppdater siden og prøv igjen."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Bekreft erstatning av handlekurven"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Fortsett til kassen"
@@ -2975,10 +2971,6 @@ msgstr "Butikken kunne ikke fullføre gjenopprettingen av handlekurven din. Åpn
 msgid "Restore your basket?"
 msgstr "Vil du gjenopprette handlekurven din?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Hvis du fortsetter, erstattes varene i den nåværende handlekurven."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Erstatt den nåværende handlekurven og fortsett"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "Samtykke til WhatsApp-meldinger var registrert da gjenopprettingsmeldingen ble sendt."

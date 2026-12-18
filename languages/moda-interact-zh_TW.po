@@ -2877,10 +2877,6 @@ msgstr "已儲存。"
 msgid "The change could not be saved. Refresh and try again."
 msgstr "無法儲存變更。請重新整理頁面後再試。"
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "確認取代購物車"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "繼續結帳"
@@ -2900,10 +2896,6 @@ msgstr "商店未能完成購物車復原。請開啟復原連結後再試一次
 msgid "Restore your basket?"
 msgstr "要還原您的購物車嗎？"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "繼續後，目前購物車內的商品將被取代。"
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "取代目前的購物車並繼續"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "發送購物車復原訊息時，已記錄接收 WhatsApp 訊息的同意。"

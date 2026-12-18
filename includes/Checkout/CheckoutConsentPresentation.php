@@ -35,6 +35,23 @@ final class CheckoutConsentPresentation {
 		// WooCommerce itself renders the native Additional Checkout Field.
 		// No parsed-block injection, custom checkout block or second React root.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 15 );
+		add_action( 'woocommerce_before_checkout_form', array( $this, 'renderClassicOptInRecord' ), 8, 0 );
+		add_filter( 'render_block_woocommerce/checkout', array( $this, 'prependBlocksOptInRecord' ) );
+	}
+
+	public function renderClassicOptInRecord(): void {
+		if ( function_exists( 'has_block' ) && has_block( 'woocommerce/checkout' ) ) return;
+		echo $this->optInRecord();
+	}
+
+	public function prependBlocksOptInRecord( string $content ): string {
+		return $this->optInRecord() . $content;
+	}
+
+	private function optInRecord(): string {
+		if ( ! $this->isCheckoutEnabled() || ! CheckoutResumeController::hasRecordedRecoveryOptIn() ) return '';
+		return '<p><span aria-hidden="true">☑</span> ' .
+			esc_html__( 'WhatsApp opt-in was recorded when the recovery message was sent.', 'moda-interact' ) . '</p>';
 	}
 
 	public function enqueue(): void {

@@ -47,7 +47,7 @@ final class CheckoutCartRestorer {
 
 		try {
 			$this->capture->withoutCapture( function () use ( $cart, $plan ): void {
-				$cart->empty_cart();
+				$cart->empty_cart( false );
 				foreach ( $plan as $line ) {
 					$result = $cart->add_to_cart( $line['productId'], $line['quantity'], $line['variationId'], $line['attributes'] );
 					if ( false === $result ) throw new \RuntimeException( 'restore_add_to_cart_rejected' );
@@ -68,7 +68,7 @@ final class CheckoutCartRestorer {
 			self::log( 'restore_apply_failed', self::redactCouponValues( $error, $snapshot['appliedCouponCodes'] ?? array() ) );
 			try {
 				$this->capture->withoutCapture( function () use ( $cart, $backup ): void {
-					$cart->empty_cart();
+					$cart->empty_cart( false );
 					foreach ( $backup['lines'] as $line ) {
 						if ( ! is_array( $line ) || ! isset( $line['product_id'], $line['quantity'] ) ||
 							! is_numeric( $line['product_id'] ) || ! is_numeric( $line['quantity'] ) ) {

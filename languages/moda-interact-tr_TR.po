@@ -2937,10 +2937,6 @@ msgstr "Kaydedildi."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Değişiklik kaydedilemedi. Sayfayı yenileyip tekrar deneyin."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Sepetin değiştirilmesini onaylayın"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Ödeme sayfasına devam et"
@@ -2960,10 +2956,6 @@ msgstr "Mağaza sepetinizi geri yüklemeyi tamamlayamadı. Kurtarma bağlantıs�
 msgid "Restore your basket?"
 msgstr "Sepetinizi geri yüklemek ister misiniz?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Devam ederseniz mevcut sepetinizdeki ürünler değiştirilir."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Mevcut sepeti değiştir ve devam et"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "Sepet kurtarma mesajı gönderildiğinde WhatsApp mesajları için onay kayıtlıydı."

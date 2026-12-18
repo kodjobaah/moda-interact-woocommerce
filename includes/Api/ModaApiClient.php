@@ -130,7 +130,10 @@ final class ModaApiClient {
 		if ( ! WooRestoreResolveResponseValidator::isValid( $decoded, $recovery_id ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', $status );
 		}
-		return WooRestoreResolveResponseValidator::toArray( $decoded );
+		$restore = WooRestoreResolveResponseValidator::toArray( $decoded );
+		$sent = wp_remote_retrieve_header( $response, 'x-moda-recovery-message-sent' );
+		if ( '1' === $sent || '0' === $sent ) $restore['initialMessageSent'] = '1' === $sent;
+		return $restore;
 	}
 
 

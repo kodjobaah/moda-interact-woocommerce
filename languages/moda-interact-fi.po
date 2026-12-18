@@ -2944,10 +2944,6 @@ msgstr "Tallennettu."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Muutosta ei voitu tallentaa. Päivitä sivu ja yritä uudelleen."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Vahvista ostoskorin korvaaminen"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Jatka kassalle"
@@ -2967,10 +2963,6 @@ msgstr "Kauppa ei pystynyt viimeistelemään ostoskorin palautusta. Avaa palautu
 msgid "Restore your basket?"
 msgstr "Haluatko palauttaa ostoskorisi?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Jos jatkat, nykyisessä ostoskorissasi olevat tuotteet korvataan."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Korvaa nykyinen ostoskori ja jatka"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "Suostumus WhatsApp-viesteihin oli tallennettu, kun ostoskorin palautusviesti lähetettiin."

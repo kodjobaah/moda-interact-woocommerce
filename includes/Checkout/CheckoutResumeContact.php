@@ -4,17 +4,16 @@ namespace ModaInteract\WooCommerce\Checkout;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Contact prefill is limited to the original guest checkout and its current Woo session. */
+/** Contact prefill is bound to the original checkout, Woo session and shopper. */
 final class CheckoutResumeContact {
 	public const SESSION_FIELD = 'moda_interact_checkout_resume_contact_v1';
 	private const BILLING_FIELDS = array( 'email' => 'billing_email', 'phone' => 'billing_phone' );
 
 	public static function remember( object $session, mixed $customer, string $checkout_key, array $contact ): void {
-		$session_id = self::guestSessionId( $session, $customer );
-		if ( null === $session_id ) return;
+		$binding = self::binding( $session, $customer );
+		if ( null === $binding ) return;
 		$contact = self::validatedContact( $contact );
-		$session->set( self::SESSION_FIELD, $contact ? array(
-			'sessionId' => $session_id,
+		$session->set( self::SESSION_FIELD, $contact ? $binding + array(
 			'checkoutKey' => $checkout_key,
 			'contact' => $contact,
 		) : null );
@@ -23,10 +22,12 @@ final class CheckoutResumeContact {
 	/** Pass the key observed before binding the recovery to the browser. */
 	public static function missingFields( object $session, mixed $customer, mixed $existing_key, string $restored_key ): array {
 		if ( ! CheckoutKey::valid( $existing_key ) || $existing_key !== $restored_key ) return array();
-		$session_id = self::guestSessionId( $session, $customer );
-		if ( null === $session_id ) return array();
+		$binding = self::binding( $session, $customer );
+		if ( null === $binding ) return array();
 		$saved = $session->get( self::SESSION_FIELD );
-		if ( ! is_array( $saved ) || ( $saved['sessionId'] ?? null ) !== $session_id ||
+		// Records written before the account binding was added belong to guests.
+		if ( ! is_array( $saved ) || ( $saved['sessionId'] ?? null ) !== $binding['sessionId'] ||
+			( $saved['userId'] ?? 0 ) !== $binding['userId'] ||
 			( $saved['checkoutKey'] ?? null ) !== $restored_key || ! is_array( $saved['contact'] ?? null ) ) return array();
 		$missing = array();
 		foreach ( self::validatedContact( $saved['contact'] ) as $key => $value ) {
@@ -37,7 +38,7 @@ final class CheckoutResumeContact {
 	}
 
 	public static function apply( mixed $customer, array $contact ): void {
-		if ( ! $contact || ! self::isGuest( $customer ) || ! is_callable( array( $customer, 'save' ) ) ) return;
+		if ( ! $contact || null === self::shopperId( $customer ) || ! is_callable( array( $customer, 'save' ) ) ) return;
 		$changed = false;
 		foreach ( self::validatedContact( $contact ) as $key => $value ) {
 			$getter = 'get_' . self::BILLING_FIELDS[ $key ];
@@ -50,14 +51,19 @@ final class CheckoutResumeContact {
 		if ( $changed ) $customer->save();
 	}
 
-	private static function isGuest( mixed $customer ): bool {
-		return is_object( $customer ) && is_callable( array( $customer, 'get_id' ) ) && 0 === $customer->get_id();
+	private static function shopperId( mixed $customer ): ?int {
+		if ( ! is_object( $customer ) || ! is_callable( array( $customer, 'get_id' ) ) ) return null;
+		$user_id = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
+		return $user_id === $customer->get_id() ? $user_id : null;
 	}
 
-	private static function guestSessionId( object $session, mixed $customer ): ?string {
-		if ( ! self::isGuest( $customer ) || ! is_callable( array( $session, 'get_customer_id' ) ) ) return null;
+	private static function binding( object $session, mixed $customer ): ?array {
+		$user_id = self::shopperId( $customer );
+		if ( null === $user_id || ! is_callable( array( $session, 'get_customer_id' ) ) ) return null;
 		$id = $session->get_customer_id();
-		return is_string( $id ) && '' !== $id ? $id : null;
+		if ( ! is_string( $id ) && ! is_int( $id ) ) return null;
+		$session_id = (string) $id;
+		return '' !== $session_id ? array( 'sessionId' => $session_id, 'userId' => $user_id ) : null;
 	}
 
 	private static function validatedContact( array $contact ): array {

@@ -54,6 +54,12 @@ final class WooRestoreResolveResponseValidatorTest extends TestCase {
 		self::assertTrue( WooRestoreResolveResponseValidator::isValid( json_decode( wp_json_encode( $this->response ) ), 'recovery_456' ) );
 	}
 
+	public function test_reads_the_send_record_from_the_authenticated_response_header(): void {
+		$client = $this->client( 200, $this->response, array( 'x-moda-recovery-message-sent' => '1' ) );
+		$actual = $client->resolveWooRecoveryLink( $this->connection, 'recovery_456', str_repeat( 'A', 43 ) );
+		self::assertSame( $this->response + array( 'initialMessageSent' => true ), $actual );
+	}
+
 	public function test_rejects_extra_fields_bad_ids_bad_snapshot_and_incomplete_offer(): void {
 		$mutations = array(
 			static function ( array &$value ): void { $value['customer'] = array(); },
@@ -88,11 +94,11 @@ final class WooRestoreResolveResponseValidatorTest extends TestCase {
 		}
 	}
 
-	private function client( int $status, array $payload ): ModaApiClient {
+	private function client( int $status, array $payload, array $headers = array() ): ModaApiClient {
 		return new ModaApiClient( ModaApiConfiguration::fromServerConfiguration( 'https://api.example.test' ),
-			function ( string $url, array $args ) use ( $status, $payload ) {
+			function ( string $url, array $args ) use ( $status, $payload, $headers ) {
 				$this->requests[] = array( $url, $args );
-				return array( 'response' => array( 'code' => $status ), 'headers' => array( 'content-type' => 'application/json' ), 'body' => wp_json_encode( $payload ) );
+				return array( 'response' => array( 'code' => $status ), 'headers' => array( 'content-type' => 'application/json' ) + $headers, 'body' => wp_json_encode( $payload ) );
 			} );
 	}
 }

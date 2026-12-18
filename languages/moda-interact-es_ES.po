@@ -2969,10 +2969,6 @@ msgstr "Guardado."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "No se pudo guardar el cambio. Actualiza la página y vuelve a intentarlo."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Confirmar la sustitución de la cesta"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Continuar al pago"
@@ -2992,10 +2988,6 @@ msgstr "La tienda no ha podido terminar de restaurar tu carrito. Abre el enlace 
 msgid "Restore your basket?"
 msgstr "¿Quieres restaurar tu cesta?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Si continúas, se sustituirán los productos que tienes en la cesta."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Sustituir la cesta actual y continuar"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "El consentimiento para recibir mensajes de WhatsApp estaba registrado cuando se envió el mensaje de recuperación."

@@ -2978,10 +2978,6 @@ msgstr "Gespeichert."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Die Änderung konnte nicht gespeichert werden. Aktualisieren Sie die Seite und versuchen Sie es erneut."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Ersetzen des Warenkorbs bestätigen"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Weiter zur Kasse"
@@ -3001,10 +2997,6 @@ msgstr "Der Shop konnte die Wiederherstellung Ihres Warenkorbs nicht abschließe
 msgid "Restore your basket?"
 msgstr "Möchten Sie Ihren Warenkorb wiederherstellen?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Wenn Sie fortfahren, werden die Artikel in Ihrem aktuellen Warenkorb ersetzt."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Aktuellen Warenkorb ersetzen und fortfahren"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "Die Einwilligung für WhatsApp war erfasst, als die Nachricht zur Warenkorbwiederherstellung gesendet wurde."

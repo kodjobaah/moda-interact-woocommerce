@@ -2952,10 +2952,6 @@ msgstr ""
 msgid "The change could not be saved. Refresh and try again."
 msgstr ""
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr ""
-
 #: includes/Checkout/CheckoutResumeController.php:228
 msgid "Continue to checkout"
 msgstr ""
@@ -2980,10 +2976,6 @@ msgstr ""
 msgid "Restore your basket?"
 msgstr ""
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr ""
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr ""

@@ -1,9 +1,11 @@
 <?php
 
 use ModaInteract\WooCommerce\Checkout\CheckoutConsentPresentation;
+use ModaInteract\WooCommerce\Checkout\CheckoutKey;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname( __DIR__ ) . '/includes/Checkout/CheckoutConsentPresentation.php';
+require_once __DIR__ . '/fixtures/Arch046CheckoutTestFakes.php';
 
 if ( ! function_exists( 'is_checkout' ) ) {
 	function is_checkout() { return $GLOBALS['arch046_checkout_page'] ?? false; }
@@ -57,5 +59,34 @@ final class CheckoutConsentPresentationTest extends TestCase {
 		self::assertSame( 1, $reads );
 		$GLOBALS['arch046_order_received'] = true;
 		self::assertFalse( $check->invoke( $presenter ) );
+	}
+
+	public function test_checkout_shows_sent_recovery_opt_in_as_a_read_only_record(): void {
+		$session = new Arch046Session();
+		$previous_woo = $GLOBALS['arch046_woo'] ?? null;
+		$previous_capture_woo = $GLOBALS['arch035_wc'] ?? null;
+		$GLOBALS['arch046_woo'] = $GLOBALS['arch035_wc'] = (object) array( 'session' => $session );
+		try {
+			$key = 'woo-restored-checkout';
+			$session->set( CheckoutKey::SESSION_FIELD, $key );
+			$presenter = new CheckoutConsentPresentation( static fn(): bool => true );
+			$form = '<form></form>';
+			self::assertSame( $form, $presenter->prependBlocksOptInRecord( $form ) );
+
+			$session->set( 'moda_interact_restore_completed_v1', array(
+				'checkoutKey' => $key,
+				'initialMessageSent' => true,
+			) );
+			$markup = $presenter->prependBlocksOptInRecord( $form );
+			self::assertStringContainsString( 'WhatsApp opt-in was recorded when the recovery message was sent.', $markup );
+			self::assertStringNotContainsString( '<input', $markup );
+			self::assertStringEndsWith( $form, $markup );
+
+			$session->set( CheckoutKey::SESSION_FIELD, 'woo-new-checkout' );
+			self::assertSame( $form, $presenter->prependBlocksOptInRecord( $form ) );
+		} finally {
+			$GLOBALS['arch046_woo'] = $previous_woo;
+			$GLOBALS['arch035_wc'] = $previous_capture_woo;
+		}
 	}
 }

@@ -2978,10 +2978,6 @@ msgstr "Enregistré."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Impossible d’enregistrer la modification. Actualisez et réessayez."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Confirmer le remplacement du panier"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Passer à la commande"
@@ -3001,10 +2997,6 @@ msgstr "La boutique n’a pas pu terminer la restauration de votre panier. Ouvre
 msgid "Restore your basket?"
 msgstr "Restaurer votre panier ?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Si vous continuez, les articles actuellement dans votre panier seront remplacés."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Remplacer le panier actuel et continuer"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "Le consentement aux messages WhatsApp était enregistré lors de l’envoi du message de récupération du panier."

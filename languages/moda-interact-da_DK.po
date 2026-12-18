@@ -2953,10 +2953,6 @@ msgstr "Gemt."
 msgid "The change could not be saved. Refresh and try again."
 msgstr "Ændringen kunne ikke gemmes. Opdater siden, og prøv igen."
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "Bekræft udskiftning af indkøbskurven"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "Fortsæt til kassen"
@@ -2976,10 +2972,6 @@ msgstr "Butikken kunne ikke fuldføre gendannelsen af din kurv. Åbn gendannelse
 msgid "Restore your basket?"
 msgstr "Vil du gendanne din indkøbskurv?"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "Hvis du fortsætter, bliver varerne i din nuværende indkøbskurv erstattet."
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "Udskift den nuværende indkøbskurv og fortsæt"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "Samtykket til WhatsApp-beskeder var registreret, da gendannelsesbeskeden blev sendt."

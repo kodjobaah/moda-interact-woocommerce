@@ -2891,10 +2891,6 @@ msgstr "บันทึกแล้ว"
 msgid "The change could not be saved. Refresh and try again."
 msgstr "ไม่สามารถบันทึกการเปลี่ยนแปลงได้ โปรดรีเฟรชแล้วลองอีกครั้ง"
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "ยืนยันการแทนที่ตะกร้าสินค้า"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "ดำเนินการชำระเงิน"
@@ -2914,10 +2910,6 @@ msgstr "ร้านค้าไม่สามารถกู้คืนตะ
 msgid "Restore your basket?"
 msgstr "ต้องการกู้คืนตะกร้าสินค้าหรือไม่"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "หากดำเนินการต่อ สินค้าในตะกร้าปัจจุบันจะถูกแทนที่"
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "แทนที่ตะกร้าปัจจุบันและดำเนินการต่อ"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "มีการบันทึกความยินยอมให้รับข้อความผ่าน WhatsApp ไว้เมื่อส่งข้อความกู้คืนตะกร้า"

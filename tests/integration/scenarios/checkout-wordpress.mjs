@@ -557,11 +557,16 @@ async function assertConfirmedRestore({
 		'ordinary shopper-entered coupon errors remain visible in Woo’s coupon response'
 	);
 	const link = `/?moda_interact_resume=1&r=${recoveryId}&t=${token}`;
+	const originalCookies = browser.cookieHeader();
 	const resolveCountBeforePreview = getRestoreResolveRequests().length;
 	response = await browser.request(link, { method: 'HEAD' });
 	assert.equal(response.status, 200, 'HEAD preview is nonmutating');
 	response = await browser.request(link);
-	assert.equal(response.status, 200, 'customer receives a confirmation page');
+	assert.equal(
+		response.status,
+		200,
+		'unactivated navigation has a manual fallback'
+	);
 	assert.equal(response.headers.get('cache-control'), 'no-store');
 	assert.equal(response.headers.get('referrer-policy'), 'strict-origin');
 	const confirmation = await response.text();
@@ -579,6 +584,15 @@ async function assertConfirmedRestore({
 		);
 	}
 	assert.doesNotMatch(confirmation, /woo-restore-checkout-key/);
+	const activated = await browser.request(link, {
+		headers: {
+			'sec-fetch-user': '?1',
+			'sec-fetch-dest': 'document',
+			'sec-fetch-mode': 'navigate',
+		},
+	});
+	const activatedHtml = await activated.text();
+	assert.match(activatedHtml, /form\.submit\(\)/);
 	assert.equal(
 		getRestoreResolveRequests().length,
 		resolveCountBeforePreview,
@@ -592,7 +606,7 @@ async function assertConfirmedRestore({
 		before.items,
 		'GET/HEAD leave the current cart unchanged'
 	);
-	const nonce = confirmation.match(
+	const nonce = activatedHtml.match(
 		/name="nonce" value="([A-Za-z0-9_-]{43})"/
 	)?.[1];
 	assert.ok(nonce, 'landing page provides a Woo-session-bound nonce');
@@ -612,18 +626,23 @@ async function assertConfirmedRestore({
 			},
 			body: fields.toString(),
 		});
-	const acceptReplacement = async (session, fields, warning) => {
-		assert.equal(warning.status, 200, 'different basket requires a choice');
-		const html = await warning.text();
-		assert.match(html, /Replace current basket and continue/);
-		const replacementNonce = html.match(
+	const finishIsolatedRestore = async (session, fields, response) => {
+		assert.equal(
+			response.status,
+			200,
+			'different basket starts an isolated restore'
+		);
+		const html = await response.text();
+		assert.match(html, /name="confirm" value="isolated"/);
+		assert.match(html, /form\.submit\(\)/);
+		const nonce = html.match(
 			/name="nonce" value="([A-Za-z0-9_-]{43})"/
 		)?.[1];
-		assert.ok(replacementNonce, 'replacement confirmation has a fresh nonce');
-		const replacement = new URLSearchParams(fields);
-		replacement.set('nonce', replacementNonce);
-		replacement.set('confirm', 'replace');
-		return submitRestore(session, replacement);
+		assert.ok(nonce, 'isolated restore has its own nonce');
+		const isolated = new URLSearchParams(fields);
+		isolated.set('nonce', nonce);
+		isolated.set('confirm', 'isolated');
+		return submitRestore(session, isolated);
 	};
 	response = await browser.request('/', {
 		method: 'POST',
@@ -651,17 +670,17 @@ async function assertConfirmedRestore({
 	const actionIdsBefore = new Set(
 		getCheckoutActionHistory().map((row) => String(row.id))
 	);
-	const warning = await submitRestore(browser, form);
+	const isolatedRestore = await submitRestore(browser, form);
 	assert.deepEqual(
 		(await (await browser.request('/wp-json/wc/store/v1/cart')).json()).items,
 		before.items,
-		'the visitor basket remains intact before replacement is confirmed'
+		'the original basket remains active until the new checkout is ready'
 	);
-	response = await acceptReplacement(browser, form, warning);
+	response = await finishIsolatedRestore(browser, form, isolatedRestore);
 	assert.equal(
 		response.status,
 		303,
-		'confirmed restoration redirects to checkout'
+		'successful restoration redirects to checkout'
 	);
 	const redirect = new URL(response.headers.get('location'), siteUrl);
 	assert.equal(redirect.href, wp('eval', 'echo wc_get_checkout_url();').trim());
@@ -678,10 +697,19 @@ async function assertConfirmedRestore({
 	const afterRestore = await (
 		await browser.request('/wp-json/wc/store/v1/cart')
 	).json();
+	const originalBrowser = createSession(siteUrl, originalCookies);
+	const originalCart = await (
+		await originalBrowser.request('/wp-json/wc/store/v1/cart')
+	).json();
+	assert.deepEqual(
+		originalCart.items,
+		before.items,
+		'the original Woo session still owns its basket'
+	);
 	assert.equal(
 		afterRestore.items.length,
 		1,
-		'restoration replaces the existing basket'
+		'the recovery session contains the restored basket'
 	);
 	assert.equal(Number(afterRestore.items[0].quantity), 1);
 	assert.ok(
@@ -838,6 +866,10 @@ async function assertConfirmedRestore({
 	});
 	assert.equal(response.status, 303);
 	assert.equal(
+		new URL(response.headers.get('location'), siteUrl).pathname,
+		new URL(siteUrl).pathname
+	);
+	assert.equal(
 		new URL(response.headers.get('location'), siteUrl).searchParams.get(
 			'moda_interact_restore_unavailable'
 		),
@@ -894,6 +926,10 @@ async function assertConfirmedRestore({
 		body: unavailableForm.toString(),
 	});
 	assert.equal(response.status, 303, 'v1 resolver outage redirects safely');
+	assert.equal(
+		new URL(response.headers.get('location'), siteUrl).pathname,
+		new URL(siteUrl).pathname
+	);
 	assert.equal(
 		new URL(response.headers.get('location'), siteUrl).searchParams.get(
 			'moda_interact_restore_unavailable'
@@ -961,7 +997,7 @@ async function assertConfirmedRestore({
 			nonce: protectedNonce,
 			confirm: 'restore',
 		});
-		response = await acceptReplacement(
+		response = await finishIsolatedRestore(
 			protectedBrowser,
 			protectedForm,
 			await submitRestore(protectedBrowser, protectedForm)
@@ -1087,7 +1123,7 @@ async function assertConfirmedRestore({
 				nonce: blocksNonce,
 				confirm: 'restore',
 			});
-			const blocksConfirm = await acceptReplacement(
+			const blocksConfirm = await finishIsolatedRestore(
 				blocksRestore,
 				blocksForm,
 				await submitRestore(blocksRestore, blocksForm)

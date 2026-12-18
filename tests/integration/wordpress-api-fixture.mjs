@@ -225,6 +225,7 @@ export function createWordPressApiFixture({ fetchWordPress, getSiteUrl }) {
 				status: restoreResolveStatus,
 			});
 			if (restoreResolveStatus === 200) {
+				response.setHeader('x-moda-recovery-message-sent', '1');
 				sendJson(response, 200, restoreResolveResponse);
 			} else {
 				sendJson(response, restoreResolveStatus, {

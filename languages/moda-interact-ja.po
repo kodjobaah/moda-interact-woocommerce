@@ -2929,10 +2929,6 @@ msgstr "保存しました。"
 msgid "The change could not be saved. Refresh and try again."
 msgstr "変更を保存できませんでした。ページを更新して再試行してください。"
 
-#: includes/Checkout/CheckoutResumeController.php:180
-msgid "Confirm basket replacement"
-msgstr "カートの入れ替えを確認"
-
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
 msgstr "購入手続きに進む"
@@ -2952,10 +2948,6 @@ msgstr "カートの復元を完了できませんでした。復元リンクを
 msgid "Restore your basket?"
 msgstr "カートを復元しますか？"
 
-#: includes/Checkout/CheckoutResumeController.php:183
-msgid "Continuing will replace the items currently in this basket."
-msgstr "続行すると、現在カートに入っている商品が入れ替わります。"
-
-#: includes/Checkout/CheckoutResumeController.php:190
-msgid "Replace current basket and continue"
-msgstr "現在のカートを入れ替えて続行"
+#: includes/Checkout/CheckoutConsentPresentation.php:54
+msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr "カートの復元メッセージを送信した時点で、WhatsAppメッセージの受信同意が記録されていました。"
