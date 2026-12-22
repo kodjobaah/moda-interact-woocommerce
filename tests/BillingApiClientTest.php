@@ -20,6 +20,7 @@ final class BillingApiClientTest extends TestCase {
 		self::assertSame( self::planCatalogue(), $client->billingPlans( self::connection(), 'en-GB' ) );
 		self::assertSame( 'https://api.example.test/v1/billing', $requests[0][0] );
 		self::assertSame( 'https://api.example.test/v1/billing/plans?locale=en-GB', $requests[1][0] );
+		self::assertSame( array( 15, 5 ), array_column( array_column( $requests, 1 ), 'timeout' ) );
 		foreach ( $requests as $request ) {
 			self::assertSame( 'install_123', $request[1]['headers']['X-Moda-Installation-Id'] );
 			self::assertSame( 'Bearer ' . self::connection()['credential'], $request[1]['headers']['Authorization'] );
@@ -50,6 +51,7 @@ final class BillingApiClientTest extends TestCase {
 		), array_column( $requests, 0 ) );
 		foreach ( $requests as $request ) {
 			self::assertSame( $action_id, $request[1]['headers']['Idempotency-Key'] );
+			self::assertSame( 30, $request[1]['timeout'] );
 			self::assertArrayNotHasKey( 'shopId', $request[1]['headers'] );
 			if ( 'DELETE' === $request[1]['method'] ) {
 				self::assertArrayNotHasKey( 'body', $request[1] );
@@ -72,6 +74,7 @@ final class BillingApiClientTest extends TestCase {
 		self::assertSame( $purchase, $client->purchaseRecoveryCredits( self::connection(), 'usage_bronze', $action_id ) );
 		self::assertSame( 'https://api.example.test/v1/billing/recovery-credit-purchases', $requests[0][0] );
 		self::assertSame( 'POST', $requests[0][1]['method'] );
+		self::assertSame( 30, $requests[0][1]['timeout'] );
 		self::assertSame( $action_id, $requests[0][1]['headers']['Idempotency-Key'] );
 		self::assertSame( array( 'merchantPricingUsageEventId' => 'usage_bronze' ), json_decode( $requests[0][1]['body'], true ) );
 		self::assertArrayNotHasKey( 'shopId', $requests[0][1]['headers'] );
