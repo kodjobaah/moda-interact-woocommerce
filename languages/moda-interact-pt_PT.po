@@ -15,8 +15,8 @@ msgstr ""
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
-msgid "%1$s / every 30 days"
-msgstr "%1$s / de 30 em 30 dias"
+msgid "%1$s per month"
+msgstr "%1$s por mês"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -251,8 +251,8 @@ msgid "Effective value: %d minutes"
 msgstr "Valor efetivo: %d minutos"
 
 #: src/billing/summary.js:112
-msgid "Every 30 days"
-msgstr "De 30 em 30 dias"
+msgid "Monthly"
+msgstr "Mensal"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
@@ -549,10 +549,6 @@ msgstr "Capacidade de recuperação"
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
 msgstr "Créditos de recuperação"
-
-#: src/billing/plan-catalogue.js:79
-msgid "Recovery credits every 30 days"
-msgstr "Créditos de recuperação de 30 em 30 dias"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"

@@ -81,7 +81,7 @@ export function PlanCard({
 				? formatMoney(0, plan.currency, locale)
 				: sprintf(
 						/* translators: 1: recurring plan price. */ __(
-							'%1$s / every 30 days',
+							'%1$s per month',
 							'moda-interact'
 						),
 						formatMoney(
@@ -108,7 +108,7 @@ export function PlanCard({
 			{ className: 'moda-interact-plan__allowance' },
 			plan.allowancePeriod === 'LIFETIME'
 				? __('Lifetime recovery credits', 'moda-interact')
-				: __('Recovery credits every 30 days', 'moda-interact'),
+				: __('Recovery credits', 'moda-interact'),
 			': ',
 			formatQuantity(plan.includedRecoveryCredits, locale)
 		),

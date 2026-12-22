@@ -520,6 +520,7 @@ describe('Billing screen', () => {
 		});
 		const content = textContent(summary(data, readyState(data)));
 		expect(content).toContain('Next included allowance reset');
+		expect(content).toContain('Monthly');
 		expect(content).toContain('Paid subscription ends');
 		expect(content).toContain('Scheduled to end');
 		expect(content).toContain('$12.00');
@@ -885,6 +886,7 @@ describe('Billing screen', () => {
 		});
 		const content = textContent(element);
 		expect(content).toContain('For busy stores.');
+		expect(content).toContain('$12.00 per month');
 		expect(content).toContain('Featured');
 		expect(content).toContain('Choose plan');
 		expect(content).not.toMatch(/providerContractId|shopifyPlanHandle/);

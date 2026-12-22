@@ -15,8 +15,8 @@ msgstr ""
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
-msgid "%1$s / every 30 days"
-msgstr "%1$s / 30일마다"
+msgid "%1$s per month"
+msgstr "월 %1$s"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -247,8 +247,8 @@ msgid "Effective value: %d minutes"
 msgstr "실제 값: %d분"
 
 #: src/billing/summary.js:112
-msgid "Every 30 days"
-msgstr "30일마다"
+msgid "Monthly"
+msgstr "매월"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
@@ -536,10 +536,6 @@ msgstr "복구 크레딧 한도"
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
 msgstr "복구 크레딧"
-
-#: src/billing/plan-catalogue.js:79
-msgid "Recovery credits every 30 days"
-msgstr "30일마다 제공되는 복구 크레딧"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"
