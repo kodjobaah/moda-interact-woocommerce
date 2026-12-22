@@ -12,6 +12,8 @@ final class ModaApiClient {
 	private const CONNECT_TIMEOUT_SECONDS = 30;
 	/** Billing snapshots can require several bounded database reads. */
 	private const BILLING_READ_TIMEOUT_SECONDS = 15;
+	/** Billing commands can wait for multiple sequential provider requests. */
+	private const BILLING_COMMAND_TIMEOUT_SECONDS = 30;
 	/** Publication may take longer than a read; only category POST receives this budget. */
 	private const CATEGORY_SELECTION_TIMEOUT_SECONDS = 30;
 	private const DEFAULT_TIMEOUT_SECONDS = 5;
@@ -842,14 +844,14 @@ final class ModaApiClient {
 	}
 
 	public function cancelSubscription( array $connection, string $action_id ): array {
-		$payload = $this->billingRequest( $connection, '/v1/billing/subscription', 'DELETE', null, $action_id );
+		$payload = $this->billingRequest( $connection, '/v1/billing/subscription', 'DELETE', null, $action_id, self::BILLING_COMMAND_TIMEOUT_SECONDS );
 		if ( ! BillingResponseValidator::isCancellation( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
 		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'operationId', 'state', 'confirmationUrl' ) ) );
 	}
 	public function purchaseRecoveryCredits( array $connection, string $usage_event_id, string $action_id ): array {
-		$payload = $this->billingRequest( $connection, '/v1/billing/recovery-credit-purchases', 'POST', array( 'merchantPricingUsageEventId' => $usage_event_id ), $action_id );
+		$payload = $this->billingRequest( $connection, '/v1/billing/recovery-credit-purchases', 'POST', array( 'merchantPricingUsageEventId' => $usage_event_id ), $action_id, self::BILLING_COMMAND_TIMEOUT_SECONDS );
 		if ( ! BillingResponseValidator::isRecoveryCreditPurchase( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
@@ -908,7 +910,7 @@ final class ModaApiClient {
 	}
 
 	private function recurringCommand( array $connection, string $path, string $method, string $plan_id, string $action_id ): array {
-		$payload = $this->billingRequest( $connection, $path, $method, array( 'merchantPricingPlanId' => $plan_id ), $action_id );
+		$payload = $this->billingRequest( $connection, $path, $method, array( 'merchantPricingPlanId' => $plan_id ), $action_id, self::BILLING_COMMAND_TIMEOUT_SECONDS );
 		if ( ! BillingResponseValidator::isConfirmation( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
