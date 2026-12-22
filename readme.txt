@@ -4,7 +4,7 @@ Tags: woocommerce, store-management
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,6 +51,9 @@ No. An administrator must initiate connection from the Moda Interact page.
 No. Deactivation preserves the locally stored connection record.
 
 == Changelog ==
+
+= 0.1.1 =
+* See the [GitHub release notes](https://github.com/kodjobaah/moda-interact-woocommerce/releases/tag/v0.1.1).
 
 = 0.1.0 =
 * Initial Moda Interact WooCommerce distribution candidate.

@@ -2,7 +2,7 @@
 # Review source: languages/moda-interact.pot
 msgid ""
 msgstr ""
-"Project-Id-Version: Moda Interact 0.1.0\n"
+"Project-Id-Version: Moda Interact 0.1.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
 "Language-Team: Turkish\n"
