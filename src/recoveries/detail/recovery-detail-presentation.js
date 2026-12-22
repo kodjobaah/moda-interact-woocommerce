@@ -126,6 +126,16 @@ export function detailSummaryDisplay(dto, locale = resolveBillingLocale()) {
 		customerName: heading.name,
 		customerSite: heading.store,
 		customerEmail: dto.customer?.email ?? null,
+		customerContact: dto.customer
+			? {
+					name: recoveryCustomerHeading(
+						{ ...dto.customer, email: null },
+						null
+					).name,
+					email: dto.customer.email,
+					phone: dto.customer.phone ?? null,
+				}
+			: null,
 		status: dto.status,
 		...(dto.cancellationReason
 			? { cancellationReason: dto.cancellationReason }

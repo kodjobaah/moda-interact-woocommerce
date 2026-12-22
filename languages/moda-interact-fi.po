@@ -169,14 +169,6 @@ msgstr "Tarkistetaan yhteyttä Moda Interactiin…"
 msgid "Checking…"
 msgstr "Tarkistetaan…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr ""
-"Valitse yksi paketti. WooCommerce näyttää vahvistettavan loppusumman ja "
-"mahdolliset verot."
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "Valitse tilauspaketti"
@@ -196,18 +188,6 @@ msgstr "Vahvista peruutus"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "Tarkista oston tila"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "Emme voineet vahvistaa, aloittiko WooCommerce tämän oston. Tarkista sen tila täältä. Jos osto jää odottamaan, ota yhteyttä tukeen."
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "Emme saaneet yhteyttä WooCommerceen oston aloittamiseksi. Yritä ostaa tämä paketti hetken kuluttua uudelleen."
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce hylkäsi pyynnön aloittaa tämä osto."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -947,14 +927,6 @@ msgstr ""
 msgid "Unavailable"
 msgstr "Ei saatavilla"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "Odotetaan WooCommercen vahvistusta peruutukselle"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "Odotetaan WooCommercen vahvistusta"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
@@ -962,12 +934,6 @@ msgid ""
 msgstr ""
 "Emme voineet varmistaa, tallennettiinko luokkasi. Päivitä luokat ennen uutta "
 "yritystä."
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr ""
-"WooCommerce hyväksyi pyynnön. Moda odottaa vahvistettuja peruutustietoja."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -1003,10 +969,6 @@ msgstr "Tilaussuunnitelmat"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "Valitse palautusmäärääsi sopiva tilaus"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "Tilausmuutokset vahvistetaan WooCommerce-laskutuksen kautta."
-
 msgid "Awaiting confirmation"
 msgstr "Odottaa vahvistusta"
 
@@ -1024,9 +986,6 @@ msgstr "Hyvitetty"
 
 msgid "Refund request being prepared"
 msgstr "Hyvityspyyntöä valmistellaan"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "Odottaa myyjän päätöstä WooCommercessa"
 
 msgid "Refund completed"
 msgstr "Hyvitys suoritettu"
@@ -1111,15 +1070,6 @@ msgstr "Mikään osto ei vastaa tätä näkymää."
 
 msgid "Back to billing"
 msgstr "Takaisin laskutukseen"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"Avaa WooCommerce.comin Tilaukset ja pyydä hyvitystä Moda Interact "
-"-ostoksesta. Moda päivittää krediitit vasta, kun palveluntarjoaja ja myyjä "
-"ovat vahvistaneet lopputuloksen."
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2966,3 +2916,56 @@ msgstr "Haluatko palauttaa ostoskorisi?"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "Suostumus WhatsApp-viesteihin oli tallennettu, kun ostoskorin palautusviesti lähetettiin."
+
+msgid "Email"
+msgstr "Sähköposti"
+
+msgid "Delivery failed"
+msgstr "Toimitus epäonnistui"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "Seuraava yritys aikaisintaan"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "Tehdyt yritykset"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "Ensimmäinen lähetys aikaisintaan"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "Viivästyksen syy"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "WhatsApp-markkinoinnin odotusaika"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "Odottaa lähettämistä"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "Kassahistoria"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "Palautusjakso %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "Aiemmat jaksot"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "Ei aiempia palautusjaksoja."
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "Haluatko vaihtaa pakettiin %s? Maksupalveluntarjoaja voi veloittaa tänään jäljellä olevaa laskutusjaksoa vastaavan osuuden."

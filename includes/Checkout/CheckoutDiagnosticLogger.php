@@ -38,6 +38,35 @@ final class CheckoutDiagnosticLogger {
 			( isset( $context['error_message'] ) ? ' cause=' . $context['error_message'] : '' ) );
 	}
 
+	/** Record field names and lookup outcomes only. */
+	public static function recordContactLookup( ?string $recovery_id, array $lookup ): void {
+		if ( null === $recovery_id ) return;
+		self::restoreLookupNotice( $recovery_id, 'contact_session_lookup', 'contact session lookup', $lookup );
+	}
+
+	public static function recordBillingPhoneLookup( string $recovery_id, string $outcome ): void {
+		self::restoreLookupNotice( $recovery_id, 'billing_phone_lookup', 'billing phone lookup', array( 'outcome' => $outcome ) );
+	}
+
+	private static function restoreLookupNotice( string $recovery_id, string $reason, string $label, array $lookup ): void {
+		$message = 'Checkout restore ' . $label . ' for recovery ' . $recovery_id;
+		$context = array(
+			'source' => 'moda-interact',
+			'component' => 'checkout_restore',
+			'reason' => $reason,
+			'recovery_id' => $recovery_id,
+		) + $lookup;
+		try {
+			if ( function_exists( 'wc_get_logger' ) ) {
+				wc_get_logger()->notice( $message, $context );
+				return;
+			}
+		} catch ( \Throwable $logger_error ) {
+			// Diagnostic logging must not break checkout.
+		}
+		error_log( $message . ' ' . json_encode( $context ) );
+	}
+
 	/** Preserve useful exception text while removing common secrets and shopper data. */
 	public static function redact( string $message ): string {
 		$message = preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $message ) ?? '';

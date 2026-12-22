@@ -2,6 +2,7 @@ import apiFetch from '@wordpress/api-fetch';
 import {
 	parseRecoveriesResponse,
 	RECOVERY_FILTERS,
+	RECOVERY_DELIVERY_FILTERS,
 	RECOVERY_PAGE_SIZES,
 } from './recoveries-contract';
 
@@ -14,7 +15,15 @@ export const RECOVERIES_REST_PATH = '/moda-interact/v1/merchant/recoveries';
 export function createRecoveriesClient(request = apiFetch) {
 	return {
 		async list(filters, signal) {
-			const { page = 1, pageSize = 25, from, to, q, status } = filters;
+			const {
+				page = 1,
+				pageSize = 25,
+				from,
+				to,
+				q,
+				status,
+				delivery,
+			} = filters;
 			if (
 				!Number.isSafeInteger(page) ||
 				page < 1 ||
@@ -28,7 +37,9 @@ export function createRecoveriesClient(request = apiFetch) {
 						!/^\d{4}-\d{2}-\d{2}$/.test(to))) ||
 				(q !== undefined &&
 					(typeof q !== 'string' || [...q].length > 100)) ||
-				(status !== undefined && !RECOVERY_FILTERS.includes(status))
+				(status !== undefined && !RECOVERY_FILTERS.includes(status)) ||
+				(delivery !== undefined &&
+					!RECOVERY_DELIVERY_FILTERS.includes(delivery))
 			) {
 				throw new Error('invalid_request');
 			}
@@ -41,6 +52,7 @@ export function createRecoveriesClient(request = apiFetch) {
 				to,
 				q,
 				status,
+				delivery,
 			})) {
 				if (value !== undefined) {
 					query.set(key, value);
@@ -59,7 +71,8 @@ export function createRecoveriesClient(request = apiFetch) {
 					(from !== undefined && result.from !== from) ||
 					(to !== undefined && result.to !== to) ||
 					(q !== undefined && result.q !== q.trim()) ||
-					(status !== undefined && result.status !== status)
+					(status !== undefined && result.status !== status) ||
+					result.delivery !== delivery
 				) {
 					throw new Error('remote_response_invalid');
 				}

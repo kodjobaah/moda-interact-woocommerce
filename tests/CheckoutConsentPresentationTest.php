@@ -1,6 +1,7 @@
 <?php
 
 use ModaInteract\WooCommerce\Checkout\CheckoutConsentPresentation;
+use ModaInteract\WooCommerce\Checkout\CheckoutResumeController;
 use ModaInteract\WooCommerce\Checkout\CheckoutKey;
 use PHPUnit\Framework\TestCase;
 
@@ -72,7 +73,13 @@ final class CheckoutConsentPresentationTest extends TestCase {
 			$presenter = new CheckoutConsentPresentation( static fn(): bool => true );
 			$form = '<form></form>';
 			self::assertSame( $form, $presenter->prependBlocksOptInRecord( $form ) );
+			self::assertFalse( CheckoutResumeController::hasRestoredCheckout() );
 
+			$session->set( 'moda_interact_restore_completed_v1', array(
+				'checkoutKey' => $key,
+			) );
+			self::assertTrue( CheckoutResumeController::hasRestoredCheckout() );
+			self::assertSame( $form, $presenter->prependBlocksOptInRecord( $form ) );
 			$session->set( 'moda_interact_restore_completed_v1', array(
 				'checkoutKey' => $key,
 				'initialMessageSent' => true,
@@ -84,6 +91,7 @@ final class CheckoutConsentPresentationTest extends TestCase {
 
 			$session->set( CheckoutKey::SESSION_FIELD, 'woo-new-checkout' );
 			self::assertSame( $form, $presenter->prependBlocksOptInRecord( $form ) );
+			self::assertFalse( CheckoutResumeController::hasRestoredCheckout() );
 		} finally {
 			$GLOBALS['arch046_woo'] = $previous_woo;
 			$GLOBALS['arch035_wc'] = $previous_capture_woo;

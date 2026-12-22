@@ -26,12 +26,27 @@ export function recoveryDisplayRows(data, locale = resolveBillingLocale()) {
 			}
 		}
 		let startedAt = __('Unavailable', 'moda-interact');
+		let nextAttemptAt = startedAt;
+		const firstSend = item.pendingRetry?.reason === 'RECIPIENT_COOLDOWN';
 		try {
-			startedAt = new Intl.DateTimeFormat(locale, {
+			const dateTime = new Intl.DateTimeFormat(locale, {
 				dateStyle: 'medium',
 				timeStyle: 'short',
 				timeZone: data.timeZone,
-			}).format(new Date(item.detectedAt));
+			});
+			startedAt = dateTime.format(new Date(item.detectedAt));
+			if (item.pendingRetry) {
+				const nextAttemptFormat = firstSend
+					? new Intl.DateTimeFormat(locale, {
+							dateStyle: 'medium',
+							timeStyle: 'medium',
+							timeZone: data.timeZone,
+						})
+					: dateTime;
+				nextAttemptAt = nextAttemptFormat.format(
+					new Date(item.pendingRetry.nextAttemptAt)
+				);
+			}
 		} catch {
 			// Unknown timezone fails to a localized unavailable marker.
 		}
@@ -41,10 +56,27 @@ export function recoveryDisplayRows(data, locale = resolveBillingLocale()) {
 			customerEmail: item.customer?.email ?? null,
 			checkoutDate: startedAt,
 			status: item.status,
+			...(item.cycle ? { cycle: item.cycle } : {}),
 			...(item.cancellationReason
 				? { cancellationReason: item.cancellationReason }
 				: {}),
 			capacityBlocked: item.capacityBlocked === true,
+			...(item.pendingRetry
+				? {
+						pendingRetry: {
+							nextAttemptAt,
+							delayReason: firstSend
+								? __(
+										'WhatsApp marketing cooldown',
+										'moda-interact'
+									)
+								: null,
+							attemptsMade: new Intl.NumberFormat(locale).format(
+								item.pendingRetry.attemptsMade
+							),
+						},
+					}
+				: {}),
 			checkoutValue,
 			startedAt,
 		};

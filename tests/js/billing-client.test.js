@@ -173,15 +173,15 @@ describe('billing local REST client', () => {
 				confirmationUrl: 'https://other.example.com/checkout/1',
 			});
 		const client = createBillingClient(request);
-		await expect(client.createSubscription('plan', actionId)).resolves.toEqual(
-			checkout
-		);
+		await expect(
+			client.createSubscription('plan', actionId)
+		).resolves.toEqual(checkout);
 		await expect(
 			client.purchaseRecoveryCredits('usage_bronze', actionId)
 		).resolves.toEqual(purchase);
-		await expect(client.switchSubscription('plan', actionId)).rejects.toThrow(
-			'remote_response_invalid'
-		);
+		await expect(
+			client.switchSubscription('plan', actionId)
+		).rejects.toThrow('remote_response_invalid');
 	});
 
 	it('sends one opaque top-up offer and accepts only a safe exact purchase response', async () => {
@@ -228,6 +228,42 @@ describe('billing local REST client', () => {
 				)
 			).rejects.toThrow('remote_response_invalid');
 		}
+	});
+
+	it('accepts the complete Stripe Checkout URL and confirmed purchase replays', async () => {
+		const purchase = {
+			schemaVersion: 1,
+			purchaseId: 'purchase_1',
+			operationId: 'operation_1',
+			confirmationOrigin: 'https://checkout.stripe.com',
+			confirmationUrl:
+				'https://checkout.stripe.com/c/pay/cs_test_fixture#encoded',
+		};
+		const client = createBillingClient(
+			vi
+				.fn()
+				.mockResolvedValueOnce({
+					...purchase,
+					state: 'AWAITING_CONFIRMATION',
+				})
+				.mockResolvedValueOnce({ ...purchase, state: 'CONFIRMED' })
+				.mockResolvedValueOnce({
+					...purchase,
+					state: 'AWAITING_CONFIRMATION',
+					confirmationUrl:
+						'https://checkout.stripe.com.attacker.test/#encoded',
+				})
+		);
+		const id = '550e8400-e29b-41d4-a716-446655440000';
+		await expect(
+			client.purchaseRecoveryCredits('usage_bronze', id)
+		).resolves.toEqual({ ...purchase, state: 'AWAITING_CONFIRMATION' });
+		await expect(
+			client.purchaseRecoveryCredits('usage_bronze', id)
+		).resolves.toEqual({ ...purchase, state: 'CONFIRMED' });
+		await expect(
+			client.purchaseRecoveryCredits('usage_bronze', id)
+		).rejects.toThrow('remote_response_invalid');
 	});
 
 	it('reduces unknown server errors to a bounded local category', async () => {

@@ -50,10 +50,7 @@ export function billingNotices(data, state) {
 	if (state.data.pendingPlan) {
 		const labels = {
 			INITIATING: __('Starting the plan change', 'moda-interact'),
-			AWAITING_CONFIRMATION: __(
-				'Waiting for Woo confirmation',
-				'moda-interact'
-			),
+			AWAITING_CONFIRMATION: __('Awaiting confirmation', 'moda-interact'),
 			OUTCOME_UNKNOWN: __(
 				'The plan change needs reconciliation. Do not retry it automatically.',
 				'moda-interact'
@@ -75,18 +72,12 @@ export function billingNotices(data, state) {
 				'Starting the cancellation request',
 				'moda-interact'
 			),
-			AWAITING_CONFIRMATION: __(
-				'Waiting for Woo cancellation confirmation',
-				'moda-interact'
-			),
+			AWAITING_CONFIRMATION: __('Awaiting confirmation', 'moda-interact'),
 			OUTCOME_UNKNOWN: __(
 				'The cancellation needs reconciliation. Do not retry it automatically.',
 				'moda-interact'
 			),
-			CONFIRMED: __(
-				'Woo accepted the request. Moda is waiting for verified cancellation details.',
-				'moda-interact'
-			),
+			CONFIRMED: __('Awaiting confirmation', 'moda-interact'),
 		};
 		add(
 			labels[state.data.pendingCancellation.state] ??

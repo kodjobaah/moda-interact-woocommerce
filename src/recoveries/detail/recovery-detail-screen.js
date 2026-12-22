@@ -74,6 +74,7 @@ export function RecoveryDetailScreen({
 			{ className: 'moda-recovery-detail__layout' },
 			createElement(ConversationPanel, conversation),
 			createElement(CheckoutContextPanel, {
+				customer: detail?.customerContact,
 				milestones: detail?.milestones,
 				followUpUsed: detail?.followUpUsed,
 				basket: detail?.basket,

@@ -9,6 +9,18 @@ import { canNavigateToWooRefund } from './purchase-history-contract';
  * @param {Object} root0.data     - Validated history and provider navigation.
  */
 export function PurchaseRefundGuidance({ purchase, data }) {
+	if (purchase.paymentProvider === 'STRIPE' && purchase.refundEligible) {
+		return createElement(
+			'a',
+			{
+				className: 'button button-primary',
+				href: 'https://www.modainteract.com/contact.html',
+				target: '_blank',
+				rel: 'noopener noreferrer',
+			},
+			__('Contact support', 'moda-interact')
+		);
+	}
 	const allowed = canNavigateToWooRefund(purchase, data);
 	if (!allowed) {
 		if (purchase.refundAttempted) {

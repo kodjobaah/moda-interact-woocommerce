@@ -139,15 +139,7 @@ export function PurchaseHistoryScreen({ history, onBack, locale }) {
 				onFilterChange: setFilter,
 				disabled: loading,
 			}),
-			content,
-			createElement(
-				'p',
-				{ className: 'moda-purchase-history__help' },
-				__(
-					'Open WooCommerce.com Orders to request a refund for a Moda Interact purchase. Moda updates credits only after the provider and vendor verify the outcome.',
-					'moda-interact'
-				)
-			)
+			content
 		)
 	);
 }

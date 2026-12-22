@@ -8,17 +8,23 @@ Stable tag: 0.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Moda Interact provides a WooCommerce Admin application for connecting a WooCommerce store to Moda Interact and viewing the authenticated merchant overview available to the connected installation.
+Connect WooCommerce to Moda Interact for WhatsApp checkout recovery.
 
 == Description ==
 
-The plugin adds a Moda Interact page to WooCommerce Admin. Administrators can connect or reconnect the installation and, while connected, view the merchant overview returned by Moda Interact. The overview is read-only. The plugin does not complete onboarding, change store categories, or provide billing, recovery, product, coupon, or messaging features.
+The plugin adds a Moda Interact page to WooCommerce Admin. Administrators can connect their store, configure checkout recovery and the shopper's WhatsApp consent prompt, view recovery activity, and manage their Moda Interact plan and recovery credits. Moda Interact provides the hosted checkout recovery and WhatsApp messaging service.
 
 The browser application calls the local WordPress REST API. The PHP runtime stores the installation credential server-side and makes authenticated HTTPS requests to the Moda Interact service; the credential is not exposed to browser JavaScript.
 
 == External services ==
 
-This plugin connects to the Moda Interact hosted service at https://api.modainteract.com. It sends the canonical WordPress site URL and installation identity for connection, and sends authenticated merchant bootstrap requests when an administrator opens the connected overview. Those requests retrieve the shop identity, onboarding status, store-category projection, and store locale, language, time-zone, and country context. The installation credential is sent only by the PHP runtime in an HTTPS Authorization header and is not included in browser responses.
+This plugin connects to the Moda Interact hosted service at https://api.modainteract.com after an administrator connects the store. It sends the WordPress site URL and installation identity when connecting. Connected stores use the service for merchant settings, checkout and order activity, shopper contact details and consent records used for recovery, and recovery and billing information. When an administrator approves WooCommerce read access, Moda Interact can also read the store information covered by that approval. The PHP runtime sends the installation credential in an HTTPS Authorization header.
+
+When a merchant on direct billing chooses a paid plan or credit pack, the plugin opens a Stripe-hosted payment page. Stripe receives payment and billing details entered on that page. The merchant's WooCommerce checkout continues to use the store's configured payment methods.
+
+Moda Interact privacy policy: https://www.modainteract.com/privacy.html
+Moda Interact terms: https://www.modainteract.com/terms.html
+Stripe privacy policy: https://stripe.com/privacy
 
 The plugin does not initiate a Moda service request merely because it is installed or activated. A connection request is initiated by an administrator, and the merchant bootstrap request is made when the connected overview is loaded.
 

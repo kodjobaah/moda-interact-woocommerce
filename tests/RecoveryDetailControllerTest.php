@@ -71,13 +71,14 @@ final class RecoveryDetailControllerTest extends TestCase {
 			new SiteIdentity( ModaApiConfiguration::MODE_LOCAL_DEVELOPMENT, static fn() => array( '127.0.0.1' ) ), $store );
 	}
 
-	public function test_all_four_read_routes_are_capability_protected_and_use_installation_identity(): void {
+	public function test_all_read_routes_are_capability_protected_and_use_installation_identity(): void {
 		$requests = array();
 		$controller = $this->makeController( $requests, self::summary() );
 		$controller->registerRoutes();
-		self::assertCount( 4, $GLOBALS['moda_interact_registered_rest_routes'] );
+		self::assertCount( 5, $GLOBALS['moda_interact_registered_rest_routes'] );
 		foreach ( $GLOBALS['moda_interact_registered_rest_routes'] as $route ) {
 			self::assertSame( 'GET', $route['methods'] );
+			self::assertSame( array( $controller, 'authorizeAdministrator' ), $route['permission_callback'] );
 		}
 		$GLOBALS['moda_interact_can_manage_woocommerce'] = false;
 		self::assertSame( 403, $controller->authorizeAdministrator()->get_error_data()['status'] );
@@ -101,6 +102,17 @@ final class RecoveryDetailControllerTest extends TestCase {
 		self::assertSame( '/v1/merchant/recoveries/rec_1/messages', parse_url( $requests[0][0], PHP_URL_PATH ) );
 		self::assertSame( 'cursor=abc_123', parse_url( $requests[0][0], PHP_URL_QUERY ) );
 		self::assertFalse( str_contains( $requests[0][0], 'shopId' ) );
+	}
+
+	public function test_the_native_checkout_reference_is_consumed_server_side_and_not_exposed(): void {
+		$requests = array();
+		$summary = self::summary();
+		$summary['customer']['email'] = null;
+		$controller = $this->makeController( $requests, $summary + array( 'nativeCheckoutKey' => 'woo-no-matching-session' ) );
+		$response = $controller->read( $this->request() );
+		self::assertSame( 200, $response->get_status() );
+		self::assertSame( $summary, $response->get_data() );
+		self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Recovery-Native-Email'] );
 	}
 
 	public function test_bad_inputs_fail_before_outbound_http_and_not_found_is_safe(): void {

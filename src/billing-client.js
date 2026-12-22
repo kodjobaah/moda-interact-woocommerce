@@ -360,11 +360,13 @@ export function isWooConfirmationUrl(value, confirmationOrigin) {
 			url.protocol === 'https:' &&
 			url.port === '' &&
 			(confirmationOrigin === undefined
-				? ['woocommerce.com', 'sandbox.woocommerce.com'].includes(url.hostname)
+				? ['woocommerce.com', 'sandbox.woocommerce.com'].includes(
+						url.hostname
+					)
 				: url.origin === confirmationOrigin) &&
 			url.username === '' &&
 			url.password === '' &&
-			url.hash === ''
+			(url.hash === '' || url.origin === 'https://checkout.stripe.com')
 		);
 	} catch {
 		return false;
@@ -392,7 +394,10 @@ function parseCommand(payload, cancellation = false) {
 		(cancellation
 			? payload.state === 'CONFIRMED' && payload.confirmationUrl === null
 			: ['AWAITING_CONFIRMATION', 'CONFIRMED'].includes(payload.state) &&
-				isWooConfirmationUrl(payload.confirmationUrl, payload.confirmationOrigin));
+				isWooConfirmationUrl(
+					payload.confirmationUrl,
+					payload.confirmationOrigin
+				));
 	if (!valid) {
 		throw new Error('remote_response_invalid');
 	}
@@ -413,8 +418,15 @@ function parseTopUpPurchaseCommand(payload) {
 		!payload.purchaseId.trim() ||
 		!isText(payload.operationId, 128) ||
 		!payload.operationId.trim() ||
-		payload.state !== 'AWAITING_CONFIRMATION' ||
-		!isWooConfirmationUrl(payload.confirmationUrl, payload.confirmationOrigin)
+		(payload.state !== 'AWAITING_CONFIRMATION' &&
+			!(
+				payload.state === 'CONFIRMED' &&
+				payload.confirmationOrigin === 'https://checkout.stripe.com'
+			)) ||
+		!isWooConfirmationUrl(
+			payload.confirmationUrl,
+			payload.confirmationOrigin
+		)
 	) {
 		throw new Error('remote_response_invalid');
 	}

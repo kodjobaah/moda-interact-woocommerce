@@ -6,6 +6,8 @@ import {
 	useState,
 } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { CheckoutCycleHistory } from './cycles/checkout-cycle-history';
+import { checkoutCycleLabel } from './cycles/checkout-cycle-card';
 
 const path = '/moda-interact/v1/merchant/recoveries/manual-approval';
 
@@ -51,7 +53,7 @@ export function ApprovalCustomer({ customer }) {
 	);
 }
 
-export function ManualApprovalPanel({ refreshVersion = 0 } = {}) {
+export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}) {
 	const [page, setPage] = useState(1);
 	const [result, setResult] = useState(null);
 	const [selected, setSelected] = useState([]);
@@ -265,7 +267,9 @@ export function ManualApprovalPanel({ refreshVersion = 0 } = {}) {
 										'span',
 										null,
 										item.titles.join(', ')
-									)
+									),
+								Number.isSafeInteger(item.cycle) && item.cycle > 0 &&
+									createElement('span', null, checkoutCycleLabel(item.cycle))
 							)
 						),
 						createElement(
@@ -278,7 +282,9 @@ export function ManualApprovalPanel({ refreshVersion = 0 } = {}) {
 									save(() => sendRecoveryApproval([item.id])),
 							},
 							__('Send recovery', 'moda-interact')
-						)
+						),
+						Number.isSafeInteger(item.cycle) && item.cycle > 1 &&
+							createElement(CheckoutCycleHistory, { id: item.id, timeZone })
 					)
 				)
 			),

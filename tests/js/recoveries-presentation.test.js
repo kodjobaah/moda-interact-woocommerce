@@ -37,6 +37,31 @@ describe('Recoveries merchant UI projection', () => {
 		expect(recoveryPaginationLabel(data, 'en-GB')).toContain('2');
 	});
 
+	it('shows the first-send time in the shop timezone and keeps zero attempts', () => {
+		const [row] = recoveryDisplayRows(
+			{
+				...data,
+				items: [
+					{
+						...data.items[0],
+						status: 'DETECTED',
+						pendingRetry: {
+							nextAttemptAt: '2026-10-11T10:34:51.000Z',
+							attemptsMade: 0,
+							reason: 'RECIPIENT_COOLDOWN',
+						},
+					},
+				],
+			},
+			'en-GB'
+		);
+		expect(row.pendingRetry.delayReason).toBe(
+			'WhatsApp marketing cooldown'
+		);
+		expect(row.pendingRetry.nextAttemptAt).toContain('11:34:51');
+		expect(row.pendingRetry.attemptsMade).toBe('0');
+	});
+
 	it('never manufactures an amount if price/currency is absent or overflows', () => {
 		const unknown = recoveryDisplayRows(
 			{

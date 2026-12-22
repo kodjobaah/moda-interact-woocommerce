@@ -44,6 +44,42 @@
 	font-weight: 600;
 }
 
+.moda-recoveries__cycle-history {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.moda-recoveries__cycle-history summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.moda-recoveries__cycles {
+	display: grid;
+	gap: 12px;
+	margin: 12px 0 0;
+	list-style: none;
+}
+
+.moda-recoveries__cycle {
+	display: grid;
+	gap: 10px;
+	padding: 14px;
+	border: 1px solid #e5ebe7;
+	border-radius: 8px;
+}
+
+.moda-recoveries__cycle header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.moda-recoveries__cycle h4 {
+	margin: 0;
+}
+
 .moda-recoveries__badge {
 	display: inline-flex;
 	padding: 3px 7px;

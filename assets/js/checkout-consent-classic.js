@@ -34,7 +34,8 @@
 	let withdrawalPending = false;
 	let withdrawalRetryRequested = false;
 	let grantedForContact = false;
-	let localChoice = null;
+	// The restored display is independent of the current consent proof.
+	let localChoice = config?.restoredOptIn === true ? true : null;
 	// A check before a phone exists is only a local visual choice. It can
 	// survive first billing entry but cannot publish a deferred grant.
 	// Once tied to a contact, changing that phone clears the choice.

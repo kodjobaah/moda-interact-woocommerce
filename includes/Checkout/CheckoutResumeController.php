@@ -13,19 +13,22 @@ use ModaInteract\WooCommerce\Connection\SiteIdentity;
 
 final class CheckoutResumeController {
 	private const NONCE_SESSION_FIELD = 'moda_interact_restore_nonce_v1';
-	private const COMPLETED_SESSION_FIELD = 'moda_interact_restore_completed_v1';
+	public const COMPLETED_SESSION_FIELD = 'moda_interact_restore_completed_v1';
 	private const NONCE_TTL_SECONDS = 900;
 	private const UNAVAILABLE_NOTICE_QUERY = 'moda_interact_restore_unavailable';
 	private readonly ?\Closure $resolver;
+	private readonly ?\Closure $billing_phone_lookup;
 
 	public function __construct(
 		private readonly CheckoutCapture $capture,
 		private readonly CheckoutCartRestorer $restorer,
 		private readonly ?InstallationStore $installations = null,
 		?callable $resolver = null,
-		private readonly ?SiteIdentity $site_identity = null
+		private readonly ?SiteIdentity $site_identity = null,
+		?callable $billing_phone_lookup = null
 	) {
 		$this->resolver = null === $resolver ? null : \Closure::fromCallable( $resolver );
+		$this->billing_phone_lookup = null === $billing_phone_lookup ? null : \Closure::fromCallable( $billing_phone_lookup );
 	}
 
 	public function register(): void {
@@ -35,10 +38,17 @@ final class CheckoutResumeController {
 
 	/** Historical information scoped to the successfully restored Woo checkout. */
 	public static function hasRecordedRecoveryOptIn(): bool {
+		return true === ( self::completedForCurrentCheckout()['initialMessageSent'] ?? null );
+	}
+
+	public static function hasRestoredCheckout(): bool {
+		return null !== self::completedForCurrentCheckout();
+	}
+
+	private static function completedForCurrentCheckout(): ?array {
 		$completed = self::session()?->get( self::COMPLETED_SESSION_FIELD );
 		$key = CheckoutKey::existing();
-		return null !== $key && is_array( $completed ) &&
-			( $completed['checkoutKey'] ?? null ) === $key && true === ( $completed['initialMessageSent'] ?? null );
+		return null !== $key && is_array( $completed ) && ( $completed['checkoutKey'] ?? null ) === $key ? $completed : null;
 	}
 
 	public function dispatch(): void {
@@ -115,6 +125,7 @@ final class CheckoutResumeController {
 				return self::notRestored( $headers, 'session' );
 			}
 			$cart = WC()->cart ?? null;
+			$customer = WC()->customer ?? null;
 			if ( ! is_callable( array( $cart, 'get_cart' ) ) ) return self::notRestored( $headers, 'session' );
 			$has_items = ! empty( $cart->get_cart() );
 			$completed = $session->get( self::COMPLETED_SESSION_FIELD );
@@ -122,16 +133,36 @@ final class CheckoutResumeController {
 			$already_restored = $has_items && null !== $existing_key && is_array( $completed ) &&
 				( $completed['checkoutKey'] ?? null ) === $existing_key &&
 				( $completed['link'] ?? null ) === $link;
-			if ( $already_restored && is_bool( $completed['initialMessageSent'] ?? null ) ) {
-				return self::checkoutRedirect( $headers, $session, $isolated );
+			$reopened_contact = null;
+			if ( $already_restored ) {
+				// Older restored sessions can return to checkout even if the API
+				// cannot refresh the message flag. Inspect the verified session first.
+				$reopened_contact = CheckoutResumeContact::missingFields( $session, $customer, $existing_key, $existing_key, $post['r'] );
+				$hosted_contact = $this->lookupBillingPhone( $customer, $reopened_contact, $installation['record'], $post, $existing_key );
+				try {
+					// Refresh the inactivity window using the shopper's current basket.
+					$this->capture->captureResumption( $existing_key, $reopened_contact + $hosted_contact );
+				} catch ( \Throwable $error ) {
+					self::log( 'restore_capture_failed', $error );
+				}
+				if ( is_bool( $completed['initialMessageSent'] ?? null ) ) {
+					self::applyContact( $customer, $reopened_contact + $hosted_contact );
+					return self::checkoutRedirect( $headers, $session, $isolated );
+				}
+				// Phone prefill is independent of refreshing historical WhatsApp state.
+				self::applyContact( $customer, array_intersect_key( $reopened_contact + $hosted_contact, array( 'phone' => true ) ) );
 			}
 			$response = ( $this->resolver ?? self::defaultResolver() )( $installation['record'], $post['r'], $post['t'] );
 			$initial_message_sent = $response['initialMessageSent'] ?? null;
-			unset( $response['initialMessageSent'] );
+			$checkout_already_resumed = true === ( $response['checkoutAlreadyResumed'] ?? null );
+			unset( $response['initialMessageSent'], $response['checkoutAlreadyResumed'] );
 			$encoded = wp_json_encode( $response );
 			$decoded = is_string( $encoded ) ? json_decode( $encoded ) : null;
 			if ( ! WooRestoreResolveResponseValidator::isValid( $decoded, $post['r'] ) ) {
 				return $already_restored ? self::checkoutRedirect( $headers, $session, $isolated ) : self::notRestored( $headers, 'temporary' );
+			}
+			if ( $checkout_already_resumed && CheckoutKey::hasPlacedOrder( $response['checkoutKey'] ) ) {
+				return self::notRestored( $headers, '1' );
 			}
 			if ( $has_items && $existing_key === $response['checkoutKey'] &&
 				is_array( $completed ) && ( $completed['recoveryId'] ?? null ) === $post['r'] ) {
@@ -141,6 +172,12 @@ final class CheckoutResumeController {
 					$completed['link'] = $link;
 					$session->set( self::COMPLETED_SESSION_FIELD, $completed );
 				}
+				$contact = $reopened_contact;
+				if ( null === $contact ) {
+					$contact = CheckoutResumeContact::missingFields( $session, $customer, $existing_key, $response['checkoutKey'], $post['r'] );
+					$contact += $this->lookupBillingPhone( $customer, $contact, $installation['record'], $post, $response['checkoutKey'] );
+				}
+				self::applyContact( $customer, $contact );
 				return self::checkoutRedirect( $headers, $session, $isolated );
 			}
 			if ( ( $has_items || null !== $existing_key ) && $existing_key !== $response['checkoutKey'] ) {
@@ -149,10 +186,9 @@ final class CheckoutResumeController {
 				return null === $fork_nonce ? self::notRestored( $headers, 'session' ) :
 					self::restoreForm( $headers, $post['r'], $post['t'], $fork_nonce, 'isolated', true );
 			}
-			$customer = WC()->customer ?? null;
-			$contact = CheckoutResumeContact::missingFields( $session, $customer, $existing_key, $response['checkoutKey'] );
+			$contact = CheckoutResumeContact::missingFields( $session, $customer, $existing_key, $response['checkoutKey'], $post['r'] );
 			$reached_commit = false;
-			$restored = $this->restorer->restore( $response['snapshot'], function () use ( $session, $response, $post, $link, $initial_message_sent, $prior_session_state, $contact, &$reached_commit ): bool {
+			$restored = $this->restorer->restore( $response['snapshot'], function () use ( $session, $response, $post, $link, $initial_message_sent, $prior_session_state, $customer, $installation, &$contact, &$reached_commit ): bool {
 				$reached_commit = true;
 				try {
 					$session->set( CheckoutKey::SESSION_FIELD, $response['checkoutKey'] );
@@ -179,6 +215,7 @@ final class CheckoutResumeController {
 					}
 				}
 				try {
+					$contact += $this->lookupBillingPhone( $customer, $contact, $installation['record'], $post, $response['checkoutKey'] );
 					if ( ! $this->capture->captureResumption( $response['checkoutKey'], $contact ) ) throw new \RuntimeException( 'restore_capture_rejected' );
 				} catch ( \Throwable $error ) {
 					self::log( 'restore_capture_failed', $error );
@@ -188,12 +225,7 @@ final class CheckoutResumeController {
 				return true;
 			}, $response['outreachOffer'] );
 			if ( ! $restored ) return self::notRestored( $headers, $reached_commit ? 'temporary' : 'basket' );
-			try {
-				CheckoutResumeContact::apply( $customer, $contact );
-			} catch ( \Throwable $error ) {
-				// Contact prefill is optional after the basket restore has committed.
-				self::log( 'restore_contact_prefill_failed', $error );
-			}
+			self::applyContact( $customer, $contact );
 			try {
 				( new CheckoutCouponOutcomeHandler() )->handle( $restored );
 				( new CheckoutOutreachCouponChoice() )->record( $restored['outreachOffer'] ?? null, $post['r'], $response['checkoutKey'] );
@@ -211,6 +243,29 @@ final class CheckoutResumeController {
 			return self::notRestored( $headers, 'temporary' );
 		} finally {
 			if ( $accepted_fork ) CheckoutRecoverySession::discardPending();
+		}
+	}
+
+	private function lookupBillingPhone( mixed $customer, array $contact, array $connection, array $post, string $checkout_key ): array {
+		try {
+			if ( isset( $contact['phone'] ) || ! CheckoutResumeContact::needsBillingPhone( $customer ) ) return array();
+			$phone = null !== $this->billing_phone_lookup
+				? ( $this->billing_phone_lookup )( $connection, $post['r'], $post['t'], $checkout_key )
+				: ( new ModaApiClient( ModaApiConfiguration::fromServerConfiguration() ) )
+					->readWooRecoveryBillingPhone( $connection, $post['r'], $post['t'], $checkout_key );
+			CheckoutDiagnosticLogger::recordBillingPhoneLookup( $post['r'], null === $phone ? 'unavailable' : 'available' );
+			return null === $phone ? array() : array( 'phone' => $phone );
+		} catch ( \Throwable $error ) {
+			CheckoutDiagnosticLogger::recordBillingPhoneLookup( $post['r'], 'failed' );
+			return array();
+		}
+	}
+
+	private static function applyContact( mixed $customer, array $contact ): void {
+		try {
+			CheckoutResumeContact::apply( $customer, $contact );
+		} catch ( \Throwable $error ) {
+			self::log( 'restore_contact_prefill_failed' );
 		}
 	}
 

@@ -447,6 +447,9 @@ export class BillingController {
 					});
 					return this.refreshAfterCommand();
 				}
+				if (result.state === 'CONFIRMED') {
+					return this.refreshAfterCommand();
+				}
 				this.publish({
 					...this.state,
 					command: 'REDIRECTING',

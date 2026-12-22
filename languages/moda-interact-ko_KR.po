@@ -170,14 +170,6 @@ msgstr "Moda Interact 연결을 확인하는 중…"
 msgid "Checking…"
 msgstr "확인하는 중…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr ""
-"묶음 하나를 선택하세요. WooCommerce에서 최종 청구 금액과 적용 가능한 세금을 "
-"확인할 수 있습니다."
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "요금제 선택"
@@ -197,18 +189,6 @@ msgstr "구독 취소 확인"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "구매 상태 확인"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "WooCommerce에서 이 구매가 시작되었는지 확인할 수 없습니다. 여기에서 구매 상태를 확인하세요. 계속 대기 중이면 지원팀에 문의하세요."
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "구매를 시작하기 위해 WooCommerce에 연결할 수 없었습니다. 잠시 후 이 패키지 구매를 다시 시도하세요."
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce에서 이 구매를 시작하는 요청을 거부했습니다."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -932,14 +912,6 @@ msgstr ""
 msgid "Unavailable"
 msgstr "사용 불가"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "Woo의 구독 취소 확인을 기다리는 중"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "Woo의 확인을 기다리는 중"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
@@ -947,13 +919,6 @@ msgid ""
 msgstr ""
 "카테고리가 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 카테고리를 새"
 "로고침하세요."
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr ""
-"Woo에서 요청을 접수했습니다. Moda는 검증된 구독 취소 세부 정보를 기다리고 있"
-"습니다."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -988,10 +953,6 @@ msgstr "구독 요금제"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "복구 규모에 맞는 요금제를 선택하세요"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "요금제 변경은 WooCommerce 결제를 통해 확인됩니다."
-
 msgid "Awaiting confirmation"
 msgstr "확인 대기 중"
 
@@ -1009,9 +970,6 @@ msgstr "환불 완료"
 
 msgid "Refund request being prepared"
 msgstr "환불 요청 준비 중"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "WooCommerce에서 판매자 결정 대기 중"
 
 msgid "Refund completed"
 msgstr "환불 완료"
@@ -1096,15 +1054,6 @@ msgstr "이 보기에 해당하는 구매가 없습니다."
 
 msgid "Back to billing"
 msgstr "청구 페이지로 돌아가기"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"WooCommerce.com의 주문 페이지에서 Moda Interact 구매에 대한 환불을 요청하세"
-"요. Moda는 결제 제공업체와 판매자가 결과를 확인한 후에만 크레딧을 업데이트합"
-"니다."
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2948,3 +2897,56 @@ msgstr "장바구니를 복원하시겠어요?"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "장바구니 복구 메시지가 발송될 때 WhatsApp 메시지 수신 동의가 기록되어 있었습니다."
+
+msgid "Email"
+msgstr "이메일"
+
+msgid "Delivery failed"
+msgstr "전송 실패"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "다음 재시도 가능 시간"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "시도 횟수"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "첫 전송 가능 시간"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "지연 사유"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "WhatsApp 마케팅 대기 시간"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "발송 대기 중"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "결제 진행 기록"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "복구 주기 %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "이전 주기"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "이전 복구 주기가 없습니다."
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "%s 요금제로 변경하시겠습니까? 결제 서비스 제공업체에서 오늘 일할 계산된 금액을 청구할 수 있습니다."

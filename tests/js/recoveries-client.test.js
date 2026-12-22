@@ -117,4 +117,59 @@ describe('Recoveries read-only client', () => {
 			createRecoveriesClient(broken).list({ page: 1 })
 		).rejects.toThrow('remote_unavailable');
 	});
+
+	it('accepts zero attempts only for a detected first send with a cooldown reason', () => {
+		const pending = {
+			...page,
+			delivery: 'pending',
+			status: 'all',
+			items: [
+				{
+					...row,
+					status: 'DETECTED',
+					pendingRetry: {
+						nextAttemptAt: '2026-10-11T19:30:00.000Z',
+						attemptsMade: 0,
+						reason: 'RECIPIENT_COOLDOWN',
+					},
+				},
+			],
+		};
+		expect(parseRecoveriesResponse(pending)).toEqual(pending);
+		expect(() =>
+			parseRecoveriesResponse({ ...pending, delivery: 'failed' })
+		).toThrow();
+		expect(() =>
+			parseRecoveriesResponse({
+				...pending,
+				items: [
+					{
+						...pending.items[0],
+						pendingRetry: {
+							...pending.items[0].pendingRetry,
+							reason: 'unsafe',
+						},
+					},
+				],
+			})
+		).toThrow();
+	});
+
+	it('requests the delivery cohort and rejects a response that echoes another cohort', async () => {
+		const request = vi
+			.fn()
+			.mockResolvedValue({ ...page, delivery: 'failed' });
+		const client = createRecoveriesClient(request);
+		await expect(
+			client.list({ page: 2, pageSize: 10, delivery: 'failed' })
+		).resolves.toMatchObject({ delivery: 'failed' });
+		expect(
+			new URLSearchParams(
+				request.mock.calls[0][0].path.split('?')[1]
+			).get('delivery')
+		).toBe('failed');
+		await expect(
+			client.list({ page: 2, pageSize: 10, delivery: 'confirmed' })
+		).rejects.toThrow('remote_unavailable');
+	});
 });

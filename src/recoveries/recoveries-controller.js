@@ -1,4 +1,5 @@
 import { createRecoveriesClient } from './api/recoveries-client';
+import { RECOVERY_DELIVERY_FILTERS } from './api/recoveries-contract';
 
 function initialState() {
 	return { status: 'IDLE', data: null, error: null };
@@ -13,7 +14,12 @@ export class RecoveriesController {
 		this.active = false;
 		this.revision = 0;
 		this.abortController = null;
-		this.query = initialQuery ?? { page: 1, pageSize: 25 }; // Restore list filters after detail navigation.
+		const { delivery, ...filters } = initialQuery ?? {
+			page: 1,
+			pageSize: 25,
+		};
+		this.query = filters;
+		this.delivery = delivery;
 	}
 
 	subscribe(listener) {
@@ -72,6 +78,18 @@ export class RecoveriesController {
 		return this.refresh();
 	}
 
+	selectDelivery(delivery) {
+		if (
+			!this.active ||
+			this.delivery === delivery ||
+			!RECOVERY_DELIVERY_FILTERS.includes(delivery)
+		)
+			return;
+		this.delivery = delivery;
+		this.query = { ...this.query, page: 1 };
+		return this.refresh();
+	}
+
 	goToPage(page) {
 		const data = this.state.data;
 		if (
@@ -97,7 +115,10 @@ export class RecoveriesController {
 		const revision = this.revision;
 		const controller = new AbortController();
 		this.abortController = controller;
-		const query = { ...this.query };
+		const query = {
+			...this.query,
+			...(this.delivery ? { delivery: this.delivery } : {}),
+		};
 		this.publish({ status: 'LOADING', data: this.state.data, error: null });
 		try {
 			const data = await this.client.list(query, controller.signal);

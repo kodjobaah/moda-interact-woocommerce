@@ -6,10 +6,11 @@ import { readRecoveryListQuery } from '../detail/detail-navigation';
 export function useRecoveries() {
 	const controllerRef = useRef(null);
 	if (!controllerRef.current) {
-		controllerRef.current = new RecoveriesController(
-			undefined,
-			readRecoveryListQuery(globalThis.location?.search ?? '')
-		);
+		const query = readRecoveryListQuery(globalThis.location?.search ?? '');
+		controllerRef.current = new RecoveriesController(undefined, {
+			...query,
+			delivery: query.delivery ?? 'confirmed',
+		});
 	}
 	const [state, setState] = useState(controllerRef.current.state);
 
@@ -28,6 +29,8 @@ export function useRecoveries() {
 		refresh: () => controllerRef.current.refresh(),
 		applyFilters: (filters) => controllerRef.current.applyFilters(filters),
 		clearFilters: () => controllerRef.current.clearFilters(),
+		selectDelivery: (delivery) =>
+			controllerRef.current.selectDelivery(delivery),
 		goToPage: (page) => controllerRef.current.goToPage(page),
 	};
 }

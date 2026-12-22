@@ -41,6 +41,7 @@ final class WooRestoreResolveResponseValidatorTest extends TestCase {
 		self::assertSame( '/v1/woocommerce/recovery-restore/resolve', parse_url( $url, PHP_URL_PATH ) );
 		self::assertSame( '', parse_url( $url, PHP_URL_QUERY ) ?? '' );
 		self::assertSame( 'install-one', $args['headers']['X-Moda-Installation-Id'] );
+		self::assertSame( '1', $args['headers']['X-Moda-Allow-Resumed-Restore'] );
 		self::assertSame( 'Bearer ' . $this->connection['credential'], $args['headers']['Authorization'] );
 		self::assertSame( array( 'schemaVersion' => 'woo.restore.resolve.v1', 'recoveryId' => 'recovery_456', 'token' => str_repeat( 'A', 43 ) ), json_decode( $args['body'], true ) );
 		self::assertArrayNotHasKey( 'checkoutKey', json_decode( $args['body'], true ) );
@@ -58,6 +59,39 @@ final class WooRestoreResolveResponseValidatorTest extends TestCase {
 		$client = $this->client( 200, $this->response, array( 'x-moda-recovery-message-sent' => '1' ) );
 		$actual = $client->resolveWooRecoveryLink( $this->connection, 'recovery_456', str_repeat( 'A', 43 ) );
 		self::assertSame( $this->response + array( 'initialMessageSent' => true ), $actual );
+	}
+
+	public function test_reads_the_replay_marker_from_the_authenticated_response_header(): void {
+		$client = $this->client( 200, $this->response, array( 'x-moda-recovery-already-resumed' => '1' ) );
+		$actual = $client->resolveWooRecoveryLink( $this->connection, 'recovery_456', str_repeat( 'A', 43 ) );
+		self::assertSame( $this->response + array( 'checkoutAlreadyResumed' => true ), $actual );
+	}
+
+	public function test_billing_phone_lookup_has_no_url_parameters_and_accepts_only_a_phone_response(): void {
+		$phone = '+447700900123';
+		$token = str_repeat( 'A', 43 );
+		$body = array( 'schemaVersion' => 'woo.restore.billing-phone.v1', 'billingPhone' => $phone );
+		$client = $this->client( 200, $body );
+		self::assertSame( $phone, $client->readWooRecoveryBillingPhone( $this->connection, 'recovery_456', $token, 'woo-restored-checkout' ) );
+		[ $url, $args ] = $this->requests[0];
+		self::assertSame( 'https://api.example.test/v1/woocommerce/recovery-restore/billing-phone', $url );
+		self::assertSame( 'POST', $args['method'] );
+		self::assertSame( 'install-one', $args['headers']['X-Moda-Installation-Id'] );
+		self::assertSame( array(
+			'schemaVersion' => 'woo.restore.billing-phone.v1',
+			'recoveryId' => 'recovery_456',
+			'token' => $token,
+			'checkoutKey' => 'woo-restored-checkout',
+		), json_decode( $args['body'], true ) );
+		$denied = $this->client( 404, array( 'error' => 'restore_unavailable' ) );
+		self::assertNull( $denied->readWooRecoveryBillingPhone( $this->connection, 'recovery_456', $token, 'woo-restored-checkout' ) );
+		try {
+			$invalid = $this->client( 200, $body + array( 'email' => 'shopper@example.test' ) );
+			$invalid->readWooRecoveryBillingPhone( $this->connection, 'recovery_456', $token, 'woo-restored-checkout' );
+			self::fail( 'Additional billing data must be rejected' );
+		} catch ( ModaApiClientException $error ) {
+			self::assertSame( 'remote_response_invalid', $error->getMessage() );
+		}
 	}
 
 	public function test_rejects_extra_fields_bad_ids_bad_snapshot_and_incomplete_offer(): void {

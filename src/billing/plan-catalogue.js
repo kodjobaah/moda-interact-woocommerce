@@ -138,7 +138,24 @@ export function PlanCard({
 						disabled,
 						'aria-busy': state.command === 'SUBMITTING',
 						ref: actionRef,
-						onClick: () => onSelect(plan),
+						onClick: () => {
+							if (
+								action === 'SWITCH' &&
+								!globalThis.confirm(
+									sprintf(
+										/* translators: %s: plan name. */
+										__(
+											'Switch to %s? Your billing provider may charge a prorated amount today.',
+											'moda-interact'
+										),
+										plan.displayName
+									)
+								)
+							) {
+								return;
+							}
+							onSelect(plan);
+						},
 					},
 					actionLabel
 				)
@@ -245,14 +262,6 @@ export function PlansView({
 				{ id: 'moda-interact-plan-section-heading' },
 				__(
 					'Choose the plan that fits your recovery volume',
-					'moda-interact'
-				)
-			),
-			createElement(
-				'p',
-				{ className: 'moda-interact-plan-section__description' },
-				__(
-					'Plan changes are confirmed through WooCommerce billing.',
 					'moda-interact'
 				)
 			)

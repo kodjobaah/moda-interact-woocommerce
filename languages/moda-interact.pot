@@ -229,10 +229,6 @@ msgstr ""
 msgid "Starting the plan change"
 msgstr ""
 
-#: src/billing/notices.js:53 src/billing/top-up-section.js:13
-msgid "Waiting for Woo confirmation"
-msgstr ""
-
 #: src/billing/notices.js:57
 msgid "The plan change needs reconciliation. Do not retry it automatically."
 msgstr ""
@@ -250,17 +246,8 @@ msgstr ""
 msgid "Starting the cancellation request"
 msgstr ""
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr ""
-
 #: src/billing/notices.js:82
 msgid "The cancellation needs reconciliation. Do not retry it automatically."
-msgstr ""
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
 msgstr ""
 
 #: src/billing/notices.js:93
@@ -395,18 +382,6 @@ msgstr ""
 msgid "Check purchase status"
 msgstr ""
 
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr ""
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr ""
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr ""
-
 #: src/billing/top-up-section.js:18
 msgid "Payment confirmed. Credits are being activated."
 msgstr ""
@@ -438,12 +413,6 @@ msgstr ""
 
 #: src/billing/top-up-section.js:118
 msgid "Predefined credit bundles"
-msgstr ""
-
-#: src/billing/top-up-section.js:123
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
 msgstr ""
 
 #. translators: %s: recovery-credit quantity.
@@ -946,10 +915,6 @@ msgstr ""
 msgid "Choose the plan that fits your recovery volume"
 msgstr ""
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr ""
-
 #: src/billing/purchase-history-card.js:7
 msgid "Awaiting confirmation"
 msgstr ""
@@ -976,10 +941,6 @@ msgstr ""
 
 #: src/billing/purchase-history-card.js:14
 msgid "Refund request being prepared"
-msgstr ""
-
-#: src/billing/purchase-history-card.js:15
-msgid "Awaiting vendor decision in WooCommerce"
 msgstr ""
 
 #: src/billing/purchase-history-card.js:16
@@ -1094,13 +1055,6 @@ msgstr ""
 
 #: src/billing/purchase-history-screen.js:39
 msgid "Back to billing"
-msgstr ""
-
-#: src/billing/purchase-history-screen.js:55
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
 msgstr ""
 
 #: src/recoveries/filters/recovery-filter-form.js:5
@@ -2978,4 +2932,59 @@ msgstr ""
 
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
+msgstr ""
+
+#: src/recoveries/detail/context/checkout-context-panel.js:11
+msgid "Email"
+msgstr ""
+
+#: src/recoveries/recoveries-screen.js:37
+msgid "Delivery failed"
+msgstr ""
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr ""
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr ""
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr ""
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr ""
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr ""
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr ""
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr ""
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr ""
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr ""
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr ""
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr ""

@@ -173,14 +173,6 @@ msgstr "Kontrollerar anslutningen till Moda Interact…"
 msgid "Checking…"
 msgstr "Kontrollerar…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr ""
-"Välj ett paket. WooCommerce visar slutbeloppet och eventuell skatt för "
-"bekräftelse."
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "Välj abonnemang"
@@ -200,18 +192,6 @@ msgstr "Bekräfta uppsägning"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "Kontrollera köpstatus"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "Vi kunde inte bekräfta om WooCommerce startade det här köpet. Kontrollera statusen här. Kontakta supporten om köpet fortfarande väntar."
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "Vi kunde inte ansluta till WooCommerce för att starta köpet. Försök att köpa paketet igen om en stund."
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce avvisade begäran om att starta det här köpet."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -954,14 +934,6 @@ msgstr ""
 msgid "Unavailable"
 msgstr "Inte tillgängligt"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "Väntar på WooCommerces bekräftelse av uppsägningen"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "Väntar på bekräftelse från WooCommerce"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
@@ -969,13 +941,6 @@ msgid ""
 msgstr ""
 "Vi kunde inte bekräfta om din kategori sparades. Uppdatera kategorierna "
 "innan du försöker igen."
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr ""
-"WooCommerce har godkänt begäran. Moda inväntar verifierade "
-"uppsägningsuppgifter."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -1009,10 +974,6 @@ msgstr "Prenumerationsplaner"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "Välj planen som passar din återhämtningsvolym"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "Planändringar bekräftas via WooCommerce-fakturering."
-
 msgid "Awaiting confirmation"
 msgstr "Väntar på bekräftelse"
 
@@ -1030,9 +991,6 @@ msgstr "Återbetald"
 
 msgid "Refund request being prepared"
 msgstr "Återbetalningsbegäran förbereds"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "Väntar på säljarens beslut i WooCommerce"
 
 msgid "Refund completed"
 msgstr "Återbetalning slutförd"
@@ -1117,15 +1075,6 @@ msgstr "Inga köp matchar den här vyn."
 
 msgid "Back to billing"
 msgstr "Tillbaka till fakturering"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"Öppna Beställningar på WooCommerce.com för att begära återbetalning för ett "
-"köp av Moda Interact. Moda uppdaterar krediter först när leverantören och "
-"säljaren har verifierat resultatet."
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2974,3 +2923,56 @@ msgstr "Vill du återställa din varukorg?"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "Samtycke till WhatsApp-meddelanden fanns registrerat när återställningsmeddelandet skickades."
+
+msgid "Email"
+msgstr "E-post"
+
+msgid "Delivery failed"
+msgstr "Leveransen misslyckades"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "Nästa försök tidigast"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "Antal gjorda försök"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "Första utskick tidigast"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "Orsak till fördröjningen"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "Väntetid för marknadsföring på WhatsApp"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "Väntar på att skickas"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "Kassahistorik"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "Återställningsomgång %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "Tidigare omgångar"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "Inga tidigare återställningsomgångar."
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "Vill du byta till %s? Din betalleverantör kan debitera ett proportionellt belopp i dag."

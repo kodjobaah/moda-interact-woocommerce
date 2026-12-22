@@ -88,6 +88,11 @@ final class RecoveryDetailResponseValidator {
 
 	public static function isSummary( mixed $data ): bool {
 		$fields = array( 'schemaVersion', 'timeZone', 'id', 'status', 'value', 'customer', 'hasConversation', 'basket', 'conversation', 'humanMessagingAllowed', 'humanMessagingStatus', 'milestones' );
+		if ( is_array( $data ) && array_key_exists( 'nativeCheckoutKey', $data ) ) {
+			if ( ! is_array( $data['customer'] ?? null ) || ! is_string( $data['nativeCheckoutKey'] ) ||
+				! preg_match( '/^[A-Za-z0-9][A-Za-z0-9._:~-]{0,127}$/D', $data['nativeCheckoutKey'] ) ) return false;
+			$fields[] = 'nativeCheckoutKey';
+		}
 		if ( is_array( $data ) && array_key_exists( 'cancellationReason', $data ) ) {
 			if ( ! RecoveryListResponseValidator::hasValidCancellationReason( $data ) ) return false;
 			$fields[] = 'cancellationReason';
@@ -102,10 +107,17 @@ final class RecoveryDetailResponseValidator {
 			! is_bool( $data['humanMessagingAllowed'] ) ||
 			! in_array( $data['humanMessagingStatus'], array( 'ACTIVE', 'SUSPENDED' ), true ) ||
 			$data['humanMessagingAllowed'] !== ( 'ACTIVE' === $data['humanMessagingStatus'] ) ) return false;
-		if ( null !== $data['customer'] && ( ! self::exact( $data['customer'], array( 'firstName', 'lastName', 'email' ) ) ||
-			! self::nullableText( $data['customer']['firstName'], 80 ) ||
-			! self::nullableText( $data['customer']['lastName'], 80 ) ||
-			! self::nullableText( $data['customer']['email'], 320 ) ) ) return false;
+		$customer = $data['customer'];
+		if ( null !== $customer ) {
+			$fields = array( 'firstName', 'lastName', 'email' );
+			if ( is_array( $customer ) && array_key_exists( 'phone', $customer ) ) {
+				$fields[] = 'phone';
+				$phone = $customer['phone'];
+				if ( null !== $phone && ( ! is_string( $phone ) || ! preg_match( '/^\+[1-9][0-9]{6,14}$/D', $phone ) ) ) return false;
+			}
+			if ( ! self::exact( $customer, $fields ) || ! self::nullableText( $customer['firstName'], 80 ) ||
+				! self::nullableText( $customer['lastName'], 80 ) || ! self::nullableText( $customer['email'], 320 ) ) return false;
+		}
 		$m = $data['milestones'];
 		return self::exact( $m, array( 'detectedAt', 'messageSentAt', 'engagedAt', 'completedAt', 'expiredAt' ) ) &&
 			self::timestamp( $m['detectedAt'] ) && self::nullableTimestamp( $m['messageSentAt'] ) &&
@@ -181,21 +193,33 @@ final class RecoveryDetailResponseValidator {
 			self::nullableTimestamp( $d['readAt'] ) );
 	}
 
-	private static function related( mixed $item ): bool {
-		return self::exact( $item, array( 'id', 'status', 'detectedAt', 'value' ) ) &&
+	private static function related( mixed $item, bool $cycle ): bool {
+		$fields = array( 'id', 'status', 'detectedAt', 'value' );
+		if ( $cycle ) {
+			$fields[] = 'cycle';
+			$fields[] = 'basket';
+			if ( is_array( $item ) && array_key_exists( 'cancellationReason', $item ) ) {
+				$fields[] = 'cancellationReason';
+			}
+		}
+		return self::exact( $item, $fields ) &&
+			( ! $cycle || (
+				is_int( $item['cycle'] ) && $item['cycle'] >= 1 && $item['cycle'] <= 2147483647 &&
+				self::basket( $item['basket'] ) && RecoveryListResponseValidator::hasValidCancellationReason( $item )
+			) ) &&
 			self::identity( $item['id'] ) && in_array( $item['status'], self::STATUS, true ) &&
 			self::timestamp( $item['detectedAt'] ) && self::value( $item['value'] );
 	}
 
 	public static function isPage( mixed $data, string $section ): bool {
-		$limit = 'messages' === $section ? 50 : ( 'related' === $section ? 5 : 0 );
+		$limit = 'messages' === $section ? 50 : ( in_array( $section, array( 'related', 'cycles' ), true ) ? 5 : 0 );
 		if ( 0 === $limit || ! self::exact( $data, array( 'schemaVersion', 'items', 'previousCursor', 'nextCursor' ) ) ||
 			1 !== $data['schemaVersion'] || ! is_array( $data['items'] ) || ! array_is_list( $data['items'] ) || count( $data['items'] ) > $limit ) return false;
 		foreach ( array( 'previousCursor', 'nextCursor' ) as $key ) {
 			if ( null !== $data[ $key ] && ( ! is_string( $data[ $key ] ) || ! preg_match( '/^[A-Za-z0-9_-]{1,1024}$/D', $data[ $key ] ) ) ) return false;
 		}
 		foreach ( $data['items'] as $item ) {
-			if ( 'messages' === $section ? ! self::message( $item ) : ! self::related( $item ) ) return false;
+			if ( 'messages' === $section ? ! self::message( $item ) : ! self::related( $item, 'cycles' === $section ) ) return false;
 		}
 		return true;
 	}

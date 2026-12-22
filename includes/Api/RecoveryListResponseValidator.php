@@ -9,6 +9,10 @@ final class RecoveryListResponseValidator {
 	private const STATUSES = array( 'DETECTED', 'MESSAGE_SENT', 'ENGAGED', 'COMPLETED', 'EXPIRED', 'CANCELLED' );
 	private const FILTERS = array( 'all', 'ongoing', 'DETECTED', 'MESSAGE_SENT', 'ENGAGED', 'COMPLETED', 'EXPIRED', 'CANCELLED' );
 
+	public static function isDeliveryFilter( mixed $value ): bool {
+		return in_array( $value, array( 'confirmed', 'failed', 'pending', 'history' ), true );
+	}
+
 	public static function hasValidCancellationReason( array $row ): bool {
 		return ! array_key_exists( 'cancellationReason', $row ) ||
 			( 'CANCELLED' === ( $row['status'] ?? null ) &&
@@ -34,8 +38,12 @@ final class RecoveryListResponseValidator {
 		return false !== $date && $date->format( 'Y-m-d\TH:i:s.v\Z' ) === $value;
 	}
 
-	private static function item( mixed $item ): bool {
+	private static function item( mixed $item, bool $pending ): bool {
 		$fields = array( 'id', 'status', 'detectedAt', 'lastActivityAt', 'totalPrice', 'currency', 'customer' );
+		if ( is_array( $item ) && array_key_exists( 'cycle', $item ) ) {
+			if ( ! is_int( $item['cycle'] ) || $item['cycle'] < 1 || $item['cycle'] > 2147483647 ) return false;
+			$fields[] = 'cycle';
+		}
 		if ( is_array( $item ) && array_key_exists( 'capacityBlocked', $item ) ) {
 			if ( true !== $item['capacityBlocked'] || 'DETECTED' !== ( $item['status'] ?? null ) ) return false;
 			$fields[] = 'capacityBlocked';
@@ -43,6 +51,18 @@ final class RecoveryListResponseValidator {
 		if ( is_array( $item ) && array_key_exists( 'cancellationReason', $item ) ) {
 			if ( ! self::hasValidCancellationReason( $item ) ) return false;
 			$fields[] = 'cancellationReason';
+		}
+		if ( $pending ) {
+			$retry = $item['pendingRetry'] ?? null;
+			$first_send = is_array( $retry ) && array_key_exists( 'reason', $retry );
+			$retry_fields = $first_send ? array( 'nextAttemptAt', 'attemptsMade', 'reason' ) : array( 'nextAttemptAt', 'attemptsMade' );
+			if ( ! self::exact( $retry, $retry_fields ) ||
+				! self::timestamp( $retry['nextAttemptAt'] ) ||
+				! is_int( $retry['attemptsMade'] ) || $retry['attemptsMade'] > 9007199254740991 ||
+				( $first_send
+					? 'RECIPIENT_COOLDOWN' !== $retry['reason'] || 0 !== $retry['attemptsMade'] || 'DETECTED' !== ( $item['status'] ?? null )
+					: $retry['attemptsMade'] < 1 ) ) return false;
+			$fields[] = 'pendingRetry';
 		}
 		if ( ! self::exact( $item, $fields ) ) return false;
 		if ( ! is_string( $item['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{1,191}$/D', $item['id'] ) ||
@@ -57,7 +77,12 @@ final class RecoveryListResponseValidator {
 	}
 
 	public static function isValid( mixed $payload ): bool {
-		if ( ! self::exact( $payload, array( 'schemaVersion', 'timeZone', 'from', 'to', 'q', 'status', 'page', 'pageSize', 'total', 'totalPages', 'hasPrevious', 'hasNext', 'items' ) ) ||
+		$fields = array( 'schemaVersion', 'timeZone', 'from', 'to', 'q', 'status', 'page', 'pageSize', 'total', 'totalPages', 'hasPrevious', 'hasNext', 'items' );
+		if ( is_array( $payload ) && array_key_exists( 'delivery', $payload ) ) {
+			if ( ! self::isDeliveryFilter( $payload['delivery'] ) ) return false;
+			$fields[] = 'delivery';
+		}
+		if ( ! self::exact( $payload, $fields ) ||
 			1 !== $payload['schemaVersion'] ||
 			! is_string( $payload['timeZone'] ) || '' === $payload['timeZone'] || strlen( $payload['timeZone'] ) > 255 ||
 			! is_string( $payload['from'] ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/D', $payload['from'] ) ||
@@ -73,7 +98,7 @@ final class RecoveryListResponseValidator {
 			! is_bool( $payload['hasNext'] ) || $payload['hasNext'] !== ( $payload['page'] < $payload['totalPages'] ) ||
 			! is_array( $payload['items'] ) || ! array_is_list( $payload['items'] ) || count( $payload['items'] ) > $payload['pageSize'] ) return false;
 		foreach ( $payload['items'] as $item ) {
-			if ( ! self::item( $item ) ) return false;
+			if ( ! self::item( $item, 'pending' === ( $payload['delivery'] ?? null ) ) ) return false;
 		}
 		return true;
 	}

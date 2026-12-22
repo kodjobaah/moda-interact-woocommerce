@@ -112,7 +112,7 @@ final class ModaApiClient {
 		) );
 		if ( ! is_string( $body ) || strlen( $body ) > 4096 ) throw new ModaApiClientException( 'invalid_request' );
 		$response = $this->request( '/v1/woocommerce/recovery-restore/resolve', 'POST', array_merge(
-			self::installationHeaders( $connection ), array( 'Content-Type' => 'application/json' )
+			self::installationHeaders( $connection ), array( 'Content-Type' => 'application/json', 'X-Moda-Allow-Resumed-Restore' => '1' )
 		), $body, self::DEFAULT_TIMEOUT_SECONDS, 16385 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
@@ -133,7 +133,39 @@ final class ModaApiClient {
 		$restore = WooRestoreResolveResponseValidator::toArray( $decoded );
 		$sent = wp_remote_retrieve_header( $response, 'x-moda-recovery-message-sent' );
 		if ( '1' === $sent || '0' === $sent ) $restore['initialMessageSent'] = '1' === $sent;
+		if ( '1' === wp_remote_retrieve_header( $response, 'x-moda-recovery-already-resumed' ) ) $restore['checkoutAlreadyResumed'] = true;
 		return $restore;
+	}
+
+	/** Fetch the exact recovery's billing phone after its cart is restored. */
+	public function readWooRecoveryBillingPhone( array $connection, string $recovery_id, string $token, string $checkout_key ): ?string {
+		if ( ! InstallationStore::isValidRecord( $connection ) ||
+			! preg_match( '/^[A-Za-z0-9_-]{1,128}$/D', $recovery_id ) ||
+			! preg_match( '/^[A-Za-z0-9_-]{43}$/D', $token ) ||
+			! preg_match( '/^[A-Za-z0-9][A-Za-z0-9._:~-]{0,127}$/D', $checkout_key ) ) {
+			throw new ModaApiClientException( 'invalid_request' );
+		}
+		$body = wp_json_encode( array(
+			'schemaVersion' => 'woo.restore.billing-phone.v1',
+			'recoveryId' => $recovery_id,
+			'token' => $token,
+			'checkoutKey' => $checkout_key,
+		) );
+		if ( ! is_string( $body ) ) throw new ModaApiClientException( 'invalid_request' );
+		$response = $this->request( '/v1/woocommerce/recovery-restore/billing-phone', 'POST', array_merge(
+			self::installationHeaders( $connection ), array( 'Content-Type' => 'application/json' )
+		), $body, self::DEFAULT_TIMEOUT_SECONDS, 1025 );
+		$status = wp_remote_retrieve_response_code( $response );
+		if ( 404 === $status ) return null;
+		if ( 200 !== $status ) throw new ModaApiClientException( 'remote_unavailable', $status );
+		$payload = $this->jsonBody( $response, 1024 );
+		if ( ! self::hasExactKeys( $payload, array( 'schemaVersion', 'billingPhone' ) ) ||
+			'woo.restore.billing-phone.v1' !== $payload['schemaVersion'] ||
+			! is_string( $payload['billingPhone'] ) ||
+			! preg_match( '/^\+[1-9][0-9]{6,14}$/D', $payload['billingPhone'] ) ) {
+			throw new ModaApiClientException( 'remote_response_invalid', $status );
+		}
+		return $payload['billingPhone'];
 	}
 
 
@@ -422,6 +454,10 @@ final class ModaApiClient {
 		$headers = self::installationHeaders( $connection );
 		$headers['X-Moda-Recovery-Capacity'] = '1';
 		$headers['X-Moda-Recovery-Cancellation-Reason'] = '1';
+		$headers['X-Moda-Recovery-Checkout-Cycles'] = '1';
+		if ( 'pending' === ( $filters['delivery'] ?? null ) ) {
+			$headers['X-Moda-Pending-Initial-Delivery'] = '1';
+		}
 		$response = $this->request( $path, 'GET', $headers, null, self::DEFAULT_TIMEOUT_SECONDS, 131073 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
@@ -439,6 +475,7 @@ final class ModaApiClient {
 			( isset( $filters['from'] ) && $payload['from'] !== $filters['from'] ) ||
 			( isset( $filters['to'] ) && $payload['to'] !== $filters['to'] ) ||
 			( isset( $filters['q'] ) && $payload['q'] !== trim( $filters['q'] ) ) ||
+			( $payload['delivery'] ?? null ) !== ( $filters['delivery'] ?? null ) ||
 			( isset( $filters['status'] ) && $payload['status'] !== $filters['status'] ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', $status );
 		}
@@ -456,6 +493,7 @@ final class ModaApiClient {
 			$path .= '?page=' . (int) $input['page'];
 			$headers['X-Moda-Recovery-Approval-Customer'] = '1';
 			$headers['X-Moda-Recovery-Approval-Phone'] = '1';
+			$headers['X-Moda-Recovery-Checkout-Cycles'] = '1';
 		} else {
 			$body = wp_json_encode( $input );
 			if ( ! is_string( $body ) ) throw new ModaApiClientException( 'invalid_request' );
@@ -474,6 +512,12 @@ final class ModaApiClient {
 				count( $data['items'] ) > 25 ) throw new ModaApiClientException( 'remote_response_invalid', $status );
 			foreach ( $data['items'] as $item ) {
 				$item_keys = array( 'id', 'detectedAt', 'amount', 'currency', 'titles' );
+				if ( is_array( $item ) && array_key_exists( 'cycle', $item ) ) {
+					if ( ! is_int( $item['cycle'] ) || $item['cycle'] < 1 || $item['cycle'] > 2147483647 ) {
+						throw new ModaApiClientException( 'remote_response_invalid', $status );
+					}
+					$item_keys[] = 'cycle';
+				}
 				if ( is_array( $item ) && array_key_exists( 'customer', $item ) ) {
 					$item_keys[] = 'customer';
 				}
@@ -509,7 +553,7 @@ final class ModaApiClient {
 	public function merchantRecoveryDetail( array $connection, string $id, string $section = 'summary', array $query = array() ): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) throw new ModaApiClientException( 'local_state_invalid' );
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{1,191}$/D', $id ) ||
-			! in_array( $section, array( 'summary', 'messages', 'related', 'delivery' ), true ) ||
+			! in_array( $section, array( 'summary', 'messages', 'related', 'cycles', 'delivery' ), true ) ||
 			( 'delivery' === $section && $query ) ) {
 			throw new ModaApiClientException( 'invalid_request' );
 		}
@@ -521,11 +565,14 @@ final class ModaApiClient {
 			'messages' => 8388608,
 			'delivery' => 131072,
 			'related' => 16384,
+			'cycles' => 131072,
 			default => 8192,
 		};
 		$headers = self::installationHeaders( $connection );
 		if ( 'summary' === $section ) {
 			$headers['X-Moda-Recovery-Cancellation-Reason'] = '1';
+			$headers['X-Moda-Recovery-Customer-Phone'] = '1';
+			$headers['X-Moda-Recovery-Native-Email'] = '1';
 		}
 		if ( 'messages' === $section ) {
 			$headers['X-Moda-Recovery-Template-Preview'] = '1';
@@ -545,7 +592,7 @@ final class ModaApiClient {
 		}
 		if ( ( 'summary' === $section && ( ! RecoveryDetailResponseValidator::isSummary( $payload ) || $payload['id'] !== $id ) ) ||
 			( 'delivery' === $section && ! RecoveryDeliveryResponseValidator::isValid( $payload, $id ) ) ||
-			( in_array( $section, array( 'messages', 'related' ), true ) && ! RecoveryDetailResponseValidator::isPage( $payload, $section ) ) ) {
+			( in_array( $section, array( 'messages', 'related', 'cycles' ), true ) && ! RecoveryDetailResponseValidator::isPage( $payload, $section ) ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', $status );
 		}
 		return $payload;

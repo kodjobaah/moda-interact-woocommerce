@@ -200,14 +200,26 @@ function summary(value) {
 	) {
 		return false;
 	}
-	if (
-		value.customer !== null &&
-		(!object(value.customer, ['firstName', 'lastName', 'email']) ||
-			!text(value.customer.firstName, 80) ||
-			!text(value.customer.lastName, 80) ||
-			!text(value.customer.email, 320))
-	) {
-		return false;
+	const customer = value.customer;
+	if (customer !== null) {
+		const hasPhone = customer && Object.hasOwn(customer, 'phone');
+		if (
+			!object(customer, [
+				'firstName',
+				'lastName',
+				'email',
+				...(hasPhone ? ['phone'] : []),
+			]) ||
+			!text(customer.firstName, 80) ||
+			!text(customer.lastName, 80) ||
+			!text(customer.email, 320) ||
+			(hasPhone &&
+				customer.phone !== null &&
+				(typeof customer.phone !== 'string' ||
+					!/^\+[1-9][0-9]{6,14}$/.test(customer.phone)))
+		) {
+			return false;
+		}
 	}
 	const m = value.milestones;
 	return (
@@ -335,9 +347,18 @@ function message(value) {
 	);
 }
 
-function related(value) {
+function related(value, cycle) {
 	return (
-		object(value, ['id', 'status', 'value', 'detectedAt']) &&
+		object(value, [
+			'id', 'status', 'value', 'detectedAt',
+			...(cycle ? ['cycle', 'basket'] : []),
+			...(cycle && value && Object.hasOwn(value, 'cancellationReason')
+				? ['cancellationReason']
+				: []),
+		]) &&
+		(!cycle ||
+			(Number.isInteger(value.cycle) && value.cycle >= 1 && value.cycle <= 2147483647 &&
+				basket(value.basket) && hasValidCancellationReason(value))) &&
 		validRecoveryId(value.id) &&
 		STATUS.includes(value.status) &&
 		valueDto(value.value) &&
@@ -363,9 +384,11 @@ export function parseRecoveryDetailResponse(section, response) {
 				Array.isArray(response.items) &&
 				response.items.length <= (section === 'messages' ? 50 : 5) &&
 				response.items.every(
-					section === 'messages' ? message : related
+					section === 'messages'
+						? message
+						: (item) => related(item, section === 'cycles')
 				);
-	if (!valid || !['summary', 'messages', 'related'].includes(section)) {
+	if (!valid || !['summary', 'messages', 'related', 'cycles'].includes(section)) {
 		throw new Error('remote_response_invalid');
 	}
 	return response;

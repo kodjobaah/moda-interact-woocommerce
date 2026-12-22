@@ -46,7 +46,9 @@ final class BillingResponseValidator {
 	public static function isRecoveryCreditPurchase( array $value ): bool {
 		return self::confirmationKeys( $value, array( 'schemaVersion', 'purchaseId', 'operationId', 'state', 'confirmationUrl' ) ) &&
 			1 === $value['schemaVersion'] && self::nonBlankText( $value['purchaseId'], 128 ) && self::nonBlankText( $value['operationId'], 128 ) &&
-			'AWAITING_CONFIRMATION' === $value['state'] && self::confirmationUrl( $value['confirmationUrl'], $value['confirmationOrigin'] ?? null );
+			( 'AWAITING_CONFIRMATION' === $value['state'] ||
+				( 'CONFIRMED' === $value['state'] && 'https://checkout.stripe.com' === ( $value['confirmationOrigin'] ?? null ) ) ) &&
+			self::confirmationUrl( $value['confirmationUrl'], $value['confirmationOrigin'] ?? null );
 	}
 
 	public static function confirmationUrl( mixed $value, ?string $confirmationOrigin = null ): bool {
@@ -57,7 +59,8 @@ final class BillingResponseValidator {
 		if ( ! is_array( $parts ) ||
 			'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) ) ||
 			( isset( $parts['port'] ) && 443 !== $parts['port'] ) ||
-			isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['fragment'] ) ) {
+			isset( $parts['user'] ) || isset( $parts['pass'] ) ||
+			( isset( $parts['fragment'] ) && 'checkout.stripe.com' !== strtolower( (string) ( $parts['host'] ?? '' ) ) ) ) {
 			return false;
 		}
 		$host = strtolower( (string) ( $parts['host'] ?? '' ) );

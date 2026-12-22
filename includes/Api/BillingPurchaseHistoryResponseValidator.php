@@ -30,7 +30,11 @@ final class BillingPurchaseHistoryResponseValidator {
 	}
 
 	private static function purchase( mixed $value ): bool {
-		if ( ! self::keys( $value, array( 'id', 'status', 'createdAt', 'activatedAt', 'bundleLabel', 'planName', 'creditsGranted', 'currentAmount', 'reservedAmount', 'availableAmount', 'heldForRefundAmount', 'refundEligible', 'refundUnavailableReason', 'refundAttempted', 'latestRefund', 'completedRefund', 'originalProviderPurchase' ) ) ) return false;
+		$fields = array( 'id', 'status', 'createdAt', 'activatedAt', 'bundleLabel', 'planName', 'creditsGranted', 'currentAmount', 'reservedAmount', 'availableAmount', 'heldForRefundAmount', 'refundEligible', 'refundUnavailableReason', 'refundAttempted', 'latestRefund', 'completedRefund', 'originalProviderPurchase' );
+		if ( is_array( $value ) && 'STRIPE' === ( $value['paymentProvider'] ?? null ) ) {
+			$fields[] = 'paymentProvider';
+		}
+		if ( ! self::keys( $value, $fields ) ) return false;
 		if ( ! self::text( $value['id'], 128 ) || ! in_array( $value['status'], self::PURCHASE_STATES, true ) ||
 			! self::date( $value['createdAt'] ) || ! self::nullableDate( $value['activatedAt'] ) ||
 			( null !== $value['bundleLabel'] && ( ! is_string( $value['bundleLabel'] ) || strlen( $value['bundleLabel'] ) > 120 ) ) ||

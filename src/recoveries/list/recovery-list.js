@@ -8,6 +8,7 @@ import { RecoveryResultsState } from '../states/recovery-results-state';
  * The existing read API supplies list data; detail links preserve applied filters.
  *
  * @param {Object}                 root0                - List presentation data.
+ * @param {string}                 root0.title          - Selected list heading.
  * @param {string}                 root0.state          - Read state.
  * @param {Array}                  root0.items          - Recovery DTOs.
  * @param {string}                 root0.dateRangeLabel - Human-readable selected range.
@@ -18,8 +19,10 @@ import { RecoveryResultsState } from '../states/recovery-results-state';
  * @return {Object} List element.
  */
 export function RecoveryList({
+	title = __('Recoveries', 'moda-interact'),
 	state = 'UNAVAILABLE',
 	hasRecoveryCredits = null,
+	timeZone = null,
 	items = [],
 	dateRangeLabel,
 	pagination = {},
@@ -38,11 +41,7 @@ export function RecoveryList({
 		createElement(
 			'div',
 			{ className: 'moda-recoveries__results-heading' },
-			createElement(
-				'h2',
-				{ id: 'moda-recoveries-results-title' },
-				__('Recoveries', 'moda-interact')
-			),
+			createElement('h2', { id: 'moda-recoveries-results-title' }, title),
 			dateRangeLabel ? createElement('span', null, dateRangeLabel) : null
 		),
 		hasRows
@@ -54,6 +53,7 @@ export function RecoveryList({
 							key: item.id,
 							item,
 							hasRecoveryCredits,
+							timeZone,
 							detailHref: getDetailHref?.(item.id) ?? null,
 						})
 					)

@@ -8,6 +8,7 @@ use ModaInteract\WooCommerce\Api\ModaApiClient;
 use ModaInteract\WooCommerce\Api\ModaApiClientException;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Api\ModaApiConfigurationException;
+use ModaInteract\WooCommerce\Checkout\CheckoutResumeContact;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Connection\SiteIdentity;
 use ModaInteract\WooCommerce\Connection\SiteIdentityException;
@@ -44,7 +45,7 @@ final class RecoveryDetailController {
 
 	public function registerRoutes(): void {
 		$base = '/merchant/recoveries/(?P<recoveryId>[A-Za-z0-9_-]{1,191})';
-		foreach ( array( 'summary' => '', 'messages' => '/messages', 'related' => '/related', 'delivery' => '/delivery' ) as $section => $suffix ) {
+		foreach ( array( 'summary' => '', 'messages' => '/messages', 'related' => '/related', 'cycles' => '/cycles', 'delivery' => '/delivery' ) as $section => $suffix ) {
 			register_rest_route( 'moda-interact/v1', $base . $suffix, array(
 				'methods' => 'GET',
 				'callback' => fn( \WP_REST_Request $request ) => $this->read( $request, $section ),
@@ -93,6 +94,13 @@ final class RecoveryDetailController {
 			$after = $this->installation_store->read();
 			if ( 'valid' !== $after['state'] || $after['record'] !== $record ||
 				$this->site_identity->currentCanonicalUrl() !== $record['canonicalSiteUrl'] ) return self::error( 'RECONNECT_REQUIRED', 409 );
+			if ( 'summary' === $section && isset( $data['nativeCheckoutKey'] ) ) {
+				$checkout_key = $data['nativeCheckoutKey'];
+				unset( $data['nativeCheckoutKey'] );
+				if ( is_array( $data['customer'] ?? null ) && '' === trim( $data['customer']['email'] ?? '' ) ) {
+					$data['customer']['email'] = CheckoutResumeContact::readEmailForCheckout( $checkout_key );
+				}
+			}
 			return self::respond( $data, 200 );
 		} catch ( SiteIdentityException $error ) {
 			return self::error( 'SITE_URL_CHANGED', 409 );

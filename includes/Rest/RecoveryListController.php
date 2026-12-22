@@ -8,6 +8,7 @@ use ModaInteract\WooCommerce\Api\ModaApiClient;
 use ModaInteract\WooCommerce\Api\ModaApiClientException;
 use ModaInteract\WooCommerce\Api\ModaApiConfiguration;
 use ModaInteract\WooCommerce\Api\ModaApiConfigurationException;
+use ModaInteract\WooCommerce\Api\RecoveryListResponseValidator;
 use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Connection\SiteIdentity;
 use ModaInteract\WooCommerce\Connection\SiteIdentityException;
@@ -118,7 +119,7 @@ final class RecoveryListController {
 			array() !== $request->get_body_params() ||
 			( method_exists( $request, 'get_body' ) && '' !== $request->get_body() ) ) return null;
 		foreach ( $query as $key => $value ) {
-			if ( ! in_array( $key, array( 'from', 'to', 'q', 'status', 'page', 'pageSize' ), true ) || ! is_string( $value ) ) return null;
+			if ( ! in_array( $key, array( 'from', 'to', 'q', 'status', 'delivery', 'page', 'pageSize' ), true ) || ! is_string( $value ) ) return null;
 		}
 		foreach ( array( 'from', 'to' ) as $date_key ) {
 			if ( ! isset( $query[ $date_key ] ) ) continue;
@@ -128,6 +129,7 @@ final class RecoveryListController {
 		}
 		if ( isset( $query['from'], $query['to'] ) && $query['from'] > $query['to'] ) return null;
 		if ( isset( $query['status'] ) && ! in_array( $query['status'], array( 'all', 'ongoing', 'DETECTED', 'MESSAGE_SENT', 'ENGAGED', 'COMPLETED', 'EXPIRED', 'CANCELLED' ), true ) ) return null;
+		if ( isset( $query['delivery'] ) && ! RecoveryListResponseValidator::isDeliveryFilter( $query['delivery'] ) ) return null;
 		if ( isset( $query['q'] ) && ( strlen( $query['q'] ) > 400 ||
 			! preg_match( '//u', $query['q'] ) || preg_match( '/[\x00-\x1F\x7F]/', $query['q'] ) ||
 			preg_match_all( '/./us', trim( $query['q'] ) ) > 100 ) ) return null;

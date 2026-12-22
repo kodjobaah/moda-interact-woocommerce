@@ -8,14 +8,14 @@ import { formatMoney, formatQuantity } from './presentation-formatters';
 /** @typedef {{ status: string, command: string | null, feedbackContext?: string | null, notice?: string | null, error?: string | null, blockedTopUpEventId?: string | null }} BillingState */
 
 const UNKNOWN_PURCHASE_COPY = __(
-	'We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help.',
+	'The provider result is not yet known. Refresh the billing summary or contact support; do not retry automatically.',
 	'moda-interact'
 );
 
 /** @type {Record<string, string>} */
 const PURCHASE_STATUS = {
 	INITIATING: __('Starting purchase', 'moda-interact'),
-	AWAITING_CONFIRMATION: __('Waiting for Woo confirmation', 'moda-interact'),
+	AWAITING_CONFIRMATION: __('Awaiting confirmation', 'moda-interact'),
 	OUTCOME_UNKNOWN: UNKNOWN_PURCHASE_COPY,
 	CONFIRMED: __(
 		'Payment confirmed. Credits are being activated.',
@@ -31,11 +31,11 @@ const NOTICE_COPY = {
 	),
 	billing_provider_outcome_unknown: UNKNOWN_PURCHASE_COPY,
 	billing_provider_unavailable: __(
-		'We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment.',
+		'The purchase could not be started.',
 		'moda-interact'
 	),
 	billing_provider_rejected: __(
-		'WooCommerce declined the request to start this purchase.',
+		'The purchase could not be started.',
 		'moda-interact'
 	),
 	billing_operation_in_progress: __(
@@ -119,14 +119,6 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 				'h3',
 				{ id: 'moda-interact-top-ups-heading' },
 				__('Predefined credit bundles', 'moda-interact')
-			),
-			createElement(
-				'p',
-				{ className: 'moda-interact-top-ups__description' },
-				__(
-					'Choose one bundle. WooCommerce will show the final charge and any applicable tax for confirmation.',
-					'moda-interact'
-				)
 			)
 		),
 		data.capacity?.purchased

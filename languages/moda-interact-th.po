@@ -164,12 +164,6 @@ msgstr "กำลังตรวจสอบการเชื่อมต่อ
 msgid "Checking…"
 msgstr "กำลังตรวจสอบ…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr "請選擇一組。WooCommerce 會顯示最終費用與適用稅額供您確認。"
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "เลือกแผน"
@@ -188,18 +182,6 @@ msgstr "ยืนยันการยกเลิก"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "ตรวจสอบสถานะการซื้อ"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "เราไม่สามารถยืนยันได้ว่า WooCommerce เริ่มดำเนินการซื้อครั้งนี้แล้วหรือไม่ ตรวจสอบสถานะได้ที่นี่ หากยังอยู่ระหว่างดำเนินการ โปรดติดต่อฝ่ายสนับสนุน"
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "เราไม่สามารถเชื่อมต่อกับ WooCommerce เพื่อเริ่มการซื้อได้ โปรดลองซื้อแพ็กเกจนี้อีกครั้งในอีกสักครู่"
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce ปฏิเสธคำขอเริ่มการซื้อครั้งนี้"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -905,24 +887,11 @@ msgstr "หากต้องการเพิกถอนคีย์ที่
 msgid "Unavailable"
 msgstr "ไม่พร้อมใช้งาน"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "กำลังรอการยืนยันการยกเลิกจาก Woo"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "กำลังรอการยืนยันจาก Woo"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
 msgstr "เราไม่สามารถยืนยันได้ว่าบันทึกหมวดหมู่ของคุณแล้วหรือยัง โปรดรีเฟรชหมวดหมู่ก่อนลองอีกครั้ง"
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr "Woo รับคำขอแล้ว Moda กำลังรอรายละเอียดการยกเลิกที่ผ่านการตรวจสอบยืนยัน"
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -956,10 +925,6 @@ msgstr "แพ็กเกจการสมัครสมาชิก"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "เลือกแพ็กเกจที่เหมาะกับปริมาณการกู้คืนของคุณ"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "การเปลี่ยนแพ็กเกจจะได้รับการยืนยันผ่านระบบการเรียกเก็บเงินของ WooCommerce"
-
 msgid "Awaiting confirmation"
 msgstr "รอการยืนยัน"
 
@@ -977,9 +942,6 @@ msgstr "คืนเงินแล้ว"
 
 msgid "Refund request being prepared"
 msgstr "กำลังเตรียมคำขอคืนเงิน"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "รอการตัดสินใจของผู้ขายใน WooCommerce"
 
 msgid "Refund completed"
 msgstr "คืนเงินเสร็จสิ้น"
@@ -1064,14 +1026,6 @@ msgstr "ไม่มีการซื้อที่ตรงกับมุม
 
 msgid "Back to billing"
 msgstr "กลับไปหน้าการเรียกเก็บเงิน"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"เปิดคำสั่งซื้อบน WooCommerce.com เพื่อขอคืนเงินสำหรับการซื้อ Moda Interact โดย Moda "
-"จะอัปเดตเครดิตหลังจากผู้ให้บริการและผู้ขายตรวจสอบผลแล้วเท่านั้น"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2913,3 +2867,56 @@ msgstr "ต้องการกู้คืนตะกร้าสินค้
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "มีการบันทึกความยินยอมให้รับข้อความผ่าน WhatsApp ไว้เมื่อส่งข้อความกู้คืนตะกร้า"
+
+msgid "Email"
+msgstr "อีเมล"
+
+msgid "Delivery failed"
+msgstr "ส่งข้อความไม่สำเร็จ"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "ลองใหม่ได้ตั้งแต่"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "จำนวนครั้งที่ลองแล้ว"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "ส่งครั้งแรกได้ตั้งแต่"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "เหตุผลที่ล่าช้า"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "ระยะเวลารอสำหรับการตลาดบน WhatsApp"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "รอส่ง"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "ประวัติการชำระเงิน"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "รอบการกู้คืน %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "รอบก่อนหน้า"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "ไม่มีรอบการกู้คืนก่อนหน้า"
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "เปลี่ยนเป็นแผน %s หรือไม่ ผู้ให้บริการชำระเงินของคุณอาจเรียกเก็บเงินตามสัดส่วนในวันนี้"

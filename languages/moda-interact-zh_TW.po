@@ -160,12 +160,6 @@ msgstr "正在檢查與 Moda Interact 的連線…"
 msgid "Checking…"
 msgstr "正在檢查…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr "選擇一個組合。WooCommerce 會顯示最終費用與適用稅額供您確認。"
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "選擇方案"
@@ -184,18 +178,6 @@ msgstr "確認取消"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "查看購買狀態"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "我們無法確認 WooCommerce 是否已開始處理這筆購買。請在此查看狀態。如果仍顯示待處理，請聯絡支援團隊。"
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "我們無法連線至 WooCommerce 以開始購買。請稍後再試著購買此套組。"
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce 拒絕了開始處理這筆購買的要求。"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -893,24 +875,11 @@ msgstr "若要在商店中撤銷金鑰，請開啟 WooCommerce > 設定 > 進階
 msgid "Unavailable"
 msgstr "無法使用"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "正在等待 Woo 確認取消"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "正在等待 Woo 確認"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
 msgstr "無法確認您的類別是否已儲存。再次嘗試前，請先重新整理類別。"
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr "Woo 已接受要求。Moda 正在等待經過驗證的取消詳細資訊。"
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -944,10 +913,6 @@ msgstr "訂閱方案"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "選擇符合您挽回量的方案"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "方案變更會透過 WooCommerce 帳單流程確認。"
-
 msgid "Awaiting confirmation"
 msgstr "等待確認"
 
@@ -965,9 +930,6 @@ msgstr "已退款"
 
 msgid "Refund request being prepared"
 msgstr "正在準備退款申請"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "等待 WooCommerce 中的賣家決定"
 
 msgid "Refund completed"
 msgstr "退款已完成"
@@ -1052,14 +1014,6 @@ msgstr "沒有與此檢視相符的購買。"
 
 msgid "Back to billing"
 msgstr "返回帳單"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"請開啟 WooCommerce.com 的訂單頁面，為 Moda Interact 購買申請退款。只有在支付"
-"平台及賣家核實結果後，Moda 才會更新額度。"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2899,3 +2853,56 @@ msgstr "要還原您的購物車嗎？"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "發送購物車復原訊息時，已記錄接收 WhatsApp 訊息的同意。"
+
+msgid "Email"
+msgstr "電子郵件"
+
+msgid "Delivery failed"
+msgstr "傳送失敗"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "下次可重試時間"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "已嘗試次數"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "首次可傳送時間"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "延遲原因"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "WhatsApp 行銷訊息等待期"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "等待傳送"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "結帳記錄"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "挽回週期 %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "先前的週期"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "沒有先前的挽回週期。"
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "要切換至 %s 嗎？您的付款服務供應商今天可能會按比例收費。"

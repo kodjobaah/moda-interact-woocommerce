@@ -14,6 +14,7 @@ const source = readFileSync(
 function fixture({
 	phone = '+447400123456',
 	granted = false,
+	restoredOptIn = false,
 	failWrite = false,
 	failStatus = false,
 	writeDelay = 0,
@@ -46,7 +47,7 @@ function fixture({
 	};
 	const win = {
 		document,
-		modaWooCheckoutConsentConfig: { optIn: 'Consent text' },
+		modaWooCheckoutConsentConfig: { optIn: 'Consent text', restoredOptIn },
 		sessionStorage: { getItem: () => (debugEnabled ? '1' : null) },
 		MutationObserver: class {
 			observe() {}
@@ -215,6 +216,13 @@ test('verified grant checks the native field without publishing a duplicate GRAN
 	assert.equal(app.input.checked, false);
 	assert.equal(app.writes.at(-1).action, 'withdraw');
 	assert.equal(app.granted, false);
+});
+
+test('recovery opt-in checks the field without publishing permission', async () => {
+	const f = fixture({ restoredOptIn: true, granted: false });
+	await f.settle();
+	assert.equal(f.input.checked, true);
+	assert.ok(f.writes.every(({ action }) => action === 'status'));
 });
 
 test('no grant starts unchecked; deliberate click publishes one choice and verifies status', async () => {

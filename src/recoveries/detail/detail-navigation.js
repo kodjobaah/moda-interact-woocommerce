@@ -1,5 +1,6 @@
 import {
 	RECOVERY_FILTERS,
+	RECOVERY_DELIVERY_FILTERS,
 	RECOVERY_PAGE_SIZES,
 } from '../api/recoveries-contract';
 
@@ -67,6 +68,10 @@ export function readRecoveryListQuery(search = '') {
 	if (RECOVERY_FILTERS.includes(status)) {
 		query.status = status;
 	}
+	const delivery = params.get('delivery');
+	if (RECOVERY_DELIVERY_FILTERS.includes(delivery)) {
+		query.delivery = delivery;
+	}
 	return query;
 }
 
@@ -85,6 +90,12 @@ export function recoveriesListHref(query = {}) {
 	}
 	if (RECOVERY_FILTERS.includes(query.status)) {
 		params.set('status', query.status);
+	}
+	if (
+		query.delivery !== 'confirmed' &&
+		RECOVERY_DELIVERY_FILTERS.includes(query.delivery)
+	) {
+		params.set('delivery', query.delivery);
 	}
 	if (validPage(query.page)) {
 		params.set('recoveryPage', String(query.page));

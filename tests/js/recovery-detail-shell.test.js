@@ -88,6 +88,16 @@ describe('ARCH-035 Recovery Detail UI Stage 1', () => {
 			query
 		);
 		expect(route.listHref).toBe(recoveriesListHref(query));
+		for (const delivery of ['failed', 'pending', 'history']) {
+			const deliveryQuery = { ...query, delivery };
+			const deliveryDetail = recoveryDetailHref('rec_1', deliveryQuery);
+			const deliveryRoute = readRecoveryDetailRoute(
+				deliveryDetail.split('?')[1]
+			);
+			expect(
+				readRecoveryListQuery(deliveryRoute.listHref.split('?')[1])
+			).toEqual(deliveryQuery);
+		}
 		const controller = new RecoveriesController(
 			{ list: vi.fn() },
 			readRecoveryListQuery(route.listHref.split('?')[1])

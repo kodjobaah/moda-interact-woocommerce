@@ -111,7 +111,7 @@ final class CheckoutConsentCapture {
 		if ( ! ( $this->eligibility ?? new CheckoutConsentEligibility() )->eligibleForPresentation() ) return;
 		wp_enqueue_script( 'moda-woo-consent-classic',
 			plugins_url( 'assets/js/checkout-consent-classic.js', MODA_INTERACT_MAIN_PLUGIN_FILE ),
-			array( 'jquery' ), '1.0.0', true );
+			array( 'jquery' ), '1.0.1', true );
 	}
 
 	public function classicReview( mixed $posted ): void {

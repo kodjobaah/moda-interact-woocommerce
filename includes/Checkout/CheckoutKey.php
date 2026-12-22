@@ -2,6 +2,8 @@
 
 namespace ModaInteract\WooCommerce\Checkout;
 
+use Automattic\WooCommerce\Utilities\OrderUtil;
+
 defined( 'ABSPATH' ) || exit;
 
 /** A cart/session identity, not a WordPress user or Woo customer identifier. */
@@ -51,6 +53,27 @@ final class CheckoutKey {
 		if ( self::valid( $order->get_meta( self::ORDER_META, true ) ) ) return;
 		$key = self::current();
 		if ( null !== $key ) $order->update_meta_data( self::ORDER_META, $key );
+	}
+
+	/** A Woo order draft does not end the checkout. Any placed order does. */
+	public static function hasPlacedOrder( string $checkout_key ): bool {
+		$statuses = array_values( array_diff( array_keys( wc_get_order_statuses() ), array( 'wc-checkout-draft' ) ) );
+		$args = array( 'type' => 'shop_order', 'status' => $statuses, 'limit' => 1, 'return' => 'ids' );
+		$match = array( 'key' => self::ORDER_META, 'value' => $checkout_key );
+		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
+			return array() !== wc_get_orders( $args + array( 'meta_query' => array( $match ) ) );
+		}
+		// The legacy Woo datastore maps custom order query arguments into WP_Query.
+		$add_match = static function ( array $query, array $vars ) use ( $match, $checkout_key ): array {
+			if ( ( $vars['moda_interact_restore_checkout_key'] ?? null ) === $checkout_key ) $query['meta_query'][] = $match;
+			return $query;
+		};
+		add_filter( 'woocommerce_order_data_store_cpt_get_orders_query', $add_match, 10, 2 );
+		try {
+			return array() !== wc_get_orders( $args + array( 'moda_interact_restore_checkout_key' => $checkout_key ) );
+		} finally {
+			remove_filter( 'woocommerce_order_data_store_cpt_get_orders_query', $add_match, 10 );
+		}
 	}
 
 	public static function valid( mixed $key ): bool {

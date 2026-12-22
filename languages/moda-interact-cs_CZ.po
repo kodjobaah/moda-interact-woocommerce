@@ -170,14 +170,6 @@ msgstr "Kontrola připojení k Moda Interact…"
 msgid "Checking…"
 msgstr "Kontrola…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr ""
-"Vyberte jeden balíček. WooCommerce před potvrzením zobrazí konečnou částku a "
-"případnou daň."
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "Vybrat tarif"
@@ -197,18 +189,6 @@ msgstr "Potvrdit zrušení"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "Zkontrolovat stav nákupu"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "Nepodařilo se ověřit, zda WooCommerce tento nákup zahájil. Zkontrolujte jeho stav zde. Pokud zůstane nevyřízený, obraťte se na podporu."
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "Nepodařilo se připojit k WooCommerce a zahájit nákup. Za chvíli zkuste tento balíček koupit znovu."
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce odmítl požadavek na zahájení tohoto nákupu."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -941,14 +921,6 @@ msgstr ""
 msgid "Unavailable"
 msgstr "Nedostupné"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "Čeká se na potvrzení zrušení od WooCommerce"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "Čeká se na potvrzení od WooCommerce"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
@@ -956,11 +928,6 @@ msgid ""
 msgstr ""
 "Nepodařilo se potvrdit, zda byla kategorie uložena. Před dalším pokusem "
 "obnovte kategorie."
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr "WooCommerce žádost přijal. Moda čeká na ověřené údaje o zrušení."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -996,10 +963,6 @@ msgstr "Předplatné a tarify"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "Vyberte tarif, který odpovídá vašemu objemu obnov"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "Změny tarifu se potvrzují prostřednictvím fakturace WooCommerce."
-
 msgid "Awaiting confirmation"
 msgstr "Čeká se na potvrzení"
 
@@ -1017,9 +980,6 @@ msgstr "Vráceno"
 
 msgid "Refund request being prepared"
 msgstr "Připravuje se žádost o vrácení peněz"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "Čeká se na rozhodnutí prodejce ve WooCommerce"
 
 msgid "Refund completed"
 msgstr "Vrácení peněz dokončeno"
@@ -1104,15 +1064,6 @@ msgstr "Tomuto zobrazení neodpovídají žádné nákupy."
 
 msgid "Back to billing"
 msgstr "Zpět na fakturaci"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"Otevřete Objednávky na WooCommerce.com a požádejte o vrácení peněz za nákup "
-"Moda Interact. Moda aktualizuje kredity až poté, co poskytovatel a prodejce "
-"ověří výsledek."
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2957,3 +2908,56 @@ msgstr "Chcete obnovit svůj košík?"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "Souhlas se zprávami přes WhatsApp byl zaznamenán při odeslání zprávy o obnovení košíku."
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Delivery failed"
+msgstr "Doručení se nezdařilo"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "Další pokus nejdříve"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "Provedené pokusy"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "První odeslání nejdříve"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "Důvod zpoždění"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "Čekací doba pro marketing na WhatsAppu"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "Čeká na odeslání"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "Historie pokladen"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "Cyklus obnovy %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "Předchozí cykly"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "Žádné předchozí cykly obnovy."
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "Přejít na tarif %s? Poskytovatel plateb vám dnes může naúčtovat poměrnou část ceny."

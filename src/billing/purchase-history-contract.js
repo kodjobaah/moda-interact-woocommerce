@@ -96,6 +96,7 @@ function purchase(value) {
 			'latestRefund',
 			'completedRefund',
 			'originalProviderPurchase',
+			...(value?.paymentProvider === 'STRIPE' ? ['paymentProvider'] : []),
 		]) &&
 		text(value.id, 128) &&
 		PURCHASE_STATES.includes(value.status) &&
@@ -160,6 +161,7 @@ export function parsePurchaseHistory(value) {
 export function canNavigateToWooRefund(purchaseRow, history) {
 	return Boolean(
 		purchaseRow?.refundEligible === true &&
+		purchaseRow.paymentProvider !== 'STRIPE' &&
 		purchaseRow.refundAttempted === false &&
 		purchaseRow.status === 'ACTIVE' &&
 		history?.refundRequest?.method === 'WOOCOMMERCE_ORDERS' &&

@@ -9,6 +9,12 @@ export const RECOVERY_STATUSES = [
 	'CANCELLED',
 ];
 export const RECOVERY_FILTERS = ['all', 'ongoing', ...RECOVERY_STATUSES];
+export const RECOVERY_DELIVERY_FILTERS = [
+	'confirmed',
+	'failed',
+	'pending',
+	'history',
+];
 
 function record(value) {
 	return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -47,13 +53,15 @@ export function hasValidCancellationReason(value) {
 	);
 }
 
-function recoveryItem(value) {
+function recoveryItem(value, pending) {
 	if (!record(value)) return false;
 	const hasCapacityBlock = Object.hasOwn(value, 'capacityBlocked');
 	if (
 		(hasCapacityBlock &&
 			(value.capacityBlocked !== true || value.status !== 'DETECTED')) ||
 		!hasValidCancellationReason(value) ||
+		(Object.hasOwn(value, 'cycle') &&
+			(!Number.isInteger(value.cycle) || value.cycle < 1 || value.cycle > 2147483647)) ||
 		!exact(value, [
 			'id',
 			'status',
@@ -62,7 +70,9 @@ function recoveryItem(value) {
 			'totalPrice',
 			'currency',
 			'customer',
+			...(pending ? ['pendingRetry'] : []),
 			...(hasCapacityBlock ? ['capacityBlocked'] : []),
+			...(Object.hasOwn(value, 'cycle') ? ['cycle'] : []),
 			...(Object.hasOwn(value, 'cancellationReason')
 				? ['cancellationReason']
 				: []),
@@ -85,6 +95,26 @@ function recoveryItem(value) {
 	) {
 		return false;
 	}
+	if (pending) {
+		const retry = value.pendingRetry;
+		const firstSend = record(retry) && Object.hasOwn(retry, 'reason');
+		if (
+			!exact(retry, [
+				'nextAttemptAt',
+				'attemptsMade',
+				...(firstSend ? ['reason'] : []),
+			]) ||
+			!timestamp(retry.nextAttemptAt) ||
+			!Number.isSafeInteger(retry.attemptsMade) ||
+			(firstSend
+				? retry.reason !== 'RECIPIENT_COOLDOWN' ||
+					retry.attemptsMade !== 0 ||
+					value.status !== 'DETECTED'
+				: retry.attemptsMade < 1)
+		) {
+			return false;
+		}
+	}
 	return (
 		value.customer === null ||
 		(exact(value.customer, ['displayName', 'email']) &&
@@ -98,6 +128,7 @@ function recoveryItem(value) {
  * @param {unknown} value
  */
 export function parseRecoveriesResponse(value) {
+	const hasDelivery = record(value) && Object.hasOwn(value, 'delivery');
 	if (
 		!exact(value, [
 			'schemaVersion',
@@ -113,6 +144,7 @@ export function parseRecoveriesResponse(value) {
 			'hasPrevious',
 			'hasNext',
 			'items',
+			...(hasDelivery ? ['delivery'] : []),
 		]) ||
 		value.schemaVersion !== 1 ||
 		typeof value.timeZone !== 'string' ||
@@ -125,6 +157,7 @@ export function parseRecoveriesResponse(value) {
 		typeof value.q !== 'string' ||
 		[...value.q].length > 100 ||
 		!RECOVERY_FILTERS.includes(value.status) ||
+		(hasDelivery && !RECOVERY_DELIVERY_FILTERS.includes(value.delivery)) ||
 		!Number.isSafeInteger(value.page) ||
 		value.page < 1 ||
 		value.page > 9999 ||
@@ -139,7 +172,9 @@ export function parseRecoveriesResponse(value) {
 		value.hasNext !== value.page < value.totalPages ||
 		!Array.isArray(value.items) ||
 		value.items.length > value.pageSize ||
-		!value.items.every(recoveryItem)
+		!value.items.every((item) =>
+			recoveryItem(item, value.delivery === 'pending')
+		)
 	) {
 		throw new Error('remote_response_invalid');
 	}

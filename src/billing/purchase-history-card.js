@@ -12,10 +12,7 @@ const PURCHASE_LABELS = {
 };
 const REFUND_LABELS = {
 	REQUESTED: __('Refund request being prepared', 'moda-interact'),
-	PROVIDER_ACTION_REQUIRED: __(
-		'Awaiting vendor decision in WooCommerce',
-		'moda-interact'
-	),
+	PROVIDER_ACTION_REQUIRED: __('Refund pending', 'moda-interact'),
 	COMPLETED: __('Refund completed', 'moda-interact'),
 	REJECTED: __('Refund rejected', 'moda-interact'),
 	CANCELLED: __('Refund cancelled', 'moda-interact'),

@@ -109,6 +109,21 @@
 	font-size: 15px;
 }
 
+.moda-recovery-detail__customer-fields {
+	display: grid;
+	gap: 10px;
+	margin: 12px 0 0;
+}
+
+.moda-recovery-detail__customer-fields dt {
+	font-weight: 600;
+}
+
+.moda-recovery-detail__customer-fields dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
 .moda-recovery-detail__section-heading {
 	display: flex;
 	justify-content: space-between;

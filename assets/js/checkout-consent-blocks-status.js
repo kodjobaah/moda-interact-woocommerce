@@ -66,9 +66,10 @@
 	let contact = '';
 	let generation = 0;
 	let verified = false;
-	// Last deliberate checkbox choice is presentation-only. Backend consent
+	// Restore the original display on recovery. A later deliberate choice
+	// takes precedence. Backend consent
 	// remains unchanged unless an authenticated operation is acknowledged.
-	let localChoice = null;
+	let localChoice = config.restoredOptIn === true ? true : null;
 	// A deliberate choice made before the shopper supplied a phone has no
 	// recipient binding yet. Preserve its presentation through initial billing
 	// entry, but do not turn that UI choice into a deferred GRANT. Once a status

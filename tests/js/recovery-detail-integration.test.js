@@ -8,6 +8,8 @@ import { parseRecoveryDetailResponse } from '../../src/recoveries/detail/api/rec
 import { RecoveryDetailController } from '../../src/recoveries/detail/recovery-detail-controller';
 import { recoveryConversationHref } from '../../src/recoveries/detail/detail-navigation';
 import { ConversationPanel } from '../../src/recoveries/detail/conversation/conversation-panel';
+import { CheckoutCycleCard } from '../../src/recoveries/cycles/checkout-cycle-card';
+import { RecoveryRow } from '../../src/recoveries/list/recovery-row';
 import {
 	detailSummaryDisplay,
 	detailMessagesDisplay,
@@ -88,6 +90,44 @@ const messages = {
 	nextCursor: 'next_m1',
 	items: [message],
 };
+
+it('shows the latest cycle in the checkout row and reads each earlier cycle and conversation by its own id', async () => {
+	const earlier = {
+		id: 'rec_previous',
+		status: 'CANCELLED',
+		cancellationReason: 'CHECKOUT_RESUMED',
+		detectedAt: summary.milestones.detectedAt,
+		cycle: 1,
+		value: summary.value,
+		basket: summary.basket,
+	};
+	const request = vi.fn().mockResolvedValueOnce({
+		schemaVersion: 1,
+		previousCursor: null,
+		nextCursor: null,
+		items: [earlier],
+	}).mockResolvedValueOnce(messages);
+	const client = createRecoveryDetailClient(request);
+	const history = await client.cycles('rec_latest', null);
+	const markup = renderToStaticMarkup(createElement(CheckoutCycleCard, {
+		item: history.items[0], timeZone: summary.timeZone,
+	}));
+	expect(markup).toContain('Recovery cycle 1');
+	expect(markup).toContain('Checkout resumed');
+	expect(markup).toContain('Book');
+	expect(markup).toContain('Conversation');
+	expect(await client.messages(earlier.id, { window: 'latest' })).toEqual(messages);
+	expect(request.mock.calls.map(([options]) => options.path)).toEqual([
+		'/moda-interact/v1/merchant/recoveries/rec_latest/cycles',
+		'/moda-interact/v1/merchant/recoveries/rec_previous/messages?window=latest',
+	]);
+	const row = renderToStaticMarkup(createElement(RecoveryRow, {
+		item: { id: 'rec_latest', cycle: 2, customerName: 'Ada', status: 'MESSAGE_SENT' },
+	}));
+	expect(row).toContain('Recovery cycle 2');
+	expect(row).toContain('Earlier cycles');
+	expect(row).not.toContain('Book');
+});
 const related = {
 	schemaVersion: 1,
 	previousCursor: null,

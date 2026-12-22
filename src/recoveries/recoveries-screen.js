@@ -15,6 +15,7 @@ import {
 import { RecoveriesHeader } from './recoveries-header';
 import {
 	readRecoveryDetailRoute,
+	readRecoveryListQuery,
 	recoveryDetailHref,
 } from './detail/detail-navigation';
 import { ConnectedRecoveryDetailScreen } from './detail/connected-recovery-detail-screen';
@@ -28,7 +29,18 @@ import { CustomerRecoverySelectionPanel } from './customer-selection/selection-p
  * @return {Object} Screen element.
  */
 function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
-	const [awaitingApproval, setAwaitingApproval] = useState(false);
+	const [view, setView] = useState(
+		readRecoveryListQuery(globalThis.location?.search ?? '').delivery ??
+			'confirmed'
+	);
+	const views = {
+		confirmed: __('Recoveries', 'moda-interact'),
+		approval: __('Awaiting approval', 'moda-interact'),
+		pending: __('Waiting to send', 'moda-interact'),
+		history: __('Checkout history', 'moda-interact'),
+		failed: __('Delivery failed', 'moda-interact'),
+	};
+	const awaitingApproval = view === 'approval';
 	const [approvalRefresh, setApprovalRefresh] = useState(0);
 	const recoveries = useRecoveries();
 	const { status, data } = recoveries.state;
@@ -38,19 +50,27 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 		if (!data?.items.some((item) => item.capacityBlocked)) return;
 
 		let active = true;
-		createBillingClient().getBilling().then(({ capacity, experienceState }) => {
-			if (active && capacity) {
-				setHasRecoveryCredits(
-					capacity.purchased.available > 0 ||
-					capacity.freeLifetime.remaining > 0 ||
-					capacity.promotional.remaining > 0 ||
-					(experienceState !== 'FROZEN' && (capacity.paidIncluded?.remaining ?? 0) > 0)
-				);
-			}
-		}, () => {
-			// Keep the checkout visible if Billing cannot verify availability.
-		});
-		return () => { active = false; };
+		createBillingClient()
+			.getBilling()
+			.then(
+				({ capacity, experienceState }) => {
+					if (active && capacity) {
+						setHasRecoveryCredits(
+							capacity.purchased.available > 0 ||
+								capacity.freeLifetime.remaining > 0 ||
+								capacity.promotional.remaining > 0 ||
+								(experienceState !== 'FROZEN' &&
+									(capacity.paidIncluded?.remaining ?? 0) > 0)
+						);
+					}
+				},
+				() => {
+					// Keep the checkout visible if Billing cannot verify availability.
+				}
+			);
+		return () => {
+			active = false;
+		};
 	}, [data]);
 	const timeZone = data?.timeZone ?? bootstrapTimeZone;
 	const filters = useRecoveryFilters(timeZone, data);
@@ -109,33 +129,35 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 				className: 'moda-recoveries__views',
 				'aria-label': __('Recoveries', 'moda-interact'),
 			},
-			createElement(
-				'button',
-				{
-					type: 'button',
-					className: 'moda-recoveries__view',
-					'aria-pressed': !awaitingApproval,
-					onClick: () => setAwaitingApproval(false),
-				},
-				__('Recoveries', 'moda-interact')
-			),
-			createElement(
-				'button',
-				{
-					type: 'button',
-					className: 'moda-recoveries__view',
-					'aria-pressed': awaitingApproval,
-					onClick: () => setAwaitingApproval(true),
-				},
-				__('Awaiting approval', 'moda-interact')
+			...Object.entries(views).map(([nextView, label]) =>
+				createElement(
+					'button',
+					{
+						key: nextView,
+						type: 'button',
+						className: 'moda-recoveries__view',
+						'aria-pressed': view === nextView,
+						onClick: () => {
+							setView(nextView);
+							if (nextView !== 'approval')
+								recoveries.selectDelivery(nextView);
+						},
+					},
+					label
+				)
 			)
 		),
 		awaitingApproval
-			? createElement(ManualApprovalPanel, { refreshVersion: approvalRefresh })
+			? createElement(ManualApprovalPanel, {
+					refreshVersion: approvalRefresh,
+					timeZone,
+				})
 			: createElement(
 					'div',
 					null,
-					createElement(CustomerRecoverySelectionPanel),
+					view === 'confirmed'
+						? createElement(CustomerRecoverySelectionPanel)
+						: null,
 					createElement(RecoveryFilterPanel, {
 						filters: filters.filters,
 						today: filters.today,
@@ -148,8 +170,10 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 						onSubmit,
 					}),
 					createElement(RecoveryList, {
+						title: views[view],
 						state: listState,
 						hasRecoveryCredits,
+						timeZone,
 						items:
 							status === 'READY' && data
 								? recoveryDisplayRows(data)

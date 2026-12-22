@@ -65,6 +65,18 @@ final class RecoveryListControllerTest extends TestCase {
 		self::assertSame( array(), $requests );
 	}
 
+	public function test_delivery_filter_is_forwarded_and_the_list_must_echo_it(): void {
+		$requests = array();
+		$controller = $this->controller( $requests, self::listing() + array( 'delivery' => 'failed' ) );
+		$response = $controller->read( new WP_REST_Request( 'GET', array( 'page' => '2', 'pageSize' => '10', 'delivery' => 'failed' ) ) );
+		self::assertSame( 200, $response->get_status() );
+		self::assertSame( 'failed', $response->get_data()['delivery'] );
+		parse_str( (string) parse_url( $requests[0][0], PHP_URL_QUERY ), $query );
+		self::assertSame( 'failed', $query['delivery'] );
+		self::assertSame( 502, $controller->read( new WP_REST_Request( 'GET', array( 'page' => '2', 'pageSize' => '10', 'delivery' => 'confirmed' ) ) )->get_status() );
+		self::assertSame( 400, $controller->read( new WP_REST_Request( 'GET', array( 'delivery' => 'unknown' ) ) )->get_status() );
+	}
+
 	public function test_manual_approval_forwards_customer_contacts_when_available(): void {
 		$customer = array( 'displayName' => 'Ada Lovelace', 'email' => 'ada@example.invalid' );
 		foreach ( array( $customer, $customer + array( 'phone' => '+44 7700 900123' ) ) as $details ) {
@@ -85,6 +97,25 @@ final class RecoveryListControllerTest extends TestCase {
 			self::assertCount( 1, $requests );
 			self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Recovery-Approval-Customer'] );
 			self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Recovery-Approval-Phone'] );
+		}
+	}
+
+	public function test_manual_approval_validates_and_preserves_the_recovery_cycle(): void {
+		foreach ( array( array( 7, 200 ), array( 0, 503 ), array( '7', 503 ), array( 2147483648, 503 ) ) as list( $cycle, $status ) ) {
+			$requests = array();
+			$payload = array(
+				'enabled' => false, 'page' => 1, 'hasNext' => false,
+				'items' => array( array(
+					'id' => 'recovery_7', 'detectedAt' => '2026-10-10T12:00:00.000Z',
+					'amount' => '102.00', 'currency' => 'GBP', 'titles' => array( '1 × Beanie' ),
+					'cycle' => $cycle,
+				) ),
+			);
+			$controller = $this->controller( $requests, $payload );
+			$response = $controller->manualApproval( new WP_REST_Request( 'GET' ) );
+			self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Recovery-Checkout-Cycles'] );
+			self::assertSame( $status, $response->get_status() );
+			self::assertSame( 200 === $status ? $payload : array( 'status' => 'REMOTE_UNAVAILABLE' ), $response->get_data() );
 		}
 	}
 

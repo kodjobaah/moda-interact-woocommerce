@@ -17,7 +17,7 @@ export function createRecoveryDetailClient(request = apiFetch) {
 	async function read(id, section, navigation, signal) {
 		if (
 			!validRecoveryId(id) ||
-			!['summary', 'messages', 'related', 'delivery'].includes(section) ||
+			!['summary', 'messages', 'related', 'cycles', 'delivery'].includes(section) ||
 			(section === 'delivery' && /[^A-Za-z0-9_-]/.test(id))
 		) {
 			throw new Error('invalid_request');
@@ -75,5 +75,7 @@ export function createRecoveryDetailClient(request = apiFetch) {
 			read(id, 'messages', navigation, signal),
 		related: (id, navigation, signal) =>
 			read(id, 'related', navigation, signal),
+		cycles: (id, navigation, signal) =>
+			read(id, 'cycles', navigation, signal),
 	};
 }

@@ -170,14 +170,6 @@ msgstr "Moda Interact bağlantısı kontrol ediliyor…"
 msgid "Checking…"
 msgstr "Kontrol ediliyor…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr ""
-"Bir paket seçin. WooCommerce, onaylamanız için nihai tutarı ve varsa "
-"vergileri gösterir."
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "Plan seç"
@@ -197,18 +189,6 @@ msgstr "İptali onayla"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "Satın alma durumunu kontrol et"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "WooCommerce’in bu satın alma işlemini başlatıp başlatmadığını doğrulayamadık. Durumu buradan kontrol edin. İşlem beklemede kalırsa destek ekibiyle iletişime geçin."
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "Satın alma işlemini başlatmak için WooCommerce’e bağlanamadık. Biraz sonra bu paketi tekrar satın almayı deneyin."
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce bu satın alma işlemini başlatma isteğini reddetti."
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -940,14 +920,6 @@ msgstr ""
 msgid "Unavailable"
 msgstr "Kullanılamıyor"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "WooCommerce iptal onayı bekleniyor"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "WooCommerce onayı bekleniyor"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
@@ -955,13 +927,6 @@ msgid ""
 msgstr ""
 "Kategorinizin kaydedilip kaydedilmediği doğrulanamadı. Yeniden denemeden "
 "önce kategorileri yenileyin."
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr ""
-"WooCommerce isteği kabul etti. Moda, doğrulanmış iptal ayrıntılarını "
-"bekliyor."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -997,10 +962,6 @@ msgstr "Abonelik planları"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "Kurtarma hacminize uygun planı seçin"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "Plan değişiklikleri WooCommerce faturalandırması üzerinden onaylanır."
-
 msgid "Awaiting confirmation"
 msgstr "Onay bekleniyor"
 
@@ -1018,9 +979,6 @@ msgstr "Geri ödendi"
 
 msgid "Refund request being prepared"
 msgstr "İade talebi hazırlanıyor"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "WooCommerce üzerinde satıcı kararı bekleniyor"
 
 msgid "Refund completed"
 msgstr "İade tamamlandı"
@@ -1105,15 +1063,6 @@ msgstr "Bu görünüme uyan satın alma yok."
 
 msgid "Back to billing"
 msgstr "Faturalandırmaya dön"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"Moda Interact satın alımınız için iade istemek üzere WooCommerce.com "
-"Siparişler sayfasını açın. Moda, kredileri yalnızca sağlayıcı ve satıcı "
-"sonucu doğruladıktan sonra günceller."
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2959,3 +2908,56 @@ msgstr "Sepetinizi geri yüklemek ister misiniz?"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "Sepet kurtarma mesajı gönderildiğinde WhatsApp mesajları için onay kayıtlıydı."
+
+msgid "Email"
+msgstr "E-posta"
+
+msgid "Delivery failed"
+msgstr "Teslim edilemedi"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "Sonraki deneme en erken"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "Yapılan deneme sayısı"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "İlk gönderim en erken"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "Gecikme nedeni"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "WhatsApp pazarlama bekleme süresi"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "Gönderilmeyi bekliyor"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "Ödeme adımı geçmişi"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "Kurtarma döngüsü %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "Önceki döngüler"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "Daha önce kurtarma döngüsü yok."
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "%s planına geçmek istiyor musunuz? Ödeme sağlayıcınız bugün kalan faturalandırma süresine göre bir ücret tahsil edebilir."

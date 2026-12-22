@@ -240,9 +240,7 @@ describe('Billing screen', () => {
 		const buttons = findElements(section, (node) => node.type === 'button');
 		const content = textContent(section);
 
-		expect(content).toContain(
-			'We couldn’t confirm whether WooCommerce started this purchase.'
-		);
+		expect(content).toContain('The provider result is not yet known.');
 		expect(buttons).toHaveLength(2);
 		expect(buttons[0].props.disabled).toBe(false);
 		expect(textContent(buttons[0])).toBe('Check purchase status');
@@ -261,11 +259,8 @@ describe('Billing screen', () => {
 
 	it.each([
 		['INITIATING', 'Starting purchase'],
-		['AWAITING_CONFIRMATION', 'Waiting for Woo confirmation'],
-		[
-			'OUTCOME_UNKNOWN',
-			'We couldn’t confirm whether WooCommerce started this purchase.',
-		],
+		['AWAITING_CONFIRMATION', 'Awaiting confirmation'],
+		['OUTCOME_UNKNOWN', 'The provider result is not yet known.'],
 		['CONFIRMED', 'Payment confirmed. Credits are being activated.'],
 	])(
 		'presents unresolved operation state %s without a retry control',
@@ -349,7 +344,7 @@ describe('Billing screen', () => {
 		});
 		const content = textContent(screen);
 
-		expect(content).toContain('Waiting for Woo confirmation');
+		expect(content).toContain('Awaiting confirmation');
 		expect(content).toContain(
 			'Paid included credits are temporarily unavailable'
 		);
@@ -828,7 +823,7 @@ describe('Billing screen', () => {
 
 	it.each([
 		['INITIATING', 'Starting the plan change'],
-		['AWAITING_CONFIRMATION', 'Waiting for Woo confirmation'],
+		['AWAITING_CONFIRMATION', 'Awaiting confirmation'],
 		['OUTCOME_UNKNOWN', 'Do not retry it automatically'],
 	])(
 		'presents pending plan state %s without retry actions',
@@ -858,7 +853,7 @@ describe('Billing screen', () => {
 			const expectedText = {
 				INITIATING: 'Starting the cancellation request',
 				OUTCOME_UNKNOWN: 'needs reconciliation',
-				CONFIRMED: 'Woo accepted the request',
+				CONFIRMED: 'Awaiting confirmation',
 			}[status];
 			expect(textContent(summary(data, readyState(data)))).toContain(
 				expectedText

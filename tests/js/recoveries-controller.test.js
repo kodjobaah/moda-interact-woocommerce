@@ -20,6 +20,7 @@ function result(query, page = 1, totalPages = 3) {
 		to: query.to ?? '2026-10-11',
 		q: query.q ?? '',
 		status: query.status ?? 'all',
+		...(query.delivery ? { delivery: query.delivery } : {}),
 		items: [],
 	};
 }
@@ -98,6 +99,36 @@ describe('Recoveries paging/filter controller', () => {
 		await next;
 		expect(controller.state).toMatchObject({ status: 'IDLE', data: null });
 		controller.setActive(true);
+		controller.setActive(false);
+	});
+
+	it('switches delivery views on page one and retains the selected view across filtering and refresh', async () => {
+		const client = {
+			list: vi.fn(async (query) => result(query, query.page)),
+		};
+		const controller = new RecoveriesController(client, {
+			page: 2,
+			pageSize: 25,
+			q: 'Ada',
+			delivery: 'confirmed',
+		});
+		controller.setActive(true);
+		await Promise.resolve();
+		await controller.selectDelivery('failed');
+		expect(client.list.mock.calls.at(-1)[0]).toMatchObject({
+			delivery: 'failed',
+			page: 1,
+			q: 'Ada',
+		});
+		await controller.clearFilters();
+		await controller.refresh();
+		expect(client.list.mock.calls.at(-1)[0]).toMatchObject({
+			delivery: 'failed',
+			page: 1,
+			q: '',
+		});
+		await controller.selectDelivery('confirmed');
+		expect(controller.state.data.delivery).toBe('confirmed');
 		controller.setActive(false);
 	});
 

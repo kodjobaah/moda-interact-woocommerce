@@ -89,6 +89,31 @@ describe('ARCH-040 Woo Recovery Detail visual parity with Shopify', () => {
 		).toBeNull();
 	});
 
+	it('shows captured name, email and phone together on the recovery screen', () => {
+		const phone = '+447700900001';
+		const display = detailSummaryDisplay(
+			{
+				...summary,
+				customer: { ...summary.customer, phone },
+			},
+			'en-GB'
+		);
+		const panel = CheckoutContextPanel({
+			customer: display.customerContact,
+		});
+		const customer = words(panel.props.children[0]);
+		expect(customer).toContain('Grace Hopper');
+		expect(customer).toContain('grace@example.invalid');
+		expect(customer).toContain(phone);
+		expect(
+			words(
+				CheckoutContextPanel({
+					customer: { name: null, email: null, phone: null },
+				}).props.children[0]
+			)
+		).toContain('Not available');
+	});
+
 	it('renders independent basket, recovery activity and related cards', () => {
 		const display = detailSummaryDisplay(summary, 'en-GB');
 		const panel = CheckoutContextPanel({

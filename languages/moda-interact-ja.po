@@ -167,14 +167,6 @@ msgstr "Moda Interact への接続を確認中…"
 msgid "Checking…"
 msgstr "確認中…"
 
-#: src/billing/top-up-section.js
-msgid ""
-"Choose one bundle. WooCommerce will show the final charge and any applicable "
-"tax for confirmation."
-msgstr ""
-"バンドルを1つ選択してください。WooCommerceで最終金額と適用される税金を確認で"
-"きます。"
-
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
 msgstr "プランを選択"
@@ -194,18 +186,6 @@ msgstr "解約を確定"
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
 msgstr "購入状況を確認"
-
-#: src/billing/top-up-section.js:11
-msgid "We couldn’t confirm whether WooCommerce started this purchase. Check its status here. If it stays pending, contact support for help."
-msgstr "WooCommerce で購入手続きが開始されたか確認できませんでした。ここで状況を確認してください。保留中のままの場合は、サポートにお問い合わせください。"
-
-#: src/billing/top-up-section.js:34
-msgid "We couldn’t connect to WooCommerce to start the purchase. Try buying this bundle again in a moment."
-msgstr "WooCommerce に接続できず、購入手続きを開始できませんでした。しばらくしてから、このパックの購入をもう一度お試しください。"
-
-#: src/billing/top-up-section.js:38
-msgid "WooCommerce declined the request to start this purchase."
-msgstr "WooCommerce がこの購入手続きの開始リクエストを拒否しました。"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
@@ -934,14 +914,6 @@ msgstr ""
 msgid "Unavailable"
 msgstr "利用不可"
 
-#: src/billing/notices.js:78
-msgid "Waiting for Woo cancellation confirmation"
-msgstr "Woo からの解約確認を待っています"
-
-#: src/billing/notices.js:53
-msgid "Waiting for Woo confirmation"
-msgstr "Woo からの確認を待っています"
-
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
@@ -949,12 +921,6 @@ msgid ""
 msgstr ""
 "カテゴリが保存されたかどうかを確認できませんでした。再試行する前にカテゴリを"
 "更新してください。"
-
-#: src/billing/notices.js:86
-msgid ""
-"Woo accepted the request. Moda is waiting for verified cancellation details."
-msgstr ""
-"Woo がリクエストを受け付けました。Moda は確認済みの解約詳細を待っています。"
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -989,10 +955,6 @@ msgstr "サブスクリプションプラン"
 msgid "Choose the plan that fits your recovery volume"
 msgstr "リカバリー件数に合ったプランを選択してください"
 
-#: src/billing/plan-catalogue.js
-msgid "Plan changes are confirmed through WooCommerce billing."
-msgstr "プラン変更は WooCommerce の請求手続きを通じて確認されます。"
-
 msgid "Awaiting confirmation"
 msgstr "確認待ち"
 
@@ -1010,9 +972,6 @@ msgstr "返金済み"
 
 msgid "Refund request being prepared"
 msgstr "返金リクエストを準備中"
-
-msgid "Awaiting vendor decision in WooCommerce"
-msgstr "WooCommerce での販売者の判断待ち"
 
 msgid "Refund completed"
 msgstr "返金が完了しました"
@@ -1097,15 +1056,6 @@ msgstr "この表示に一致する購入はありません。"
 
 msgid "Back to billing"
 msgstr "請求画面に戻る"
-
-msgid ""
-"Open WooCommerce.com Orders to request a refund for a Moda Interact "
-"purchase. Moda updates credits only after the provider and vendor verify the "
-"outcome."
-msgstr ""
-"WooCommerce.com の注文ページで Moda Interact の購入に対する返金を申請してくだ"
-"さい。Moda はプロバイダーと販売者が結果を確認した後にのみクレジットを更新しま"
-"す。"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
@@ -2951,3 +2901,56 @@ msgstr "カートを復元しますか？"
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
 msgstr "カートの復元メッセージを送信した時点で、WhatsAppメッセージの受信同意が記録されていました。"
+
+msgid "Email"
+msgstr "メールアドレス"
+
+msgid "Delivery failed"
+msgstr "配信失敗"
+
+#: src/recoveries/list/recovery-row.js:122
+msgid "Next retry from"
+msgstr "次回の再試行が可能になる日時"
+
+#: src/recoveries/list/recovery-row.js:128
+msgid "Attempts made"
+msgstr "試行回数"
+
+#: src/recoveries/list/recovery-row.js:161
+msgid "First send from"
+msgstr "初回送信が可能になる日時"
+
+#: src/recoveries/list/recovery-row.js:169
+msgid "Delay reason"
+msgstr "遅延の理由"
+
+#: src/recoveries/recoveries-presentation.js:66
+msgid "WhatsApp marketing cooldown"
+msgstr "WhatsAppマーケティングの待機期間"
+
+#: src/recoveries/recoveries-screen.js:39
+msgid "Waiting to send"
+msgstr "送信待ち"
+
+#: src/recoveries/recoveries-screen.js:40
+msgid "Checkout history"
+msgstr "チェックアウト履歴"
+
+#. translators: %d: recovery cycle number for the same checkout.
+#: src/recoveries/cycles/checkout-cycle-card.js:11
+msgid "Recovery cycle %d"
+msgstr "リカバリーサイクル %d"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:36
+msgid "Earlier cycles"
+msgstr "過去のサイクル"
+
+#: src/recoveries/cycles/checkout-cycle-history.js:13
+msgid "No earlier recovery cycles."
+msgstr "過去のリカバリーサイクルはありません。"
+
+#. translators: %s: plan name.
+#: src/billing/plan-catalogue.js
+#, javascript-format
+msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr "%s に切り替えますか？決済サービス提供元から本日、日割り計算された金額が請求される場合があります。"
