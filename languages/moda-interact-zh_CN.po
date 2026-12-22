@@ -15,8 +15,8 @@ msgstr ""
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
-msgid "%1$s / every 30 days"
-msgstr "%1$s / 每 30 天"
+msgid "%1$s per month"
+msgstr "每月 %1$s"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -235,8 +235,8 @@ msgid "Effective value: %d minutes"
 msgstr "实际生效值：%d 分钟"
 
 #: src/billing/summary.js:112
-msgid "Every 30 days"
-msgstr "每 30 天"
+msgid "Monthly"
+msgstr "每月"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
@@ -517,10 +517,6 @@ msgstr "挽回额度"
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
 msgstr "挽回额度"
-
-#: src/billing/plan-catalogue.js:79
-msgid "Recovery credits every 30 days"
-msgstr "每 30 天的挽回额度"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"

@@ -109,10 +109,12 @@ export function BillingSummaryView({
 								locale
 							)
 				),
-				...dataRow(
-					__('Billing period', 'moda-interact'),
-					__('Every 30 days', 'moda-interact')
-				),
+				...(currentPlan.planKind === 'FREE'
+					? []
+					: dataRow(
+							__('Billing period', 'moda-interact'),
+							__('Monthly', 'moda-interact')
+						)),
 				...dataRow(
 					__('Next included allowance reset', 'moda-interact'),
 					formatDate(currentPlan.currentPeriodEnd, locale)
