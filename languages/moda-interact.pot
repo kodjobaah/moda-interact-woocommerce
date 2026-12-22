@@ -283,7 +283,7 @@ msgstr ""
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
-msgid "%1$s / every 30 days"
+msgid "%1$s per month"
 msgstr ""
 
 #: src/billing/plan-catalogue.js:78
@@ -292,10 +292,6 @@ msgstr ""
 
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
-msgstr ""
-
-#: src/billing/plan-catalogue.js:79
-msgid "Recovery credits every 30 days"
 msgstr ""
 
 #: src/billing/plan-catalogue.js:122
@@ -343,7 +339,7 @@ msgid "Billing period"
 msgstr ""
 
 #: src/billing/summary.js:116
-msgid "Every 30 days"
+msgid "Monthly"
 msgstr ""
 
 #: src/billing/summary.js:119
