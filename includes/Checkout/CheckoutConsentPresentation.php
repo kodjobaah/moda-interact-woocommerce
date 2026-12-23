@@ -41,6 +41,7 @@ final class CheckoutConsentPresentation {
 
 	public function renderClassicOptInRecord(): void {
 		if ( function_exists( 'has_block' ) && has_block( 'woocommerce/checkout' ) ) return;
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The record contains fixed markup and escaped translated text.
 		echo $this->optInRecord();
 	}
 

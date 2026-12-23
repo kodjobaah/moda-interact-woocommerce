@@ -234,7 +234,7 @@ final class CheckoutResumeContact {
 		$valid = array();
 		foreach ( array( 'firstName', 'lastName' ) as $key ) {
 			$value = $contact[ $key ] ?? null;
-			if ( is_string( $value ) && '' !== $value && strip_tags( $value ) === $value &&
+			if ( is_string( $value ) && '' !== $value && wp_strip_all_tags( $value ) === trim( $value ) &&
 				preg_match( '/^\P{C}{1,100}$/uD', $value ) ) $valid[ $key ] = $value;
 		}
 		$email = $contact['email'] ?? null;

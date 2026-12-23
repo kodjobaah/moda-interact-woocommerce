@@ -89,7 +89,7 @@ test('WOO-010 covers every current gettext key without untranslated English fall
 	const validSharedTerms = new Map([
 		['fr_FR', new Set(['Promotions', 'Conversation'])],
 		['de_DE', new Set(['%1$s: %2$s', 'Name', 'Checkout · %s', 'Status'])],
-		['it_IT', new Set(['%1$s: %2$s', 'Checkout · %s', 'File'])],
+		['it_IT', new Set(['%1$s: %2$s', 'Checkout · %s', 'Email', 'File'])],
 		['es_ES', new Set(['%1$s: %2$s', 'Plan'])],
 	]);
 	for (const { code } of locales) {

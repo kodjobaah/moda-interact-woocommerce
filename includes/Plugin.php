@@ -39,6 +39,7 @@ final class Plugin {
 	}
 
 	public static function load_textdomain(): void {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Register the bundled catalogs for ZIP installs without a WordPress.org language pack.
 		load_plugin_textdomain(
 			'moda-interact',
 			false,

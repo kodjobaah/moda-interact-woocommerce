@@ -2,9 +2,9 @@
 Contributors: modainteract
 Tags: woocommerce, store-management
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,6 +15,8 @@ Connect WooCommerce to Moda Interact for WhatsApp checkout recovery.
 The plugin adds a Moda Interact page to WooCommerce Admin. Administrators can connect their store, configure checkout recovery and the shopper's WhatsApp consent prompt, view recovery activity, and manage their Moda Interact plan and recovery credits. Moda Interact provides the hosted checkout recovery and WhatsApp messaging service.
 
 The browser application calls the local WordPress REST API. The PHP runtime stores the installation credential server-side and makes authenticated HTTPS requests to the Moda Interact service; the credential is not exposed to browser JavaScript.
+
+[Source code and build instructions](https://github.com/kodjobaah/moda-interact-woocommerce) are available in the public GitHub repository.
 
 == External services ==
 
@@ -51,6 +53,11 @@ No. An administrator must initiate connection from the Moda Interact page.
 No. Deactivation preserves the locally stored connection record.
 
 == Changelog ==
+
+= 0.1.2 =
+* Include the GPLv3 license and link to the plugin source and build instructions.
+* Improve compatibility with WordPress plugin checks for checkout, recovery, and API handling.
+* Accept the shared Italian label Email in localization checks.
 
 = 0.1.1 =
 * See the [GitHub release notes](https://github.com/kodjobaah/moda-interact-woocommerce/releases/tag/v0.1.1).

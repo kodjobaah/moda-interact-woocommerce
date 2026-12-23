@@ -165,6 +165,7 @@ final class SupportController {
 				}
 			} catch ( \Throwable $logging_error ) {
 				// Keep the sanitized proxy response even when WooCommerce's log sink fails.
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Report the failed logging sink using exception classes and codes only.
 				error_log( sprintf(
 					'Moda Interact Support logging failed (operation=merchant_support_proxy; error_class=%s; error_code=%s; sink_error_class=%s; sink_error_code=%s).',
 					get_class( $error ),

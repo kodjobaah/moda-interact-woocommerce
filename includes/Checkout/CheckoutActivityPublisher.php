@@ -219,7 +219,7 @@ final class CheckoutActivityPublisher {
 		$type = $event['eventType'] ?? null;
 		if ( in_array( $type, array( 'ORDER_PLACED', 'ORDER_PAID', 'ORDER_CANCELLED' ), true ) ||
 			( 'CHECKOUT_UPDATED' === $type && in_array( $reason, array( 'retry_exhausted', 'retry_schedule_failed' ), true ) ) ) {
-			throw new \RuntimeException( 'moda.woocommerce.checkout_activity.' . $diagnostic );
+			throw new \RuntimeException( 'moda.woocommerce.checkout_activity.' . esc_html( $diagnostic ) );
 		}
 	}
 

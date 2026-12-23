@@ -25,11 +25,14 @@ final class CheckoutRecoverySession {
 
 	public static function selection(): ?array {
 		// Pending carts are visible only to the explicit internal restoration POST.
-		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? null ) && '1' === ( $_POST['moda_interact_resume'] ?? null ) &&
-			'isolated' === ( $_POST['confirm'] ?? null ) ) {
-			$link = is_string( $_POST['r'] ?? null ) && is_string( $_POST['t'] ?? null )
-				? self::linkFingerprint( $_POST['r'], $_POST['t'] ) : null;
-			$nonce = $_POST['nonce'] ?? null;
+		$method = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The POST is matched to the signed session cookie, link fingerprint and session nonce below.
+		$post = wp_unslash( $_POST );
+		if ( 'POST' === $method && '1' === ( $post['moda_interact_resume'] ?? null ) &&
+			'isolated' === ( $post['confirm'] ?? null ) ) {
+			$link = is_string( $post['r'] ?? null ) && is_string( $post['t'] ?? null )
+				? self::linkFingerprint( $post['r'], $post['t'] ) : null;
+			$nonce = $post['nonce'] ?? null;
 			$pending = self::read( self::PENDING_COOKIE );
 			if ( null !== $pending && $pending['link'] === $link && is_string( $nonce ) && hash_equals( $pending['nonce'], $nonce ) ) {
 				return $pending;
@@ -83,7 +86,8 @@ final class CheckoutRecoverySession {
 	}
 
 	private static function read( string $cookie ): ?array {
-		$value = $_COOKIE[ self::name( $cookie ) ] ?? null;
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The cookie is authenticated and schema-validated below without rewriting its signed contents.
+		$value = wp_unslash( $_COOKIE[ self::name( $cookie ) ] ?? null );
 		if ( ! is_string( $value ) || strlen( $value ) > 768 || ! function_exists( 'wp_salt' ) ) return null;
 		$parts = explode( '.', $value, 2 );
 		if ( 2 !== count( $parts ) ) return null;

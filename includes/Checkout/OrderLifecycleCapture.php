@@ -172,6 +172,7 @@ final class OrderLifecycleCapture {
 	private static function log( string $reason, ?string $event_id = null ): void {
 		// Never log order payloads, customer information or installation secrets.
 		$safe_id = is_string( $event_id ) && preg_match( '/^woo-[0-9a-f]{32}$/D', $event_id ) ? ' eventId=' . $event_id : '';
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Fallback for validated lifecycle diagnostics when WooCommerce logging is unavailable.
 		error_log( 'moda.woocommerce.order_activity.' . $reason . $safe_id );
 	}
 }

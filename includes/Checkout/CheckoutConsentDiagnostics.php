@@ -44,6 +44,7 @@ final class CheckoutConsentDiagnostics {
 			$event = 'woocommerce_logger_failed';
 		}
 		// The fallback is code-only and has no user-controlled content.
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- This operational fallback contains only a fixed event code and HTTP status.
 		error_log( 'moda.woocommerce.checkout_consent.' . $event . '.http_' . $status );
 	}
 

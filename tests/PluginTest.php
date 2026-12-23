@@ -74,11 +74,13 @@ final class PluginTest extends TestCase {
 
 	public function test_plugin_headers_declare_the_supported_window(): void {
 		$bootstrap = file_get_contents( dirname( __DIR__ ) . '/moda-interact.php' );
+		$readme = file_get_contents( dirname( __DIR__ ) . '/readme.txt' );
+		self::assertStringNotContainsString( 'Tested up to:', $bootstrap );
+		self::assertStringContainsString( 'Tested up to: 7.2', $readme );
 
 		foreach (
 			array(
 				'Requires at least: 7.0',
-				'Tested up to: 7.1',
 				'Requires PHP: 8.1',
 				'Requires Plugins: woocommerce',
 				'WC requires at least: 11.0',

@@ -21,15 +21,17 @@ final class CheckoutConsentActions {
 
 	/** The AJAX transport cannot choose a shopper, contact or nonce for itself. */
 	private function classicAjaxRequest(): object {
-		$security = $_POST['security'] ?? null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- permitted() verifies the WordPress REST nonce before the payload can be used.
+		$post = wp_unslash( $_POST );
+		$security = $post['security'] ?? null;
 		$payload = array(
 			// These actions are Classic-only: a posted BLOCKS mode must not
 			// reach the Cart Store API's independently protected path.
-			'mode' => ( $_POST['mode'] ?? null ) === 'CLASSIC' ? 'CLASSIC' : null,
-			'form' => $_POST['form'] ?? null,
-			'confirmed' => ( $_POST['confirmed'] ?? null ) === '1',
+			'mode' => ( $post['mode'] ?? null ) === 'CLASSIC' ? 'CLASSIC' : null,
+			'form' => $post['form'] ?? null,
+			'confirmed' => ( $post['confirmed'] ?? null ) === '1',
 		);
-		$method = $_SERVER['REQUEST_METHOD'] ?? '';
+		$method = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) );
 		return new class( $security, $payload, $method ) {
 			public function __construct( private mixed $security, private array $payload,
 				private mixed $method ) {}

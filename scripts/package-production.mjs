@@ -94,6 +94,8 @@ function verifyPackage() {
 	);
 	assert.ok(entries.includes('moda-interact/moda-interact.php'));
 	for (const required of [
+		'moda-interact/LICENSE',
+		'moda-interact/composer.json',
 		'moda-interact/readme.txt',
 		'moda-interact/README.md',
 		'moda-interact/CHANGELOG.md',
@@ -114,6 +116,11 @@ function verifyPackage() {
 			`required package file missing: ${required}`
 		);
 	}
+	assert.equal(
+		readArchiveFile('LICENSE'),
+		readFileSync(resolve(repository, 'LICENSE'), 'utf8'),
+		'the production archive must contain the complete plugin license'
+	);
 
 	// Keep the customer-facing checkout entrypoint small even though the
 	// merchant admin has a larger webpack performance budget.

@@ -118,6 +118,7 @@ final class AiResponseDelayController {
 				) );
 			}
 		} catch ( \Throwable $logging_error ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Report the failed logging sink using exception classes and codes only.
 			error_log( sprintf(
 				'Moda Interact AI response delay logging failed (operation=merchant_ai_response_delay_proxy; error_class=%s; error_code=%s; sink_error_class=%s; sink_error_code=%s).',
 				get_class( $error ), (string) $error->getCode(), get_class( $logging_error ), (string) $logging_error->getCode()

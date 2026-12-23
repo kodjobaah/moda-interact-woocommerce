@@ -36,6 +36,9 @@ final class ModaInteractTestWpdb {
 	public string $options = 'wp_options';
 
 	public function prepare( string $query, mixed ...$args ): array {
+		if ( str_contains( $query, '%i' ) && $this->options !== array_shift( $args ) ) {
+			throw new InvalidArgumentException( 'Unexpected options table.' );
+		}
 		return array( 'query' => $query, 'args' => $args );
 	}
 
@@ -203,6 +206,23 @@ function esc_attr( $text ) {
 
 function esc_url( $url ) {
 	return htmlspecialchars( (string) $url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+}
+
+function wp_parse_url( $url, $component = -1 ) {
+	return parse_url( $url, $component );
+}
+
+function wp_strip_all_tags( $text ) {
+	return trim( strip_tags( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $text ) ) );
+}
+
+function wp_unslash( $value ) {
+	if ( is_array( $value ) ) return array_map( 'wp_unslash', $value );
+	return is_string( $value ) ? stripslashes( $value ) : $value;
+}
+
+function sanitize_text_field( $value ) {
+	return is_scalar( $value ) ? wp_strip_all_tags( (string) $value ) : '';
 }
 
 function wc_admin_register_page( $page ) {

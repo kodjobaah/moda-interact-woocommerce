@@ -125,7 +125,7 @@ final class CheckoutConsentCapture {
 	private function classicReviewSafe( mixed $posted ): void {
 		// Woo's update_order_review action fires after check_ajax_referer; reject
 		// direct hook calls and forged requests instead of trusting an assertion.
-		$nonce = $_POST['security'] ?? null;
+		$nonce = sanitize_text_field( wp_unslash( $_POST['security'] ?? '' ) );
 		if ( ! is_string( $nonce ) || ! function_exists( 'wp_verify_nonce' ) ||
 			! wp_verify_nonce( $nonce, 'update-order-review' ) ) return;
 		if ( ! is_string( $posted ) || strlen( $posted ) > 8192 ) return;

@@ -67,7 +67,19 @@ final class RecoveryConversationCommandControllerTest extends TestCase {
 
 	public function test_local_routes_guard_capability_nonce_and_derive_conversation_from_recovery(): void {
 		$calls = array(); $controller = $this->controller( $calls, self::control() );
-		$controller->registerRoutes(); self::assertCount( 4, $GLOBALS['moda_interact_registered_rest_routes'] );
+		$controller->registerRoutes();
+		$prefix = 'moda-interact/v1/merchant/recoveries/(?P<recoveryId>[A-Za-z0-9_-]{1,191})/conversation';
+		self::assertSame(
+			array(
+				$prefix . '/control' => 'POST',
+				$prefix . '/messages' => 'POST',
+				$prefix . '/translation' => 'POST',
+				$prefix . '/translation-context' => 'GET',
+				$prefix . '/follow-up-templates' => 'GET',
+				$prefix . '/send-commands/(?P<commandId>[A-Za-z0-9_-]{1,191})' => 'GET',
+			),
+			array_map( static fn ( array $route ): string => $route['methods'], $GLOBALS['moda_interact_registered_rest_routes'] )
+		);
 		$request = self::request( 'control', array( 'targetMode' => 'HUMAN', 'expectedControlRevision' => 4 ) );
 		$GLOBALS['moda_interact_valid_rest_nonce'] = false;
 		self::assertSame( 403, $controller->handle( $request, 'control' )->get_status() );

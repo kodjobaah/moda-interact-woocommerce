@@ -1,6 +1,6 @@
 {
 	"name": "moda-interact",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"author": "Moda Interact",
 	"license": "GPL-3.0+",
 	"main": "build/index.js",
@@ -11,6 +11,8 @@
 		"languages",
 		"vendor",
 		"moda-interact.php",
+		"LICENSE",
+		"composer.json",
 		"readme.txt",
 		"README.md",
 		"CHANGELOG.md"

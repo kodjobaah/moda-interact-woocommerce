@@ -28,8 +28,8 @@ final class RestReadResponseValidator {
 			false === strtotime( $payload['expiresAt'] ) ) {
 			return false;
 		}
-		$site = parse_url( $site_url );
-		$target = parse_url( $payload['authorizationUrl'] );
+		$site = wp_parse_url( $site_url );
+		$target = wp_parse_url( $payload['authorizationUrl'] );
 		if ( ! is_array( $site ) || ! is_array( $target ) ||
 			! isset( $site['scheme'], $site['host'], $target['scheme'], $target['host'], $target['query'] ) ||
 			$site['scheme'] !== $target['scheme'] || strcasecmp( $site['host'], $target['host'] ) !== 0 ||
@@ -53,8 +53,8 @@ final class RestReadResponseValidator {
 		if ( ! is_string( $parameters['return_url'] ) || ! is_string( $parameters['callback_url'] ) ) {
 			return false;
 		}
-		$return = parse_url( $parameters['return_url'] );
-		$callback = parse_url( $parameters['callback_url'] );
+		$return = wp_parse_url( $parameters['return_url'] );
+		$callback = wp_parse_url( $parameters['callback_url'] );
 		$return_query_valid = is_array( $return ) && ! isset( $return['query'] );
 		if ( is_array( $return ) && isset( $return['query'] ) ) {
 			$parts = explode( '&', $return['query'] );

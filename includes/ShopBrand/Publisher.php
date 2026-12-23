@@ -289,6 +289,7 @@ final class Publisher {
 		} catch ( \Throwable $error ) {
 			// Diagnostic transport failure must not affect WordPress business operations.
 		}
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Fallback for a redacted publication reason when WooCommerce logging is unavailable.
 		error_log( 'moda.woocommerce.shop_brand.' . $reason . ( null === $status ? '' : '.' . $status ) );
 	}
 

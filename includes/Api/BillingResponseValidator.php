@@ -55,7 +55,7 @@ final class BillingResponseValidator {
 		if ( ! is_string( $value ) || strlen( $value ) > 2048 || str_contains( $value, '\\' ) ) {
 			return false;
 		}
-		$parts = parse_url( $value );
+		$parts = wp_parse_url( $value );
 		if ( ! is_array( $parts ) ||
 			'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) ) ||
 			( isset( $parts['port'] ) && 443 !== $parts['port'] ) ||

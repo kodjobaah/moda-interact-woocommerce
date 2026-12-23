@@ -31,7 +31,7 @@ final class MerchantKnowledgeContracts {
 	private static function purpose( mixed $v ): bool { return is_string( $v ) && in_array( $v, self::PURPOSE_KEYS, true ); }
 	private static function web( mixed $v ): bool {
 		if ( ! self::text( $v, 2048 ) || preg_match( '/\s/', $v ) ) return false;
-		$parts = parse_url( $v );
+		$parts = wp_parse_url( $v );
 		return is_array( $parts ) && ( $parts['scheme'] ?? '' ) === 'https' && ! empty( $parts['host'] ) &&
 			! isset( $parts['user'] ) && ! isset( $parts['pass'] ) && ! isset( $parts['port'] ) &&
 			! preg_match( '/(?:^|\.)r2\.(?:cloudflarestorage\.com|dev)$/iD', $parts['host'] ) &&

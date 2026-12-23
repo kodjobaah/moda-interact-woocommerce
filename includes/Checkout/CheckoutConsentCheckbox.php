@@ -117,20 +117,21 @@ final class CheckoutConsentCheckbox {
 		$page_id = get_option( 'woocommerce_checkout_page_id', 0 );
 		if ( ! is_numeric( $page_id ) || (int) $page_id <= 0 ) return false;
 		$permalink = get_permalink( (int) $page_id );
-		$uri = $_SERVER['REQUEST_URI'] ?? '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the parsed path and validated checkout parameters are compared.
+		$uri = wp_unslash( $_SERVER['REQUEST_URI'] ?? '' );
 		if ( ! is_string( $permalink ) || '' === $permalink ||
 			! is_string( $uri ) || strlen( $uri ) > 2048 ) return false;
-		$page_path = parse_url( $permalink, PHP_URL_PATH );
-		$request_path = parse_url( $uri, PHP_URL_PATH );
+		$page_path = wp_parse_url( $permalink, PHP_URL_PATH );
+		$request_path = wp_parse_url( $uri, PHP_URL_PATH );
 		if ( ! is_string( $page_path ) || ! is_string( $request_path ) ) return false;
-		parse_str( (string) parse_url( $uri, PHP_URL_QUERY ), $query );
+		parse_str( (string) wp_parse_url( $uri, PHP_URL_QUERY ), $query );
 		if ( isset( $query['order-pay'] ) || isset( $query['order-received'] ) ) return false;
 		// WooCommerce's disposable browser fixture and WordPress plain
 		// permalinks can request the checkout by its actual ?page_id even when
 		// get_permalink() returns a pretty /checkout/ URL.
 		if ( isset( $query['page_id'] ) || isset( $query['p'] ) ) {
 			$id = $query['page_id'] ?? $query['p'];
-			$home_path = parse_url( (string) home_url( '/' ), PHP_URL_PATH );
+			$home_path = wp_parse_url( (string) home_url( '/' ), PHP_URL_PATH );
 			return is_scalar( $id ) && ctype_digit( (string) $id ) && (int) $id === (int) $page_id &&
 				( null === $home_path || is_string( $home_path ) ) &&
 				rtrim( (string) $home_path, '/' ) === rtrim( $request_path, '/' );
@@ -140,10 +141,11 @@ final class CheckoutConsentCheckbox {
 	}
 
 	private static function isStoreApiRequest(): bool {
-		$uri = $_SERVER['REQUEST_URI'] ?? '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The bounded path is matched against the known WooCommerce Store API route pattern.
+		$uri = wp_unslash( $_SERVER['REQUEST_URI'] ?? '' );
 		if ( ! is_string( $uri ) || strlen( $uri ) > 2048 ) return false;
-		$path = parse_url( $uri, PHP_URL_PATH );
-		parse_str( (string) parse_url( $uri, PHP_URL_QUERY ), $params );
+		$path = wp_parse_url( $uri, PHP_URL_PATH );
+		parse_str( (string) wp_parse_url( $uri, PHP_URL_QUERY ), $params );
 		if ( is_string( $params['rest_route'] ?? null ) ) $path = $params['rest_route'];
 		return is_string( $path ) &&
 			1 === preg_match( '~(?:^|/)wc/store/v[0-9]+/(?:checkout|cart)(?:/|$)~D', $path );

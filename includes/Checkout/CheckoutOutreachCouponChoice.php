@@ -95,9 +95,12 @@ final class CheckoutOutreachCouponChoice {
 	}
 
 	public function dispatch(): void {
-		$method = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
-		if ( 'POST' !== $method || ! array_key_exists( self::ACTION_FIELD, $_POST ) ) return;
-		$response = $this->handleRequest( $method, $_POST, $_SERVER );
+		$method = strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) );
+		if ( 'POST' !== $method ) return;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- handleRequest() verifies the checkout nonce before applying a coupon.
+		$post = wp_unslash( $_POST );
+		if ( ! array_key_exists( self::ACTION_FIELD, $post ) ) return;
+		$response = $this->handleRequest( $method, $post, wp_unslash( $_SERVER ) );
 		if ( null === $response ) return;
 		wp_safe_redirect( $response['redirect'], 303 );
 		exit;
@@ -120,8 +123,8 @@ final class CheckoutOutreachCouponChoice {
 		$keys = array_keys( $post );
 		sort( $keys );
 		$length = $server['CONTENT_LENGTH'] ?? '0';
-		$request_path = (string) ( parse_url( (string) ( $server['REQUEST_URI'] ?? '' ), PHP_URL_PATH ) ?? '' );
-		$checkout_path = (string) ( parse_url( $redirect, PHP_URL_PATH ) ?? '' );
+		$request_path = (string) ( wp_parse_url( (string) ( $server['REQUEST_URI'] ?? '' ), PHP_URL_PATH ) ?? '' );
+		$checkout_path = (string) ( wp_parse_url( $redirect, PHP_URL_PATH ) ?? '' );
 		if ( array( '_wpnonce', self::ACTION_FIELD ) !== $keys || 'try_offered' !== $post[ self::ACTION_FIELD ] ||
 			! is_string( $post['_wpnonce'] ) || ! is_string( $length ) || ! ctype_digit( $length ) || (int) $length > 1024 ||
 			! self::sameOrigin( $server ) || '' === $request_path || rtrim( $request_path, '/' ) !== rtrim( $checkout_path, '/' ) ) {
@@ -226,8 +229,8 @@ final class CheckoutOutreachCouponChoice {
 	private static function sameOrigin( array $server ): bool {
 		$origin = $server['HTTP_ORIGIN'] ?? '';
 		if ( ! is_string( $origin ) || '' === $origin ) return false;
-		$expected = parse_url( home_url( '/' ) );
-		$actual = parse_url( $origin );
+		$expected = wp_parse_url( home_url( '/' ) );
+		$actual = wp_parse_url( $origin );
 		return is_array( $expected ) && is_array( $actual ) &&
 			strtolower( (string) ( $expected['scheme'] ?? '' ) ) === strtolower( (string) ( $actual['scheme'] ?? '' ) ) &&
 			strtolower( (string) ( $expected['host'] ?? '' ) ) === strtolower( (string) ( $actual['host'] ?? '' ) ) &&
