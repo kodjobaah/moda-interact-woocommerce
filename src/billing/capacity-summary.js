@@ -13,9 +13,9 @@ export function CapacitySummary({
 			? [
 					[
 						'paid',
-						__('Paid included credits remaining', 'moda-interact'),
+						__('Paid included credits remaining', 'modainteract'),
 						frozen
-							? __('Temporarily unavailable', 'moda-interact')
+							? __('Temporarily unavailable', 'modainteract')
 							: format(
 									data.capacity.paidIncluded.remaining,
 									locale
@@ -25,17 +25,17 @@ export function CapacitySummary({
 			: []),
 		[
 			'free',
-			__('Lifetime Free credits remaining', 'moda-interact'),
+			__('Lifetime Free credits remaining', 'modainteract'),
 			format(data.capacity.freeLifetime.remaining, locale),
 		],
 		[
 			'promotional',
-			__('Promotional credits remaining', 'moda-interact'),
+			__('Promotional credits remaining', 'modainteract'),
 			format(data.capacity.promotional.remaining, locale),
 		],
 		[
 			'purchased',
-			__('Purchased credits available', 'moda-interact'),
+			__('Purchased credits available', 'modainteract'),
 			format(data.capacity.purchased.available, locale),
 		],
 	];
@@ -46,7 +46,7 @@ export function CapacitySummary({
 			className:
 				'moda-interact-billing-card moda-interact-billing-card--capacity',
 		},
-		createElement('h3', null, __('Recovery capacity', 'moda-interact')),
+		createElement('h3', null, __('Recovery capacity', 'modainteract')),
 		createElement(
 			'div',
 			{ className: 'moda-interact-capacity-grid' },

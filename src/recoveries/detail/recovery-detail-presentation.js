@@ -75,20 +75,20 @@ function deliveryLabel(status) {
 		case 'PREPARED':
 		case 'ADMITTED':
 		case 'PENDING':
-			return __('Pending', 'moda-interact');
+			return __('Pending', 'modainteract');
 		case 'ACKNOWLEDGED':
 		case 'SENT':
-			return __('Sent', 'moda-interact');
+			return __('Sent', 'modainteract');
 		case 'DELIVERED':
-			return __('Delivered', 'moda-interact');
+			return __('Delivered', 'modainteract');
 		case 'READ':
-			return __('Read', 'moda-interact');
+			return __('Read', 'modainteract');
 		case 'FAILED':
-			return __('Failed', 'moda-interact');
+			return __('Failed', 'modainteract');
 		case 'CANCELLED':
-			return __('Not sent', 'moda-interact');
+			return __('Not sent', 'modainteract');
 		case 'UNKNOWN':
-			return __('Delivery not confirmed', 'moda-interact');
+			return __('Delivery not confirmed', 'modainteract');
 		default:
 			return null;
 	}
@@ -119,7 +119,7 @@ export function recoveryCustomerHeading(customer, fallback) {
 export function detailSummaryDisplay(dto, locale = resolveBillingLocale()) {
 	const heading = recoveryCustomerHeading(
 		dto.customer,
-		__('Guest', 'moda-interact')
+		__('Guest', 'modainteract')
 	);
 	const at = (value) => formatDateTime(value, dto.timeZone, locale);
 	return {
@@ -220,7 +220,7 @@ export function detailRelatedDisplay(
 		id: item.id,
 		label:
 			formatDateTime(item.detectedAt, zone, locale) ??
-			__('Unavailable', 'moda-interact'),
+			__('Unavailable', 'modainteract'),
 		checkoutValue: formatDetailMoney(item.value, locale),
 		status: item.status,
 	}));

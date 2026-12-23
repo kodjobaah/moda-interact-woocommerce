@@ -35,12 +35,12 @@ try {
     $admin_locale = get_user_locale();
     $site_locale = get_locale();
     add_filter( 'determine_locale', static function () { return get_user_locale(); } );
-    unload_textdomain( 'moda-interact', true );
-    load_textdomain( 'moda-interact', $fixture . '/moda-interact-fr_FR.mo', 'fr_FR' );
+    unload_textdomain( 'modainteract', true );
+    load_textdomain( 'modainteract', $fixture . '/modainteract-fr_FR.mo', 'fr_FR' );
     $php = __( 'Overview', 'moda-interact' );
     wp_register_script( 'moda-interact', plugins_url( '/build/index.js', MODA_INTERACT_MAIN_PLUGIN_FILE ), array( 'wp-i18n' ), 'test', true );
-    wp_set_script_translations( 'moda-interact', 'moda-interact', $fixture );
-    $browser = load_script_textdomain( 'moda-interact', 'moda-interact', $fixture );
+    wp_set_script_translations( 'moda-interact', 'modainteract', $fixture );
+    $browser = load_script_textdomain( 'moda-interact', 'modainteract', $fixture );
     $json = is_string( $browser ) ? json_decode( $browser, true ) : null;
     echo wp_json_encode( array(
         'user' => $admin_locale,

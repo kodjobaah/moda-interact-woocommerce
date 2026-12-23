@@ -14,7 +14,7 @@ function ConversationPage({ id, timeZone }) {
 		CyclePageContent,
 		{
 			page,
-			emptyMessage: __('No conversation recorded.', 'moda-interact'),
+			emptyMessage: __('No conversation recorded.', 'modainteract'),
 		},
 		createElement(
 			'ol',
@@ -31,7 +31,7 @@ export function CheckoutCycleConversation({ id, timeZone }) {
 	return createElement(
 		'details',
 		{ onToggle: (event) => setOpen(event.currentTarget.open) },
-		createElement('summary', null, __('Conversation', 'moda-interact')),
+		createElement('summary', null, __('Conversation', 'modainteract')),
 		open && createElement(ConversationPage, { id, timeZone })
 	);
 }

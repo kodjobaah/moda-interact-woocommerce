@@ -2,10 +2,10 @@ import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 export const DATE_PRESETS = [
-	['TODAY', () => __('Today', 'moda-interact')],
-	['WEEK', () => __('Last 7 days', 'moda-interact')],
-	['MONTH', () => __('Last 30 days', 'moda-interact')],
-	['CUSTOM', () => __('Custom dates', 'moda-interact')],
+	['TODAY', () => __('Today', 'modainteract')],
+	['WEEK', () => __('Last 7 days', 'modainteract')],
+	['MONTH', () => __('Last 30 days', 'modainteract')],
+	['CUSTOM', () => __('Custom dates', 'modainteract')],
 ];
 
 /**
@@ -48,7 +48,7 @@ export function RecoveryDatePresets({ selected, onSelect }) {
 		{
 			className: 'moda-recoveries__presets',
 			role: 'group',
-			'aria-label': __('Custom dates', 'moda-interact'),
+			'aria-label': __('Custom dates', 'modainteract'),
 		},
 		...DATE_PRESETS.map(([value, label]) =>
 			createElement(

@@ -178,13 +178,13 @@ final class CheckoutCapture {
 	private static function sameOriginRequest( \WP_REST_Request $request ): bool {
 		$origin = $request->get_header( 'Origin' );
 		if ( is_string( $origin ) && '' !== $origin ) {
-			$received = parse_url( $origin );
+			$received = wp_parse_url( $origin );
 			if ( ! is_array( $received ) || isset( $received['path'] ) || isset( $received['query'] ) || isset( $received['fragment'] ) ) return false;
 		} else {
 			$referer = $request->get_header( 'Referer' );
-			$received = is_string( $referer ) ? parse_url( $referer ) : false;
+			$received = is_string( $referer ) ? wp_parse_url( $referer ) : false;
 		}
-		$site = parse_url( home_url( '/' ) );
+		$site = wp_parse_url( home_url( '/' ) );
 		if ( ! is_array( $received ) || ! is_array( $site ) || ! isset( $received['scheme'], $received['host'], $site['scheme'], $site['host'] ) ) return false;
 		$received_origin = strtolower( $received['scheme'] . '://' . $received['host'] . ( isset( $received['port'] ) ? ':' . $received['port'] : '' ) );
 		$expected_origin = strtolower( $site['scheme'] . '://' . $site['host'] . ( isset( $site['port'] ) ? ':' . $site['port'] : '' ) );
@@ -228,7 +228,7 @@ final class CheckoutCapture {
 		foreach ( array( 'billing_first_name' => array( 'firstName', 100 ), 'billing_last_name' => array( 'lastName', 100 ) ) as $source => $description ) {
 			$value = $values[ $source ] ?? null;
 			if ( ! is_string( $value ) ) continue;
-			$value = trim( strip_tags( $value ) );
+			$value = wp_strip_all_tags( $value );
 			if ( '' !== $value && preg_match_all( '/./us', $value, $characters ) && count( $characters[0] ) <= $description[1] ) {
 				$this->classicContact[ $description[0] ] = $value;
 			}

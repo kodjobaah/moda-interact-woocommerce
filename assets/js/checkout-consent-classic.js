@@ -25,6 +25,7 @@
 	}
 	const choice = 'input[name="moda_interact_whatsapp_recovery_opt_in"]';
 	const checkAction = 'moda_interact_whatsapp_recovery_checked_action';
+	const selectionField = 'moda_interact_whatsapp_recovery_selection';
 	const config = window.modaWooCheckoutConsentConfig;
 	debug('classic_config', { configPresent: !!config });
 	let serial = 0;
@@ -36,9 +37,9 @@
 	let grantedForContact = false;
 	// The restored display is independent of the current consent proof.
 	let localChoice = config?.restoredOptIn === true ? true : null;
-	// A check before a phone exists is only a local visual choice. It can
-	// survive first billing entry but cannot publish a deferred grant.
-	// Once tied to a contact, changing that phone clears the choice.
+	// Only a trusted checkbox action can carry a selection through phone edits.
+	// A restored display can still be bound to its original recipient.
+	let selectionId = null;
 	let choiceContact = null;
 	let grantAttemptedForContact = false;
 
@@ -46,7 +47,12 @@
 		return $('form.checkout').first();
 	}
 	function contactKey(checkout) {
-		const phone = checkout.find('input[name="billing_phone"]').val() || '';
+		const enteredPhone = String(
+			checkout.find('input[name="billing_phone"]').val() || ''
+		).trim();
+		const phone = /^\+?[0-9() .-]+$/.test(enteredPhone)
+			? enteredPhone.replace(/[() .-]/g, '')
+			: enteredPhone;
 		const country = checkout.find('[name="billing_country"]').val() || '';
 		return `${country}|${phone}`;
 	}
@@ -56,6 +62,7 @@
 			// A checked action is one deliberate request, not a marker for later
 			// checkout updates or a failed status lookup.
 			form().find(`input[name="${checkAction}"]`).remove();
+			form().find(`input[name="${selectionField}"]`).remove();
 		}
 		debug('classic_view', { state });
 		// A remote status or write failure must never undo a shopper's click.
@@ -134,10 +141,14 @@
 		if (!force && contact === lastContact) {
 			return;
 		}
-		if (contact !== lastContact) {
-			// An unbound choice made with an empty phone survives initial
-			// contact entry; a phone-bound choice never crosses recipients.
-			if (choiceContact !== null && choiceContact !== contact) {
+		const contactChanged = contact !== lastContact;
+		if (contactChanged) {
+			if (
+				selectionId === null &&
+				localChoice !== false &&
+				choiceContact !== null &&
+				choiceContact !== contact
+			) {
 				localChoice = null;
 				choiceContact = null;
 			}
@@ -151,6 +162,10 @@
 			return;
 		}
 		setView('checking');
+		if (contactChanged && selectionId !== null) {
+			stageGrant();
+			return;
+		}
 		try {
 			const result = await request('status', {
 				mode: 'CLASSIC',
@@ -198,6 +213,14 @@
 			return;
 		}
 		checkout.find(`input[name="${checkAction}"]`).remove();
+		checkout.find(`input[name="${selectionField}"]`).remove();
+		if (selectionId !== null) {
+			$('<input>', {
+				type: 'hidden',
+				name: selectionField,
+				value: selectionId,
+			}).appendTo(checkout);
+		}
 		$('<input>', {
 			type: 'hidden',
 			name: checkAction,
@@ -283,6 +306,9 @@
 		// before WooCommerce has submitted this deliberate choice.
 		serial++;
 		localChoice = this.checked === true;
+		selectionId = localChoice
+			? `moda-${Date.now().toString(36)}-${serial}`
+			: null;
 		choiceContact = current.slice(current.indexOf('|') + 1)
 			? current
 			: null;
@@ -290,6 +316,7 @@
 		const checkout = $(this).closest('form.checkout');
 		if (checkout.length) {
 			checkout.find(`input[name="${checkAction}"]`).remove();
+			checkout.find(`input[name="${selectionField}"]`).remove();
 			checkout
 				.find(
 					'input[name="moda_interact_whatsapp_recovery_unchecked_action"]'
@@ -299,7 +326,11 @@
 		if (localChoice) {
 			// No new GRANT is needed when the existing verified consent
 			// remains unchanged after a failed withdrawal.
-			if (!grantedForContact && !withdrawalPending) {
+			if (
+				choiceContact !== null &&
+				!grantedForContact &&
+				!withdrawalPending
+			) {
 				stageGrant();
 			}
 		} else {

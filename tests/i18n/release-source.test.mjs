@@ -23,11 +23,11 @@ test('WOO-014 source template covers all current PHP and React literals', () => 
 
 test('WOO-014 recognizes new literal labels but rejects unreviewed dynamic calls', () => {
 	assert.deepEqual(
-		sourceMessages("__('A new notice', 'moda-interact')", 'example.js'),
+		sourceMessages("__('A new notice', 'modainteract')", 'example.js'),
 		['A new notice']
 	);
 	assert.throws(
-		() => sourceMessages("__(dynamicValue, 'moda-interact')", 'example.js'),
+		() => sourceMessages("__(dynamicValue, 'modainteract')", 'example.js'),
 		/unsupported gettext call/
 	);
 });
@@ -42,13 +42,13 @@ test('WOO-014 rejects a PHP-only POT reference for a label also used in JavaScri
 			join(directory, 'moda-interact.php'),
 			'<?php\n/*\n * Description: Test plugin\n */\n'
 		);
-		const gettextCall = "__('Recoveries', 'moda-interact');";
+		const gettextCall = "__('Recoveries', 'modainteract');";
 		writeFileSync(
 			join(directory, 'includes/menu.php'),
 			'<?php\n' + gettextCall
 		);
 		writeFileSync(join(directory, 'src/page.js'), gettextCall);
-		const pot = join(directory, 'languages/moda-interact.pot');
+		const pot = join(directory, 'languages/modainteract.pot');
 		const entries =
 			'msgid "Recoveries"\nmsgstr ""\n\nmsgid "Test plugin"\nmsgstr ""\n';
 		const phpReference = '#: includes/menu.php:2\n';
@@ -79,8 +79,8 @@ test('WOO-014 release gate fails when a new UI button lacks a POT entry', () => 
 		});
 		mkdirSync(join(directory, 'languages'));
 		cpSync(
-			join(repository, 'languages/moda-interact.pot'),
-			join(directory, 'languages/moda-interact.pot')
+			join(repository, 'languages/modainteract.pot'),
+			join(directory, 'languages/modainteract.pot')
 		);
 		cpSync(
 			join(repository, 'moda-interact.php'),
@@ -89,7 +89,7 @@ test('WOO-014 release gate fails when a new UI button lacks a POT entry', () => 
 		const entry = join(directory, 'src/page.js');
 		writeFileSync(
 			entry,
-			`${readFileSync(entry, 'utf8')}\n__('New translation-required button', 'moda-interact');\n`
+			`${readFileSync(entry, 'utf8')}\n__('New translation-required button', 'modainteract');\n`
 		);
 		assert.throws(
 			() => verifyTranslationSources({ root: directory }),

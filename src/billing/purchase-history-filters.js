@@ -3,11 +3,11 @@ import { __ } from '@wordpress/i18n';
 import { HISTORY_FILTERS } from './purchase-history-contract';
 
 const FILTER_NAMES = {
-	ACTIVE: __('Active', 'moda-interact'),
-	WITHDRAWN: __('Refund pending', 'moda-interact'),
-	COMPLETED: __('Completed', 'moda-interact'),
-	REFUNDED: __('Refunded', 'moda-interact'),
-	ALL: __('All', 'moda-interact'),
+	ACTIVE: __('Active', 'modainteract'),
+	WITHDRAWN: __('Refund pending', 'modainteract'),
+	COMPLETED: __('Completed', 'modainteract'),
+	REFUNDED: __('Refunded', 'modainteract'),
+	ALL: __('All', 'modainteract'),
 };
 
 /**
@@ -22,7 +22,7 @@ export function PurchaseHistoryFilters({ filter, onFilterChange, disabled }) {
 		'nav',
 		{
 			className: 'moda-purchase-history__filters',
-			'aria-label': __('Purchase history filters', 'moda-interact'),
+			'aria-label': __('Purchase history filters', 'modainteract'),
 		},
 		...HISTORY_FILTERS.map((value) =>
 			createElement(

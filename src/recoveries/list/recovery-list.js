@@ -19,7 +19,7 @@ import { RecoveryResultsState } from '../states/recovery-results-state';
  * @return {Object} List element.
  */
 export function RecoveryList({
-	title = __('Recoveries', 'moda-interact'),
+	title = __('Recoveries', 'modainteract'),
 	state = 'UNAVAILABLE',
 	hasRecoveryCredits = null,
 	timeZone = null,

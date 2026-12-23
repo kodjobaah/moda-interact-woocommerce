@@ -7,35 +7,35 @@ function Feedback({ status }) {
 	const messages = {
 		CONFLICT: __(
 			'Another administrator changed the store category. Refresh the categories, review the latest selection, then save again.',
-			'moda-interact'
+			'modainteract'
 		),
 		CATEGORY_UNAVAILABLE: __(
 			'The selected category or prompt is no longer available. Refresh the catalogue and choose an available category.',
-			'moda-interact'
+			'modainteract'
 		),
 		RECONNECT_REQUIRED: __(
 			'The Moda Interact connection needs attention before categories can be updated.',
-			'moda-interact'
+			'modainteract'
 		),
 		ERROR: __(
 			'Category settings could not be loaded. Refresh categories to retry.',
-			'moda-interact'
+			'modainteract'
 		),
 		SAVE_FAILED: __(
 			'The latest store settings do not show your change. Review the selection and try saving again.',
-			'moda-interact'
+			'modainteract'
 		),
 		VERIFY_REQUIRED: __(
 			'We could not confirm whether your category was saved. Refresh categories before trying again.',
-			'moda-interact'
+			'modainteract'
 		),
 		SAVED: __(
 			'Store category and assistant prompt activated.',
-			'moda-interact'
+			'modainteract'
 		),
 		SAVED_NEEDS_REFRESH: __(
 			'Store category saved, but the updated settings could not be loaded. Refresh to confirm the active category.',
-			'moda-interact'
+			'modainteract'
 		),
 	};
 	if (!messages[status]) {
@@ -79,7 +79,7 @@ export function StoreProfileForm(props) {
 			{ className: 'moda-interact-recovery__category-intro' },
 			__(
 				'Choose the type of store to personalize your CommerceAgent assistant. Your Free plan stays active.',
-				'moda-interact'
+				'modainteract'
 			)
 		),
 		loading || verifying
@@ -87,8 +87,8 @@ export function StoreProfileForm(props) {
 					'p',
 					{ role: 'status' },
 					verifying
-						? __('Checking saved category…', 'moda-interact')
-						: __('Loading store categories…', 'moda-interact')
+						? __('Checking saved category…', 'modainteract')
+						: __('Loading store categories…', 'modainteract')
 				)
 			: null,
 		createElement(Feedback, { status: state.status }),
@@ -103,7 +103,7 @@ export function StoreProfileForm(props) {
 					{ role: 'status' },
 					__(
 						'There are currently no selectable store categories.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -128,7 +128,7 @@ export function StoreProfileForm(props) {
 					disabled: loading || saving || verifying,
 					onClick: onRefresh,
 				},
-				__('Refresh categories', 'moda-interact')
+				__('Refresh categories', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -139,8 +139,8 @@ export function StoreProfileForm(props) {
 					onClick: onSave,
 				},
 				saving
-					? __('Saving…', 'moda-interact')
-					: __('Save category', 'moda-interact')
+					? __('Saving…', 'modainteract')
+					: __('Save category', 'modainteract')
 			)
 		)
 	);

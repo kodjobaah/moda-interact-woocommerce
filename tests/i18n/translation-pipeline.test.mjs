@@ -62,12 +62,12 @@ test('compiles a byte-stable PHP MO and WordPress handle-specific JS Jed JSON', 
 	withFixture(({ output, result }) => {
 		assert.deepEqual(result.translatedLanguages, ['fr']);
 		assert.equal(result.assets.length, 2);
-		const mo = readFileSync(join(output, 'moda-interact-fr_FR.mo'));
+		const mo = readFileSync(join(output, 'modainteract-fr_FR.mo'));
 		assert.equal(mo.readUInt32LE(0), 0x950412de);
 		assert.equal(mo.readUInt32LE(8), 4);
 		const script = JSON.parse(
 			readFileSync(
-				join(output, 'moda-interact-fr_FR-moda-interact.json'),
+				join(output, 'modainteract-fr_FR-moda-interact.json'),
 				'utf8'
 			)
 		);
@@ -94,7 +94,7 @@ test('compiles a byte-stable PHP MO and WordPress handle-specific JS Jed JSON', 
 
 test('fails closed for untranslated or corrupt placeholders and strict missing locales', () => {
 	const source = readFileSync(
-		join(fixtures, 'moda-interact-fr_FR.po'),
+		join(fixtures, 'modainteract-fr_FR.po'),
 		'utf8'
 	);
 	for (const bad of [
@@ -104,10 +104,10 @@ test('fails closed for untranslated or corrupt placeholders and strict missing l
 		const directory = mkdtempSync(join(tmpdir(), 'moda-i18n-bad-'));
 		try {
 			copyFileSync(
-				join(fixtures, 'moda-interact.pot'),
-				join(directory, 'moda-interact.pot')
+				join(fixtures, 'modainteract.pot'),
+				join(directory, 'modainteract.pot')
 			);
-			writeFileSync(join(directory, 'moda-interact-fr_FR.po'), bad);
+			writeFileSync(join(directory, 'modainteract-fr_FR.po'), bad);
 			assert.throws(
 				() =>
 					compileCatalogues({
@@ -145,7 +145,7 @@ test('extracts no generated bundle when producing the source POT', () => {
 	assert.match(source, /--exclude=build,node_modules,vendor,tests/);
 	assert.doesNotMatch(source, /--merge=/);
 	assert.deepEqual(
-		parsePo(readFileSync(join(fixtures, 'moda-interact.pot'), 'utf8'))
+		parsePo(readFileSync(join(fixtures, 'modainteract.pot'), 'utf8'))
 			.filter((item) => item.id)
 			.map((item) => item.id),
 		['Overview', 'Save category', '%d recovery']

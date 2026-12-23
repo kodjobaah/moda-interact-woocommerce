@@ -15,7 +15,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 					role: 'status',
 					'aria-live': 'polite',
 				},
-				__('Checking the connection to Moda Interact…', 'moda-interact')
+				__('Checking the connection to Moda Interact…', 'modainteract')
 			);
 			break;
 		case 'DISCONNECTED':
@@ -27,7 +27,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 					null,
 					__(
 						'This store is not connected to Moda Interact.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 				createElement(
@@ -39,8 +39,8 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 						onClick: onConnect,
 					},
 					pendingAction === 'connect'
-						? __('Connecting…', 'moda-interact')
-						: __('Connect Moda Interact', 'moda-interact')
+						? __('Connecting…', 'modainteract')
+						: __('Connect Moda Interact', 'modainteract')
 				)
 			);
 			break;
@@ -53,7 +53,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 					null,
 					__(
 						'The local connection needs to be re-established. Your Moda account and store data have not been removed.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 				createElement(
@@ -65,8 +65,8 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 						onClick: onConnect,
 					},
 					pendingAction === 'connect'
-						? __('Reconnecting…', 'moda-interact')
-						: __('Reconnect Moda Interact', 'moda-interact')
+						? __('Reconnecting…', 'modainteract')
+						: __('Reconnect Moda Interact', 'modainteract')
 				)
 			);
 			break;
@@ -74,12 +74,12 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 			content = createElement(
 				'dl',
 				{ className: 'moda-interact-details' },
-				createElement('dt', null, __('Connection', 'moda-interact')),
-				createElement('dd', null, __('Connected', 'moda-interact')),
+				createElement('dt', null, __('Connection', 'modainteract')),
+				createElement('dd', null, __('Connected', 'modainteract')),
 				createElement(
 					'dt',
 					null,
-					__('WordPress site', 'moda-interact')
+					__('WordPress site', 'modainteract')
 				),
 				createElement('dd', null, connection.canonicalSiteUrl)
 			);
@@ -93,7 +93,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 					null,
 					__(
 						'Moda Interact cannot be reached right now. The local connection has not been removed.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 				createElement(
@@ -105,8 +105,8 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 						onClick: onRetry,
 					},
 					pendingAction === 'refresh'
-						? __('Checking…', 'moda-interact')
-						: __('Retry', 'moda-interact')
+						? __('Checking…', 'modainteract')
+						: __('Retry', 'modainteract')
 				)
 			);
 			break;
@@ -116,7 +116,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'This WordPress site address differs from the address used for the Moda Interact connection. Contact support before changing the connection.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 			break;
@@ -126,7 +126,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'Moda Interact service connectivity is not configured for this plugin installation. Contact your site administrator.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 			break;
@@ -136,7 +136,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'The saved local connection could not be verified. Contact support for help restoring the connection.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 			break;
@@ -149,7 +149,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 					{ className: 'moda-interact-message', role: 'alert' },
 					__(
 						'The connection status could not be checked. Try again.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 				createElement(
@@ -161,8 +161,8 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 						onClick: onRetry,
 					},
 					pendingAction === 'refresh'
-						? __('Checking…', 'moda-interact')
-						: __('Retry', 'moda-interact')
+						? __('Checking…', 'modainteract')
+						: __('Retry', 'modainteract')
 				)
 			);
 			break;
@@ -172,7 +172,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'The connection status is unavailable. Contact support for help.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 	}
@@ -190,13 +190,13 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 			createElement(
 				'h2',
 				{ id: 'moda-interact-connection-heading' },
-				__('Connection', 'moda-interact')
+				__('Connection', 'modainteract')
 			),
 			connection.status === 'CONNECTED'
 				? createElement(
 						'span',
 						{ className: 'moda-interact-status' },
-						__('Connected', 'moda-interact')
+						__('Connected', 'modainteract')
 					)
 				: null
 		),
@@ -210,7 +210,7 @@ function ConnectionPanel({ state, onConnect, onRetry }) {
 					},
 					__(
 						'The connection could not be completed. Check your connection and try again.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,

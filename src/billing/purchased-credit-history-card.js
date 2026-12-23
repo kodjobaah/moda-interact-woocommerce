@@ -23,12 +23,12 @@ export function PurchasedCreditHistoryCard({ onManage, available = false }) {
 					className:
 						'moda-interact-purchased-credit-history__eyebrow',
 				},
-				__('Purchased recovery credits', 'moda-interact')
+				__('Purchased recovery credits', 'modainteract')
 			),
 			createElement(
 				'h3',
 				{ id: 'moda-interact-purchased-credit-history-heading' },
-				__('Purchased credit history', 'moda-interact')
+				__('Purchased credit history', 'modainteract')
 			),
 			createElement(
 				'p',
@@ -38,7 +38,7 @@ export function PurchasedCreditHistoryCard({ onManage, available = false }) {
 				},
 				__(
 					'Review purchased credit lots and request refunds for unused credits.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -52,7 +52,7 @@ export function PurchasedCreditHistoryCard({ onManage, available = false }) {
 					disabled: !available,
 					onClick: onManage,
 				},
-				__('Manage purchased credits', 'moda-interact')
+				__('Manage purchased credits', 'modainteract')
 			),
 			!available
 				? createElement(
@@ -60,7 +60,7 @@ export function PurchasedCreditHistoryCard({ onManage, available = false }) {
 						{ role: 'status' },
 						__(
 							'This section is not yet available for WooCommerce.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null

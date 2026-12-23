@@ -165,9 +165,12 @@ environment state, Node dependencies and Composer development executables.
 Because packaging materializes production-only Composer dependencies, run
 `npm run install:php` to restore PHPUnit before further PHP tests.
 
+For WordPress.org review, run `npm run package:production -- --wordpress-org`.
+It creates `modainteract.zip` with the assigned `modainteract/` directory.
+
 Regenerate the WordPress translation template while the wp-env CLI container is
-available with `npm run i18n:makepot`; it extracts the `moda-interact` domain from
-the plugin source into `languages/moda-interact.pot`.
+available with `npm run i18n:makepot`. It extracts the `modainteract` domain from
+the plugin source into `languages/modainteract.pot`.
 
 ## Admin interface localization (ARCH-026-WOOCOMMERCE-009)
 

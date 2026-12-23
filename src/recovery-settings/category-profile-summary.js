@@ -2,7 +2,7 @@ import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 function categoryName(value) {
-	return value?.localizedDisplayName ?? __('Not selected', 'moda-interact');
+	return value?.localizedDisplayName ?? __('Not selected', 'modainteract');
 }
 
 function stat(label, value) {
@@ -22,19 +22,19 @@ export function CategoryProfileSummary({ profile }) {
 			'dl',
 			{ className: 'moda-interact-recovery__profile-grid' },
 			stat(
-				__('Active category', 'moda-interact'),
+				__('Active category', 'modainteract'),
 				categoryName(profile.activeCategory)
 			),
 			stat(
-				__('Pending category', 'moda-interact'),
+				__('Pending category', 'modainteract'),
 				categoryName(profile.pendingCategory)
 			),
 			stat(
-				__('Selection generation', 'moda-interact'),
+				__('Selection generation', 'modainteract'),
 				String(profile.pendingSelectionGeneration)
 			),
 			stat(
-				__('Active mapping count', 'moda-interact'),
+				__('Active mapping count', 'modainteract'),
 				String(profile.activeMappingIds.length)
 			)
 		),
@@ -44,7 +44,7 @@ export function CategoryProfileSummary({ profile }) {
 					{ className: 'moda-interact-message', role: 'status' },
 					__(
 						'A category change is pending publication.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -52,7 +52,7 @@ export function CategoryProfileSummary({ profile }) {
 			? createElement(
 					'p',
 					null,
-					__('Pending prompt template:', 'moda-interact'),
+					__('Pending prompt template:', 'modainteract'),
 					' ',
 					profile.pendingTemplate.displayName
 				)

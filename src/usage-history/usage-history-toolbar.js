@@ -6,9 +6,9 @@ import { usageChargeLabel } from './usage-history-results';
 import { usageFormatters } from './usage-history-format';
 
 const PERIOD_VIEW = [
-	['all', __('Lifetime usage', 'moda-interact')],
-	['current', __('Current usage', 'moda-interact')],
-	['past', __('Past paid usage', 'moda-interact')],
+	['all', __('Lifetime usage', 'modainteract')],
+	['current', __('Current usage', 'modainteract')],
+	['past', __('Past paid usage', 'modainteract')],
 ];
 
 export function UsageHistoryToolbar({ history, locale }) {
@@ -33,7 +33,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 			'nav',
 			{
 				className: 'moda-usage__tabs',
-				'aria-label': __('Usage history', 'moda-interact'),
+				'aria-label': __('Usage history', 'modainteract'),
 			},
 			...PERIOD_VIEW.filter(
 				([view]) => state.chargeSource !== undefined || view !== 'all'
@@ -64,7 +64,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 				? createElement(
 						'label',
 						null,
-						__('Billing period', 'moda-interact'),
+						__('Billing period', 'modainteract'),
 						createElement(
 							'select',
 							{
@@ -76,7 +76,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 							createElement(
 								'option',
 								{ value: '' },
-								__('Select a period', 'moda-interact')
+								__('Select a period', 'modainteract')
 							),
 							...periods.map((period) =>
 								createElement(
@@ -95,7 +95,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 				? createElement(
 						'label',
 						null,
-						__('Charged against', 'moda-interact'),
+						__('Charged against', 'modainteract'),
 						createElement(
 							'select',
 							{
@@ -111,7 +111,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 									source === 'ALL'
 										? __(
 												'All credit sources',
-												'moda-interact'
+												'modainteract'
 											)
 										: usageChargeLabel(source)
 								)
@@ -121,7 +121,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 				: createElement(
 						'label',
 						null,
-						__('Event type', 'moda-interact'),
+						__('Event type', 'modainteract'),
 						createElement(
 							'select',
 							{
@@ -138,10 +138,10 @@ export function UsageHistoryToolbar({ history, locale }) {
 										value: kind,
 									},
 									kind === 'ALL'
-										? __('All events', 'moda-interact')
+										? __('All events', 'modainteract')
 										: __(
 												'Recovery conversation',
-												'moda-interact'
+												'modainteract'
 											)
 								)
 							)
@@ -150,7 +150,7 @@ export function UsageHistoryToolbar({ history, locale }) {
 			createElement(
 				'label',
 				null,
-				__('Rows per page', 'moda-interact'),
+				__('Rows per page', 'modainteract'),
 				createElement(
 					'select',
 					{
@@ -179,16 +179,16 @@ export function UsageHistoryToolbar({ history, locale }) {
 					'nav',
 					{
 						className: 'moda-usage__period-paging',
-						'aria-label': __('Billing periods', 'moda-interact'),
+						'aria-label': __('Billing periods', 'modainteract'),
 					},
 					...[
 						[
 							state.data.periodPage.previousCursor,
-							__('Previous', 'moda-interact'),
+							__('Previous', 'modainteract'),
 						],
 						[
 							state.data.periodPage.nextCursor,
-							__('Next', 'moda-interact'),
+							__('Next', 'modainteract'),
 						],
 					].map(([cursor, label], index) =>
 						createElement(

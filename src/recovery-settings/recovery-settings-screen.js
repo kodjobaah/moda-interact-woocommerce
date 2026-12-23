@@ -73,7 +73,7 @@ export function RecoverySettingsScreen(props) {
 			createElement(
 				'h2',
 				{ id: 'recovery-activation-heading' },
-				__('Activation', 'moda-interact')
+				__('Activation', 'modainteract')
 			),
 			createElement(WhatsAppConsentGuidance, {
 				featurePreferencesState,
@@ -91,7 +91,7 @@ export function RecoverySettingsScreen(props) {
 			createElement(
 				'h2',
 				{ id: 'recovery-messages-heading' },
-				__('Recovery messages', 'moda-interact')
+				__('Recovery messages', 'modainteract')
 			),
 			createElement(RecoveryBehaviourPanel, {
 				policyState,

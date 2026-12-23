@@ -4,11 +4,11 @@ import { __ } from '@wordpress/i18n';
 export function RecoveryResultsState({ state, onRetry, onClear }) {
 	const messages = {
 		UNAVAILABLE: () =>
-			__('Recovery data is not connected.', 'moda-interact'),
-		LOADING: () => __('Loading recoveries…', 'moda-interact'),
-		NEVER_USED: () => __('No recoveries yet', 'moda-interact'),
-		EMPTY: () => __('No matching recoveries', 'moda-interact'),
-		ERROR: () => __('Recoveries could not be loaded.', 'moda-interact'),
+			__('Recovery data is not connected.', 'modainteract'),
+		LOADING: () => __('Loading recoveries…', 'modainteract'),
+		NEVER_USED: () => __('No recoveries yet', 'modainteract'),
+		EMPTY: () => __('No matching recoveries', 'modainteract'),
+		ERROR: () => __('Recoveries could not be loaded.', 'modainteract'),
 	};
 
 	return createElement(
@@ -20,7 +20,7 @@ export function RecoveryResultsState({ state, onRetry, onClear }) {
 		createElement(
 			'h3',
 			null,
-			messages[state]?.() ?? __('Unavailable', 'moda-interact')
+			messages[state]?.() ?? __('Unavailable', 'modainteract')
 		),
 		state === 'UNAVAILABLE'
 			? createElement(
@@ -28,7 +28,7 @@ export function RecoveryResultsState({ state, onRetry, onClear }) {
 					null,
 					__(
 						'Recovery records will appear after the read API is connected.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -38,7 +38,7 @@ export function RecoveryResultsState({ state, onRetry, onClear }) {
 					null,
 					__(
 						'Recovery records will appear here when recovery starts.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -48,7 +48,7 @@ export function RecoveryResultsState({ state, onRetry, onClear }) {
 					null,
 					__(
 						'Try another date range, customer or status.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -62,7 +62,7 @@ export function RecoveryResultsState({ state, onRetry, onClear }) {
 			? createElement(
 					'button',
 					{ type: 'button', className: 'button', onClick: onRetry },
-					__('Refresh', 'moda-interact')
+					__('Refresh', 'modainteract')
 				)
 			: null,
 		state === 'EMPTY' && onClear
@@ -73,7 +73,7 @@ export function RecoveryResultsState({ state, onRetry, onClear }) {
 						className: 'button-link',
 						onClick: onClear,
 					},
-					__('Clear filters', 'moda-interact')
+					__('Clear filters', 'modainteract')
 				)
 			: null
 	);

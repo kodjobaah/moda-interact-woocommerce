@@ -34,11 +34,11 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 			'confirmed'
 	);
 	const views = {
-		confirmed: __('Recoveries', 'moda-interact'),
-		approval: __('Awaiting approval', 'moda-interact'),
-		pending: __('Waiting to send', 'moda-interact'),
-		history: __('Checkout history', 'moda-interact'),
-		failed: __('Delivery failed', 'moda-interact'),
+		confirmed: __('Recoveries', 'modainteract'),
+		approval: __('Awaiting approval', 'modainteract'),
+		pending: __('Waiting to send', 'modainteract'),
+		history: __('Checkout history', 'modainteract'),
+		failed: __('Delivery failed', 'modainteract'),
 	};
 	const awaitingApproval = view === 'approval';
 	const [approvalRefresh, setApprovalRefresh] = useState(0);
@@ -127,7 +127,7 @@ function RecoveriesListScreen({ timeZone: bootstrapTimeZone = null }) {
 			'nav',
 			{
 				className: 'moda-recoveries__views',
-				'aria-label': __('Recoveries', 'moda-interact'),
+				'aria-label': __('Recoveries', 'modainteract'),
 			},
 			...Object.entries(views).map(([nextView, label]) =>
 				createElement(

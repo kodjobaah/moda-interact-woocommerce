@@ -29,9 +29,9 @@ export function BillingHubCapacity({
 			? [
 					[
 						'paid',
-						__('Paid included credits remaining', 'moda-interact'),
+						__('Paid included credits remaining', 'modainteract'),
 						data.experienceState === 'FROZEN'
-							? __('Temporarily unavailable', 'moda-interact')
+							? __('Temporarily unavailable', 'modainteract')
 							: formatQuantity(
 									capacity.paidIncluded.remaining,
 									locale
@@ -43,7 +43,7 @@ export function BillingHubCapacity({
 			? [
 					[
 						'free',
-						__('Lifetime Free credits remaining', 'moda-interact'),
+						__('Lifetime Free credits remaining', 'modainteract'),
 						formatQuantity(capacity.freeLifetime.remaining, locale),
 					],
 				]
@@ -52,7 +52,7 @@ export function BillingHubCapacity({
 			? [
 					[
 						'promotional',
-						__('Promotional credits remaining', 'moda-interact'),
+						__('Promotional credits remaining', 'modainteract'),
 						formatQuantity(capacity.promotional.remaining, locale),
 					],
 				]
@@ -61,7 +61,7 @@ export function BillingHubCapacity({
 			? [
 					[
 						'purchased',
-						__('Purchased credits available', 'moda-interact'),
+						__('Purchased credits available', 'modainteract'),
 						formatQuantity(capacity.purchased.available, locale),
 					],
 				]
@@ -72,17 +72,17 @@ export function BillingHubCapacity({
 		'aside',
 		{
 			className: 'moda-interact-billing-hub__capacity',
-			'aria-label': __('Recovery capacity', 'moda-interact'),
+			'aria-label': __('Recovery capacity', 'modainteract'),
 		},
 		createElement(
 			'div',
 			{ className: 'moda-interact-billing-hub__plan' },
-			createElement('span', null, __('Current plan', 'moda-interact')),
+			createElement('span', null, __('Current plan', 'modainteract')),
 			createElement(
 				'strong',
 				null,
 				data.currentPlan?.displayName ??
-					__('Unavailable', 'moda-interact')
+					__('Unavailable', 'modainteract')
 			)
 		),
 		createElement(
@@ -105,7 +105,7 @@ export function BillingHubCapacity({
 				'aria-pressed': state.view === 'SUMMARY',
 				onClick: () => onSetView('SUMMARY'),
 			},
-			__('Summary', 'moda-interact')
+			__('Summary', 'modainteract')
 		)
 	);
 }

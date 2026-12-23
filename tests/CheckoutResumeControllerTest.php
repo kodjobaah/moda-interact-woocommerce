@@ -197,6 +197,10 @@ final class CheckoutResumeControllerTest extends TestCase {
 		parent::tearDown();
 	}
 
+	private function queuedActions(): array {
+		return array_merge( $GLOBALS['arch035_queued'], $GLOBALS['resume_test_actions'] );
+	}
+
 	public function test_get_and_head_are_read_only_excluding_bounded_visitor_confirmation_evidence(): void {
 		$query = array( 'moda_interact_resume' => '1', 'r' => 'recovery_456', 't' => str_repeat( 'A', 43 ) );
 		$head = $this->controller->handleRequest( 'HEAD', '/shop/', $query, array(), array() );
@@ -301,7 +305,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( $prior_completed, $this->session->get( 'moda_interact_restore_completed_v1' ) );
 		self::assertSame( $prior_capture, $this->session->get( 'moda_interact_checkout_last_capture_v1' ) );
 		self::assertSame( 2, $this->session->save_calls, 'The rollback session state is persisted after the failed commit.' );
-		self::assertSame( array(), $GLOBALS['resume_test_actions'], 'Session persistence must succeed before a resumption activity is enqueued.' );
+		self::assertSame( array(), $this->queuedActions(), 'Session persistence must succeed before a resumption activity is enqueued.' );
 	}
 
 	public function test_activity_enqueue_failure_rolls_back_cart_and_session_state(): void {
@@ -324,7 +328,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( array( 'recoveryId' => 'previous-recovery', 'completedAt' => 123 ), $this->session->get( 'moda_interact_restore_completed_v1' ) );
 		self::assertSame( array( 'checkoutKey' => 'woo-existing-checkout', 'fingerprint' => 'prior-fingerprint' ), $this->session->get( 'moda_interact_checkout_last_capture_v1' ) );
 		self::assertSame( 2, $this->session->save_calls, 'The rollback session state is persisted after enqueue failure.' );
-		self::assertSame( array(), $GLOBALS['resume_test_actions'] );
+		self::assertSame( array(), $this->queuedActions() );
 	}
 
 	public function test_coupon_dependency_failure_rolls_back_with_a_safe_customer_message(): void {
@@ -343,7 +347,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( array( 999 ), array_column( $cart->lines, 'product_id' ) );
 		self::assertSame( array( 2 ), array_column( $cart->lines, 'quantity' ) );
 		self::assertSame( 'woo-restored-checkout', $this->session->get( CheckoutKey::SESSION_FIELD ) );
-		self::assertSame( array(), $GLOBALS['resume_test_actions'] );
+		self::assertSame( array(), $this->queuedActions() );
 	}
 
 	public function test_confirmed_offer_is_applied_after_original_coupon_and_resolver_outage_leaves_cart_unchanged(): void {
@@ -355,7 +359,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( wc_get_checkout_url(), $result['redirect'] );
 		self::assertSame( array( 'save10', 'extra15' ), $cart->coupons );
 		self::assertSame( 1, $this->resolve_count );
-		self::assertCount( 1, array_merge( $GLOBALS['arch035_queued'], $GLOBALS['resume_test_actions'] ), 'Confirmed offer processing emits one final checkout activity.' );
+		self::assertCount( 1, $this->queuedActions(), 'Confirmed offer processing emits one final checkout activity.' );
 
 		$before_lines = $cart->lines;
 		$this->prepareRestorePost( $cart, str_repeat( 'D', 43 ), array(), null, static function (): array { throw new RuntimeException( 'API unavailable' ); } );
@@ -549,8 +553,9 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertSame( '+12025550123', $customer->phone );
 		self::assertArrayNotHasKey( 'wc-checkout-draft', array_flip( $GLOBALS['resume_order_query']['status'] ) );
 		self::assertSame( array( array( 'key' => CheckoutKey::ORDER_META, 'value' => 'woo-restored-checkout' ) ), $GLOBALS['resume_order_query']['meta_query'] );
-		self::assertCount( 1, $GLOBALS['resume_test_actions'] );
-		$observation = $GLOBALS['resume_test_actions'][0]['args']['event'];
+		$queued_actions = $this->queuedActions();
+		self::assertCount( 1, $queued_actions );
+		$observation = $queued_actions[0]['args']['event'];
 		self::assertSame( 'CHECKOUT_UPDATED', $observation['eventType'] );
 		self::assertSame( 'woo-restored-checkout', $observation['checkoutKey'] );
 		self::assertSame( $customer->phone, $observation['checkout']['contact']['phone'] );
@@ -562,8 +567,9 @@ final class CheckoutResumeControllerTest extends TestCase {
 		) );
 		self::assertSame( wc_get_checkout_url(), $result['redirect'] );
 		self::assertSame( 2, $cart->get_cart()[0]['quantity'] );
-		self::assertCount( 2, $GLOBALS['resume_test_actions'] );
-		self::assertSame( 2, $GLOBALS['resume_test_actions'][1]['args']['event']['checkout']['items'][0]['quantity'] );
+		$queued_actions = $this->queuedActions();
+		self::assertCount( 2, $queued_actions );
+		self::assertSame( 2, $queued_actions[1]['args']['event']['checkout']['items'][0]['quantity'] );
 	}
 
 	public function test_replay_denies_a_checkout_with_a_placed_woo_order(): void {
@@ -576,7 +582,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		) );
 		self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=1', $result['redirect'] );
 		self::assertSame( array(), $cart->get_cart() );
-		self::assertSame( array(), $GLOBALS['resume_test_actions'] );
+		self::assertSame( array(), $this->queuedActions() );
 	}
 
 	public static function nativeSessionContacts(): array {
@@ -771,7 +777,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 		self::assertStringContainsString( 'name="confirm" value="isolated"', $fork['body'] );
 		self::assertStringContainsString( 'form.submit()', $fork['body'] );
 		self::assertSame( $original_items, $cart->lines );
-		self::assertSame( array(), $GLOBALS['resume_test_actions'] );
+		self::assertSame( array(), $this->queuedActions() );
 		preg_match( '/name="nonce" value="([^"]+)"/', $fork['body'], $nonce );
 		$post['nonce'] = $nonce[1];
 		$post['confirm'] = 'isolated';
@@ -800,7 +806,7 @@ final class CheckoutResumeControllerTest extends TestCase {
 			self::assertSame( 'woo-restored-checkout', $isolated->get( CheckoutKey::SESSION_FIELD ) );
 			self::assertSame( $isolated->get_customer_id(), CheckoutRecoverySession::selection()['id'] );
 			self::assertTrue( CheckoutResumeController::hasRecordedRecoveryOptIn() );
-			self::assertCount( 1, array_merge( $GLOBALS['arch035_queued'], $GLOBALS['resume_test_actions'] ) );
+			self::assertCount( 1, $this->queuedActions() );
 		} else {
 			self::assertSame( home_url( '/' ) . '?moda_interact_restore_unavailable=basket', $result['redirect'] );
 			self::assertSame( array(), $restored->lines );

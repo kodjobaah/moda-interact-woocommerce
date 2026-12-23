@@ -18,7 +18,7 @@ export function RecoveryFilterPanel({
 		'section',
 		{
 			className: 'moda-recoveries__panel moda-recoveries__filters',
-			'aria-label': __('Recoveries', 'moda-interact'),
+			'aria-label': __('Recoveries', 'modainteract'),
 		},
 		createElement(RecoveryDatePresets, {
 			selected: filters.preset,
@@ -38,14 +38,14 @@ export function RecoveryFilterPanel({
 			createElement(
 				'p',
 				null,
-				__('Time zone', 'moda-interact'),
+				__('Time zone', 'modainteract'),
 				': ',
-				timeZone || __('Not available', 'moda-interact')
+				timeZone || __('Not available', 'modainteract')
 			),
 			createElement(
 				'button',
 				{ type: 'button', className: 'button-link', onClick: onClear },
-				__('Clear filters', 'moda-interact')
+				__('Clear filters', 'modainteract')
 			)
 		)
 	);

@@ -16,11 +16,11 @@ const options = [
  */
 export function RecoveryOfferChoices({ activeMode }) {
 	const labels = {
-		NONE: __('Do not offer a discount', 'moda-interact'),
-		FIXED: __('Specific discount', 'moda-interact'),
+		NONE: __('Do not offer a discount', 'modainteract'),
+		FIXED: __('Specific discount', 'modainteract'),
 		AI_BEST_APPLICABLE: __(
 			'AI-selected applicable discount',
-			'moda-interact'
+			'modainteract'
 		),
 	};
 	return createElement(
@@ -32,7 +32,7 @@ export function RecoveryOfferChoices({ activeMode }) {
 		createElement(
 			'legend',
 			{ className: 'screen-reader-text' },
-			__('Recovery offer', 'moda-interact')
+			__('Recovery offer', 'modainteract')
 		),
 		...options.map(({ mode }) =>
 			createElement(
@@ -57,7 +57,7 @@ export function RecoveryOfferChoices({ activeMode }) {
 								className:
 									'moda-recovery-behaviour__unavailable',
 							},
-							__('Unavailable', 'moda-interact')
+							__('Unavailable', 'modainteract')
 						)
 					: null
 			)
@@ -70,7 +70,7 @@ export function RecoveryOfferChoices({ activeMode }) {
 			},
 			__(
 				'WooCommerce coupon selection is not yet available.',
-				'moda-interact'
+				'modainteract'
 			)
 		)
 	);

@@ -41,7 +41,7 @@ final class ModaApiConfiguration {
 			throw new ModaApiConfigurationException( 'api_not_configured' );
 		}
 
-		$parts = parse_url( $base_url );
+		$parts = wp_parse_url( $base_url );
 		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
 			throw new ModaApiConfigurationException( 'api_not_configured' );
 		}

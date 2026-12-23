@@ -52,14 +52,14 @@ export function CancelDialog({
 		createElement(
 			'h3',
 			{ id: 'moda-interact-cancel-title' },
-			__('Cancel recurring plan?', 'moda-interact')
+			__('Cancel recurring plan?', 'modainteract')
 		),
 		createElement(
 			'p',
 			{ id: 'moda-interact-cancel-description' },
 			__(
 				'Paid access remains available until cancellation is verified and the prepaid term ends. This request does not immediately change your current plan.',
-				'moda-interact'
+				'modainteract'
 			)
 		),
 		createElement(
@@ -73,7 +73,7 @@ export function CancelDialog({
 					ref: keepPlanRef,
 					onClick: () => setOpen(false),
 				},
-				__('Keep current plan', 'moda-interact')
+				__('Keep current plan', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -89,8 +89,8 @@ export function CancelDialog({
 					},
 				},
 				state.command === 'SUBMITTING'
-					? __('Submitting…', 'moda-interact')
-					: __('Confirm cancellation', 'moda-interact')
+					? __('Submitting…', 'modainteract')
+					: __('Confirm cancellation', 'modainteract')
 			)
 		)
 	);

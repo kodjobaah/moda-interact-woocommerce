@@ -31,12 +31,12 @@ final class CheckoutConsentPublisher {
 	}
 
 	/** Returns true ONLY following the hosted PostgreSQL transaction ACK. */
-	public function publish( array $event, bool $schedule_on_failure = true ): bool {
+	public function publish( array $event, bool $schedule_on_failure = true, bool $checkout_replay = false ): bool {
 		$store = $this->installation ?? new InstallationStore();
 		$current = $store->read();
 		if ( 'valid' !== $current['state'] ) return false;
 		if ( ! $this->installationMatches( $current['record'] ) ) return false;
-		return $this->publishFor( $event, $current['record'], 1, $schedule_on_failure );
+		return $this->publishFor( $event, $current['record'], 1, $schedule_on_failure, $checkout_replay );
 	}
 
 	/** Action Scheduler has no checkout session: retry only the original, short-lived attested event. */
@@ -88,12 +88,16 @@ final class CheckoutConsentPublisher {
 		}
 	}
 
-	private function publishFor( array $event, array $record, int $attempt, bool $retry ): bool {
+	private function publishFor( array $event, array $record, int $attempt, bool $retry, bool $checkout_replay = false ): bool {
 		if ( ! self::valid( $event ) ) return false;
 		$when = strtotime( $event['occurredAt'] );
 		$revocation = 'REVOKE' === $event['decision'];
+		$continuation = isset( $event['continuedFromEventId'] );
 		$now = time();
-		if ( false === $when || $when > $now + 1 || ( ! $revocation && $now - $when > 240 ) ) return false;
+		// The hosted API checks continuation evidence and applies the original
+		// decision time. A checkout replay can retrieve an earlier event's ACK.
+		if ( false === $when || $when > $now + 1 ||
+			( ! $revocation && ! $continuation && ! $checkout_replay && $now - $when > 240 ) ) return false;
 		try {
 			$client = $this->api ?? new ModaApiClient( ModaApiConfiguration::fromServerConfiguration() );
 			$client->publishWooConsent( $record, $event );
@@ -157,7 +161,9 @@ final class CheckoutConsentPublisher {
 	}
 
 	private static function valid( array $event ): bool {
-		if ( array_keys( $event ) !== array( 'schemaVersion', 'eventId', 'decision', 'canonicalPhone', 'occurredAt', 'disclosure' ) ||
+		$keys = array( 'schemaVersion', 'eventId', 'decision', 'canonicalPhone', 'occurredAt', 'disclosure' );
+		if ( array_key_exists( 'continuedFromEventId', $event ) ) $keys[] = 'continuedFromEventId';
+		if ( array_keys( $event ) !== $keys ||
 			'woo.whatsapp-consent.v2' !== $event['schemaVersion'] || ! CheckoutKey::valid( $event['eventId'] ) ||
 			! in_array( $event['decision'], array( 'GRANT', 'REVOKE' ), true ) ||
 			! is_string( $event['canonicalPhone'] ) ||
@@ -165,6 +171,9 @@ final class CheckoutConsentPublisher {
 			! is_string( $event['occurredAt'] ) ||
 			1 !== preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/D', $event['occurredAt'] ) ||
 			false === strtotime( $event['occurredAt'] ) ) return false;
+		if ( array_key_exists( 'continuedFromEventId', $event ) &&
+			( 'GRANT' !== $event['decision'] || ! CheckoutKey::valid( $event['continuedFromEventId'] ) ||
+				$event['continuedFromEventId'] === $event['eventId'] ) ) return false;
 		if ( 'GRANT' === $event['decision'] ) {
 			$disclosure = $event['disclosure'];
 			if ( ! is_array( $disclosure ) || array_keys( $disclosure ) !== array( 'version', 'locale', 'text' ) ||

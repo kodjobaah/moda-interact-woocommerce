@@ -14,11 +14,11 @@ export function PurchaseHistoryPagination({
 	const first = data.total === 0 ? 0 : (data.page - 1) * data.pageSize + 1;
 	const last = Math.min(data.page * data.pageSize, data.total);
 	/* translators: %s: number of purchases per page. */
-	const perPageTemplate = __('%s per page', 'moda-interact');
+	const perPageTemplate = __('%s per page', 'modainteract');
 	/* translators: 1: first purchase; 2: last purchase; 3: total purchases. */
-	const rangeTemplate = __('%1$s–%2$s of %3$s', 'moda-interact');
+	const rangeTemplate = __('%1$s–%2$s of %3$s', 'modainteract');
 	/* translators: 1: current page; 2: total number of pages. */
-	const pageTemplate = __('Page %1$s of %2$s', 'moda-interact');
+	const pageTemplate = __('Page %1$s of %2$s', 'modainteract');
 	return createElement(
 		'div',
 		{ className: 'moda-purchase-history__pagination' },
@@ -28,14 +28,14 @@ export function PurchaseHistoryPagination({
 			createElement(
 				'span',
 				{ className: 'screen-reader-text' },
-				__('Purchase history pages', 'moda-interact')
+				__('Purchase history pages', 'modainteract')
 			),
 			createElement(
 				'select',
 				{
 					value: pageSize,
 					disabled,
-					'aria-label': __('Purchase history pages', 'moda-interact'),
+					'aria-label': __('Purchase history pages', 'modainteract'),
 					onChange: (event) =>
 						onPageSizeChange(Number(event.target.value)),
 				},
@@ -50,7 +50,7 @@ export function PurchaseHistoryPagination({
 		),
 		createElement(
 			'nav',
-			{ 'aria-label': __('Purchase history pages', 'moda-interact') },
+			{ 'aria-label': __('Purchase history pages', 'modainteract') },
 			createElement(
 				'span',
 				null,
@@ -68,7 +68,7 @@ export function PurchaseHistoryPagination({
 					disabled: disabled || data.page <= 1,
 					onClick: () => onPageChange(data.page - 1),
 				},
-				__('Previous', 'moda-interact')
+				__('Previous', 'modainteract')
 			),
 			createElement(
 				'span',
@@ -86,7 +86,7 @@ export function PurchaseHistoryPagination({
 					disabled: disabled || data.page >= data.totalPages,
 					onClick: () => onPageChange(data.page + 1),
 				},
-				__('Next', 'moda-interact')
+				__('Next', 'modainteract')
 			)
 		)
 	);

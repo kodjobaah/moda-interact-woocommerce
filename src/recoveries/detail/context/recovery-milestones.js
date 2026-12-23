@@ -6,15 +6,15 @@ const MILESTONES = ['started', 'sent', 'engaged', 'recovered', 'expired'];
 function milestoneLabel(key) {
 	switch (key) {
 		case 'started':
-			return __('Started', 'moda-interact');
+			return __('Started', 'modainteract');
 		case 'sent':
-			return __('Initial outreach', 'moda-interact');
+			return __('Initial outreach', 'modainteract');
 		case 'engaged':
-			return __('Engaged', 'moda-interact');
+			return __('Engaged', 'modainteract');
 		case 'recovered':
-			return __('Completed', 'moda-interact');
+			return __('Completed', 'modainteract');
 		case 'expired':
-			return __('Expired', 'moda-interact');
+			return __('Expired', 'modainteract');
 		default:
 			return null;
 	}
@@ -34,7 +34,7 @@ export function RecoveryMilestones({
 	return createElement(
 		'section',
 		{ className: 'moda-recovery-detail__milestones-section' },
-		createElement('h2', null, __('Recovery activity', 'moda-interact')),
+		createElement('h2', null, __('Recovery activity', 'modainteract')),
 		entries.length
 			? createElement(
 					'ol',
@@ -53,24 +53,24 @@ export function RecoveryMilestones({
 					{ role: 'status' },
 					__(
 						'This section is not yet available for WooCommerce.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 		createElement(
 			'div',
 			{ className: 'moda-recovery-detail__follow-up-state' },
-			createElement('strong', null, __('Follow-up', 'moda-interact')),
+			createElement('strong', null, __('Follow-up', 'modainteract')),
 			createElement(
 				'span',
 				null,
 				followUpUsed
 					? __(
 							'The recovery follow-up was already used.',
-							'moda-interact'
+							'modainteract'
 						)
 					: __(
 							'Recovery follow-up is not available.',
-							'moda-interact'
+							'modainteract'
 						)
 			)
 		)

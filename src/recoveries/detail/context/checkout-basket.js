@@ -8,7 +8,7 @@ export function CheckoutBasket({ basket }) {
 		'section',
 		{
 			className: 'moda-recovery-detail__basket',
-			'aria-label': __('Checkout basket', 'moda-interact'),
+			'aria-label': __('Checkout basket', 'modainteract'),
 		},
 		createElement(
 			'div',
@@ -16,13 +16,13 @@ export function CheckoutBasket({ basket }) {
 			createElement(
 				'span',
 				null,
-				__('Saved recovery total', 'moda-interact')
+				__('Saved recovery total', 'modainteract')
 			),
 			createElement(
 				'strong',
 				null,
 				formatDetailMoney(basket?.recoveryTotal) ||
-					__('Not available', 'moda-interact')
+					__('Not available', 'modainteract')
 			)
 		),
 		basket?.items?.length
@@ -31,7 +31,7 @@ export function CheckoutBasket({ basket }) {
 					{ className: 'moda-recovery-detail__basket-notice' },
 					__(
 						'Basket saved when this recovery was detected. Prices are not live.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -39,7 +39,7 @@ export function CheckoutBasket({ basket }) {
 			? createElement(
 					'p',
 					null,
-					__('Saved checkout items unavailable.', 'moda-interact')
+					__('Saved checkout items unavailable.', 'modainteract')
 				)
 			: createElement(
 					'ul',
@@ -67,7 +67,7 @@ export function CheckoutBasket({ basket }) {
 									'strong',
 									{ dir: 'auto' },
 									item.title ||
-										__('Item unavailable', 'moda-interact')
+										__('Item unavailable', 'modainteract')
 								),
 								item.variantTitle
 									? createElement(
@@ -79,16 +79,16 @@ export function CheckoutBasket({ basket }) {
 								createElement(
 									'p',
 									null,
-									__('Quantity', 'moda-interact'),
+									__('Quantity', 'modainteract'),
 									': ',
 									item.quantity ??
-										__('Unavailable', 'moda-interact')
+										__('Unavailable', 'modainteract')
 								),
 								formatDetailMoney(item.lineTotal)
 									? createElement(
 											'p',
 											null,
-											__('Line total', 'moda-interact'),
+											__('Line total', 'modainteract'),
 											': ',
 											formatDetailMoney(item.lineTotal)
 										)
@@ -104,7 +104,7 @@ export function CheckoutBasket({ basket }) {
 										createElement(
 											'span',
 											null,
-											__('Unit price', 'moda-interact')
+											__('Unit price', 'modainteract')
 										),
 										createElement(
 											'strong',
@@ -122,7 +122,7 @@ export function CheckoutBasket({ basket }) {
 					{ role: 'status' },
 					__(
 						'Some saved checkout details are unavailable.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null

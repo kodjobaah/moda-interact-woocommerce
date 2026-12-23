@@ -34,6 +34,7 @@ final class CheckoutDiagnosticLogger {
 		} catch ( \Throwable $logger_error ) {
 			// Diagnostic logging must not break checkout or Action Scheduler.
 		}
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Retain the redacted operational error when the WooCommerce logger fails.
 		error_log( 'moda.woocommerce.checkout.' . $component . '.' . $reason .
 			( isset( $context['error_message'] ) ? ' cause=' . $context['error_message'] : '' ) );
 	}
@@ -64,6 +65,7 @@ final class CheckoutDiagnosticLogger {
 		} catch ( \Throwable $logger_error ) {
 			// Diagnostic logging must not break checkout.
 		}
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Retain the bounded restore lookup outcome when the WooCommerce logger fails.
 		error_log( $message . ' ' . json_encode( $context ) );
 	}
 

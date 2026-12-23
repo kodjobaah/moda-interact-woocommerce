@@ -13,40 +13,40 @@ function billingError(error) {
 	const messages = {
 		remote_unavailable: __(
 			'Billing is temporarily unavailable. Your current billing state has not changed.',
-			'moda-interact'
+			'modainteract'
 		),
 		remote_response_invalid: __(
 			'Billing data could not be verified. Try again later.',
-			'moda-interact'
+			'modainteract'
 		),
 		billing_not_initialized: __(
 			'Billing setup is not complete for this store.',
-			'moda-interact'
+			'modainteract'
 		),
 		billing_operation_conflict: __(
 			'A billing change is already in progress. Refresh the billing summary before trying again.',
-			'moda-interact'
+			'modainteract'
 		),
 		billing_operation_in_progress: __(
 			'A billing change is already in progress. Refresh the billing summary before trying again.',
-			'moda-interact'
+			'modainteract'
 		),
 		billing_provider_outcome_unknown: __(
 			'The provider result is not yet known. Refresh the billing summary or contact support; do not retry automatically.',
-			'moda-interact'
+			'modainteract'
 		),
 		billing_operation_failed: __(
 			'The billing change could not be completed. Your current plan remains unchanged.',
-			'moda-interact'
+			'modainteract'
 		),
 		invalid_plan_selection: __(
 			'This plan is no longer available. Refresh the plan catalogue.',
-			'moda-interact'
+			'modainteract'
 		),
 	};
 	return (
 		messages[error] ??
-		__('The billing request failed. Try again.', 'moda-interact')
+		__('The billing request failed. Try again.', 'modainteract')
 	);
 }
 
@@ -70,7 +70,7 @@ export function BillingScreen({
 		content = createElement(
 			'p',
 			{ className: 'moda-interact-message', role: 'status' },
-			__('Loading billing summary…', 'moda-interact')
+			__('Loading billing summary…', 'modainteract')
 		);
 	} else if (state.status === 'REMOTE_UNAVAILABLE') {
 		content = createElement(
@@ -84,7 +84,7 @@ export function BillingScreen({
 			{ className: 'moda-interact-message', role: 'alert' },
 			__(
 				'The Moda Interact connection needs attention before billing can be loaded.',
-				'moda-interact'
+				'modainteract'
 			)
 		);
 	} else if (state.status !== 'READY') {
@@ -99,7 +99,7 @@ export function BillingScreen({
 			createElement(
 				'button',
 				{ type: 'button', className: 'button', onClick: onRefresh },
-				__('Refresh billing', 'moda-interact')
+				__('Refresh billing', 'modainteract')
 			)
 		);
 	} else if (showHistory) {

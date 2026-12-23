@@ -4,17 +4,17 @@ import { __ } from '@wordpress/i18n';
 const STATUS_COPY = {
 	QUEUED: __(
 		'Branding sync is queued. Moda has not accepted it yet.',
-		'moda-interact'
+		'modainteract'
 	),
 	RETRYING: __(
 		'Moda could not accept the branding yet. A retry is scheduled.',
-		'moda-interact'
+		'modainteract'
 	),
 	FAILED: __(
 		'Branding sync failed. Review the connection, then try again.',
-		'moda-interact'
+		'modainteract'
 	),
-	NEVER_SYNCED: __('Not synchronised yet.', 'moda-interact'),
+	NEVER_SYNCED: __('Not synchronised yet.', 'modainteract'),
 };
 
 function formatTimestamp(value) {
@@ -39,42 +39,42 @@ export function StoreBrandPanel({ state, onRefresh, onSync }) {
 		const messages = {
 			RECONNECT_REQUIRED: __(
 				'Reconnect Moda Interact before synchronising branding.',
-				'moda-interact'
+				'modainteract'
 			),
 			SITE_URL_CHANGED: __(
 				'The site address changed. Reconnect Moda Interact to continue.',
-				'moda-interact'
+				'modainteract'
 			),
 			LOCAL_STATE_INVALID: __(
 				'The local connection settings are invalid. Reconnect Moda Interact.',
-				'moda-interact'
+				'modainteract'
 			),
 			SYNC_UNAVAILABLE: __(
 				'The sync could not be queued. Check that Action Scheduler is available, then retry.',
-				'moda-interact'
+				'modainteract'
 			),
 			SYNC_STATUS_UNAVAILABLE: __(
 				'Sync status could not be loaded. Refresh to retry.',
-				'moda-interact'
+				'modainteract'
 			),
 		};
 		errorCopy =
 			messages[state.error] ??
 			__(
 				'Branding sync could not be completed. Refresh status or try again.',
-				'moda-interact'
+				'modainteract'
 			);
 	}
 	const liveCopy = busy
-		? __('Requesting a branding sync…', 'moda-interact')
+		? __('Requesting a branding sync…', 'modainteract')
 		: status === 'ACCEPTED'
 			? __(
 					'Moda accepted these brand details. Background image processing may still be pending.',
-					'moda-interact'
+					'modainteract'
 				)
 			: (STATUS_COPY[status] ??
 				(state?.status === 'LOADING'
-					? __('Loading sync status…', 'moda-interact')
+					? __('Loading sync status…', 'modainteract')
 					: null));
 	return createElement(
 		'section',
@@ -90,14 +90,14 @@ export function StoreBrandPanel({ state, onRefresh, onSync }) {
 			createElement(
 				'h2',
 				{ id: 'moda-interact-store-brand-title' },
-				__('Store branding', 'moda-interact')
+				__('Store branding', 'modainteract')
 			),
 			createElement(
 				'p',
 				null,
 				__(
 					'Edit your Site Name, Site Logo and Site Icon in WordPress Settings → General or Appearance → Editor. When you are ready, choose Sync branding to send the current details to Moda Interact.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -107,10 +107,10 @@ export function StoreBrandPanel({ state, onRefresh, onSync }) {
 			createElement(
 				'strong',
 				null,
-				__('Last synchronised:', 'moda-interact')
+				__('Last synchronised:', 'modainteract')
 			),
 			' ',
-			accepted ?? __('Not synchronised yet', 'moda-interact')
+			accepted ?? __('Not synchronised yet', 'modainteract')
 		),
 		accepted
 			? createElement(
@@ -118,7 +118,7 @@ export function StoreBrandPanel({ state, onRefresh, onSync }) {
 					null,
 					__(
 						'This time is when Moda accepted the brand details. Background image processing may still be pending.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -153,7 +153,7 @@ export function StoreBrandPanel({ state, onRefresh, onSync }) {
 					onClick: onSync,
 					disabled: busy || unresolved,
 				},
-				__('Sync branding', 'moda-interact')
+				__('Sync branding', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -163,7 +163,7 @@ export function StoreBrandPanel({ state, onRefresh, onSync }) {
 					onClick: onRefresh,
 					disabled: busy || state?.status === 'LOADING',
 				},
-				__('Refresh status', 'moda-interact')
+				__('Refresh status', 'modainteract')
 			)
 		)
 	);

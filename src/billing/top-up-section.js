@@ -9,17 +9,17 @@ import { formatMoney, formatQuantity } from './presentation-formatters';
 
 const UNKNOWN_PURCHASE_COPY = __(
 	'The provider result is not yet known. Refresh the billing summary or contact support; do not retry automatically.',
-	'moda-interact'
+	'modainteract'
 );
 
 /** @type {Record<string, string>} */
 const PURCHASE_STATUS = {
-	INITIATING: __('Starting purchase', 'moda-interact'),
-	AWAITING_CONFIRMATION: __('Awaiting confirmation', 'moda-interact'),
+	INITIATING: __('Starting purchase', 'modainteract'),
+	AWAITING_CONFIRMATION: __('Awaiting confirmation', 'modainteract'),
 	OUTCOME_UNKNOWN: UNKNOWN_PURCHASE_COPY,
 	CONFIRMED: __(
 		'Payment confirmed. Credits are being activated.',
-		'moda-interact'
+		'modainteract'
 	),
 };
 
@@ -27,33 +27,33 @@ const PURCHASE_STATUS = {
 const NOTICE_COPY = {
 	top_up_purchase_pending: __(
 		'This bundle already has a pending purchase. Refresh the billing summary before trying again.',
-		'moda-interact'
+		'modainteract'
 	),
 	billing_provider_outcome_unknown: UNKNOWN_PURCHASE_COPY,
 	billing_provider_unavailable: __(
 		'The purchase could not be started.',
-		'moda-interact'
+		'modainteract'
 	),
 	billing_provider_rejected: __(
 		'The purchase could not be started.',
-		'moda-interact'
+		'modainteract'
 	),
 	billing_operation_in_progress: __(
 		'A billing change is already in progress. Refresh the billing summary before trying again.',
-		'moda-interact'
+		'modainteract'
 	),
 	billing_operation_failed: __(
 		'The purchase could not be started.',
-		'moda-interact'
+		'modainteract'
 	),
 	top_up_bundle_not_found: __(
 		'This bundle is no longer available.',
-		'moda-interact'
+		'modainteract'
 	),
-	top_up_purchase_unavailable: __('Unavailable', 'moda-interact'),
+	top_up_purchase_unavailable: __('Unavailable', 'modainteract'),
 	idempotency_conflict: __(
 		'This purchase attempt could not be verified. Refresh the billing summary before trying again.',
-		'moda-interact'
+		'modainteract'
 	),
 };
 
@@ -67,23 +67,23 @@ function offerStatus(offer, unresolved, topUps, state) {
 	if (unresolved) {
 		return (
 			PURCHASE_STATUS[unresolved.operationState] ??
-			__('Purchase pending', 'moda-interact')
+			__('Purchase pending', 'modainteract')
 		);
 	}
 	if (state.blockedTopUpEventId === offer.merchantPricingUsageEventId) {
 		return (
 			NOTICE_COPY[state.notice ?? ''] ??
-			__('Purchase pending', 'moda-interact')
+			__('Purchase pending', 'modainteract')
 		);
 	}
 	if (offer.unavailableReason === 'PENDING_PURCHASE') {
-		return __('Purchase pending', 'moda-interact');
+		return __('Purchase pending', 'modainteract');
 	}
 	if (!topUps.purchaseEligible) {
-		return __('Unavailable', 'moda-interact');
+		return __('Unavailable', 'modainteract');
 	}
 	if (!offer.purchaseEligible) {
-		return __('Unavailable', 'moda-interact');
+		return __('Unavailable', 'modainteract');
 	}
 	return null;
 }
@@ -113,12 +113,12 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 			createElement(
 				'p',
 				{ className: 'moda-interact-top-ups__eyebrow' },
-				__('Recovery capacity', 'moda-interact')
+				__('Recovery capacity', 'modainteract')
 			),
 			createElement(
 				'h3',
 				{ id: 'moda-interact-top-ups-heading' },
-				__('Predefined credit bundles', 'moda-interact')
+				__('Predefined credit bundles', 'modainteract')
 			)
 		),
 		data.capacity?.purchased
@@ -136,7 +136,7 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 					createElement(
 						'span',
 						null,
-						__('Purchased credits available', 'moda-interact')
+						__('Purchased credits available', 'modainteract')
 					)
 				)
 			: null,
@@ -199,7 +199,7 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 								{ className: 'moda-interact-top-up__credits' },
 								formatQuantity(offer.creditsGranted, locale),
 								' ',
-								__('Recovery credits', 'moda-interact')
+								__('Recovery credits', 'modainteract')
 							),
 							createElement(
 								'p',
@@ -237,7 +237,7 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 											},
 											__(
 												'Check purchase status',
-												'moda-interact'
+												'modainteract'
 											)
 										),
 										createElement(
@@ -248,7 +248,7 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 											},
 											__(
 												'Contact support',
-												'moda-interact'
+												'modainteract'
 											)
 										)
 									)
@@ -297,13 +297,13 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 												state.command === 'SUBMITTING'
 													? __(
 															'Submitting…',
-															'moda-interact'
+															'modainteract'
 														)
 													: sprintf(
 															/* translators: %s: recovery-credit quantity. */
 															__(
 																'Buy %s credits',
-																'moda-interact'
+																'modainteract'
 															),
 															formatQuantity(
 																offer.creditsGranted,
@@ -323,7 +323,7 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 					},
 					__(
 						'No top-ups are currently available for this subscription.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 	);

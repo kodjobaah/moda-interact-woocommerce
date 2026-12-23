@@ -2,21 +2,21 @@
 # Review source: languages/moda-interact.pot
 msgid ""
 msgstr ""
-"Project-Id-Version: Moda Interact 0.1.1\n"
+"Project-Id-Version: Moda Interact 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"Language-Team: Korean\n"
-"Language: ko_KR\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Domain: moda-interact\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: modainteract\n"
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
 msgid "%1$s per month"
-msgstr "월 %1$s"
+msgstr "%1$s al mese"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -28,231 +28,235 @@ msgid ""
 "A billing change is already in progress. Refresh the billing summary before "
 "trying again."
 msgstr ""
-"이미 청구 변경이 진행 중입니다. 다시 시도하기 전에 청구 요약을 새로고침하세"
-"요."
+"Una modifica della fatturazione è già in corso. Aggiorna il riepilogo della "
+"fatturazione prima di riprovare."
 
 #: src/recovery-settings/category-profile-summary.js:45
 msgid "A category change is pending publication."
-msgstr "카테고리 변경 사항이 게시 대기 중입니다."
+msgstr "Una modifica della categoria è in attesa di pubblicazione."
 
 #: src/recovery-settings/recovery-effective-summary.js:11
 msgid "AI-selected applicable discount"
-msgstr "AI가 선택한 적용 가능한 할인"
+msgstr "Sconto applicabile selezionato dall’IA"
 
 #: src/overview-screen.js:59
 msgid "Account setup"
-msgstr "계정 설정"
+msgstr "Configurazione dell’account"
 
 #: src/overview-screen.js:85
 #: src/recovery-settings/category-profile-summary.js:25
 msgid "Active category"
-msgstr "활성 카테고리"
+msgstr "Categoria attiva"
 
 #: src/recovery-settings/category-profile-summary.js:37
 msgid "Active mapping count"
-msgstr "활성 매핑 수"
+msgstr "Numero di associazioni attive"
 
 #: src/read-access/read-access-panel.js:35
 msgid ""
 "Allow Moda Interact to read store data. WooCommerce will ask you to approve "
 "read-only access."
 msgstr ""
-"Moda Interact가 상점 데이터를 읽도록 허용합니다. WooCommerce에서 읽기 전용 권"
-"한 승인을 요청합니다."
+"Consenti a Moda Interact di leggere i dati del negozio. WooCommerce chiederà "
+"di approvare l'accesso in sola lettura."
 
 #: src/read-access/read-access-panel.js:50
 msgid "Allow read access"
-msgstr "읽기 권한 허용"
+msgstr "Consenti accesso in lettura"
 
 #: src/recovery-settings/recovery-settings-screen.js:9
 msgid ""
 "Another administrator changed the store category. Refresh the categories, "
 "review the latest selection, then save again."
 msgstr ""
-"다른 관리자가 스토어 카테고리를 변경했습니다. 카테고리를 새로고침하고 최신 선"
-"택을 확인한 다음 다시 저장하세요."
+"Un altro amministratore ha modificato la categoria del negozio. Aggiorna le "
+"categorie, controlla l’ultima selezione e salva di nuovo."
 
 #: src/read-access/read-access-panel.js:43
 msgid "Approval opens in a new tab. Return here to check the result."
-msgstr "승인 화면은 새 탭에서 열립니다. 결과를 확인하려면 여기로 돌아오세요."
+msgstr ""
+"L'autorizzazione si apre in una nuova scheda. Torna qui per verificare il "
+"risultato."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Approval was not completed or has expired"
-msgstr "승인이 완료되지 않았거나 만료되었습니다"
+msgstr "L'autorizzazione non è stata completata o è scaduta"
 
 #: src/read-access/read-access-panel.js:18
 msgid "Awaiting WooCommerce approval"
-msgstr "WooCommerce 승인 대기 중"
+msgstr "In attesa dell'autorizzazione di WooCommerce"
 
 #: includes/Admin/NativeNavigation.php:42 src/billing/hero.js:14
 #: src/billing/hero.js:34 src/page/surface-navigation.js:6
 msgid "Billing"
-msgstr "청구"
+msgstr "Fatturazione"
 
 #: src/billing/plan-catalogue.js:30
 msgid "Billing change in progress"
-msgstr "청구 변경 진행 중"
+msgstr "Modifica della fatturazione in corso"
 
 #: src/billing-screen.js:15
 msgid "Billing data could not be verified. Try again later."
-msgstr "청구 데이터를 검증하지 못했습니다. 나중에 다시 시도하세요."
+msgstr "Impossibile verificare i dati di fatturazione. Riprova più tardi."
 
 #: src/billing-screen.js:11
 msgid ""
 "Billing is temporarily unavailable. Your current billing state has not "
 "changed."
 msgstr ""
-"청구 서비스를 일시적으로 사용할 수 없습니다. 현재 청구 상태는 변경되지 않았습"
-"니다."
+"La fatturazione è temporaneamente non disponibile. Lo stato della "
+"fatturazione attuale non è cambiato."
 
 #: src/billing/notices.js:30
 msgid ""
 "Billing needs attention. Plan changes are unavailable while Moda verifies "
 "billing status."
 msgstr ""
-"청구 상태를 확인해야 합니다. Moda에서 청구 상태를 검증하는 동안 요금제를 변경"
-"할 수 없습니다."
+"La fatturazione richiede attenzione. I cambi di piano non sono disponibili "
+"mentre Moda verifica lo stato della fatturazione."
 
 #: src/billing/summary.js:111
 msgid "Billing period"
-msgstr "청구 주기"
+msgstr "Periodo di fatturazione"
 
 #: src/billing-screen.js:19
 msgid "Billing setup is not complete for this store."
-msgstr "이 스토어의 청구 설정이 완료되지 않았습니다."
+msgstr ""
+"La configurazione della fatturazione per questo negozio non è completa."
 
 #: src/billing/top-up-section.js
 msgid "Buy %s credits"
-msgstr "크레딧 %s개 구매"
+msgstr "Acquista %s crediti"
 
 #: src/billing/cancel-dialog.js:55
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:124
 msgid "Cancel upload"
-msgstr "업로드 취소"
+msgstr "Annulla caricamento"
 
 msgid "Cancel recurring plan?"
-msgstr "정기 요금제를 취소하시겠습니까?"
+msgstr "Annullare il piano ricorrente?"
 
 #: src/billing/summary.js:179
 msgid "Cancel subscription"
-msgstr "구독 취소"
+msgstr "Annulla abbonamento"
 
 #: src/billing/notices.js:46
 msgid "Cancellation request accepted."
-msgstr "구독 취소 요청이 접수되었습니다."
+msgstr "Richiesta di annullamento accettata."
 
 #: src/billing/notices.js:93
 msgid "Cancellation status unavailable"
-msgstr "구독 취소 상태를 확인할 수 없음"
+msgstr "Stato dell’annullamento non disponibile"
 
 #: src/overview-screen.js:33
 msgid "Category ID"
-msgstr "카테고리 ID"
+msgstr "ID categoria"
 
 #: src/recovery-settings/recovery-settings-screen.js:21
 msgid "Category settings could not be loaded. Refresh categories to retry."
 msgstr ""
-"카테고리 설정을 불러오지 못했습니다. 카테고리를 새로고침하고 다시 시도하세요."
+"Impossibile caricare le impostazioni della categoria. Aggiorna le categorie "
+"per riprovare."
 
 #: src/read-access/read-access-panel.js:54
 msgid "Check access"
-msgstr "권한 확인"
+msgstr "Verifica accesso"
 
 #: src/recovery-settings/recovery-settings-screen.js:117
 msgid "Checking saved category…"
-msgstr "저장된 카테고리를 확인하는 중…"
+msgstr "Verifica della categoria salvata…"
 
 #: src/page/connection-panel.js:18
 msgid "Checking the connection to Moda Interact…"
-msgstr "Moda Interact 연결을 확인하는 중…"
+msgstr "Verifica della connessione a Moda Interact…"
 
 #: src/page/connection-panel.js:108 src/page/connection-panel.js:164
 msgid "Checking…"
-msgstr "확인하는 중…"
+msgstr "Verifica…"
 
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
-msgstr "요금제 선택"
+msgstr "Scegli piano"
 
 #: src/recovery-settings/recovery-settings-screen.js:107
 msgid ""
 "Choose the type of store to personalize your CommerceAgent assistant. Your "
 "Free plan stays active."
 msgstr ""
-"스토어 유형을 선택하여 CommerceAgent 어시스턴트를 맞춤 설정하세요. Free 요금"
-"제는 계속 활성 상태로 유지됩니다."
+"Scegli il tipo di negozio per personalizzare il tuo assistente "
+"CommerceAgent. Il piano Free rimane attivo."
 
 #: src/billing/cancel-dialog.js:93
 msgid "Confirm cancellation"
-msgstr "구독 취소 확인"
+msgstr "Conferma annullamento"
 
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
-msgstr "구매 상태 확인"
+msgstr "Verifica lo stato dell’acquisto"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
-msgstr "Moda Interact 연결"
+msgstr "Connetti Moda Interact"
 
 #: src/page/connection-panel.js:78 src/page/connection-panel.js:199
 msgid "Connected"
-msgstr "연결됨"
+msgstr "Connesso"
 
 #: src/page/connection-panel.js:42
 msgid "Connecting…"
-msgstr "연결하는 중…"
+msgstr "Connessione in corso…"
 
 #: src/page/connection-panel.js:77 src/page/connection-panel.js:193
 msgid "Connection"
-msgstr "연결"
+msgstr "Connessione"
 
 #: src/overview-screen.js:131
 msgid "Country code"
-msgstr "국가 코드"
+msgstr "Codice paese"
 
 #: src/billing/hero.js:23 src/billing/plan-catalogue.js:28
 #: src/billing/summary.js:146
 msgid "Current plan"
-msgstr "현재 요금제"
+msgstr "Piano attuale"
 
 #. translators: %s: effective offer setting.
 #: src/recovery-settings/recovery-effective-summary.js:55
 msgid "Currently active: %s"
-msgstr "현재 활성: %s"
+msgstr "Attualmente attivo: %s"
 
 #: src/recovery-settings/recovery-effective-summary.js:7
 msgid "Do not offer a discount"
-msgstr "할인 제공 안 함"
+msgstr "Non offrire uno sconto"
 
 #. translators: %d: minutes until automatic follow-up.
 #: src/recovery-settings/recovery-effective-summary.js:26
 msgid "Effective follow-up: %d minutes"
-msgstr "실제 후속 안내: %d분"
+msgstr "Follow-up effettivo: %d minuti"
 
 #: src/recovery-settings/recovery-effective-summary.js:22
 msgid "Effective follow-up: disabled"
-msgstr "실제 후속 안내: 비활성화"
+msgstr "Follow-up effettivo: disattivato"
 
 #: src/recovery-settings/recovery-effective-summary.js:94
 msgid "Effective recovery settings"
-msgstr "실제 적용 복구 설정"
+msgstr "Impostazioni di recupero effettive"
 
 #: src/recovery-settings/recovery-effective-summary.js:74
 msgid "Effective settings include an administrator override"
-msgstr "실제 적용 설정에 관리자 재정의가 포함되어 있습니다"
+msgstr "Le impostazioni effettive includono una deroga dell’amministratore"
 
 #. translators: %d: number of minutes before recovery starts.
 #: src/recovery-settings/recovery-effective-summary.js:45
 msgid "Effective value: %d minutes"
-msgstr "실제 값: %d분"
+msgstr "Valore effettivo: %d minuti"
 
 #: src/billing/summary.js:112
 msgid "Monthly"
-msgstr "매월"
+msgstr "Mensile"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
-msgstr "추천"
+msgstr "In evidenza"
 
 #: src/billing/plan-catalogue.js:61 src/billing/summary.js:97
 msgid "Free"
@@ -260,39 +264,39 @@ msgstr "Free"
 
 #: src/billing/cancel-dialog.js:76
 msgid "Keep current plan"
-msgstr "현재 요금제 유지"
+msgstr "Mantieni il piano attuale"
 
 #: src/overview-screen.js:123
 msgid "Language tag"
-msgstr "언어 태그"
+msgstr "Tag della lingua"
 
 #: src/billing/capacity-summary.js:28
 msgid "Lifetime Free credits remaining"
-msgstr "남은 평생 Free 크레딧"
+msgstr "Crediti Free a vita rimanenti"
 
 #: src/billing/plan-catalogue.js:78
 msgid "Lifetime recovery credits"
-msgstr "평생 복구 크레딧"
+msgstr "Crediti di recupero a vita"
 
 #: src/billing/plan-catalogue.js:132
 msgid "Loading available plans…"
-msgstr "사용 가능한 요금제를 불러오는 중…"
+msgstr "Caricamento dei piani disponibili…"
 
 #: src/billing-screen.js:64
 msgid "Loading billing summary…"
-msgstr "청구 요약을 불러오는 중…"
+msgstr "Caricamento del riepilogo della fatturazione…"
 
 #: src/recovery-settings/recovery-settings-screen.js:121
 msgid "Loading store categories…"
-msgstr "스토어 카테고리를 불러오는 중…"
+msgstr "Caricamento delle categorie del negozio…"
 
 #: src/overview-screen.js:152
 msgid "Loading store overview…"
-msgstr "스토어 개요를 불러오는 중…"
+msgstr "Caricamento della panoramica del negozio…"
 
 #: src/recovery-settings/recovery-effective-summary.js:37
 msgid "Loading…"
-msgstr "불러오는 중…"
+msgstr "Caricamento…"
 
 #. Plugin Name of the plugin
 #: moda-interact.php includes/Admin/NativeNavigation.php:21
@@ -306,7 +310,8 @@ msgid ""
 "Moda Interact cannot be reached right now. The local connection has not been "
 "removed."
 msgstr ""
-"현재 Moda Interact에 연결할 수 없습니다. 로컬 연결은 삭제되지 않았습니다."
+"Moda Interact non è raggiungibile al momento. La connessione locale non è "
+"stata rimossa."
 
 #. translators: 1: minimum supported WooCommerce version, 2: detected WooCommerce version.
 #: includes/Runtime.php:93
@@ -314,95 +319,99 @@ msgstr ""
 msgid ""
 "Moda Interact requires WooCommerce %1$s or later. Detected version: %2$s."
 msgstr ""
-"Moda Interact를 사용하려면 WooCommerce %1$s 이상이 필요합니다. 감지된 버전: "
-"%2$s."
+"Moda Interact richiede WooCommerce %1$s o versione successiva. Versione "
+"rilevata: %2$s."
 
 #: includes/Runtime.php:86
 msgid ""
 "Moda Interact requires WooCommerce 11.0 or later to be installed and active."
 msgstr ""
-"Moda Interact를 사용하려면 WooCommerce 11.0 이상이 설치되어 활성화되어 있어"
-"야 합니다."
+"Moda Interact richiede WooCommerce 11.0 o versione successiva, installato e "
+"attivo."
 
 #: src/recovery-settings/recovery-navigation.js:9
 msgid "Moda Interact sections"
-msgstr "Moda Interact 섹션"
+msgstr "Sezioni di Moda Interact"
 
 #: src/page/connection-panel.js:127
 msgid ""
 "Moda Interact service connectivity is not configured for this plugin "
 "installation. Contact your site administrator."
 msgstr ""
-"이 플러그인 설치에는 Moda Interact 서비스 연결이 구성되어 있지 않습니다. 사이"
-"트 관리자에게 문의하세요."
+"La connettività al servizio Moda Interact non è configurata per questa "
+"installazione del plugin. Contatta l’amministratore del sito."
 
 #: src/overview-screen.js:32
 msgid "Name"
-msgstr "이름"
+msgstr "Nome"
 
 #: src/billing/summary.js:115
 msgid "Next included allowance reset"
-msgstr "다음 포함 크레딧 초기화"
+msgstr "Prossimo azzeramento dei crediti inclusi"
 
 #: src/billing/summary.js:158
 msgid "No current plan details are available."
-msgstr "현재 요금제 세부 정보를 확인할 수 없습니다."
+msgstr "Non sono disponibili dettagli sul piano attuale."
 
 #: src/recovery-settings/category-mappings.js:14
 msgid "No optional taxonomy mappings are available for this category."
-msgstr "이 카테고리에는 선택적 분류 체계 매핑이 없습니다."
+msgstr ""
+"Non sono disponibili associazioni tassonomiche facoltative per questa "
+"categoria."
 
 #: src/billing/notices.js:38
 msgid "No recurring billing contract is available for this store."
-msgstr "이 스토어에는 정기 청구 계약이 없습니다."
+msgstr ""
+"Nessun contratto di fatturazione ricorrente è disponibile per questo negozio."
 
 #: src/billing/summary.js:103
 msgid "No recurring charge"
-msgstr "정기 청구 없음"
+msgstr "Nessun addebito ricorrente"
 
 #: src/billing/top-up-section.js:262
 msgid "No top-ups are currently available for this subscription."
-msgstr "현재 이 구독에서 사용할 수 있는 충전 상품이 없습니다."
+msgstr "Al momento non sono disponibili ricariche per questo abbonamento."
 
 #: src/recovery-settings/recovery-effective-summary.js:61
 msgid "No-response follow-up"
-msgstr "응답이 없을 때의 후속 안내"
+msgstr "Seguito senza risposta"
 
 #: src/billing/presentation-formatters.js:42
 msgid "Not applicable"
-msgstr "해당 없음"
+msgstr "Non applicabile"
 
 #: src/overview-screen.js:49
 msgid "Not available"
-msgstr "사용할 수 없음"
+msgstr "Non disponibile"
 
 #: src/overview-screen.js:25
 #: src/recovery-settings/category-profile-summary.js:5
 msgid "Not selected"
-msgstr "선택되지 않음"
+msgstr "Non selezionata"
 
 #: src/read-access/read-access-panel.js:39
 msgid "Open WooCommerce approval"
-msgstr "WooCommerce 승인 화면 열기"
+msgstr "Apri l'autorizzazione WooCommerce"
 
 #: src/recovery-settings/category-mappings.js:26
 msgid "Optional taxonomy mappings"
-msgstr "선택적 분류 체계 매핑"
+msgstr "Associazioni tassonomiche facoltative"
 
 #: includes/Admin/NativeNavigation.php:34
 #: includes/Admin/NativeNavigation.php:35 src/overview-screen.js:202
 #: src/page/surface-navigation.js:5
 #: src/recovery-settings/recovery-navigation.js:12
 msgid "Overview"
-msgstr "개요"
+msgstr "Panoramica"
 
 #: src/billing/cancel-dialog.js:60
 msgid ""
 "Paid access remains available until cancellation is verified and the prepaid "
 "term ends. This request does not immediately change your current plan."
 msgstr ""
-"구독 취소가 검증되고 선결제 기간이 종료될 때까지 유료 기능을 계속 이용할 수 "
-"있습니다. 이 요청으로 현재 요금제가 즉시 변경되지는 않습니다."
+"L’accesso a pagamento resta disponibile finché l’annullamento non viene "
+"verificato e il periodo prepagato non termina. Questa richiesta non modifica "
+"immediatamente il piano attuale."
 
 #: src/billing/notices.js:21
 msgid ""
@@ -410,511 +419,533 @@ msgid ""
 "remaining lifetime Free credits remain usable; promotional credits follow "
 "their existing eligibility."
 msgstr ""
-"유료 요금제에 포함된 크레딧을 일시적으로 사용할 수 없습니다. 구매한 크레딧과 "
-"남은 평생 Free 크레딧은 계속 사용할 수 있으며, 프로모션 크레딧에는 기존 사용 "
-"조건이 적용됩니다."
+"I crediti inclusi nel piano a pagamento sono temporaneamente non "
+"disponibili. I crediti acquistati e i crediti Free a vita rimanenti sono "
+"ancora utilizzabili; i crediti promozionali seguono le condizioni di "
+"idoneità esistenti."
 
 #: src/billing/capacity-summary.js:16
 msgid "Paid included credits remaining"
-msgstr "남은 유료 요금제 포함 크레딧"
+msgstr "Crediti inclusi nel piano a pagamento rimanenti"
 
 #: src/billing/summary.js:98
 msgid "Paid recurring"
-msgstr "유료 정기 요금제"
+msgstr "A pagamento ricorrente"
 
 #: src/billing/summary.js:120
 msgid "Paid subscription ends"
-msgstr "유료 구독 종료일"
+msgstr "Fine dell’abbonamento a pagamento"
 
 #: src/billing/top-up-section.js
 msgid "Payment confirmed. Credits are being activated."
-msgstr "결제가 확인되었습니다. 크레딧을 활성화하고 있습니다."
+msgstr "Pagamento confermato. I crediti sono in fase di attivazione."
 
 #: src/overview-screen.js:95
 #: src/recovery-settings/category-profile-summary.js:29
 msgid "Pending category"
-msgstr "대기 중인 카테고리"
+msgstr "Categoria in sospeso"
 
 #: src/recovery-settings/category-profile-summary.js:55
 msgid "Pending prompt template:"
-msgstr "대기 중인 프롬프트 템플릿:"
+msgstr "Modello di prompt in attesa:"
 
 #: src/overview-screen.js:107
 msgid "Pending selection date"
-msgstr "보류 중인 선택 날짜"
+msgstr "Data della selezione in sospeso"
 
 #: src/billing/summary.js:91
 msgid "Plan"
-msgstr "요금제"
+msgstr "Piano"
 
 #: src/billing/plan-catalogue.js:122
 msgid "Plan management is unavailable for the current billing state."
-msgstr "현재 청구 상태에서는 요금제를 관리할 수 없습니다."
+msgstr ""
+"La gestione dei piani non è disponibile nello stato attuale della "
+"fatturazione."
 
 #: src/billing/notices.js:68
 msgid "Plan status unavailable"
-msgstr "요금제 상태를 확인할 수 없음"
+msgstr "Stato del piano non disponibile"
 
 #: src/billing/summary.js:95
 msgid "Plan type"
-msgstr "요금제 유형"
+msgstr "Tipo di piano"
 
 #: src/billing/hero.js:50
 msgid "Add more conversations or change your plan."
-msgstr "대화를 추가하거나 요금제를 변경하세요."
+msgstr "Aggiungi altre conversazioni o cambia piano."
 
 #: src/billing/hero.js:38
 msgid "Add top-up"
-msgstr "충전 추가"
+msgstr "Aggiungi ricarica"
 
 #: src/billing/hero.js:39
 msgid "Change plan"
-msgstr "요금제 변경"
+msgstr "Cambia piano"
 
 #: src/billing/plan-catalogue.js
 msgid "No other plans are currently available."
-msgstr "현재 이용할 수 있는 다른 요금제가 없습니다."
+msgstr "Al momento non sono disponibili altri piani."
 
 #: src/billing/top-up-section.js
 msgid "Predefined credit bundles"
-msgstr "사전 정의된 크레딧 묶음"
+msgstr "Pacchetti di crediti predefiniti"
 
 #: src/billing/capacity-summary.js:33
 msgid "Promotional credits remaining"
-msgstr "남은 프로모션 크레딧"
+msgstr "Crediti promozionali rimanenti"
 
 #: includes/Admin/NativeNavigation.php:43
 msgid "Promotions"
-msgstr "프로모션"
+msgstr "Promozioni"
 
 #: src/billing/top-up-section.js
 msgid "Purchase pending"
-msgstr "구매 대기 중"
+msgstr "Acquisto in sospeso"
 
 #: src/billing/capacity-summary.js:38
 msgid "Purchased credits available"
-msgstr "사용 가능한 구매 크레딧"
+msgstr "Crediti acquistati disponibili"
 
 #: src/read-access/read-access-panel.js:16
 msgid "Read access approved"
-msgstr "읽기 권한 승인됨"
+msgstr "Accesso in lettura approvato"
 
 #: src/read-access/read-access-panel.js:14
 msgid "Read access could not be checked. Your Moda connection is unchanged."
-msgstr "읽기 권한을 확인할 수 없습니다. Moda 연결은 변경되지 않았습니다."
+msgstr ""
+"Impossibile verificare l'accesso in lettura. La connessione a Moda resta "
+"invariata."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Read access needs approval again"
-msgstr "읽기 권한을 다시 승인해야 합니다"
+msgstr "L'accesso in lettura richiede una nuova autorizzazione"
 
 #: src/read-access/read-access-panel.js:22
 msgid "Read access not enabled"
-msgstr "읽기 권한이 활성화되지 않음"
+msgstr "Accesso in lettura non abilitato"
 
 #: src/page/connection-panel.js:69
 msgid "Reconnect Moda Interact"
-msgstr "Moda Interact 다시 연결"
+msgstr "Riconnetti Moda Interact"
 
 #: src/page/connection-panel.js:68
 msgid "Reconnecting…"
-msgstr "다시 연결하는 중…"
+msgstr "Riconnessione in corso…"
 
 #: includes/Admin/NativeNavigation.php:41
 msgid "Recoveries"
-msgstr "구매 복구"
+msgstr "Recuperi"
 
 #: src/page/surface-navigation.js:7
 #: src/recovery-settings/recovery-navigation.js:15
 #: src/recovery-settings/recovery-settings-header.js:21
 msgid "Recovery Settings"
-msgstr "복구 설정"
+msgstr "Impostazioni di recupero"
 
 #: src/billing/capacity-summary.js:49
 msgid "Recovery capacity"
-msgstr "복구 크레딧 한도"
+msgstr "Capacità di recupero"
 
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
-msgstr "복구 크레딧"
+msgstr "Crediti di recupero"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"
-msgstr "복구 혜택"
+msgstr "Offerta di recupero"
 
 #: includes/Admin/NativeNavigation.php:45
 #: src/recovery-settings/recovery-settings-header.js:16
 msgid "Recovery settings"
-msgstr "복구 설정"
+msgstr "Impostazioni di recupero"
 
 #: src/recovery-settings/recovery-effective-summary.js:41
 msgid "Recovery start"
-msgstr "복구 시작"
+msgstr "Inizio del recupero"
 
 #: src/billing/summary.js:101
 msgid "Recurring amount"
-msgstr "정기 청구 금액"
+msgstr "Importo ricorrente"
 
 #: src/billing/notices.js:19
 msgid "Recurring billing recovery is required."
-msgstr "정기 청구 복구 조치가 필요합니다."
+msgstr "È necessario ripristinare la fatturazione ricorrente."
 
 #: src/billing-screen.js:93 src/billing/hero.js:70
 msgid "Refresh billing"
-msgstr "청구 새로고침"
+msgstr "Aggiorna fatturazione"
 
 #: src/recovery-settings/recovery-settings-screen.js:164
 msgid "Refresh categories"
-msgstr "카테고리 새로고침"
+msgstr "Aggiorna categorie"
 
 #: src/overview-screen.js:229
 msgid "Refresh overview"
-msgstr "개요 새로고침"
+msgstr "Aggiorna panoramica"
 
 #: src/overview-screen.js:228
 msgid "Refreshing…"
-msgstr "새로고침하는 중…"
+msgstr "Aggiornamento…"
 
 #: src/page/connection-panel.js:109 src/page/connection-panel.js:165
 msgid "Retry"
-msgstr "다시 시도"
+msgstr "Riprova"
 
 #: src/billing/plan-catalogue.js:147
 msgid "Retry plan catalogue"
-msgstr "요금제 목록 새로고침"
+msgstr "Riprova a caricare il catalogo dei piani"
 
 #: src/recovery-settings/recovery-effective-summary.js:86
 msgid "Retry recovery summary"
-msgstr "복구 요약 다시 불러오기"
+msgstr "Riprova a caricare il riepilogo dei recuperi"
 
 #: src/recovery-settings/recovery-settings-screen.js:176
 msgid "Save category"
-msgstr "카테고리 저장"
+msgstr "Salva categoria"
 
 #: src/recovery-settings/recovery-settings-screen.js:175
 msgid "Saving…"
-msgstr "저장하는 중…"
+msgstr "Salvataggio…"
 
 #: src/billing/summary.js:131
 msgid "Scheduled to end"
-msgstr "종료 예정"
+msgstr "Fine programmata"
 
 #: src/recovery-settings/category-selector.js:33
 msgid "Select a store category"
-msgstr "스토어 카테고리 선택"
+msgstr "Seleziona una categoria del negozio"
 
 #: src/overview-screen.js:103
 #: src/recovery-settings/category-profile-summary.js:33
 msgid "Selection generation"
-msgstr "선택 세대 번호"
+msgstr "Generazione della selezione"
 
 #: src/overview-screen.js:66
 msgid "Setup completed"
-msgstr "설정 완료"
+msgstr "Configurazione completata"
 
 #: src/overview-screen.js:67
 msgid "Setup not completed"
-msgstr "설정 미완료"
+msgstr "Configurazione non completata"
 
 #: src/overview-screen.js:64
 msgid "Setup status"
-msgstr "설정 상태"
+msgstr "Stato della configurazione"
 
 #: src/overview-screen.js:34
 msgid "Slug"
-msgstr "슬러그"
+msgstr "Identificativo URL"
 
 #: src/recovery-settings/recovery-effective-summary.js:9
 msgid "Specific discount"
-msgstr "지정 할인"
+msgstr "Sconto specifico"
 
 #: src/billing/top-up-section.js
 msgid "Starting purchase"
-msgstr "구매를 시작하는 중"
+msgstr "Avvio dell’acquisto"
 
 #: src/billing/notices.js:74
 msgid "Starting the cancellation request"
-msgstr "구독 취소 요청을 시작하는 중"
+msgstr "Avvio della richiesta di annullamento"
 
 #: src/billing/notices.js:52
 msgid "Starting the plan change"
-msgstr "요금제 변경을 시작하는 중"
+msgstr "Avvio del cambio di piano"
 
 #: src/read-access/read-access-panel.js:25
 msgid "Stop Moda Interact from reading store data?"
-msgstr "Moda Interact가 상점 데이터를 읽지 못하도록 하시겠습니까?"
+msgstr "Impedire a Moda Interact di leggere i dati del negozio?"
 
 #: src/read-access/read-access-panel.js:52
 msgid "Stop read access"
-msgstr "읽기 권한 중지"
+msgstr "Interrompi accesso in lettura"
 
 #: src/overview-screen.js:69
 msgid "Store"
-msgstr "스토어"
+msgstr "Negozio"
 
 #: src/recovery-settings/recovery-settings-screen.js:94
 msgid "Store & assistant context"
-msgstr "스토어 및 어시스턴트 컨텍스트"
+msgstr "Negozio e contesto dell’assistente"
 
 #: src/overview-screen.js:71
 msgid "Store added"
-msgstr "스토어 추가일"
+msgstr "Negozio aggiunto"
 
 #: src/recovery-settings/category-selector.js:20
 #: src/recovery-settings/recovery-settings-screen.js:102
 msgid "Store category"
-msgstr "스토어 카테고리"
+msgstr "Categoria del negozio"
 
 #: src/recovery-settings/recovery-settings-screen.js:33
 msgid "Store category and assistant prompt activated."
-msgstr "스토어 카테고리와 어시스턴트 프롬프트가 활성화되었습니다."
+msgstr ""
+"La categoria del negozio e il prompt dell’assistente sono stati attivati."
 
 #: src/recovery-settings/recovery-settings-screen.js:37
 msgid ""
 "Store category saved, but the updated settings could not be loaded. Refresh "
 "to confirm the active category."
 msgstr ""
-"스토어 카테고리가 저장되었지만 업데이트된 설정을 불러오지 못했습니다. 활성 카"
-"테고리를 확인하려면 새로고침하세요."
+"La categoria del negozio è stata salvata, ma non è stato possibile caricare "
+"le impostazioni aggiornate. Aggiorna per verificare la categoria attiva."
 
 #: src/overview-screen.js:114
 msgid "Store context"
-msgstr "스토어 컨텍스트"
+msgstr "Contesto del negozio"
 
 #: src/overview-screen.js:119
 msgid "Store locale"
-msgstr "스토어 로케일"
+msgstr "Impostazioni locali del negozio"
 
 #: src/overview-screen.js:78
 msgid "Store profile"
-msgstr "스토어 프로필"
+msgstr "Profilo del negozio"
 
 #: src/read-access/read-access-panel.js:32
 msgid "Store read access"
-msgstr "상점 읽기 권한"
+msgstr "Accesso in lettura al negozio"
 
 #: src/overview-screen.js:241
 msgid ""
 "Store settings could not be synchronized. Your connection is unchanged. "
 "Please retry."
 msgstr ""
-"스토어 설정을 동기화하지 못했습니다. 연결은 변경되지 않았습니다. 다시 시도하"
-"세요."
+"Impossibile sincronizzare le impostazioni del negozio. La connessione resta "
+"invariata. Riprova."
 
 #: src/overview-screen.js:251
 msgid "Store settings synchronized."
-msgstr "스토어 설정이 동기화되었습니다."
+msgstr "Impostazioni del negozio sincronizzate."
 
 #: src/billing/summary.js:175
 msgid "Submitting cancellation…"
-msgstr "구독 취소 요청을 제출하는 중…"
+msgstr "Invio della richiesta di annullamento…"
 
 #: src/billing/cancel-dialog.js:92 src/billing/plan-catalogue.js:32
 msgid "Submitting…"
-msgstr "제출하는 중…"
+msgstr "Invio in corso…"
 
 #: src/billing/summary.js:130
 msgid "Subscription status"
-msgstr "구독 상태"
+msgstr "Stato dell’abbonamento"
 
 #: src/billing/hero.js:37
 msgid "Summary"
-msgstr "요약"
+msgstr "Riepilogo"
 
 #: includes/Admin/NativeNavigation.php:44
 msgid "Support"
-msgstr "지원"
+msgstr "Assistenza"
 
 #: src/billing/plan-catalogue.js:36
 msgid "Switch to plan"
-msgstr "요금제 전환"
+msgstr "Passa a questo piano"
 
 #: src/overview-screen.js:217
 msgid "Sync store settings"
-msgstr "스토어 설정 동기화"
+msgstr "Sincronizza le impostazioni del negozio"
 
 #: src/overview-screen.js:216
 msgid "Syncing…"
-msgstr "동기화하는 중…"
+msgstr "Sincronizzazione…"
 
 #: src/billing/capacity-summary.js:18
 msgid "Temporarily unavailable"
-msgstr "일시적으로 사용할 수 없음"
+msgstr "Temporaneamente non disponibile"
 
 #: src/billing-screen.js:76
 msgid ""
 "The Moda Interact connection needs attention before billing can be loaded."
-msgstr "청구 정보를 불러오려면 Moda Interact 연결을 확인해야 합니다."
+msgstr ""
+"La connessione a Moda Interact richiede attenzione prima di poter caricare i "
+"dati di fatturazione."
 
 #: src/recovery-settings/recovery-settings-screen.js:17
 msgid ""
 "The Moda Interact connection needs attention before categories can be "
 "updated."
-msgstr "카테고리를 업데이트하려면 먼저 Moda Interact 연결을 확인해야 합니다."
+msgstr ""
+"La connessione a Moda Interact richiede attenzione prima di poter aggiornare "
+"le categorie."
 
 #: src/overview-screen.js:162
 msgid ""
 "The Moda Interact connection needs attention before store data can be loaded."
-msgstr "스토어 데이터를 불러오려면 Moda Interact 연결을 확인해야 합니다."
+msgstr ""
+"La connessione a Moda Interact richiede attenzione prima di poter caricare i "
+"dati del negozio."
 
 #: src/billing-screen.js:35
 msgid ""
 "The billing change could not be completed. Your current plan remains "
 "unchanged."
-msgstr "청구 변경을 완료하지 못했습니다. 현재 요금제는 변경되지 않았습니다."
+msgstr ""
+"Impossibile completare la modifica della fatturazione. Il piano attuale "
+"resta invariato."
 
 #: src/billing-screen.js:46
 msgid "The billing request failed. Try again."
-msgstr "청구 요청에 실패했습니다. 다시 시도하세요."
+msgstr "La richiesta di fatturazione non è riuscita. Riprova."
 
 #: src/billing/notices.js:82
 msgid "The cancellation needs reconciliation. Do not retry it automatically."
-msgstr "구독 취소 내역을 대조해야 합니다. 자동으로 다시 시도하지 마세요."
+msgstr ""
+"L’annullamento richiede una riconciliazione. Non riprovare automaticamente."
 
 #: src/page/connection-panel.js:211
 msgid ""
 "The connection could not be completed. Check your connection and try again."
-msgstr "연결을 완료하지 못했습니다. 연결 상태를 확인하고 다시 시도하세요."
+msgstr ""
+"Impossibile completare la connessione. Controlla la connessione e riprova."
 
 #: src/page/connection-panel.js:150
 msgid "The connection status could not be checked. Try again."
-msgstr "연결 상태를 확인하지 못했습니다. 다시 시도하세요."
+msgstr "Impossibile verificare lo stato della connessione. Riprova."
 
 #: src/page/connection-panel.js:173
 msgid "The connection status is unavailable. Contact support for help."
-msgstr "연결 상태를 확인할 수 없습니다. 지원팀에 문의하세요."
+msgstr ""
+"Lo stato della connessione non è disponibile. Contatta l’assistenza per "
+"ricevere aiuto."
 
 #: src/recovery-settings/recovery-settings-screen.js:25
 msgid ""
 "The latest store settings do not show your change. Review the selection and "
 "try saving again."
 msgstr ""
-"최신 스토어 설정에 변경 사항이 반영되지 않았습니다. 선택을 검토하고 다시 저장"
-"하세요."
+"Le ultime impostazioni del negozio non riflettono la modifica. Controlla la "
+"selezione e prova a salvare di nuovo."
 
 #: src/page/connection-panel.js:54
 msgid ""
 "The local connection needs to be re-established. Your Moda account and store "
 "data have not been removed."
 msgstr ""
-"로컬 연결을 다시 설정해야 합니다. Moda 계정과 스토어 데이터는 삭제되지 않았습"
-"니다."
+"È necessario ristabilire la connessione locale. L’account Moda e i dati del "
+"negozio non sono stati eliminati."
 
 #: src/billing/plan-catalogue.js:142
 msgid "The plan catalogue could not be loaded."
-msgstr "요금제 목록을 불러오지 못했습니다."
+msgstr "Impossibile caricare il catalogo dei piani."
 
 #: src/billing/notices.js:57
 msgid "The plan change needs reconciliation. Do not retry it automatically."
-msgstr "요금제 변경 내역을 대조해야 합니다. 자동으로 다시 시도하지 마세요."
+msgstr ""
+"Il cambio di piano richiede una riconciliazione. Non riprovare "
+"automaticamente."
 
 #: src/billing-screen.js:31
 msgid ""
 "The provider result is not yet known. Refresh the billing summary or contact "
 "support; do not retry automatically."
 msgstr ""
-"제공업체의 처리 결과가 아직 확인되지 않았습니다. 청구 요약을 새로고침하거나 "
-"지원팀에 문의하세요. 자동으로 다시 시도하지 마세요."
+"Il risultato del fornitore non è ancora noto. Aggiorna il riepilogo della "
+"fatturazione o contatta l’assistenza; non riprovare automaticamente."
 
 #: src/billing/top-up-section.js
 msgid "The purchase could not be started."
-msgstr "구매를 시작할 수 없습니다."
+msgstr "Impossibile avviare l’acquisto."
 
 #: src/page/connection-panel.js:137
 msgid ""
 "The saved local connection could not be verified. Contact support for help "
 "restoring the connection."
 msgstr ""
-"저장된 로컬 연결을 검증하지 못했습니다. 연결 복원에 도움이 필요하면 지원팀에 "
-"문의하세요."
+"Impossibile verificare la connessione locale salvata. Contatta l’assistenza "
+"per ripristinarla."
 
 #: src/recovery-settings/recovery-settings-screen.js:13
 msgid ""
 "The selected category or prompt is no longer available. Refresh the "
 "catalogue and choose an available category."
 msgstr ""
-"선택한 카테고리 또는 프롬프트를 더 이상 사용할 수 없습니다. 목록을 새로고침하"
-"고 사용 가능한 카테고리를 선택하세요."
+"La categoria o il prompt selezionato non è più disponibile. Aggiorna il "
+"catalogo e scegli una categoria disponibile."
 
 #: src/overview-screen.js:182
 msgid "The store overview could not be verified. Try again."
-msgstr "스토어 개요를 검증하지 못했습니다. 다시 시도하세요."
+msgstr "Impossibile verificare la panoramica del negozio. Riprova."
 
 #: src/overview-screen.js:172
 msgid ""
 "The store overview is temporarily unavailable. Your connection and store "
 "data have not been changed."
 msgstr ""
-"스토어 개요를 일시적으로 사용할 수 없습니다. 연결과 스토어 데이터는 변경되지 "
-"않았습니다."
+"La panoramica del negozio è temporaneamente non disponibile. La connessione "
+"e i dati del negozio non sono stati modificati."
 
 #: src/recovery-settings/recovery-settings-screen.js:137
 msgid "There are currently no selectable store categories."
-msgstr "현재 선택할 수 있는 스토어 카테고리가 없습니다."
+msgstr "Al momento non sono disponibili categorie del negozio selezionabili."
 
 #: src/page/connection-panel.js:117
 msgid ""
 "This WordPress site address differs from the address used for the Moda "
 "Interact connection. Contact support before changing the connection."
 msgstr ""
-"이 WordPress 사이트 주소는 Moda Interact 연결에 사용한 주소와 다릅니다. 연결"
-"을 변경하기 전에 지원팀에 문의하세요."
+"L’indirizzo di questo sito WordPress è diverso da quello utilizzato per la "
+"connessione a Moda Interact. Contatta l’assistenza prima di modificare la "
+"connessione."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This bundle already has a pending purchase. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"이 묶음은 이미 구매 대기 중입니다. 다시 시도하기 전에 결제 요약을 새로 고치세"
-"요."
+"È già presente un acquisto in sospeso per questo pacchetto. Aggiorna il "
+"riepilogo di fatturazione prima di riprovare."
 
 #: src/billing/top-up-section.js
 msgid "This bundle is no longer available."
-msgstr "이 묶음은 더 이상 사용할 수 없습니다."
+msgstr "Questo pacchetto non è più disponibile."
 
 #: src/billing-screen.js:39
 msgid "This plan is no longer available. Refresh the plan catalogue."
-msgstr "이 요금제는 더 이상 제공되지 않습니다. 요금제 목록을 새로고침하세요."
+msgstr "Questo piano non è più disponibile. Aggiorna il catalogo dei piani."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This purchase attempt could not be verified. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"이 구매 시도를 확인할 수 없습니다. 다시 시도하기 전에 결제 요약을 새로 고치세"
-"요."
+"Non è stato possibile verificare questo tentativo di acquisto. Aggiorna il "
+"riepilogo di fatturazione prima di riprovare."
 
 #: includes/Admin/NativeNavigation.php:85
 msgid "This section is not yet available for WooCommerce."
-msgstr "이 섹션은 아직 WooCommerce에서 사용할 수 없습니다."
+msgstr "Questa sezione non è ancora disponibile per WooCommerce."
 
 #: src/page/connection-panel.js:28
 msgid "This store is not connected to Moda Interact."
-msgstr "이 스토어는 Moda Interact에 연결되어 있지 않습니다."
+msgstr "Questo negozio non è connesso a Moda Interact."
 
 #: src/overview-screen.js:127
 msgid "Time zone"
-msgstr "시간대"
+msgstr "Fuso orario"
 
 #: src/read-access/read-access-panel.js:46
 msgid ""
 "To revoke the key at the store, open WooCommerce > Settings > Advanced > "
 "REST API."
 msgstr ""
-"상점에서 키를 취소하려면 WooCommerce > 설정 > 고급 > REST API로 이동하세요."
+"Per revocare la chiave nel negozio, apri WooCommerce > Impostazioni > "
+"Avanzate > API REST."
 
 #: src/billing/plan-catalogue.js:26
 #: src/recovery-settings/recovery-effective-summary.js:13
 #: src/recovery-settings/recovery-effective-summary.js:38
 msgid "Unavailable"
-msgstr "사용 불가"
+msgstr "Non disponibile"
 
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
 msgstr ""
-"카테고리가 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 카테고리를 새"
-"로고침하세요."
+"Non è stato possibile confermare se la categoria è stata salvata. Aggiorna "
+"le categorie prima di riprovare."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -922,396 +953,398 @@ msgstr "WooCommerce"
 
 #: src/page/connection-panel.js:82
 msgid "WordPress site"
-msgstr "WordPress 사이트"
+msgstr "Sito WordPress"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased recovery credits"
-msgstr "구매한 복구 크레딧"
+msgstr "Crediti di recupero acquistati"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased credit history"
-msgstr "구매한 크레딧 내역"
+msgstr "Storico dei crediti acquistati"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Review purchased credit lots and request refunds for unused credits."
 msgstr ""
-"구매한 크레딧 묶음을 확인하고 사용하지 않은 크레딧의 환불을 요청하세요."
+"Consulta i lotti di crediti acquistati e richiedi rimborsi per i crediti non "
+"utilizzati."
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Manage purchased credits"
-msgstr "구매한 크레딧 관리"
+msgstr "Gestisci i crediti acquistati"
 
 #: src/billing/plan-catalogue.js
 msgid "Subscription plans"
-msgstr "구독 요금제"
+msgstr "Piani di abbonamento"
 
 #: src/billing/plan-catalogue.js
 msgid "Choose the plan that fits your recovery volume"
-msgstr "복구 규모에 맞는 요금제를 선택하세요"
+msgstr "Scegli il piano adatto al tuo volume di recuperi"
 
 msgid "Awaiting confirmation"
-msgstr "확인 대기 중"
+msgstr "In attesa di conferma"
 
 msgid "Active"
-msgstr "활성"
+msgstr "Attivo"
 
 msgid "Refund pending"
-msgstr "환불 대기 중"
+msgstr "Rimborso in attesa"
 
 msgid "Completed"
-msgstr "완료"
+msgstr "Completato"
 
 msgid "Refunded"
-msgstr "환불 완료"
+msgstr "Rimborsato"
 
 msgid "Refund request being prepared"
-msgstr "환불 요청 준비 중"
+msgstr "Preparazione della richiesta di rimborso"
 
 msgid "Refund completed"
-msgstr "환불 완료"
+msgstr "Rimborso completato"
 
 msgid "Refund rejected"
-msgstr "환불 거절됨"
+msgstr "Rimborso rifiutato"
 
 msgid "Refund cancelled"
-msgstr "환불 취소됨"
+msgstr "Rimborso annullato"
 
 msgid "Refund needs review"
-msgstr "환불 검토 필요"
+msgstr "Rimborso da esaminare"
 
 msgid "Original credits"
-msgstr "원래 크레딧"
+msgstr "Crediti originali"
 
 msgid "Current credits"
-msgstr "현재 크레딧"
+msgstr "Crediti attuali"
 
 msgid "Reserved / in progress"
-msgstr "예약됨 / 진행 중"
+msgstr "Riservati / in corso"
 
 msgid "Available now"
-msgstr "현재 사용 가능"
+msgstr "Disponibili ora"
 
 msgid "Credits held for refund"
-msgstr "환불을 위해 보류된 크레딧"
+msgstr "Crediti trattenuti per il rimborso"
 
 msgid "Purchase date"
-msgstr "구매일"
+msgstr "Data di acquisto"
 
 msgid "Original purchase amount"
-msgstr "원래 구매 금액"
+msgstr "Importo originale dell’acquisto"
 
 msgid "Purchase"
-msgstr "구매"
+msgstr "Acquisto"
 
 msgid "All"
-msgstr "전체"
+msgstr "Tutti"
 
 msgid "Purchase history filters"
-msgstr "구매 내역 필터"
+msgstr "Filtri della cronologia acquisti"
 
 msgid "This purchase already has a refund request."
-msgstr "이 구매에는 이미 환불 요청이 있습니다."
+msgstr "Per questo acquisto esiste già una richiesta di rimborso."
 
 msgid "This purchase is not eligible for a refund."
-msgstr "이 구매는 환불 대상이 아닙니다."
+msgstr "Questo acquisto non è idoneo al rimborso."
 
 msgid "Request refund on WooCommerce.com"
-msgstr "WooCommerce.com에서 환불 요청"
+msgstr "Richiedi rimborso su WooCommerce.com"
 
 msgid "Opens WooCommerce.com in a new tab"
-msgstr "새 탭에서 WooCommerce.com 열기"
+msgstr "Apre WooCommerce.com in una nuova scheda"
 
 msgid "Purchase history pages"
-msgstr "구매 내역 페이지"
+msgstr "Pagine della cronologia acquisti"
 
 msgid "%s per page"
-msgstr "페이지당 %s개"
+msgstr "%s per pagina"
 
 msgid "%1$s–%2$s of %3$s"
-msgstr "총 %3$s개 중 %1$s-%2$s"
+msgstr "%1$s-%2$s di %3$s"
 
 msgid "Previous"
-msgstr "이전"
+msgstr "Precedente"
 
 msgid "Page %1$s of %2$s"
-msgstr "%2$s페이지 중 %1$s페이지"
+msgstr "Pagina %1$s di %2$s"
 
 msgid "Next"
-msgstr "다음"
+msgstr "Successivo"
 
 msgid "Loading purchase history…"
-msgstr "구매 내역 불러오는 중…"
+msgstr "Caricamento della cronologia degli acquisti…"
 
 msgid "Purchase history could not be loaded. Please try again."
-msgstr "구매 내역을 불러오지 못했습니다. 다시 시도하세요."
+msgstr "Impossibile caricare la cronologia degli acquisti. Riprova."
 
 msgid "No purchases match this view."
-msgstr "이 보기에 해당하는 구매가 없습니다."
+msgstr "Nessun acquisto corrisponde a questa vista."
 
 msgid "Back to billing"
-msgstr "청구 페이지로 돌아가기"
+msgstr "Torna alla fatturazione"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
-msgstr "모든 상태"
+msgstr "Tutti gli stati"
 
 #: src/recoveries/filters/recovery-filter-form.js:91
 msgid "Apply filters"
-msgstr "필터 적용"
+msgstr "Applica filtri"
 
 #: src/recoveries/recoveries-header.js:12
 msgid "Browse recovery attempts and their latest outcomes."
-msgstr "구매 복구 시도와 최신 결과를 확인하세요."
+msgstr "Consulta i tentativi di recupero e i risultati più recenti."
 
 #: src/recoveries/filters/recovery-filter-form.js:9
 #: src/recoveries/list/recovery-status-badge.js:10
 msgid "Cancelled"
-msgstr "취소됨"
+msgstr "Annullato"
 
 #: src/recoveries/list/recovery-row.js:33
 msgid "Checkout value"
-msgstr "체크아웃 금액"
+msgstr "Valore del checkout"
 
 #. translators: %s: checkout date.
 #: src/recoveries/list/recovery-row.js:25
 msgid "Checkout · %s"
-msgstr "체크아웃 · %s"
+msgstr "Checkout · %s"
 
 #: src/recoveries/filters/recovery-filter-form.js:101
 msgid "Choose valid dates, up to 366 days, ending no later than today."
-msgstr "오늘 이전에 끝나는 최대 366일의 유효한 날짜를 선택하세요."
+msgstr "Scegli date valide, fino a 366 giorni, con termine non oltre oggi."
 
 #: src/recoveries/filters/recovery-filter-panel.js:37
 msgid "Clear filters"
-msgstr "필터 지우기"
+msgstr "Cancella filtri"
 
 #: src/recoveries/filters/recovery-date-presets.js:8
 #: src/recoveries/filters/recovery-date-presets.js:40
 msgid "Custom dates"
-msgstr "날짜 지정"
+msgstr "Date personalizzate"
 
 #: src/recoveries/list/recovery-status-badge.js:5
 msgid "Detected"
-msgstr "감지됨"
+msgstr "Rilevato"
 
 #: src/recoveries/list/recovery-status-badge.js:7
 msgid "Engaged"
-msgstr "참여함"
+msgstr "Coinvolto"
 
 #: src/recoveries/filters/recovery-filter-form.js:8
 #: src/recoveries/list/recovery-status-badge.js:9
 msgid "Expired"
-msgstr "만료됨"
+msgstr "Scaduto"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "From"
-msgstr "시작일"
+msgstr "Dal"
 
 #: src/recoveries/list/recovery-row.js:22
 msgid "Guest"
-msgstr "게스트"
+msgstr "Ospite"
 
 #: src/recoveries/filters/recovery-date-presets.js:7
 msgid "Last 30 days"
-msgstr "최근 30일"
+msgstr "Ultimi 30 giorni"
 
 #: src/recoveries/filters/recovery-date-presets.js:6
 msgid "Last 7 days"
-msgstr "최근 7일"
+msgstr "Ultimi 7 giorni"
 
 #: src/recoveries/states/recovery-results-state.js:7
 msgid "Loading recoveries…"
-msgstr "구매 복구 불러오는 중…"
+msgstr "Caricamento dei recuperi…"
 
 #: src/recoveries/list/recovery-status-badge.js:6
 msgid "Message sent"
-msgstr "메시지 전송됨"
+msgstr "Messaggio inviato"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No matching recoveries"
-msgstr "일치하는 구매 복구가 없습니다"
+msgstr "Nessun recupero corrispondente"
 
 #: src/recoveries/filters/recovery-filter-form.js:6
 msgid "Ongoing"
-msgstr "진행 중"
+msgstr "In corso"
 
 #: src/recoveries/states/recovery-results-state.js:9
 msgid "Recoveries could not be loaded."
-msgstr "구매 복구를 불러올 수 없습니다."
+msgstr "Impossibile caricare i recuperi."
 
 #: src/recoveries/states/recovery-results-state.js:6
 msgid "Recovery data is not connected."
-msgstr "복구 데이터가 아직 연결되지 않았습니다."
+msgstr "I dati di recupero non sono ancora collegati."
 
 #: src/recoveries/list/recovery-pagination.js:9
 msgid "Recovery pages"
-msgstr "구매 복구 페이지"
+msgstr "Pagine dei recuperi"
 
 #: src/recoveries/states/recovery-results-state.js:20
 msgid "Recovery records will appear after the read API is connected."
-msgstr "읽기 API가 연결되면 복구 기록이 표시됩니다."
+msgstr ""
+"I record di recupero compariranno quando l’API di lettura sarà collegata."
 
 #: src/recoveries/recoveries-header.js:22
 msgid "Refresh"
-msgstr "새로고침"
+msgstr "Aggiorna"
 
 #: src/recoveries/filters/recovery-filter-form.js:54
 msgid "Search customer"
-msgstr "고객 검색"
+msgstr "Cerca cliente"
 
 #: src/recoveries/list/recovery-row.js:35
 msgid "Started"
-msgstr "시작 시간"
+msgstr "Inizio"
 
 #: src/recoveries/filters/recovery-filter-form.js:70
 #: src/recoveries/list/recovery-row.js:31
 msgid "Status"
-msgstr "상태"
+msgstr "Stato"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "To"
-msgstr "종료일"
+msgstr "Al"
 
 #: src/recoveries/filters/recovery-date-presets.js:5
 msgid "Today"
-msgstr "오늘"
+msgstr "Oggi"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No recoveries yet"
-msgstr "아직 구매 복구가 없습니다"
+msgstr "Nessun recupero per ora"
 
 #: src/recoveries/states/recovery-results-state.js:32
 msgid "Recovery records will appear here when recovery starts."
-msgstr "구매 복구가 시작되면 여기에 기록이 표시됩니다."
+msgstr "I record appariranno qui quando inizierà un recupero."
 
 #: src/recoveries/states/recovery-results-state.js:35
 msgid "Try another date range, customer or status."
-msgstr "다른 날짜 범위, 고객 또는 상태를 시도하세요."
+msgstr "Prova un altro intervallo, cliente o stato."
 
 #: includes/Checkout/CheckoutOutreachOfferChoicePresenter.php:61
 msgid "Try the offered coupons instead"
-msgstr "대신 제안된 쿠폰 사용해 보기"
+msgstr "Prova invece i coupon offerti"
 
 #: src/recoveries/detail/conversation/conversation-message.js:36
 msgid "Automated message"
-msgstr "자동 메시지"
+msgstr "Messaggio automatico"
 
 #: src/recoveries/detail/recovery-detail-screen.js:16
 msgid "Back to recoveries"
-msgstr "복구 목록으로 돌아가기"
+msgstr "Torna ai recuperi"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:18
 #: src/recoveries/detail/conversation/conversation-panel.js:26
 msgid "Conversation"
-msgstr "대화"
+msgstr "Conversazione"
 
 #: src/recoveries/detail/conversation/conversation-message.js:35
 msgid "Customer"
-msgstr "고객"
+msgstr "Cliente"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:30
 msgid "Jump to latest"
-msgstr "최신 메시지로 이동"
+msgstr "Vai agli ultimi messaggi"
 
 #: src/recoveries/detail/conversation/conversation-message.js:34
 msgid "Moda assistant"
-msgstr "Moda 어시스턴트"
+msgstr "Assistente Moda"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:39
 msgid "No conversation recorded."
-msgstr "기록된 대화가 없습니다."
+msgstr "Nessuna conversazione registrata."
 
 #: src/recoveries/detail/context/related-recoveries.js:32
 msgid "No related recoveries."
-msgstr "관련 복구가 없습니다."
+msgstr "Nessun recupero correlato."
 
 #: src/recoveries/detail/recovery-detail-header.js:14
 #: src/recoveries/detail/recovery-detail-header.js:17
 msgid "Recovery details"
-msgstr "복구 세부정보"
+msgstr "Dettagli del recupero"
 
 #: src/recoveries/detail/recovery-detail-screen.js:20
 msgid "Recovery unavailable."
-msgstr "복구를 사용할 수 없습니다."
+msgstr "Recupero non disponibile."
 
 #: src/recoveries/detail/context/related-recoveries.js:15
 #: src/recoveries/detail/context/related-recoveries.js:35
 msgid "Related recoveries"
-msgstr "관련 복구"
+msgstr "Recuperi correlati"
 
 #: src/recoveries/detail/conversation/conversation-message.js:37
 msgid "Team member"
-msgstr "팀원"
+msgstr "Membro del team"
 
 #: src/recoveries/detail/states/detail-section-state.js:8
 msgid "This section could not be loaded."
-msgstr "이 섹션을 불러오지 못했습니다."
+msgstr "Impossibile caricare questa sezione."
 
 #: src/recoveries/detail/conversation/conversation-message.js:51
 msgid "Transcription unavailable"
-msgstr "녹취를 사용할 수 없음"
+msgstr "Trascrizione non disponibile"
 
 #: src/recoveries/detail/conversation/conversation-message.js:38
 msgid "Unknown sender"
-msgstr "알 수 없는 발신자"
+msgstr "Mittente sconosciuto"
 
 #: src/recoveries/detail/conversation/conversation-message.js:54
 msgid "Unsupported message"
-msgstr "지원하지 않는 메시지"
+msgstr "Messaggio non supportato"
 
 #: src/recoveries/detail/conversation/conversation-message.js:48
 msgid "Voice message"
-msgstr "음성 메시지"
+msgstr "Messaggio vocale"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Pending"
-msgstr "대기 중"
+msgstr "In attesa"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Sent"
-msgstr "전송됨"
+msgstr "Inviato"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Delivered"
-msgstr "전달됨"
+msgstr "Consegnato"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Read"
-msgstr "읽음"
+msgstr "Letto"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Failed"
-msgstr "실패"
+msgstr "Non riuscito"
 
 #: src/recovery-settings/recovery-behaviour-panel.js:62
 msgid "Save recovery behaviour"
-msgstr "복구 동작 저장"
+msgstr "Salva comportamento di recupero"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:56
 msgid "Review the recovery settings and try again."
-msgstr "설정을 확인한 후 다시 시도하세요."
+msgstr "Controlla le impostazioni e riprova."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:89
 msgid ""
 "Discount assistance follows the offer choice below, for both Free and Paid "
 "plans. Follow-ups remain separately chargeable."
 msgstr ""
-"할인 지원은 무료 및 유료 요금제 모두 아래 선택을 따릅니다. 후속 메시지는 별도"
-"로 청구됩니다."
+"L’assistenza sugli sconti segue la scelta sottostante, per piani gratuiti e "
+"a pagamento. I solleciti restano addebitati separatamente."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:104
 #: src/recovery-settings/recovery-behaviour-fields.js:118
 msgid "Start recovery after (minutes) of checkout inactivity"
-msgstr "결제 비활성 후 (분) 지나면 복구 시작"
+msgstr "Avvia il recupero dopo (minuti) di inattività al checkout"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:151
 #: src/recovery-settings/recovery-behaviour-fields.js:169
 msgid "Send one follow-up when the customer has not replied"
-msgstr "고객이 응답하지 않으면 후속 메시지 한 번 보내기"
+msgstr "Invia un seguito se il cliente non ha risposto"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:179
 msgid "After (minutes)"
-msgstr "(분) 후"
+msgstr "Dopo (minuti)"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:195
 msgid ""
@@ -1320,304 +1353,311 @@ msgid ""
 "up is a new proactive recovery attempt and uses another recovery credit. "
 "Follow-up timing is measured from the last proactive recovery message sent."
 msgstr ""
-"고객이 응답하면 대화를 계속해도 추가 복구 크레딧을 사용하지 않습니다. 예약된 "
-"후속 메시지는 새로운 선제적 복구 시도이며 추가 크레딧을 사용합니다. 시간은 마"
-"지막으로 보낸 선제적 복구 메시지부터 측정됩니다."
+"La risposta del cliente non usa un altro credito di recupero. Un seguito "
+"programmato è un nuovo tentativo proattivo e usa un altro credito. Il tempo "
+"decorre dall’ultimo messaggio proattivo inviato."
 
 #: src/recovery-settings/recovery-offer-choices.js:63
 msgid "WooCommerce coupon selection is not yet available."
-msgstr "WooCommerce 쿠폰 선택 기능은 아직 사용할 수 없습니다."
+msgstr "La selezione dei coupon WooCommerce non è ancora disponibile."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour saved."
-msgstr "복구 동작이 저장되었습니다."
+msgstr "Comportamento di recupero salvato."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid ""
 "Recovery settings changed elsewhere. Refresh to review the latest policy "
 "before saving again. Your edits are still visible."
 msgstr ""
-"복구 설정이 다른 곳에서 변경되었습니다. 다시 저장하기 전에 새로고침하여 최신 "
-"정책을 확인하세요. 입력한 변경 사항은 계속 표시됩니다."
+"Le impostazioni di recupero sono state modificate altrove. Aggiorna per "
+"verificare i criteri più recenti prima di salvare di nuovo. Le modifiche "
+"restano visibili."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour could not be saved. Your edits are still visible."
-msgstr "복구 동작을 저장하지 못했습니다. 입력한 변경 사항은 계속 표시됩니다."
+msgstr ""
+"Impossibile salvare il comportamento di recupero. Le modifiche restano "
+"visibili."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery settings could not be loaded. Refresh to retry."
-msgstr "복구 설정을 불러오지 못했습니다. 새로고침하여 다시 시도하세요."
+msgstr ""
+"Impossibile caricare le impostazioni di recupero. Aggiorna per riprovare."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Refreshing will replace unsaved recovery changes."
-msgstr "새로고침하면 저장하지 않은 복구 변경 사항이 대체됩니다."
+msgstr "L’aggiornamento sostituirà le modifiche di recupero non salvate."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 0 and 10,080."
-msgstr "0~10,080 사이의 정수 분 값을 입력하세요."
+msgstr "Inserisci un numero intero di minuti compreso tra 0 e 10.080."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 60 and 10,080."
-msgstr "60~10,080 사이의 정수 분 값을 입력하세요."
+msgstr "Inserisci un numero intero di minuti compreso tra 60 e 10.080."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Browse coupons"
-msgstr "쿠폰 찾아보기"
+msgstr "Sfoglia i coupon"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid ""
 "Preview only. Coupon choices are not saved or used in recovery messages."
 msgstr ""
-"미리보기 전용입니다. 선택한 쿠폰은 저장되거나 복구 메시지에 사용되지 않습니"
-"다."
+"Solo anteprima. I coupon selezionati non vengono salvati né utilizzati nei "
+"messaggi di recupero."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search coupons"
-msgstr "쿠폰 검색"
+msgstr "Cerca coupon"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search"
-msgstr "검색"
+msgstr "Cerca"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Coupons could not be loaded."
-msgstr "쿠폰을 불러올 수 없습니다."
+msgstr "Impossibile caricare i coupon."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "No coupons found."
-msgstr "쿠폰을 찾을 수 없습니다."
+msgstr "Nessun coupon trovato."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Review required"
-msgstr "검토 필요"
+msgstr "Verifica necessaria"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Select for preview: %s"
-msgstr "미리보기 선택: %s"
+msgstr "Seleziona per l’anteprima: %s"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "%s selected"
-msgstr "%s개 선택됨"
+msgstr "%s selezionati"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Select at least one coupon."
-msgstr "쿠폰을 하나 이상 선택하세요."
+msgstr "Seleziona almeno un coupon."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Discard changes"
-msgstr "변경 사항 취소"
+msgstr "Annulla modifiche"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "No discount will be offered."
-msgstr "할인이 제공되지 않습니다."
+msgstr "Non verrà offerto alcuno sconto."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "This saves your preference; it does not send or redeem a coupon."
-msgstr "이 작업은 설정만 저장하며 쿠폰을 보내거나 사용하지 않습니다."
+msgstr ""
+"Questa opzione salva solo la preferenza; non invia né riscatta un coupon."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Coupon synchronisation is pending or unavailable."
-msgstr "쿠폰 동기화가 대기 중이거나 사용할 수 없습니다."
+msgstr "La sincronizzazione dei coupon è in attesa o non disponibile."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Retry coupons"
-msgstr "쿠폰 다시 불러오기"
+msgstr "Riprova a caricare i coupon"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "WooCommerce determines whether a coupon can be redeemed."
-msgstr "쿠폰을 사용할 수 있는지는 WooCommerce에서 결정합니다."
+msgstr "WooCommerce determina se un coupon può essere utilizzato."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Choose promotional recovery credits available to your store."
-msgstr "스토어에서 사용할 수 있는 복구 프로모션 크레딧을 선택하세요."
+msgstr ""
+"Scegli i crediti promozionali per il recupero disponibili per il tuo negozio."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Current promotion"
-msgstr "현재 프로모션"
+msgstr "Promozione corrente"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Available promotions"
-msgstr "사용 가능한 프로모션"
+msgstr "Promozioni disponibili"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion history"
-msgstr "프로모션 내역"
+msgstr "Cronologia promozioni"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion offers are not yet available for WooCommerce."
-msgstr "WooCommerce에서는 아직 프로모션 혜택을 사용할 수 없습니다."
+msgstr "Le offerte promozionali non sono ancora disponibili per WooCommerce."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Select promotion"
-msgstr "프로모션 선택"
+msgstr "Seleziona promozione"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotions available."
-msgstr "사용 가능한 프로모션이 없습니다."
+msgstr "Nessuna promozione disponibile."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotion history."
-msgstr "프로모션 내역이 없습니다."
+msgstr "Nessuna cronologia promozioni."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "%s credits"
-msgstr "%s 크레딧"
+msgstr "%s crediti"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Expires %s"
-msgstr "만료일 %s"
+msgstr "Scade il %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Remaining %s"
-msgstr "남은 수량 %s"
+msgstr "Rimanenti: %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Previously claimed"
-msgstr "이미 사용함"
+msgstr "Già richiesta"
 
 #: src/promotions/presentation.js
 msgid "Exhausted"
-msgstr "모두 소진됨"
+msgstr "Esaurita"
 
 #: src/promotions/presentation.js
 msgid "Granted %s"
-msgstr "지급: %s"
+msgstr "Assegnati: %s"
 
 #: src/promotions/presentation.js
 msgid "Used %s"
-msgstr "사용: %s"
+msgstr "Utilizzati: %s"
 
 #: src/promotions/presentation.js
 msgid "Selected %s"
-msgstr "선택일 %s"
+msgstr "Selezionata il %s"
 
 msgid "Contact Moda support and review your messages."
-msgstr "Moda 지원팀에 문의하고 메시지를 확인하세요."
+msgstr "Contatta l’assistenza Moda e consulta i tuoi messaggi."
 
 msgid "Support messages are not yet available for WooCommerce."
-msgstr "WooCommerce에서는 아직 지원 메시지를 사용할 수 없습니다."
+msgstr "I messaggi di assistenza non sono ancora disponibili per WooCommerce."
 
 msgid "Support messages could not be loaded."
-msgstr "지원 메시지를 불러올 수 없습니다."
+msgstr "Impossibile caricare i messaggi di assistenza."
 
 msgid "No messages yet."
-msgstr "아직 메시지가 없습니다."
+msgstr "Ancora nessun messaggio."
 
 msgid "Support thread"
-msgstr "지원 대화"
+msgstr "Conversazione con l’assistenza"
 
 msgid "Support pages"
-msgstr "지원 페이지"
+msgstr "Pagine dell’assistenza"
 
 msgid "You"
-msgstr "나"
+msgstr "Tu"
 
 msgid "System"
-msgstr "시스템"
+msgstr "Sistema"
 
 msgid "Moda Support"
-msgstr "Moda 지원"
+msgstr "Assistenza Moda"
 
 msgid "Unread"
-msgstr "읽지 않음"
+msgstr "Non letto"
 
 msgid "Translation unavailable"
-msgstr "번역을 사용할 수 없음"
+msgstr "Traduzione non disponibile"
 
 msgid "Translation pending"
-msgstr "번역 대기 중"
+msgstr "Traduzione in attesa"
 
 msgid "View translation"
-msgstr "번역 보기"
+msgstr "Visualizza traduzione"
 
 msgid "View original"
-msgstr "원문 보기"
+msgstr "Visualizza originale"
 
 msgid "View conversation"
-msgstr "대화 보기"
+msgstr "Visualizza conversazione"
 
 msgid "View billing"
-msgstr "결제 정보 보기"
+msgstr "Visualizza fatturazione"
 
 msgid "Contact support"
-msgstr "지원팀에 문의"
+msgstr "Contatta l’assistenza"
 
 msgid "Message"
-msgstr "메시지"
+msgstr "Messaggio"
 
 msgid "Sending…"
-msgstr "전송 중…"
+msgstr "Invio in corso…"
 
 msgid "Send"
-msgstr "보내기"
+msgstr "Invia"
 
 msgid "Sending support messages is not yet available for WooCommerce."
-msgstr "WooCommerce에서는 아직 지원 메시지를 보낼 수 없습니다."
+msgstr ""
+"L’invio di messaggi all’assistenza non è ancora disponibile per WooCommerce."
 
 msgid "Enter 1 to 500 characters."
-msgstr "1~500자를 입력하세요."
+msgstr "Inserisci da 1 a 500 caratteri."
 
 msgid "The message could not be sent."
-msgstr "메시지를 보내지 못했습니다."
+msgstr "Impossibile inviare il messaggio."
 
 msgid "You do not have permission to view support messages."
-msgstr "지원 메시지를 볼 권한이 없습니다."
+msgstr "Non hai l’autorizzazione per visualizzare i messaggi di assistenza."
 
 #: src/recovery-settings/feature-preferences-panel.js:8
 msgid "Feature preferences are not yet available for this WooCommerce store. No feature settings have been changed."
-msgstr "이 WooCommerce 스토어에서는 아직 기능 설정을 사용할 수 없습니다. 설정이 변경되지 않았습니다."
+msgstr "Le preferenze delle funzionalità non sono ancora disponibili per questo negozio WooCommerce. Nessuna impostazione è stata modificata."
 
 #: src/recovery-settings/feature-preferences-panel.js:13
 msgid "You do not have permission to view these feature settings."
-msgstr "이 기능 설정을 볼 권한이 없습니다."
+msgstr "Non hai il permesso di visualizzare queste impostazioni."
 
 #: src/recovery-settings/feature-preferences-panel.js:18
 msgid "Feature settings changed elsewhere. Refresh to review the latest settings."
-msgstr "기능 설정이 다른 곳에서 변경되었습니다. 새로고침하여 최신 설정을 확인하세요."
+msgstr "Le impostazioni sono state modificate altrove. Aggiorna per vedere quelle recenti."
 
 #: src/recovery-settings/feature-preferences-panel.js:23
 msgid "Feature settings could not be loaded or saved. Refresh to retry."
-msgstr "기능 설정을 불러오거나 저장하지 못했습니다. 새로고침 후 다시 시도하세요."
+msgstr "Impossibile caricare o salvare le impostazioni. Aggiorna e riprova."
 
 #: src/recovery-settings/feature-preferences-panel.js:95
 msgid "Conversation features"
-msgstr "대화 기능"
+msgstr "Funzioni di conversazione"
 
 #: src/recovery-settings/feature-preferences-panel.js:97
 msgid "Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only."
-msgstr "핵심 대화 기능은 항상 활성화됩니다. 선택 기능은 켜거나 끌 수 있으며 변경 사항은 새 대화에만 적용됩니다."
+msgstr "Le funzionalità principali delle conversazioni sono sempre attive. Puoi attivare o disattivare le funzionalità opzionali; le modifiche si applicano solo alle nuove conversazioni."
 
 #: src/recovery-settings/feature-preferences-panel.js:113
 msgid "No eligible features are available on your current plan."
-msgstr "현재 요금제에 이용 가능한 기능이 없습니다."
+msgstr "Nessuna funzione disponibile per il piano attuale."
 
 #: src/recovery-settings/feature-preferences-panel.js:141
 msgid "Optional"
-msgstr "선택"
+msgstr "Facoltativo"
 
 #: src/recovery-settings/feature-preferences-panel.js:41
 msgid "Always enabled"
-msgstr "항상 활성화"
+msgstr "Sempre attivo"
 
 #: src/recovery-settings/feature-preferences-panel.js:44 src/recovery-settings/whatsapp-consent-guidance.js:51
 msgid "Currently enabled"
-msgstr "현재 활성화"
+msgstr "Attualmente attivo"
 
 #: src/recovery-settings/feature-preferences-panel.js:45 src/recovery-settings/whatsapp-consent-guidance.js:52
 msgid "Currently disabled"
-msgstr "현재 비활성화"
+msgstr "Attualmente disattivo"
 
 #: src/recovery-settings/feature-preferences-panel.js:160
 msgid "Refresh features"
-msgstr "기능 새로고침"
+msgstr "Aggiorna funzionalità"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:28
 msgid "Source name"
-msgstr "소스 이름"
+msgstr "Nome della fonte"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:30
 msgid "Purpose"
-msgstr "용도"
+msgstr "Scopo"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:36
 msgid "URL"
@@ -1625,1324 +1665,1325 @@ msgstr "URL (https)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:45
 msgid "Add web page"
-msgstr "웹 페이지 추가"
+msgstr "Aggiungi pagina web"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:46
 msgid "Upload file"
-msgstr "파일 업로드"
+msgstr "Carica file"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:16
 msgid "You do not have permission to manage knowledge sources."
-msgstr "지식 소스를 관리할 권한이 없습니다."
+msgstr "Non disponi dell’autorizzazione per gestire le fonti di conoscenza."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:17
 msgid "Knowledge sources changed elsewhere. Refresh to review them."
-msgstr "지식 소스가 다른 곳에서 변경되었습니다. 새로고침하여 확인하세요."
+msgstr "Le fonti di conoscenza sono state modificate altrove. Aggiorna per verificarle."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:18
 msgid "Knowledge sources could not be loaded. Try again later."
-msgstr "지식 소스를 불러오지 못했습니다. 나중에 다시 시도하세요."
+msgstr "Impossibile caricare le fonti di conoscenza. Riprova più tardi."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:24
 msgid "Merchant Knowledge"
-msgstr "스토어 지식"
+msgstr "Conoscenza del negozio"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "Merchant Knowledge configuration is unavailable on the current plan."
-msgstr "현재 플랜에서는 스토어 지식을 구성할 수 없습니다."
+msgstr "La configurazione della conoscenza del negozio non è disponibile con il piano attuale."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:7
 msgid "Ready"
-msgstr "준비됨"
+msgstr "Pronta"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:10
 msgid "Processing"
-msgstr "처리 중"
+msgstr "In elaborazione"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:18
 msgid "No knowledge sources configured."
-msgstr "구성된 지식 소스가 없습니다."
+msgstr "Nessuna fonte di conoscenza configurata."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:20
 msgid "Move source up"
-msgstr "소스 위로 이동"
+msgstr "Sposta la fonte in alto"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:21
 msgid "Move source down"
-msgstr "소스 아래로 이동"
+msgstr "Sposta la fonte in basso"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:23
 msgid "Edit"
-msgstr "수정"
+msgstr "Modifica"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:24
 msgid "Replace file"
-msgstr "파일 교체"
+msgstr "Sostituisci file"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:25
 msgid "Delete"
-msgstr "삭제"
+msgstr "Elimina"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:38
 msgid "Processing failed"
-msgstr "처리 실패"
+msgstr "Elaborazione non riuscita"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "%1$s of %2$s sources configured"
-msgstr "%2$s개 중 %1$s개 소스 구성됨"
+msgstr "%1$s di %2$s fonti configurate"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:62
 msgid "%s active content units"
-msgstr "활성 콘텐츠 단위 %s개"
+msgstr "%s unità di contenuto attive"
 
 msgid "CSV spreadsheet"
-msgstr "CSV 스프레드시트"
+msgstr "Foglio di calcolo CSV"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:37
 msgid "Company information"
-msgstr "회사 정보"
+msgstr "Informazioni aziendali"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:87
 msgid "Configured — over current source limit"
-msgstr "구성됨 — 현재 소스 한도 초과"
+msgstr "Configurata — oltre il limite attuale di fonti"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:72
 msgid "Configured — processing paused"
-msgstr "구성됨 — 처리 일시 중지"
+msgstr "Configurata — elaborazione in pausa"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:82
 msgid "Configured — source type unavailable"
-msgstr "구성됨 — 소스 유형을 사용할 수 없음"
+msgstr "Configurata — tipo di fonte non disponibile"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:77
 msgid "Configured — unavailable on current plan"
-msgstr "구성됨 — 현재 플랜에서 사용할 수 없음"
+msgstr "Configurata — non disponibile con il piano attuale"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:39
 msgid "Customer support"
-msgstr "고객 지원"
+msgstr "Assistenza clienti"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:79
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:40
 msgid "Data format"
-msgstr "데이터 형식"
+msgstr "Formato dati"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:62
 msgid "Excel spreadsheet (.xlsx)"
-msgstr "Excel 스프레드시트(.xlsx)"
+msgstr "Foglio di calcolo Excel (.xlsx)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:3
 msgid "File"
-msgstr "파일"
+msgstr "File"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:43
 msgid "Frequently asked questions"
-msgstr "자주 묻는 질문"
+msgstr "Domande frequenti"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
 msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
-msgstr "스토어 지식을 활성화할 때까지 수집 및 검색이 비활성화됩니다. 구성된 소스는 유지됩니다."
+msgstr "Acquisizione e recupero sono disattivati finché Conoscenza del negozio non viene abilitata. Le fonti configurate vengono conservate."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:50
 msgid "Language"
-msgstr "언어"
+msgstr "Lingua"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:68
 msgid "Last processed %s"
-msgstr "마지막 처리: %s"
+msgstr "Ultima elaborazione: %s"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:108
 msgid "Maximum upload size: %s bytes"
-msgstr "최대 업로드 크기: %s바이트"
+msgstr "Dimensione massima del caricamento: %s byte"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:57
 msgid "No URL recorded"
-msgstr "기록된 URL 없음"
+msgstr "Nessun URL registrato"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:50
 msgid "No web page source types are available for this plan."
-msgstr "이 플랜에서 사용할 수 있는 웹 페이지 소스 유형이 없습니다."
+msgstr "Nessun tipo di fonte pagina web è disponibile per questo piano."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:41
 msgid "Policies"
-msgstr "정책"
+msgstr "Normative"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:49
 msgid "Pricing"
-msgstr "가격"
+msgstr "Prezzi"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:45
 msgid "Product information"
-msgstr "제품 정보"
+msgstr "Informazioni sui prodotti"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:119
 msgid "Reprocess"
-msgstr "다시 처리"
+msgstr "Elabora di nuovo"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:38
 msgid "Save"
-msgstr "저장"
+msgstr "Salva"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:47
 msgid "Shipping and delivery"
-msgstr "배송"
+msgstr "Spedizione e consegna"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:99
 msgid "Superseded"
-msgstr "대체됨"
+msgstr "Sostituita"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:92
 msgid "This page updates automatically while the source is processing."
-msgstr "소스를 처리하는 동안 이 페이지가 자동으로 업데이트됩니다."
+msgstr "Questa pagina si aggiorna automaticamente durante l’elaborazione della fonte."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:58
 msgid "Web page"
-msgstr "웹페이지"
+msgstr "Pagina web"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "잘림"
+msgstr "troncato"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "잘림"
+msgstr "troncato"
 #: src/usage-history/usage-history-toolbar.js
 msgid "All events"
-msgstr "모든 이벤트"
+msgstr "Tutti gli eventi"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Billing periods"
-msgstr "청구 기간"
+msgstr "Periodi di fatturazione"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Current usage"
-msgstr "현재 사용량"
+msgstr "Utilizzo attuale"
 
 #: src/usage-history/usage-history-results.js
 msgid "Event type"
-msgstr "이벤트 유형"
+msgstr "Tipo di evento"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime usage"
-msgstr "평생 사용량"
+msgstr "Utilizzo a vita"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Loading usage history…"
-msgstr "사용 내역 불러오는 중…"
+msgstr "Caricamento cronologia utilizzo…"
 
 #: src/usage-history/usage-history-results.js
 msgid "No recorded usage for this period."
-msgstr "이 기간에 기록된 사용량이 없습니다."
+msgstr "Nessun utilizzo registrato per questo periodo."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Past paid usage"
-msgstr "과거 유료 사용량"
+msgstr "Utilizzo a pagamento precedente"
 
 #: src/billing-screen.js
 msgid "Quantity"
-msgstr "수량"
+msgstr "Quantità"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded at"
-msgstr "기록 일시"
+msgstr "Registrato il"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded usage"
-msgstr "기록된 사용량"
+msgstr "Utilizzo registrato"
 
 #: src/recovery-summary-client.js
 msgid "Recovery"
-msgstr "복구"
+msgstr "Recupero"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recovery conversation"
-msgstr "복구 대화"
+msgstr "Conversazione di recupero"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Review your recorded recovery conversation usage."
-msgstr "기록된 복구 대화 사용량을 확인하세요."
+msgstr "Consulta l’utilizzo registrato delle conversazioni di recupero."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Rows per page"
-msgstr "페이지당 행 수"
+msgstr "Righe per pagina"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Select a period"
-msgstr "기간 선택"
+msgstr "Seleziona un periodo"
 
 #: src/usage-history/usage-history-screen.js
 msgid "The selected billing period is unavailable."
-msgstr "선택한 청구 기간을 사용할 수 없습니다."
+msgstr "Il periodo di fatturazione selezionato non è disponibile."
 
 #: src/usage-history/usage-history-screen.js
 msgid "This usage history page is no longer valid. Clear the selection to start again."
-msgstr "이 내역 페이지는 더 이상 유효하지 않습니다. 선택을 지우고 다시 시작하세요."
+msgstr "Questa pagina della cronologia non è più valida. Cancella la selezione per ricominciare."
 
 #: src/usage-history/usage-history-results.js
 msgid "Unlinked"
-msgstr "연결되지 않음"
+msgstr "Non collegato"
 
 #: src/billing-screen.js
 msgid "Usage history"
-msgstr "사용 내역"
+msgstr "Cronologia utilizzo"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history could not be loaded. Please try again."
-msgstr "사용 내역을 불러오지 못했습니다. 다시 시도하세요."
+msgstr "Impossibile caricare la cronologia utilizzo. Riprova."
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history is currently unavailable for this store."
-msgstr "현재 이 스토어의 사용 내역을 확인할 수 없습니다."
+msgstr "La cronologia di utilizzo non è attualmente disponibile per questo negozio."
 
 #: src/usage-history/usage-history-results.js
 msgid "Usage history pages"
-msgstr "사용 내역 페이지"
+msgstr "Pagine della cronologia utilizzo"
 
 #: src/usage-history/usage-history-results.js
 msgid "View recovery"
-msgstr "복구 보기"
+msgstr "Visualizza recupero"
 
 #: src/usage-history/usage-history-screen.js
 msgid "You do not have permission to view usage history."
-msgstr "사용 내역을 볼 권한이 없습니다."
+msgstr "Non hai il permesso di visualizzare la cronologia utilizzo."
 
 #: src/recovery-settings/store-assistant-context.js:23
 msgid "Store classification and reference material used by the assistant."
-msgstr "어시스턴트가 사용하는 스토어 분류 및 참고 자료입니다."
+msgstr "Classificazione del negozio e materiale di riferimento utilizzato dall'assistente."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:21
 msgid "The changes were saved, but the knowledge sources could not be refreshed. Retry to load the latest list."
-msgstr "변경 사항은 저장되었지만 지식 소스 목록을 새로 고칠 수 없습니다. 다시 시도하여 최신 목록을 불러오세요."
+msgstr "Le modifiche sono state salvate, ma non è stato possibile aggiornare le fonti di conoscenza. Riprova per caricare l’elenco più recente."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:26
 msgid "We could not confirm whether your knowledge source changes were saved. Refresh the list before trying again."
-msgstr "지식 소스 변경 사항이 저장되었는지 확인할 수 없습니다. 다시 시도하기 전에 목록을 새로 고치세요."
+msgstr "Non è stato possibile confermare il salvataggio delle modifiche alle fonti di conoscenza. Aggiorna l’elenco prima di riprovare."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-form-fields.js:75 src/recovery-settings/merchant-knowledge/knowledge-forms.js:111
 msgid "Not included in your plan"
-msgstr "현재 요금제에 포함되지 않음"
+msgstr "Non incluso nel tuo piano"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:289
 msgid "The selected file format is not included in your plan for this purpose."
-msgstr "선택한 파일 형식은 이 용도에 대한 현재 요금제에 포함되지 않습니다."
+msgstr "Il formato di file selezionato non è incluso nel tuo piano per questo scopo."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:316
 msgid "Remaining slots for file uploads: %1$s (shared with web pages; %2$s sources total)."
-msgstr "파일 업로드 가능 잔여 슬롯: %1$s개(웹페이지와 공유, 총 %2$s개 소스)."
+msgstr "Posti disponibili per il caricamento di file: %1$s (condivisi con le pagine web; %2$s fonti totali)."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:114
 msgid "Your plan's shared knowledge-source limit has been reached."
-msgstr "현재 요금제의 공유 지식 소스 한도에 도달했습니다."
+msgstr "È stato raggiunto il limite condiviso di fonti di conoscenza del tuo piano."
 
 #: src/promotions/history.js
 msgid "Selected"
-msgstr "선택됨"
+msgstr "Selezionata"
 
 #: src/promotions/history.js
 msgid "Used"
-msgstr "사용됨"
+msgstr "Utilizzata"
 
 #: src/promotions/history.js
 msgid "Closed"
-msgstr "종료됨"
+msgstr "Chiusa"
 
 #: src/promotions/history.js
 msgid "No longer eligible"
-msgstr "더 이상 대상이 아님"
+msgstr "Non più idonea"
 
 #: src/promotions/history.js
 msgid "Reopened"
-msgstr "다시 열림"
+msgstr "Riaperta"
 
 #: src/promotions/promotions-screen.js
 msgid "You do not have permission to view promotions."
-msgstr "프로모션을 볼 권한이 없습니다."
+msgstr "Non hai il permesso di visualizzare le promozioni."
 
 #: src/promotions/promotions-screen.js
 msgid "Reconnect Moda Interact to view promotions."
-msgstr "프로모션을 보려면 Moda Interact를 다시 연결하세요."
+msgstr "Riconnetti Moda Interact per visualizzare le promozioni."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. Refresh to see the latest offers."
-msgstr "프로모션이 변경되었습니다. 최신 혜택을 보려면 새로고침하세요."
+msgstr "Le promozioni sono cambiate. Aggiorna per vedere le ultime offerte."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. The latest offers have been loaded."
-msgstr "프로모션이 변경되었습니다. 최신 혜택을 불러왔습니다."
+msgstr "Le promozioni sono cambiate. Sono state caricate le ultime offerte."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotion is no longer eligible. The latest offers have been loaded."
-msgstr "이 프로모션은 더 이상 대상이 아닙니다. 최신 혜택을 불러왔습니다."
+msgstr "La promozione non è più idonea. Sono state caricate le ultime offerte."
 
 #: src/usage-history/usage-history-results.js
 msgid "Charged against"
-msgstr "차감된 항목"
+msgstr "Addebitato su"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime Free credits"
-msgstr "평생 무료 크레딧"
+msgstr "Crediti gratuiti a vita"
 
 #: src/usage-history/usage-history-results.js
 msgid "Included plan allowance"
-msgstr "요금제 포함 한도"
+msgstr "Quota inclusa nel piano"
 
 #: src/usage-history/usage-history-results.js
 msgid "Purchased top-up"
-msgstr "구매한 추가 크레딧"
+msgstr "Ricarica acquistata"
 
 #: src/usage-history/usage-history-results.js
 msgid "Promotional credits"
-msgstr "프로모션 크레딧"
+msgstr "Crediti promozionali"
 
 #: src/usage-history/usage-history-results.js
 msgid "Unattributed"
-msgstr "출처 미확인"
+msgstr "Non attribuito"
 
 #: src/promotions/presentation.js
 msgid "Selection locked"
-msgstr "선택 잠김"
+msgstr "Selezione bloccata"
 
 #. translators: %s: current promotion expiry date.
 #: src/promotions/promotions-screen.js
 msgid "You cannot select another promotion until your current promotion expires (%s)."
-msgstr "현재 프로모션이 만료될 때(%s)까지 다른 프로모션을 선택할 수 없습니다."
+msgstr "Non puoi selezionare un’altra promozione fino alla scadenza di quella attuale (%s)."
 
 #: includes/Checkout/CheckoutConsentCheckbox.php:37
 msgid "Send me WhatsApp shopping updates, reminders and offers."
-msgstr "WhatsApp으로 쇼핑 소식, 알림 및 혜택을 보내주세요."
+msgstr "Inviatemi su WhatsApp aggiornamenti sugli acquisti, promemoria e offerte."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:32
 msgid "WhatsApp checkout-recovery permission"
-msgstr "WhatsApp 미완료 결제 알림 동의"
+msgstr "Consenso ai promemoria WhatsApp per checkout incompleti"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Show WhatsApp consent checkbox at checkout"
-msgstr "결제 시 WhatsApp 동의 확인란 표시"
+msgstr "Mostra la casella di consenso WhatsApp al checkout"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
-msgstr "결제 시 선택 사항인 WhatsApp 동의 확인란을 표시할지 선택하세요. 아직 동의하지 않은 고객에게는 선택되지 않은 상태로 표시됩니다."
+msgstr "Scegli se mostrare una casella facoltativa per il consenso a WhatsApp al checkout. Per chi non ha ancora dato il consenso, la casella è inizialmente deselezionata."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
-msgstr "고객의 동의가 확인된 경우 중단된 결제에 대해 WhatsApp 복구 메시지를 사용합니다."
+msgstr "Attiva il recupero via WhatsApp degli acquisti abbandonati con il consenso verificato del cliente."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."
-msgstr "Checkout Recovery에는 전화번호만이 아닌 고객의 확인된 선택이 필요합니다. 나중에 체크박스를 선택하지 않아도 이전 동의가 철회되지는 않습니다. 고객은 매장에 연락해 동의를 철회할 수 있습니다."
+msgstr "Checkout Recovery richiede una scelta verificata del cliente, non solo un numero di telefono. Lasciare la casella deselezionata in seguito non revoca un consenso precedente; il cliente può contattare il negozio per revocarlo."
 
 #: src/recoveries/customer-selection/selection-messages.js:6
 msgid "Check the phone format or ticket reference."
-msgstr "전화번호 형식 또는 티켓 참조를 확인하세요."
+msgstr "Controlla il formato del numero o il riferimento del ticket."
 
 #: src/recoveries/customer-selection/selection-messages.js:8
 msgid "No matching customer phone in this store."
-msgstr "이 스토어에 일치하는 고객 전화번호가 없습니다."
+msgstr "Nessun numero cliente corrispondente in questo negozio."
 
 #: src/recoveries/customer-selection/selection-messages.js:10
 msgid "Multiple phone records match. Contact support."
-msgstr "일치하는 전화번호 기록이 여러 개 있습니다. 지원팀에 문의하세요."
+msgstr "Più record telefonici corrispondono. Contatta l’assistenza."
 
 #: src/recoveries/customer-selection/selection-messages.js:12
 msgid "Re-enabling requires the customer to have opted in."
-msgstr "다시 활성화하려면 고객의 동의가 필요합니다."
+msgstr "Per riattivare è necessario il consenso del cliente."
 
 #: src/recoveries/customer-selection/selection-messages.js:14
 msgid "Customer STOP cannot be cleared by the merchant."
-msgstr "고객의 STOP은 판매자가 해제할 수 없습니다."
+msgstr "Lo STOP del cliente non può essere rimosso dal commerciante."
 
 #: src/recoveries/customer-selection/selection-messages.js:16
 msgid "Only store administrators can manage this selection."
-msgstr "스토어 관리자만 이 선택을 관리할 수 있습니다."
+msgstr "Solo gli amministratori del negozio possono gestire questa selezione."
 
 #: src/recoveries/customer-selection/selection-messages.js:20
 msgid "Reconnect the store before changing recovery selection."
-msgstr "복구 선택을 변경하기 전에 스토어를 다시 연결하세요."
+msgstr "Ricollega il negozio prima di modificare la selezione di recupero."
 
 #: src/recoveries/customer-selection/selection-messages.js:22
 msgid "Unable to verify the result. Look up the phone again."
-msgstr "결과를 확인할 수 없습니다. 전화번호를 다시 조회하세요."
+msgstr "Impossibile verificare il risultato. Cerca di nuovo il numero."
 
 #: src/recoveries/customer-selection/selection-panel.js:29
 msgid "Customer STOP blocks all WhatsApp contact."
-msgstr "고객의 STOP은 모든 WhatsApp 연락을 차단합니다."
+msgstr "Lo STOP del cliente blocca ogni contatto WhatsApp."
 
 #: src/recoveries/customer-selection/selection-panel.js:31
 msgid "Merchant recovery suppression is active."
-msgstr "판매자의 복구 차단이 활성화되었습니다."
+msgstr "La soppressione del recupero da parte del commerciante è attiva."
 
 #: src/recoveries/customer-selection/selection-panel.js:33
 msgid "Customer phone is eligible for recovery selection."
-msgstr "고객 전화번호를 복구 대상으로 선택할 수 있습니다."
+msgstr "Il numero del cliente è idoneo alla selezione per il recupero."
 
 #: src/recoveries/customer-selection/selection-panel.js:34
 msgid "Customer phone is not eligible for recovery."
-msgstr "고객 전화번호는 복구 대상이 아닙니다."
+msgstr "Il numero del cliente non è idoneo al recupero."
 
 #: src/recoveries/customer-selection/selection-panel.js:41
 msgid "Customer recovery selection"
-msgstr "고객 복구 대상 선택"
+msgstr "Selezione clienti per il recupero"
 
 #: src/recoveries/customer-selection/selection-panel.js:42
 msgid "Select an existing customer phone by international digits without +. Merchant selection never grants WhatsApp consent."
-msgstr "기존 고객 전화번호를 + 없이 국제 번호 숫자로 입력하세요. 판매자 선택은 WhatsApp 동의를 부여하지 않습니다."
+msgstr "Seleziona un numero cliente esistente con cifre internazionali senza +. La selezione del commerciante non concede il consenso WhatsApp."
 
 #: src/recoveries/customer-selection/selection-panel.js:44
 msgid "Customer phone"
-msgstr "고객 전화번호"
+msgstr "Numero del cliente"
 
 #: src/recoveries/customer-selection/selection-panel.js:50
 msgid "Look up phone"
-msgstr "전화번호 조회"
+msgstr "Cerca numero"
 
 #: src/recoveries/customer-selection/selection-panel.js:55
 msgid "WhatsApp consent: granted"
-msgstr "WhatsApp 동의: 허용됨"
+msgstr "Consenso WhatsApp: concesso"
 
 #: src/recoveries/customer-selection/selection-panel.js:56
 msgid "WhatsApp consent: not granted"
-msgstr "WhatsApp 동의: 허용되지 않음"
+msgstr "Consenso WhatsApp: non concesso"
 
 #: src/recoveries/customer-selection/selection-panel.js:59
 msgid "Selection was already recorded."
-msgstr "이 선택은 이미 기록되었습니다."
+msgstr "La selezione è già stata registrata."
 
 #: src/recoveries/customer-selection/selection-panel.js:60
 msgid "Customer recovery selection updated."
-msgstr "고객 복구 선택이 업데이트되었습니다."
+msgstr "Selezione recupero cliente aggiornata."
 
 #: src/recoveries/customer-selection/selection-panel.js:64
 msgid "Suppress recovery"
-msgstr "복구 차단"
+msgstr "Disattiva recupero"
 
 #: src/recoveries/customer-selection/selection-panel.js:67
 msgid "Re-enable recovery"
-msgstr "복구 다시 활성화"
+msgstr "Riattiva recupero"
 
 #: src/recoveries/customer-selection/selection-panel.js:69
 msgid "External support ticket reference"
-msgstr "외부 지원 티켓 참조"
+msgstr "Riferimento ticket assistenza esterna"
 
 #: src/recoveries/customer-selection/selection-panel.js:76
 msgid "I confirm the customer requested STOP outside WhatsApp."
-msgstr "고객이 WhatsApp 외부에서 STOP을 요청했음을 확인합니다."
+msgstr "Confermo che il cliente ha richiesto STOP fuori da WhatsApp."
 
 #: src/recoveries/customer-selection/selection-panel.js:80
 msgid "Record customer STOP"
-msgstr "고객 STOP 기록"
+msgstr "Registra STOP del cliente"
 
 #: src/recoveries/customer-selection/selection-panel.js:70
 msgid "Keep the ticket in your own records; Moda does not store this reference."
-msgstr "티켓을 자체 기록에 보관하세요. Moda는 이 참조를 저장하지 않습니다."
+msgstr "Conserva il ticket nei tuoi archivi; Moda non memorizza questo riferimento."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Checking message…"
-msgstr "메시지 확인 중…"
+msgstr "Verifica del messaggio…"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message blocked. Nothing was sent."
-msgstr "메시지가 전송되지 않았습니다. 내용을 수정해 주세요."
+msgstr "Messaggio non inviato: modificalo prima di riprovare."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message requires review."
-msgstr "이 메시지는 전송 전에 검토가 필요합니다."
+msgstr "Questo messaggio richiede una revisione prima dell’invio."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message screening unavailable. Check status before retrying."
-msgstr "콘텐츠 검사를 일시적으로 사용할 수 없습니다. 메시지가 전송되지 않았습니다."
+msgstr "Il controllo dei contenuti è temporaneamente non disponibile. Il messaggio non è stato inviato."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Accepted / queued. Not yet sent."
-msgstr "답장이 대기열에 들어갔다고 WhatsApp 전송이 확인된 것은 아닙니다."
+msgstr "Una risposta in coda non conferma l’invio su WhatsApp."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Provider confirmed sent."
-msgstr "전송됨"
+msgstr "Inviato"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message failed."
-msgstr "실패"
+msgstr "Non riuscito"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message cancelled."
-msgstr "전송되지 않음"
+msgstr "Non inviato"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Delivery outcome unknown. Check status."
-msgstr "전달이 확인되지 않음"
+msgstr "Consegna non confermata"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Conversation changed. Refresh before retrying."
-msgstr "대화 제어 상태가 변경되었습니다. 다시 시도하기 전에 새로고침하세요."
+msgstr "Il controllo della conversazione è cambiato. Aggiorna la pagina prima di riprovare."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human messaging is unavailable for this store."
-msgstr "이 스토어에서는 현재 상담원 답장이 비활성화되어 있습니다."
+msgstr "Le risposte umane sono attualmente disattivate per questo negozio."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The customer service window is closed."
-msgstr "답장 가능 시간 종료"
+msgstr "Finestra di risposta chiusa"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Recovery follow-up is not available."
-msgstr "사용 가능한 후속 메시지 없음"
+msgstr "Nessun promemoria disponibile"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Approved follow-up template unavailable."
-msgstr "승인된 복구 후속 메시지 템플릿이 없습니다."
+msgstr "Non è disponibile alcun modello approvato per il follow-up del recupero."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Please revise the message."
-msgstr "메시지가 전송되지 않았습니다. 내용을 수정해 주세요."
+msgstr "Messaggio non inviato: modificalo prima di riprovare."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Unable to confirm the command. Check status before retrying."
-msgstr "메시지가 전송되지 않았습니다. 다시 시도하기 전에 상태를 확인하세요."
+msgstr "Il messaggio non è stato inviato. Controlla lo stato prima di riprovare."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human conversation controls"
-msgstr "대화 제어"
+msgstr "Controlli della conversazione"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over"
-msgstr "직접 응대"
+msgstr "Prendi il controllo"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Resume AI"
-msgstr "AI 재개"
+msgstr "Riprendi IA"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer reply window open until"
-msgstr "고객 답장 가능 기한"
+msgstr "Il cliente può rispondere fino al"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer service window closed."
-msgstr "답장 가능 시간 종료"
+msgstr "Finestra di risposta chiusa"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over to reply as the merchant."
-msgstr "상담원 답장을 보내려면 대화 제어권을 인계받으세요."
+msgstr "Prendi il controllo della conversazione per rispondere come negoziante."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The recovery follow-up was already used."
-msgstr "후속 메시지 사용 완료"
+msgstr "Promemoria già utilizzato"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "No server-approved recovery follow-up template is currently available."
-msgstr "승인된 복구 후속 메시지 템플릿이 없습니다."
+msgstr "Non è disponibile alcun modello approvato per il follow-up del recupero."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Retry same request"
-msgstr "동일한 요청 다시 시도"
+msgstr "Riprova la stessa richiesta"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Check status"
-msgstr "상태 새로고침"
+msgstr "Aggiorna stato"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Done"
-msgstr "완료"
+msgstr "Fatto"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message blocked by moderation."
-msgstr "메시지가 전송되지 않았습니다. 내용을 수정해 주세요."
+msgstr "Messaggio non inviato: modificalo prima di riprovare."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Moderation temporarily unavailable."
-msgstr "콘텐츠 검사를 일시적으로 사용할 수 없습니다. 메시지가 전송되지 않았습니다."
+msgstr "Il controllo dei contenuti è temporaneamente non disponibile. Il messaggio non è stato inviato."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Checkout basket"
-msgstr "장바구니"
+msgstr "Carrello"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved checkout items unavailable."
-msgstr "저장된 장바구니를 확인할 수 없습니다."
+msgstr "Il carrello salvato non è disponibile."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Item unavailable"
-msgstr "사용할 수 없음"
+msgstr "Non disponibile"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Unit price"
-msgstr "단가"
+msgstr "Prezzo unitario"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Line total"
-msgstr "항목 합계"
+msgstr "Totale riga"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved recovery total"
-msgstr "저장된 총액"
+msgstr "Totale salvato"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Some saved checkout details are unavailable."
-msgstr "복구 건을 저장할 당시 장바구니 정보 일부를 확인할 수 없었습니다."
+msgstr "Alcune informazioni del carrello non erano disponibili quando è stato salvato il recupero."
 
 #. Description of the plugin
 #: moda-interact.php
 msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Moda Interact용 WooCommerce 관리자 확장 프로그램의 기반입니다."
+msgstr ""
+"Un’estensione per l’amministrazione di WooCommerce dedicata a Moda Interact."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
-msgstr "답장이 대기열에 들어갔다고 WhatsApp 전송이 확인된 것은 아닙니다."
+msgstr "Una risposta in coda non conferma l’invio su WhatsApp."
 
 msgid "Basket saved when this recovery was detected. Prices are not live."
-msgstr "이 복구 건이 감지되었을 때 장바구니를 저장했습니다. 가격은 최신 정보가 아닙니다."
+msgstr "Il carrello è stato salvato quando è stato rilevato questo recupero. I prezzi non sono aggiornati."
 
 msgid "Follow-up"
-msgstr "후속 메시지"
+msgstr "Promemoria"
 
 msgid "Initial outreach"
-msgstr "첫 연락"
+msgstr "Primo contatto"
 
 msgid "Merchant in control"
-msgstr "판매자 응대 중"
+msgstr "Controllo del commerciante"
 
 msgid "Queue reply"
-msgstr "답장 대기열에 추가"
+msgstr "Accoda risposta"
 
 msgid "Recovery activity"
-msgstr "복구 활동"
+msgstr "Attività di recupero"
 
 msgid "Reply to customer"
-msgstr "고객에게 답장"
+msgstr "Rispondi al cliente"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "WhatsApp permission already granted"
-msgstr "WhatsApp 수신 동의가 이미 완료되었습니다"
+msgstr "Consenso WhatsApp già concesso"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw WhatsApp permission"
-msgstr "WhatsApp 수신 동의 철회"
+msgstr "Revoca il consenso WhatsApp"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw your WhatsApp permission?"
-msgstr "WhatsApp 수신 동의를 철회하시겠습니까?"
+msgstr "Vuoi revocare il tuo consenso WhatsApp?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Enter a billing phone number to save WhatsApp permission."
-msgstr "WhatsApp 동의를 저장하려면 청구지 전화번호를 입력하세요."
+msgstr "Inserisci un numero di telefono di fatturazione per salvare il consenso WhatsApp."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Could not update WhatsApp permission. Please try again."
-msgstr "WhatsApp 동의를 업데이트하지 못했습니다. 다시 시도해 주세요."
+msgstr "Impossibile aggiornare il consenso WhatsApp. Riprova."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "WhatsApp 메시지 수신 동의가 기록되었지만 현재 허용 상태를 확인할 수 없습니다."
+msgstr "Il tuo consenso ai messaggi WhatsApp è stato registrato, ma non è stato possibile verificare l'autorizzazione attuale."
 
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "WhatsApp 메시지 수신 동의가 기록되었지만 현재 허용 상태를 확인할 수 없습니다."
+msgstr "Il tuo consenso ai messaggi WhatsApp è stato registrato, ma non è stato possibile verificare l'autorizzazione attuale."
 msgid "Initial recovery notice"
-msgstr "초기 복구 알림"
+msgstr "Avviso di avvio del recupero"
 
 msgid "Choose whether to receive a notice when the first recovery outreach starts."
-msgstr "첫 번째 복구 메시지가 시작될 때 알림을 받을지 선택하세요."
+msgstr "Scegli se ricevere una notifica quando inizia il primo messaggio di recupero."
 
 msgid "Notify me when initial recovery outreach starts"
-msgstr "첫 번째 복구 메시지가 시작되면 알림"
+msgstr "Avvisami quando inizia il primo messaggio di recupero"
 
 msgid "This notice does not change customer messages or recovery credit use."
-msgstr "이 알림은 고객 메시지나 복구 크레딧 사용에 영향을 주지 않습니다."
+msgstr "Questa notifica non modifica i messaggi ai clienti né l’utilizzo dei crediti di recupero."
 
 #: src/recovery-settings/ai-response-delay-panel.js:22
 msgid "AI response delay (minutes)"
-msgstr "AI 응답 지연(분)"
+msgstr "Ritardo della risposta dell’IA (minuti)"
 
 #: src/recovery-settings/ai-response-delay-panel.js:44
 msgid "Enter a whole number from 0 to 30."
-msgstr "0에서 30 사이의 정수를 입력하세요."
+msgstr "Inserisci un numero intero da 0 a 30."
 
 #: src/recovery-settings/ai-response-delay-panel.js:53
 msgid "Human replies are immediate."
-msgstr "사람이 보내는 답장은 즉시 전송됩니다."
+msgstr "Le risposte umane sono immediate."
 
 #: src/recovery-settings/ai-response-delay-panel.js:181
 msgid "Save AI response delay"
-msgstr "AI 응답 지연 저장"
+msgstr "Salva il ritardo della risposta dell’IA"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync could not be completed. Refresh status or try again."
-msgstr "브랜드 동기화를 완료하지 못했습니다. 상태를 새로고침하거나 다시 시도하세요."
+msgstr "Impossibile completare la sincronizzazione del brand. Aggiorna lo stato o riprova."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync failed. Review the connection, then try again."
-msgstr "브랜드 동기화에 실패했습니다. 연결을 확인한 후 다시 시도하세요."
+msgstr "Sincronizzazione del brand non riuscita. Controlla la connessione e riprova."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync is queued. Moda has not accepted it yet."
-msgstr "브랜드 동기화가 대기열에 추가되었습니다. Moda가 아직 수락하지 않았습니다."
+msgstr "La sincronizzazione del brand è in coda. Moda non l’ha ancora accettata."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Edit your Site Name, Site Logo and Site Icon in WordPress Settings → General or Appearance → Editor. When you are ready, choose Sync branding to send the current details to Moda Interact."
-msgstr "WordPress 설정 → 일반 또는 외모 → 편집기에서 사이트 이름, 로고, 아이콘을 수정하세요. 준비되면 브랜드 동기화를 선택해 현재 정보를 Moda Interact로 보내세요."
+msgstr "Modifica il nome, il logo e l’icona del sito in Impostazioni → Generali o Aspetto → Editor di WordPress. Quando vuoi, scegli Sincronizza brand per inviare i dati attuali a Moda Interact."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Last synchronised:"
-msgstr "마지막 동기화:"
+msgstr "Ultima sincronizzazione:"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Loading sync status…"
-msgstr "동기화 상태를 불러오는 중…"
+msgstr "Caricamento stato sincronizzazione…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda accepted these brand details. Background image processing may still be pending."
-msgstr "Moda가 이 브랜드 정보를 수락했습니다. 이미지 백그라운드 처리는 아직 진행 중일 수 있습니다."
+msgstr "Moda ha accettato questi dati del brand. L’elaborazione delle immagini in background potrebbe essere ancora in corso."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda could not accept the branding yet. A retry is scheduled."
-msgstr "Moda가 아직 브랜드 정보를 수락하지 못했습니다. 재시도가 예약되었습니다."
+msgstr "Moda non ha ancora potuto accettare il brand. È programmato un nuovo tentativo."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet"
-msgstr "아직 동기화되지 않음"
+msgstr "Non ancora sincronizzato"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet."
-msgstr "아직 동기화되지 않았습니다."
+msgstr "Non ancora sincronizzato."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Reconnect Moda Interact before synchronising branding."
-msgstr "브랜드를 동기화하기 전에 Moda Interact를 다시 연결하세요."
+msgstr "Riconnetti Moda Interact prima di sincronizzare il brand."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Refresh status"
-msgstr "상태 새로고침"
+msgstr "Aggiorna stato"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Requesting a branding sync…"
-msgstr "브랜드 동기화를 요청하는 중…"
+msgstr "Richiesta sincronizzazione brand…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Store branding"
-msgstr "스토어 브랜드"
+msgstr "Brand del negozio"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync branding"
-msgstr "브랜드 동기화"
+msgstr "Sincronizza brand"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync status could not be loaded. Refresh to retry."
-msgstr "동기화 상태를 불러오지 못했습니다. 새로고침하여 다시 시도하세요."
+msgstr "Impossibile caricare lo stato della sincronizzazione. Aggiorna e riprova."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The local connection settings are invalid. Reconnect Moda Interact."
-msgstr "로컬 연결 설정이 올바르지 않습니다. Moda Interact를 다시 연결하세요."
+msgstr "Le impostazioni di connessione locali non sono valide. Riconnetti Moda Interact."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The site address changed. Reconnect Moda Interact to continue."
-msgstr "사이트 주소가 변경되었습니다. 계속하려면 Moda Interact를 다시 연결하세요."
+msgstr "L’indirizzo del sito è cambiato. Riconnetti Moda Interact per continuare."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The sync could not be queued. Check that Action Scheduler is available, then retry."
-msgstr "동기화를 대기열에 추가하지 못했습니다. Action Scheduler를 사용할 수 있는지 확인한 후 다시 시도하세요."
+msgstr "Impossibile accodare la sincronizzazione. Verifica che Action Scheduler sia disponibile, quindi riprova."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
-msgstr "이 시간은 Moda가 브랜드 정보를 수락한 시점입니다. 이미지 백그라운드 처리는 아직 진행 중일 수 있습니다."
+msgstr "Questo orario indica quando Moda ha accettato i dati del brand. L’elaborazione delle immagini in background potrebbe essere ancora in corso."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
-msgstr "모든 크레딧 출처"
+msgstr "Tutte le fonti di credito"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:6
 msgid "No submission recorded"
-msgstr "제출 기록 없음"
+msgstr "Nessun invio registrato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:8
 msgid "Delivery not confirmed"
-msgstr "전달이 확인되지 않음"
+msgstr "Consegna non confermata"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:10
 msgid "Accepted by WhatsApp — delivery not confirmed"
-msgstr "WhatsApp에서 접수함 — 전달 미확인"
+msgstr "Accettato da WhatsApp — consegna non confermata"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:25
 msgid "No retry pending"
-msgstr "대기 중인 재시도 없음"
+msgstr "Nessun nuovo tentativo in attesa"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:27
 msgid "No retry decision recorded"
-msgstr "재시도 결정 기록 없음"
+msgstr "Nessuna decisione di nuovo tentativo registrata"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:31
 msgid "Retry prepared"
-msgstr "재시도 준비됨"
+msgstr "Nuovo tentativo preparato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:33
 msgid "Superseded by newer checkout activity"
-msgstr "더 최근의 결제 활동으로 대체됨"
+msgstr "Sostituito da attività di checkout più recente"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:35
 msgid "Retry cancelled"
-msgstr "재시도 취소됨"
+msgstr "Nuovo tentativo annullato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:37
 msgid "Recovery closed"
-msgstr "복구 종료됨"
+msgstr "Recupero chiuso"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:39
 msgid "Customer responded"
-msgstr "고객이 응답함"
+msgstr "Il cliente ha risposto"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:41
 msgid "Customer contact restricted"
-msgstr "고객 연락 제한됨"
+msgstr "Contatto con il cliente limitato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:45
 msgid "No automatic retry"
-msgstr "자동 재시도 없음"
+msgstr "Nessun nuovo tentativo automatico"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:47
 msgid "Retry limit reached"
-msgstr "재시도 한도에 도달함"
+msgstr "Limite di tentativi raggiunto"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:49
 msgid "Retry configuration unavailable"
-msgstr "재시도 설정을 사용할 수 없음"
+msgstr "Configurazione dei tentativi non disponibile"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:51
 msgid "Retries disabled"
-msgstr "재시도 비활성화됨"
+msgstr "Nuovi tentativi disattivati"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:53
 msgid "Service repair required"
-msgstr "서비스 복구 필요"
+msgstr "Riparazione del servizio necessaria"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:55
 msgid "Delivery review required"
-msgstr "전달 검토 필요"
+msgstr "Revisione della consegna necessaria"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:57
 msgid "Waiting for cooldown"
-msgstr "대기 기간 종료 대기 중"
+msgstr "In attesa del termine di sospensione"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:59
 msgid "Awaiting eligibility checks"
-msgstr "자격 확인 대기 중"
+msgstr "In attesa delle verifiche di idoneità"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "WhatsApp temporarily restricted marketing delivery."
-msgstr "WhatsApp에서 마케팅 메시지 전달을 일시적으로 제한했습니다."
+msgstr "WhatsApp ha temporaneamente limitato la consegna di messaggi di marketing."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "The message could not be delivered to the recipient."
-msgstr "수신자에게 메시지를 전달할 수 없었습니다."
+msgstr "Impossibile consegnare il messaggio al destinatario."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:72
 msgid "The recipient opted out of marketing messages."
-msgstr "수신자가 마케팅 메시지 수신을 거부했습니다."
+msgstr "Il destinatario ha rinunciato ai messaggi di marketing."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:74
 msgid "A messaging service configuration issue requires attention."
-msgstr "메시징 서비스 설정 문제에 대한 조치가 필요합니다."
+msgstr "Un problema di configurazione del servizio di messaggistica richiede attenzione."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:76
 msgid "Temporary messaging service failure."
-msgstr "메시징 서비스 일시적 오류."
+msgstr "Errore temporaneo del servizio di messaggistica."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:78
 msgid "Messaging rate limit reached."
-msgstr "메시지 전송 빈도 한도에 도달했습니다."
+msgstr "Limite di frequenza dei messaggi raggiunto."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:80
 msgid "Permanent delivery failure."
-msgstr "영구적인 전달 실패."
+msgstr "Errore di consegna permanente."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:82
 msgid "Other delivery failure."
-msgstr "기타 전달 실패."
+msgstr "Altro errore di consegna."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:91
 msgid "No attributable credit record"
-msgstr "관련 크레딧 기록 없음"
+msgstr "Nessun credito attribuibile registrato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:93
 msgid "Credit outcome unavailable"
-msgstr "크레딧 상태를 확인할 수 없음"
+msgstr "Stato del credito non disponibile"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:95
 msgid "Credit reserved"
-msgstr "크레딧 예약됨"
+msgstr "Credito riservato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:97
 msgid "Credit outcome awaiting reconciliation"
-msgstr "크레딧 정산 확인 대기 중"
+msgstr "Credito in attesa di riconciliazione"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:99
 msgid "Reservation released"
-msgstr "예약 해제됨"
+msgstr "Prenotazione del credito rilasciata"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:101
 msgid "Credit deduction recorded"
-msgstr "크레딧 차감 기록됨"
+msgstr "Addebito del credito registrato"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:103
 msgid "Credit restored to spendable capacity"
-msgstr "사용 가능한 크레딧으로 복원됨"
+msgstr "Credito ripristinato e utilizzabile"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:105
 msgid "Credit held for refund"
-msgstr "환불을 위해 크레딧 보류 중"
+msgstr "Credito trattenuto per il rimborso"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:107
 msgid "Historical accounting correction only"
-msgstr "과거 회계 기록 정정만 수행됨"
+msgstr "Solo rettifica contabile storica"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:26
 msgid "Submission time"
-msgstr "제출 시각"
+msgstr "Ora di inoltro"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:38
 msgid "Additional attempt"
-msgstr "추가 시도"
+msgstr "Tentativo aggiuntivo"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:39
 msgid "Original attempt"
-msgstr "최초 시도"
+msgstr "Tentativo originale"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:82
 msgid "Credit outcome"
-msgstr "크레딧 상태"
+msgstr "Stato del credito"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:52
 msgid "Compensation recorded at"
-msgstr "보상 기록 시각"
+msgstr "Compensazione registrata il"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:69
 msgid "No delivery attempts recorded."
-msgstr "기록된 전달 시도가 없습니다."
+msgstr "Nessun tentativo di consegna registrato."
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:83
 msgid "Retry status"
-msgstr "재시도 상태"
+msgstr "Stato del nuovo tentativo"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:84
 msgid "Recorded earliest reconsideration"
-msgstr "기록된 가장 이른 재검토 시각"
+msgstr "Prima data di rivalutazione registrata"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:85
 msgid "Additional attempts recorded"
-msgstr "기록된 추가 시도 수"
+msgstr "Tentativi aggiuntivi registrati"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:86
 msgid "Remaining retry budget"
-msgstr "남은 재시도 횟수"
+msgstr "Tentativi rimanenti"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:92
 msgid "Delivery history"
-msgstr "전달 기록"
+msgstr "Cronologia delle consegne"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:119
 msgid "WhatsApp delivery"
-msgstr "WhatsApp 전달"
+msgstr "Consegna WhatsApp"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
-msgstr "Moda Interact가 조건을 충족하는 재시도를 자동으로 관리합니다. 기록된 날짜가 발송을 보장하지는 않습니다."
+msgstr "Moda Interact gestisce automaticamente i tentativi idonei. Le date registrate non garantiscono l’invio."
 
 msgid "Reply language"
-msgstr "답장 언어"
+msgstr "Lingua della risposta"
 
 #. translators: %s is a language name.
 #, php-format
 msgid "Translate to %s"
-msgstr "%s(으)로 번역"
+msgstr "Traduci in %s"
 
 msgid "Translating…"
-msgstr "번역 중…"
+msgstr "Traduzione in corso…"
 
 msgid "Use translation"
-msgstr "번역 사용"
+msgstr "Usa la traduzione"
 
 msgid "Translation unavailable. The original text is still available."
-msgstr "번역을 사용할 수 없습니다. 원문은 계속 사용할 수 있습니다."
+msgstr "Traduzione non disponibile. Il testo originale è ancora disponibile."
 
 msgid "Replay checkout publication"
-msgstr "결제 이벤트 다시 보내기"
+msgstr "Invia di nuovo l’evento di checkout"
 
 msgid "Checkout replay queued."
-msgstr "결제 이벤트 재전송이 대기열에 추가되었습니다."
+msgstr "Il nuovo invio dell’evento è in coda."
 
 msgid "Checkout replay could not be queued."
-msgstr "결제 이벤트 재전송을 대기열에 추가할 수 없습니다."
+msgstr "Non è stato possibile mettere in coda il nuovo invio dell’evento."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "Checkout Recovery was switched off for this store."
-msgstr "이 스토어의 결제 복구 기능이 꺼져 있었습니다."
+msgstr "Il recupero del checkout era disattivato per questo negozio."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
-msgstr "Moda가 메시지를 준비하려고 할 때 이 스토어에서 결제 복구 기능을 사용할 수 없었습니다. 기능이 활성화되어 있고 이용 중인 요금제에 포함되어 있는지 확인하세요."
+msgstr "Il recupero del checkout non era disponibile per questo negozio quando Moda ha provato a preparare il messaggio. Verifica che la funzione sia attiva e inclusa nel tuo piano."
 
 #: src/recoveries/detail/conversation/conversation-message.js:80
 msgid "Image unavailable"
-msgstr "이미지를 사용할 수 없음"
+msgstr "Immagine non disponibile"
 
 #: src/recoveries/detail/recovery-detail-presentation.js:89
 msgid "Not sent"
-msgstr "전송되지 않음"
+msgstr "Non inviato"
 
 #: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
 msgid "Setup"
-msgstr "설정"
+msgstr "Configurazione"
 
 #: src/recovery-settings/recovery-settings-screen.js:76
 msgid "Activation"
-msgstr "활성화"
+msgstr "Attivazione"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
 msgid "Checkout Recovery"
-msgstr "결제 복구"
+msgstr "Recupero del checkout"
 
 #: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
 msgid "Recovery messages"
-msgstr "복구 메시지"
+msgstr "Messaggi di recupero"
 
 #: src/recovery-settings/ai-response-delay-panel.js:148
 msgid "AI response delay"
-msgstr "AI 응답 지연"
+msgstr "Ritardo della risposta IA"
 
 #: src/setup/setup-screen.js:59
 msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
-msgstr "스토어를 연결하고 WhatsApp 복구를 설정한 다음 테스트 결제로 확인하세요."
+msgstr "Collega il negozio, configura il recupero tramite WhatsApp e verificalo con un checkout di prova."
 
 #: src/setup/setup-screen.js:196
 msgid "Test checkout recovery"
-msgstr "결제 복구 테스트"
+msgstr "Prova il recupero del checkout"
 
 #: src/setup/setup-screen.js:204
 msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
-msgstr "테스트 결제를 시작하고 WhatsApp 메시지 수신에 동의한 뒤 결제를 완료하지 마세요. 복구가 표시되는지 확인하고 메시지에 답장해 대화를 테스트하세요."
+msgstr "Avvia un checkout di prova, accetta i messaggi WhatsApp e lascialo incompleto. Verifica che il recupero compaia e rispondi al messaggio per provare la conversazione."
 
 #: src/support/support-screen.js:56 src/support/support-thread.js:12
 msgid "System updates"
-msgstr "시스템 알림"
+msgstr "Notifiche di sistema"
 
 #: src/support/support-thread.js:33
 msgid "No active system updates."
-msgstr "현재 표시할 시스템 알림이 없습니다."
+msgstr "Nessuna notifica di sistema attiva."
 
 #: src/support/support-thread.js:85
 msgid "Archive read updates"
-msgstr "읽은 알림 보관"
+msgstr "Archivia le notifiche lette"
 
 #: src/support/support-thread.js:10 src/support/support-thread.js:74
 msgid "Archived updates"
-msgstr "보관된 알림"
+msgstr "Notifiche archiviate"
 
 #: src/support/support-thread.js:31
 msgid "No archived updates yet."
-msgstr "아직 보관된 알림이 없습니다."
+msgstr "Non ci sono ancora notifiche archiviate."
 
 #: src/support/support-thread.js:73
 msgid "Back to system updates"
-msgstr "시스템 알림으로 돌아가기"
+msgstr "Torna alle notifiche di sistema"
 
 #: src/support/support-thread.js:142
 msgid "Newer"
-msgstr "최신 알림"
+msgstr "Più recenti"
 
 #: src/support/support-thread.js:162
 msgid "Older"
-msgstr "이전 알림"
+msgstr "Meno recenti"
 
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
-msgstr "알림을 보관할 수 없습니다. 다시 시도해 주세요."
+msgstr "Impossibile archiviare le notifiche. Riprova."
 
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
-msgstr "사용 가능한 복구 크레딧이 없습니다"
+msgstr "Nessun credito di recupero disponibile"
 
 #: includes/Checkout/CheckoutResumeController.php:187
 msgid "This recovery link can no longer restore your basket."
-msgstr "이 복구 링크로는 더 이상 장바구니를 복원할 수 없습니다."
+msgstr "Questo link di recupero non può più ripristinare il tuo carrello."
 
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
-msgstr "닫기"
+msgstr "Chiudi"
 
 #: src/recoveries/list/recovery-status-badge.js:14
 msgid "Checkout resumed"
-msgstr "결제 재개"
+msgstr "Acquisto ripreso"
 
 #: src/recoveries/list/recovery-status-badge.js:15
 msgid "Order cancelled"
-msgstr "주문 취소"
+msgstr "Ordine annullato"
 
 #: src/recoveries/list/recovery-status-badge.js:16
 msgid "Checkout already completed"
-msgstr "이미 결제 완료"
+msgstr "Acquisto già completato"
 
 #: src/recoveries/list/recovery-status-badge.js:17
 msgid "Checkout no longer found"
-msgstr "결제 정보를 더 이상 찾을 수 없음"
+msgstr "Acquisto non più trovato"
 
 #: src/recoveries/list/recovery-status-badge.js:18
 msgid "Checkout could not be verified"
-msgstr "결제 정보를 확인할 수 없음"
+msgstr "Impossibile verificare l’acquisto"
 
 #: src/recoveries/list/recovery-status-badge.js:19
 msgid "Test recovery cancelled"
-msgstr "테스트 복구 취소"
+msgstr "Recupero di prova annullato"
 
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
-msgstr "구매자가 결제 화면으로 돌아와 자동 알림이 중지되었습니다."
+msgstr "Il cliente è tornato alla cassa, quindi i promemoria automatici sono stati interrotti."
 
 #: src/recoveries/manual-approval-panel.js:55
 msgid "Awaiting approval"
-msgstr "승인 대기"
+msgstr "In attesa di approvazione"
 
 #: src/recoveries/manual-approval-panel.js:74
 msgid "Send recovery"
-msgstr "알림 보내기"
+msgstr "Invia promemoria"
 
 #: src/recoveries/manual-approval-panel.js:78
 msgid "Send selected recoveries"
-msgstr "선택한 알림 보내기"
+msgstr "Invia i promemoria selezionati"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Require approval before sending"
-msgstr "전송 전 승인 필요"
+msgstr "Richiedi l’approvazione prima dell’invio"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Allow automatic outreach"
-msgstr "자동 알림 허용"
+msgstr "Consenti promemoria automatici"
 
 #: src/recoveries/manual-approval-panel.js:63
 msgid "Choose which checkouts to contact. Each approval allows only the first message."
-msgstr "연락할 장바구니를 선택하세요. 승인할 때마다 첫 메시지만 보내도록 허용됩니다."
+msgstr "Scegli quali carrelli recuperare. Ogni approvazione autorizza solo il primo messaggio."
 
 #: src/recoveries/manual-approval-panel.js:64
 msgid "No checkouts are awaiting approval."
-msgstr "승인 대기 중인 장바구니가 없습니다."
+msgstr "Nessun carrello è in attesa di approvazione."
 
 #: src/recoveries/manual-approval-panel.js:57
 msgid "Saved."
-msgstr "저장되었습니다."
+msgstr "Salvato."
 
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
-msgstr "변경 사항을 저장할 수 없습니다. 새로고침한 후 다시 시도하세요."
+msgstr "Impossibile salvare la modifica. Aggiorna la pagina e riprova."
 
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
-msgstr "결제 진행"
+msgstr "Vai al pagamento"
 
 msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
-msgstr "결제 세션을 확인할 수 없습니다. 이 브라우저에서 복구 링크를 다시 열어 주세요."
+msgstr "Non è stato possibile confermare la sessione di acquisto. Apri di nuovo il link di recupero in questo browser."
 
 msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
-msgstr "현재 이 스토어에서는 저장한 장바구니를 복원할 수 없습니다. 쇼핑을 계속하거나 스토어에 문의해 주세요."
+msgstr "Al momento il negozio non può ripristinare i carrelli salvati. Puoi continuare gli acquisti o contattare il negozio."
 
 msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
-msgstr "스토어에서 저장한 장바구니를 다시 구성하지 못했습니다. 상품의 구매 가능 여부를 확인하거나 스토어에 문의해 주세요."
+msgstr "Il negozio non è riuscito a ricreare il carrello salvato. Verifica la disponibilità dei prodotti o contatta il negozio per assistenza."
 
 msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
-msgstr "스토어에서 장바구니 복원을 완료하지 못했습니다. 복구 링크를 열어 다시 시도해 주세요."
+msgstr "Il negozio non ha potuto completare il ripristino del carrello. Apri il link di recupero e riprova."
 
 msgid "Restore your basket?"
-msgstr "장바구니를 복원하시겠어요?"
+msgstr "Vuoi ripristinare il carrello?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
-msgstr "장바구니 복구 메시지가 발송될 때 WhatsApp 메시지 수신 동의가 기록되어 있었습니다."
+msgstr "Il consenso ai messaggi WhatsApp risultava registrato al momento dell’invio del messaggio di recupero."
 
 msgid "Email"
-msgstr "이메일"
+msgstr "Email"
 
 msgid "Delivery failed"
-msgstr "전송 실패"
+msgstr "Consegna non riuscita"
 
 #: src/recoveries/list/recovery-row.js:122
 msgid "Next retry from"
-msgstr "다음 재시도 가능 시간"
+msgstr "Prossimo tentativo a partire da"
 
 #: src/recoveries/list/recovery-row.js:128
 msgid "Attempts made"
-msgstr "시도 횟수"
+msgstr "Tentativi effettuati"
 
 #: src/recoveries/list/recovery-row.js:161
 msgid "First send from"
-msgstr "첫 전송 가능 시간"
+msgstr "Primo invio a partire da"
 
 #: src/recoveries/list/recovery-row.js:169
 msgid "Delay reason"
-msgstr "지연 사유"
+msgstr "Motivo del ritardo"
 
 #: src/recoveries/recoveries-presentation.js:66
 msgid "WhatsApp marketing cooldown"
-msgstr "WhatsApp 마케팅 대기 시간"
+msgstr "Periodo di attesa per il marketing su WhatsApp"
 
 #: src/recoveries/recoveries-screen.js:39
 msgid "Waiting to send"
-msgstr "발송 대기 중"
+msgstr "In attesa di invio"
 
 #: src/recoveries/recoveries-screen.js:40
 msgid "Checkout history"
-msgstr "결제 진행 기록"
+msgstr "Cronologia dei checkout"
 
 #. translators: %d: recovery cycle number for the same checkout.
 #: src/recoveries/cycles/checkout-cycle-card.js:11
 msgid "Recovery cycle %d"
-msgstr "복구 주기 %d"
+msgstr "Ciclo di recupero %d"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:36
 msgid "Earlier cycles"
-msgstr "이전 주기"
+msgstr "Cicli precedenti"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:13
 msgid "No earlier recovery cycles."
-msgstr "이전 복구 주기가 없습니다."
+msgstr "Nessun ciclo di recupero precedente."
 
 #. translators: %s: plan name.
 #: src/billing/plan-catalogue.js
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
-msgstr "%s 요금제로 변경하시겠습니까? 결제 서비스 제공업체에서 오늘 일할 계산된 금액을 청구할 수 있습니다."
+msgstr "Passare a %s? Il fornitore di servizi di pagamento potrebbe addebitarti oggi un importo proporzionale."

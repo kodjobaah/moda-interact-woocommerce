@@ -11,12 +11,12 @@ import { KnowledgeWebForm } from './knowledge-web-form';
 
 function uploadUnavailableMessage(ready, uploadCount, capacity) {
 	if (ready && uploadCount === 0) {
-		return `${__('Upload file', 'moda-interact')} — ${__('Not included in your plan', 'moda-interact')}`;
+		return `${__('Upload file', 'modainteract')} — ${__('Not included in your plan', 'modainteract')}`;
 	}
 	if (ready && !capacity) {
 		return __(
 			"Your plan's shared knowledge-source limit has been reached.",
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	return unavailableReason('upload');
@@ -54,7 +54,7 @@ export function KnowledgeAddForms({
 						createElement(
 							'strong',
 							null,
-							__('Add web page', 'moda-interact')
+							__('Add web page', 'modainteract')
 						),
 						createElement('small', null, formatLabel('WEB_PAGE'))
 					),
@@ -80,7 +80,7 @@ export function KnowledgeAddForms({
 					{ role: 'status' },
 					__(
 						'No web page source types are available for this plan.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 		uploads.length || preserveUnavailable || ready
@@ -93,7 +93,7 @@ export function KnowledgeAddForms({
 						createElement(
 							'strong',
 							null,
-							__('Upload file', 'moda-interact')
+							__('Upload file', 'modainteract')
 						),
 						createElement(
 							'small',

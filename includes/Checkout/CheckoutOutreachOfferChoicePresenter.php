@@ -57,7 +57,7 @@ final class CheckoutOutreachOfferChoicePresenter {
 			'nonce' => $state['nonce'] ?? '',
 			'action' => CheckoutOutreachCouponChoice::ACTION_FIELD,
 			'checkoutUrl' => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/' ),
-			'buttonText' => __( 'Try the offered coupons instead', 'moda-interact' ),
+			'buttonText' => __( 'Try the offered coupons instead', 'modainteract' ),
 		);
 	}
 
@@ -66,6 +66,6 @@ final class CheckoutOutreachOfferChoicePresenter {
 		return '<div class="moda-interact-outreach-choice"><form method="post" action="' . esc_url( $action ) . '">' .
 			'<input type="hidden" name="' . esc_attr( CheckoutOutreachCouponChoice::ACTION_FIELD ) . '" value="try_offered">' .
 			'<input type="hidden" name="_wpnonce" value="' . esc_attr( $nonce ) . '">' .
-			'<button type="submit">' . esc_html__( 'Try the offered coupons instead', 'moda-interact' ) . '</button></form></div>';
+			'<button type="submit">' . esc_html__( 'Try the offered coupons instead', 'modainteract' ) . '</button></form></div>';
 	}
 }

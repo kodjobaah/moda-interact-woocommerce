@@ -18,11 +18,11 @@ export function CouponPreviewList({ items, selectedId, onSelect }) {
 				item.type === 'percent'
 					? `${item.amount}%`
 					: `${item.currency} ${item.amount}`;
-			let reason = __('Unavailable', 'moda-interact');
+			let reason = __('Unavailable', 'modainteract');
 			if (item.previewStatus === 'REVIEW_REQUIRED') {
-				reason = __('Review required', 'moda-interact');
+				reason = __('Review required', 'modainteract');
 			} else if (item.previewStatus === 'EXPIRED') {
-				reason = __('Expired', 'moda-interact');
+				reason = __('Expired', 'modainteract');
 			}
 			return createElement(
 				'li',
@@ -39,7 +39,7 @@ export function CouponPreviewList({ items, selectedId, onSelect }) {
 						onChange: () => onSelect(item.id),
 						'aria-label': sprintf(
 							/* translators: %s: WooCommerce coupon code offered for local preview selection. */
-							__('Select for preview: %s', 'moda-interact'),
+							__('Select for preview: %s', 'modainteract'),
 							item.code
 						),
 					}),

@@ -8,6 +8,7 @@ use ModaInteract\WooCommerce\Connection\InstallationStore;
 use ModaInteract\WooCommerce\Security\Base64Url;
 use ModaInteract\WooCommerce\ShopBrand\SnapshotBuilder;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- These exceptions carry an internal reason and typed HTTP metadata. REST controllers map the reason to bounded responses.
 final class ModaApiClient {
 	private const CONNECT_TIMEOUT_SECONDS = 30;
 	/** Billing snapshots can require several bounded database reads. */
@@ -1502,6 +1503,7 @@ final class ModaApiClient {
 	}
 }
 
+// phpcs:enable WordPress.Security.EscapeOutput.ExceptionNotEscaped
 final class ModaApiClientException extends \RuntimeException {
 	public function __construct(
 		string $reason,

@@ -9,7 +9,7 @@ require_once dirname( __DIR__ ) . '/includes/Checkout/CheckoutConsentPhone.php';
 final class CheckoutConsentPhoneTest extends TestCase {
 	public function test_published_shared_250_phone_and_lifecycle_vectors(): void {
 		$path = __DIR__ . '/fixtures/identity-v1.shared-2.5.0.json';
-		self::assertSame( '0f5b16e3fac34e80c1fed814095bc8d2be9a46e69e5047378f8ef9d844f66e15', hash_file( 'sha256', $path ) );
+		self::assertSame( '607092871fbebe0020a16ed556ea321fc7b104dba4eb29ed6d1b289589d31941', hash_file( 'sha256', $path ) );
 		$data = json_decode( file_get_contents( $path ), true, 512, JSON_THROW_ON_ERROR );
 		self::assertSame( 1, $data['schemaVersion'] );
 		foreach ( $data['phoneCases'] as $case ) {

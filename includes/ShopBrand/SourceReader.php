@@ -76,7 +76,7 @@ final class SourceReader {
 			false === filter_var( $url, FILTER_VALIDATE_URL ) || preg_match( '/[\x00-\x20\x7f]/', $url ) ) {
 			return false;
 		}
-		$parts = parse_url( $url );
+		$parts = wp_parse_url( $url );
 		return is_array( $parts ) && 'https' === strtolower( (string) ( $parts['scheme'] ?? '' ) ) &&
 			! empty( $parts['host'] ) && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) && ! isset( $parts['fragment'] );
 	}

@@ -236,7 +236,7 @@ export function KnowledgeUploadFields({
 			},
 		},
 		field(
-			__('Purpose', 'moda-interact'),
+			__('Purpose', 'modainteract'),
 			createElement(
 				'select',
 				{
@@ -251,7 +251,7 @@ export function KnowledgeUploadFields({
 			)
 		),
 		field(
-			__('Data format', 'moda-interact'),
+			__('Data format', 'modainteract'),
 			createElement(
 				'select',
 				{
@@ -268,7 +268,7 @@ export function KnowledgeUploadFields({
 			)
 		),
 		field(
-			__('Source name', 'moda-interact'),
+			__('Source name', 'modainteract'),
 			createElement('input', {
 				name: 'name',
 				type: 'text',
@@ -280,7 +280,7 @@ export function KnowledgeUploadFields({
 			})
 		),
 		field(
-			__('File', 'moda-interact'),
+			__('File', 'modainteract'),
 			createElement('input', {
 				ref: fileInputRef,
 				name: 'file',
@@ -301,10 +301,10 @@ export function KnowledgeUploadFields({
 				data.maxUploadBytes > 0
 				? sprintf(
 						/* translators: %s: maximum file size, in bytes. */
-						__('Maximum upload size: %s bytes', 'moda-interact'),
+						__('Maximum upload size: %s bytes', 'modainteract'),
 						String(data.maxUploadBytes)
 					)
-				: __('Unavailable', 'moda-interact')
+				: __('Unavailable', 'modainteract')
 		),
 		disallowedFile
 			? createElement(
@@ -315,12 +315,12 @@ export function KnowledgeUploadFields({
 					},
 					__(
 						'The selected file format is not included in your plan for this purpose.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
 		field(
-			__('Language', 'moda-interact'),
+			__('Language', 'modainteract'),
 			languageSelect(data, disabled, source?.languageTag)
 		),
 		createElement(
@@ -331,8 +331,8 @@ export function KnowledgeUploadFields({
 				disabled: !canSubmit,
 			},
 			source
-				? __('Replace file', 'moda-interact')
-				: __('Upload file', 'moda-interact')
+				? __('Replace file', 'modainteract')
+				: __('Upload file', 'modainteract')
 		),
 		remainingSlots !== null
 			? createElement(
@@ -342,7 +342,7 @@ export function KnowledgeUploadFields({
 						/* translators: 1: remaining source slots; 2: plan source limit. */
 						__(
 							'Remaining slots for file uploads: %1$s (shared with web pages; %2$s sources total).',
-							'moda-interact'
+							'modainteract'
 						),
 						String(remainingSlots),
 						String(data.maxKnowledgeSources)

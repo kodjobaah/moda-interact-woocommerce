@@ -34,19 +34,19 @@ export function catalogueFor(data, kind) {
 export function purposeLabel(key, fallback = key) {
 	switch (key) {
 		case 'COMPANY_INFORMATION':
-			return __('Company information', 'moda-interact');
+			return __('Company information', 'modainteract');
 		case 'CUSTOMER_SUPPORT':
-			return __('Customer support', 'moda-interact');
+			return __('Customer support', 'modainteract');
 		case 'POLICIES':
-			return __('Policies', 'moda-interact');
+			return __('Policies', 'modainteract');
 		case 'FAQ':
-			return __('Frequently asked questions', 'moda-interact');
+			return __('Frequently asked questions', 'modainteract');
 		case 'PRODUCT_INFORMATION':
-			return __('Product information', 'moda-interact');
+			return __('Product information', 'modainteract');
 		case 'SHIPPING_AND_DELIVERY':
-			return __('Shipping and delivery', 'moda-interact');
+			return __('Shipping and delivery', 'modainteract');
 		case 'PRICING':
-			return __('Pricing', 'moda-interact');
+			return __('Pricing', 'modainteract');
 		default:
 			return fallback;
 	}
@@ -55,11 +55,11 @@ export function purposeLabel(key, fallback = key) {
 export function formatLabel(key, fallback = key) {
 	switch (key) {
 		case 'WEB_PAGE':
-			return __('Web page', 'moda-interact');
+			return __('Web page', 'modainteract');
 		case 'CSV':
-			return __('CSV spreadsheet', 'moda-interact');
+			return __('CSV spreadsheet', 'modainteract');
 		case 'XLSX':
-			return __('Excel spreadsheet (.xlsx)', 'moda-interact');
+			return __('Excel spreadsheet (.xlsx)', 'modainteract');
 		default:
 			return fallback;
 	}
@@ -69,14 +69,14 @@ export function sourceStatus(source) {
 	switch (source.dormantReason) {
 		case 'MERCHANT_DISABLED':
 			return {
-				label: __('Configured — processing paused', 'moda-interact'),
+				label: __('Configured — processing paused', 'modainteract'),
 				tone: 'paused',
 			};
 		case 'NO_CURRENT_PLAN':
 			return {
 				label: __(
 					'Configured — unavailable on current plan',
-					'moda-interact'
+					'modainteract'
 				),
 				tone: 'inactive',
 			};
@@ -84,7 +84,7 @@ export function sourceStatus(source) {
 			return {
 				label: __(
 					'Configured — source type unavailable',
-					'moda-interact'
+					'modainteract'
 				),
 				tone: 'inactive',
 			};
@@ -92,7 +92,7 @@ export function sourceStatus(source) {
 			return {
 				label: __(
 					'Configured — over current source limit',
-					'moda-interact'
+					'modainteract'
 				),
 				tone: 'inactive',
 			};
@@ -101,23 +101,23 @@ export function sourceStatus(source) {
 	}
 	switch (source.revision?.status) {
 		case 'ACTIVE':
-			return { label: __('Ready', 'moda-interact'), tone: 'ready' };
+			return { label: __('Ready', 'modainteract'), tone: 'ready' };
 		case 'FAILED':
-			return { label: __('Failed', 'moda-interact'), tone: 'failed' };
+			return { label: __('Failed', 'modainteract'), tone: 'failed' };
 		case 'SUPERSEDED':
 			return {
-				label: __('Superseded', 'moda-interact'),
+				label: __('Superseded', 'modainteract'),
 				tone: 'inactive',
 			};
 		case 'PENDING':
 		case 'PROCESSING':
 			return {
-				label: __('Processing', 'moda-interact'),
+				label: __('Processing', 'modainteract'),
 				tone: 'processing',
 			};
 		default:
 			return {
-				label: __('Unavailable', 'moda-interact'),
+				label: __('Unavailable', 'modainteract'),
 				tone: 'inactive',
 			};
 	}

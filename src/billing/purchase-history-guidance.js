@@ -18,7 +18,7 @@ export function PurchaseRefundGuidance({ purchase, data }) {
 				target: '_blank',
 				rel: 'noopener noreferrer',
 			},
-			__('Contact support', 'moda-interact')
+			__('Contact support', 'modainteract')
 		);
 	}
 	const allowed = canNavigateToWooRefund(purchase, data);
@@ -29,7 +29,7 @@ export function PurchaseRefundGuidance({ purchase, data }) {
 				{ className: 'moda-purchase-history__hint' },
 				__(
 					'This purchase already has a refund request.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 		}
@@ -39,7 +39,7 @@ export function PurchaseRefundGuidance({ purchase, data }) {
 					{ className: 'moda-purchase-history__hint' },
 					__(
 						'This purchase is not eligible for a refund.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null;
@@ -55,12 +55,12 @@ export function PurchaseRefundGuidance({ purchase, data }) {
 				target: '_blank',
 				rel: 'noopener noreferrer',
 			},
-			__('Request refund on WooCommerce.com', 'moda-interact')
+			__('Request refund on WooCommerce.com', 'modainteract')
 		),
 		createElement(
 			'small',
 			null,
-			__('Opens WooCommerce.com in a new tab', 'moda-interact')
+			__('Opens WooCommerce.com in a new tab', 'modainteract')
 		)
 	);
 }

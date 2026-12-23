@@ -22,16 +22,16 @@ function categoryDetails(category) {
 		return createElement(
 			'p',
 			{ className: 'moda-interact-overview__empty' },
-			__('Not selected', 'moda-interact')
+			__('Not selected', 'modainteract')
 		);
 	}
 
 	return createElement(
 		'dl',
 		{ className: 'moda-interact-details' },
-		...dataRow(__('Name', 'moda-interact'), category.displayName),
-		...dataRow(__('Category ID', 'moda-interact'), category.id),
-		...dataRow(__('Slug', 'moda-interact'), category.slug)
+		...dataRow(__('Name', 'modainteract'), category.displayName),
+		...dataRow(__('Category ID', 'modainteract'), category.id),
+		...dataRow(__('Slug', 'modainteract'), category.slug)
 	);
 }
 
@@ -46,7 +46,7 @@ function OverviewCard({ title, children }) {
 
 function OverviewContent({ data }) {
 	const { shop, internationalContext, storeProfile } = data;
-	const notAvailable = __('Not available', 'moda-interact');
+	const notAvailable = __('Not available', 'modainteract');
 	const pendingSelectedAt = storeProfile.pendingSelectedAt
 		? formatAdminDate(storeProfile.pendingSelectedAt)
 		: notAvailable;
@@ -56,33 +56,33 @@ function OverviewContent({ data }) {
 		{ className: 'moda-interact-overview-grid' },
 		createElement(
 			OverviewCard,
-			{ title: __('Account setup', 'moda-interact') },
+			{ title: __('Account setup', 'modainteract') },
 			createElement(
 				'dl',
 				{ className: 'moda-interact-details' },
 				...dataRow(
-					__('Setup status', 'moda-interact'),
+					__('Setup status', 'modainteract'),
 					shop.onboardingCompleted
-						? __('Setup completed', 'moda-interact')
-						: __('Setup not completed', 'moda-interact')
+						? __('Setup completed', 'modainteract')
+						: __('Setup not completed', 'modainteract')
 				),
-				...dataRow(__('Store', 'moda-interact'), shop.domain),
+				...dataRow(__('Store', 'modainteract'), shop.domain),
 				...dataRow(
-					__('Store added', 'moda-interact'),
+					__('Store added', 'modainteract'),
 					formatAdminDate(shop.installedAt)
 				)
 			)
 		),
 		createElement(
 			OverviewCard,
-			{ title: __('Store profile', 'moda-interact') },
+			{ title: __('Store profile', 'modainteract') },
 			createElement(
 				'div',
 				{ className: 'moda-interact-overview__category' },
 				createElement(
 					'h4',
 					null,
-					__('Active category', 'moda-interact')
+					__('Active category', 'modainteract')
 				),
 				categoryDetails(storeProfile.activeCategory)
 			),
@@ -92,7 +92,7 @@ function OverviewContent({ data }) {
 				createElement(
 					'h4',
 					null,
-					__('Pending category', 'moda-interact')
+					__('Pending category', 'modainteract')
 				),
 				categoryDetails(storeProfile.pendingCategory)
 			),
@@ -100,35 +100,35 @@ function OverviewContent({ data }) {
 				'dl',
 				{ className: 'moda-interact-details' },
 				...dataRow(
-					__('Selection generation', 'moda-interact'),
+					__('Selection generation', 'modainteract'),
 					String(storeProfile.pendingSelectionGeneration)
 				),
 				...dataRow(
-					__('Pending selection date', 'moda-interact'),
+					__('Pending selection date', 'modainteract'),
 					pendingSelectedAt
 				)
 			)
 		),
 		createElement(
 			OverviewCard,
-			{ title: __('Store context', 'moda-interact') },
+			{ title: __('Store context', 'modainteract') },
 			createElement(
 				'dl',
 				{ className: 'moda-interact-details' },
 				...dataRow(
-					__('Store locale', 'moda-interact'),
+					__('Store locale', 'modainteract'),
 					internationalContext.storeLocale ?? notAvailable
 				),
 				...dataRow(
-					__('Language tag', 'moda-interact'),
+					__('Language tag', 'modainteract'),
 					internationalContext.languageTag ?? notAvailable
 				),
 				...dataRow(
-					__('Time zone', 'moda-interact'),
+					__('Time zone', 'modainteract'),
 					internationalContext.timeZone ?? notAvailable
 				),
 				...dataRow(
-					__('Country code', 'moda-interact'),
+					__('Country code', 'modainteract'),
 					internationalContext.countryCode ?? notAvailable
 				)
 			)
@@ -149,7 +149,7 @@ export function OverviewScreen({
 			content = createElement(
 				'p',
 				{ className: 'moda-interact-message', role: 'status' },
-				__('Loading store overview…', 'moda-interact')
+				__('Loading store overview…', 'modainteract')
 			);
 			break;
 		case 'READY':
@@ -161,7 +161,7 @@ export function OverviewScreen({
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'The Moda Interact connection needs attention before store data can be loaded.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 			break;
@@ -171,7 +171,7 @@ export function OverviewScreen({
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'The store overview is temporarily unavailable. Your connection and store data have not been changed.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 			break;
@@ -181,7 +181,7 @@ export function OverviewScreen({
 				{ className: 'moda-interact-message', role: 'alert' },
 				__(
 					'The store overview could not be verified. Try again.',
-					'moda-interact'
+					'modainteract'
 				)
 			);
 	}
@@ -199,7 +199,7 @@ export function OverviewScreen({
 			createElement(
 				'h2',
 				{ id: 'moda-interact-overview-heading' },
-				__('Overview', 'moda-interact')
+				__('Overview', 'modainteract')
 			),
 			createElement(
 				'div',
@@ -213,8 +213,8 @@ export function OverviewScreen({
 						onClick: onSync,
 					},
 					syncState.status === 'SYNCING'
-						? __('Syncing…', 'moda-interact')
-						: __('Sync store settings', 'moda-interact')
+						? __('Syncing…', 'modainteract')
+						: __('Sync store settings', 'modainteract')
 				),
 				createElement(
 					'button',
@@ -225,8 +225,8 @@ export function OverviewScreen({
 						onClick: onRefresh,
 					},
 					state.status === 'LOADING'
-						? __('Refreshing…', 'moda-interact')
-						: __('Refresh overview', 'moda-interact')
+						? __('Refreshing…', 'modainteract')
+						: __('Refresh overview', 'modainteract')
 				)
 			)
 		),
@@ -240,7 +240,7 @@ export function OverviewScreen({
 					},
 					__(
 						'Store settings could not be synchronized. Your connection is unchanged. Please retry.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -248,7 +248,7 @@ export function OverviewScreen({
 			? createElement(
 					'p',
 					{ className: 'moda-interact-message', role: 'status' },
-					__('Store settings synchronized.', 'moda-interact')
+					__('Store settings synchronized.', 'modainteract')
 				)
 			: null,
 		content

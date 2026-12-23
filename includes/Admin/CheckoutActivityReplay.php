@@ -38,7 +38,7 @@ final class CheckoutActivityReplay {
 			'<button class="button button-small" type="submit" form="%1$s" name="checkout_action_id" value="%2$d">%3$s</button>',
 			esc_attr( self::ACTION ),
 			$id,
-			esc_html__( 'Replay checkout publication', 'moda-interact' )
+			esc_html__( 'Replay checkout publication', 'modainteract' )
 		);
 	}
 
@@ -54,12 +54,13 @@ final class CheckoutActivityReplay {
 	}
 
 	public function submit(): void {
-		if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' || ! current_user_can( self::CAPABILITY ) ) {
+		if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 
 		check_admin_referer( self::ACTION );
-		$id = self::action_id( $_POST['checkout_action_id'] ?? null );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- action_id() strictly validates a positive integer without rewriting input.
+		$id = self::action_id( wp_unslash( $_POST['checkout_action_id'] ?? null ) );
 		$queued = false !== $id && $this->publisher->replayFailedCheckout( $id );
 		$return_url = wp_get_referer() ?: admin_url( 'admin.php?page=wc-status&tab=action-scheduler&status=failed' );
 		wp_safe_redirect( add_query_arg( self::RESULT, $queued ? 'queued' : 'failed', $return_url ), 303 );
@@ -67,7 +68,8 @@ final class CheckoutActivityReplay {
 	}
 
 	public function render_result(): void {
-		$result = $_GET[ self::RESULT ] ?? null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only notice with an exact status allowlist below.
+		$result = wp_unslash( $_GET[ self::RESULT ] ?? null );
 		if ( ! in_array( $result, array( 'queued', 'failed' ), true ) || ! current_user_can( self::CAPABILITY ) ) return;
 
 		$queued = 'queued' === $result;
@@ -75,8 +77,8 @@ final class CheckoutActivityReplay {
 			'<div class="notice %1$s is-dismissible"><p>%2$s</p></div>',
 			$queued ? 'notice-success' : 'notice-error',
 			$queued
-				? esc_html__( 'Checkout replay queued.', 'moda-interact' )
-				: esc_html__( 'Checkout replay could not be queued.', 'moda-interact' )
+				? esc_html__( 'Checkout replay queued.', 'modainteract' )
+				: esc_html__( 'Checkout replay could not be queued.', 'modainteract' )
 		);
 	}
 

@@ -13,7 +13,7 @@ export function StoreProfileAccordion(props) {
 	const hasProfile = !!state?.data?.storeProfile;
 	const label = hasProfile
 		? (activeCategory?.localizedDisplayName ??
-			__('Not selected', 'moda-interact'))
+			__('Not selected', 'modainteract'))
 		: null;
 	return createElement(
 		'details',
@@ -28,7 +28,7 @@ export function StoreProfileAccordion(props) {
 			createElement(
 				'strong',
 				{ id: 'moda-interact-store-profile-title' },
-				__('Store profile', 'moda-interact')
+				__('Store profile', 'modainteract')
 			),
 			label ? createElement('small', null, label) : null
 		),

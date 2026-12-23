@@ -91,8 +91,8 @@ final class SyncStatusStore {
 			return null;
 		}
 		try {
-			$sql = $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", self::OPTION_NAME );
-			$raw = $wpdb->get_var( $sql );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The compare-and-swap must observe the committed database value.
+			$raw = $wpdb->get_var( $wpdb->prepare( 'SELECT option_value FROM %i WHERE option_name = %s LIMIT 1', $wpdb->options, self::OPTION_NAME ) );
 			if ( false === $raw ) {
 				Publisher::logStatusFailure( 'status_option_read_failed' );
 				return null;
@@ -121,21 +121,25 @@ final class SyncStatusStore {
 			return null;
 		}
 		try {
-			$sql = $wpdb->prepare(
-				"UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s",
-				maybe_serialize( $value ),
-				self::OPTION_NAME,
-				$expected_raw
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The Options API cannot condition the write on the old value.
+			$updated = $wpdb->query(
+				$wpdb->prepare(
+					'UPDATE %i SET option_value = %s WHERE option_name = %s AND option_value = %s',
+					$wpdb->options,
+					maybe_serialize( $value ),
+					self::OPTION_NAME,
+					$expected_raw
+				)
 			);
-			$updated = $wpdb->query( $sql );
 			if ( false === $updated ) {
 				Publisher::logStatusFailure( 'status_option_write_failed' );
 				return null;
 			}
 			if ( 1 !== $updated ) {
 				// Some database drivers report zero rows when the serialized value was already identical.
-				$check = $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", self::OPTION_NAME );
-				if ( $wpdb->get_var( $check ) !== maybe_serialize( $value ) ) return false; // Another worker won.
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A cached read cannot detect a competing writer.
+				$actual = $wpdb->get_var( $wpdb->prepare( 'SELECT option_value FROM %i WHERE option_name = %s LIMIT 1', $wpdb->options, self::OPTION_NAME ) );
+				if ( $actual !== maybe_serialize( $value ) ) return false; // Another worker won.
 			}
 			$this->invalidateOptionCache();
 			return true;

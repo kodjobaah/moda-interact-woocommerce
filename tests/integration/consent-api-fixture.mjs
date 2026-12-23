@@ -15,10 +15,21 @@ const grantStatus = 'CONFIRMED_GRANTED';
 const unknownStatus = 'UNVERIFIED';
 
 export function assertConsentEvent(event) {
-	assert.deepEqual(Object.keys(event).sort(), CONSENT_KEYS);
+	const continued = Object.hasOwn(event, 'continuedFromEventId');
+	assert.deepEqual(
+		Object.keys(event).sort(),
+		continued
+			? [...CONSENT_KEYS, 'continuedFromEventId'].sort()
+			: CONSENT_KEYS
+	);
 	assert.equal(event.schemaVersion, 'woo.whatsapp-consent.v2');
 	assert.match(event.eventId, /^woo-consent-[0-9a-f]{32}$/);
 	assert.ok(['GRANT', 'REVOKE'].includes(event.decision));
+	if (continued) {
+		assert.equal(event.decision, 'GRANT');
+		assert.match(event.continuedFromEventId, /^woo-consent-[0-9a-f]{32}$/);
+		assert.notEqual(event.eventId, event.continuedFromEventId);
+	}
 	assert.match(event.canonicalPhone, /^[1-9][0-9]{1,14}$/);
 	assert.match(
 		event.occurredAt,

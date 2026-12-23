@@ -17,7 +17,7 @@ export function CategorySelector({
 		createElement(
 			'label',
 			{ htmlFor: 'moda-interact-store-category' },
-			__('Store category', 'moda-interact')
+			__('Store category', 'modainteract')
 		),
 		createElement(
 			'select',
@@ -30,7 +30,7 @@ export function CategorySelector({
 			createElement(
 				'option',
 				{ value: '' },
-				__('Select a store category', 'moda-interact')
+				__('Select a store category', 'modainteract')
 			),
 			categories.map((category) =>
 				createElement(

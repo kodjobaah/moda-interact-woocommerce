@@ -24,7 +24,9 @@ function fixture({
 	failTransport = false,
 	debugEnabled = false,
 	noChoiceAck = false,
+	noWithdrawAck = false,
 	fastTimeout = false,
+	needsNeutral = false,
 } = {}) {
 	const cart = { billingAddress: { country: 'GB', phone }, extensions: {} };
 	const writes = [];
@@ -53,7 +55,7 @@ function fixture({
 			observe() {}
 		},
 		setTimeout(callback, ms) {
-			if (ms === 4000 && fastTimeout) {
+			if (ms >= 4000 && fastTimeout) {
 				return setTimeout(callback, 15);
 			}
 			return setTimeout(callback, ms === 450 ? 0 : ms);
@@ -96,7 +98,17 @@ function fixture({
 							setTimeout(resolve, writeDelay)
 						);
 					}
-					if (data.action === 'choice' && !failWrite) {
+					const resetRequired =
+						needsNeutral && data.action === 'choice';
+					const neutral = needsNeutral && data.action === 'withdraw';
+					if (neutral) {
+						needsNeutral = false;
+					}
+					if (
+						data.action === 'choice' &&
+						!failWrite &&
+						!resetRequired
+					) {
 						granted = true;
 					}
 					if (data.action === 'withdraw' && !failWrite) {
@@ -104,9 +116,18 @@ function fixture({
 					}
 					let status = 'checked';
 					if (data.action !== 'status') {
-						status = failWrite ? 'unverified' : 'recorded';
+						status =
+							failWrite || resetRequired
+								? 'unverified'
+								: 'recorded';
+					}
+					if (neutral) {
+						status = 'neutral';
 					}
 					if (data.action === 'choice' && noChoiceAck) {
+						return;
+					}
+					if (data.action === 'withdraw' && noWithdrawAck) {
 						return;
 					}
 					const response = {
@@ -116,8 +137,9 @@ function fixture({
 							data.action === 'status'
 								? granted && !failStatus
 								: false,
-						reason:
-							failWrite && data.action !== 'status'
+						reason: resetRequired
+							? 'capture_observe_neutral_selection_required'
+							: failWrite && data.action !== 'status'
 								? failWriteReason
 								: '',
 					};
@@ -299,7 +321,7 @@ test('status outage and phone changes never publish consent automatically', asyn
 	);
 });
 
-test('a pre-phone click stays visible through first billing entry, but cannot silently grant', async () => {
+test('a pre-phone click applies to the first billing phone and survives re-rendering', async () => {
 	const app = fixture({ phone: '' });
 	await app.settle();
 	await app.click();
@@ -316,15 +338,8 @@ test('a pre-phone click stays visible through first billing entry, but cannot si
 		true,
 		'Typing the initial phone cannot undo the click'
 	);
-	assert.equal(
-		app.writes.every((w) => w.action === 'status'),
-		true
-	);
-	assert.equal(
-		app.granted,
-		false,
-		'A phone appearing cannot publish a new GRANT'
-	);
+	assert.equal(app.granted, true);
+	assert.equal(app.writes.filter((w) => w.action === 'choice').length, 1);
 	app.rerenderNative();
 	await app.settle();
 	assert.equal(
@@ -332,38 +347,43 @@ test('a pre-phone click stays visible through first billing entry, but cannot si
 		true,
 		'Native Woo checkout re-render preserves selection'
 	);
-	// An unchecked-then-checked deliberate interaction WITH the contact
-	// established is the only way to publish a grant in this checkout.
 	await app.click();
 	assert.equal(app.input.checked, false);
-	assert.equal(
-		app.writes.every((w) => w.action === 'status'),
-		true
-	);
-	await app.click();
-	assert.equal(app.granted, true);
+	assert.equal(app.granted, false);
+	app.setPhone('+447400123457');
+	await app.settle();
 	assert.equal(app.writes.filter((w) => w.action === 'choice').length, 1);
 });
 
-test('a pre-phone visual choice cannot cross a subsequent phone change', async () => {
+test('the same explicit choice follows a corrected phone, without duplicate formatting writes', async () => {
 	const app = fixture({ phone: '' });
 	await app.settle();
 	await app.click();
 	app.setPhone('+447400123456');
 	await app.settle();
 	assert.equal(app.input.checked, true);
+	app.setPhone('+44 (7400) 123-456');
+	await app.settle();
+	assert.equal(
+		app.input.checked,
+		true,
+		'Formatting the same phone keeps the check'
+	);
 	app.setPhone('+447400123457');
 	await app.settle();
 	assert.equal(
 		app.input.checked,
-		false,
-		'Initial contact is now bound and changed'
+		true,
+		'Changing the phone keeps the deliberate selection'
 	);
-	assert.equal(app.granted, false);
-	assert.equal(
-		app.writes.every((w) => w.action === 'status'),
-		true
+	const choices = app.writes.filter((w) => w.action === 'choice');
+	assert.deepEqual(
+		choices.map((w) => w.expectedPhone),
+		['+447400123456', '+447400123457']
 	);
+	assert.ok(choices[0].selectionId);
+	assert.equal(choices[1].selectionId, choices[0].selectionId);
+	assert.notEqual(choices[1].requestId, choices[0].requestId);
 });
 
 test('missing native Woo runtime never throws or affects checkout', () => {
@@ -486,6 +506,22 @@ test('a queued uncheck after a pre-publication rejection cannot publish REVOKE',
 	assert.equal(app.input.checked, false);
 });
 
+test('an uncheck clears Woo’s pending selection and the next check is a fresh choice', async () => {
+	const app = fixture({ needsNeutral: true });
+	await app.settle();
+	await app.click();
+	assert.equal(app.granted, false);
+	await app.click();
+	assert.equal(app.granted, false);
+	await app.click();
+	assert.equal(app.granted, true);
+	assert.deepEqual(
+		app.writes.map((w) => w.action),
+		['status', 'choice', 'withdraw', 'choice', 'status']
+	);
+	assert.notEqual(app.writes[1].requestId, app.writes[3].requestId);
+});
+
 test('ambiguous lost GRANT acknowledgement still invokes protected withdrawal', async () => {
 	const app = fixture({
 		failWrite: true,
@@ -577,5 +613,27 @@ test('a lost GRANT ACK remains ambiguous and a later explicit uncheck attempts p
 	assert.deepEqual(
 		app.writes.map((w) => w.action),
 		['status', 'choice', 'withdraw']
+	);
+	await app.click();
+	assert.equal(app.writes.at(-1).action, 'choice');
+	assert.notEqual(
+		app.writes[1].requestId,
+		app.writes.at(-1).requestId,
+		'A new opt-in after withdrawal needs a fresh request ID even if the first grant timed out'
+	);
+});
+
+test('a lost withdrawal acknowledgement does not suppress a deliberate new opt-in', async () => {
+	const app = fixture({ noWithdrawAck: true, fastTimeout: true });
+	await app.settle();
+	await app.click();
+	assert.equal(app.granted, true);
+	await app.click();
+	assert.equal(app.granted, false);
+	await app.click();
+	assert.equal(app.granted, true);
+	assert.deepEqual(
+		app.writes.map((w) => w.action),
+		['status', 'choice', 'status', 'withdraw', 'choice', 'status']
 	);
 });

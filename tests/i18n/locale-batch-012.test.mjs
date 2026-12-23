@@ -18,7 +18,7 @@ import {
 
 const languagesDirectory = resolve(import.meta.dirname, '../../languages');
 const sourceKeys = new Set(
-	poFromFile(join(languagesDirectory, 'moda-interact.pot'))
+	poFromFile(join(languagesDirectory, 'modainteract.pot'))
 		.filter((entry) => entry.id)
 		.map(originalKey)
 );
@@ -107,7 +107,7 @@ test('WOO-012 covers current keys and locale plural rules', () => {
 	]);
 	for (const { locale, plural } of batch) {
 		const entries = poFromFile(
-			join(languagesDirectory, `moda-interact-${locale}.po`)
+			join(languagesDirectory, `modainteract-${locale}.po`)
 		);
 		assert.equal(entries.length, sourceKeys.size + 1, locale);
 		assert.deepEqual(
@@ -152,7 +152,7 @@ test('WOO-012 compiles PHP gettext and JavaScript assets', () => {
 		);
 		for (const { locale, php, save, billing, plural } of batch) {
 			const mo = readFileSync(
-				join(directory, `moda-interact-${locale}.mo`)
+				join(directory, `modainteract-${locale}.mo`)
 			);
 			assert.equal(
 				getMoTranslation(
@@ -169,7 +169,7 @@ test('WOO-012 compiles PHP gettext and JavaScript assets', () => {
 				readFileSync(
 					join(
 						directory,
-						`moda-interact-${locale}-moda-interact.json`
+						`modainteract-${locale}-moda-interact.json`
 					),
 					'utf8'
 				)
@@ -194,11 +194,11 @@ test('WOO-012 rejects missing values and altered placeholders', () => {
 		for (const defect of ['missing-entry', 'blank', 'placeholder']) {
 			inTemporaryDirectory((directory) => {
 				copyFileSync(
-					join(languagesDirectory, 'moda-interact.pot'),
-					join(directory, 'moda-interact.pot')
+					join(languagesDirectory, 'modainteract.pot'),
+					join(directory, 'modainteract.pot')
 				);
 				const original = readFileSync(
-					join(languagesDirectory, `moda-interact-${locale}.po`),
+					join(languagesDirectory, `modainteract-${locale}.po`),
 					'utf8'
 				);
 				let broken;
@@ -216,7 +216,7 @@ test('WOO-012 rejects missing values and altered placeholders', () => {
 				}
 				assert.notEqual(broken, original, `${locale}: ${defect}`);
 				writeFileSync(
-					join(directory, `moda-interact-${locale}.po`),
+					join(directory, `modainteract-${locale}.po`),
 					broken
 				);
 				assert.throws(
@@ -239,12 +239,12 @@ test('WOO-012 distinguishes Portuguese regions and admin locales', () => {
 	}
 	assert.equal(resolveUiCatalogue('xx_XX', 'pt_PT').tag, 'en');
 	const brazil = new Map(
-		poFromFile(join(languagesDirectory, 'moda-interact-pt_BR.po'))
+		poFromFile(join(languagesDirectory, 'modainteract-pt_BR.po'))
 			.filter(({ id }) => id)
 			.map(({ id, translations }) => [id, translations[0]])
 	);
 	const portugal = new Map(
-		poFromFile(join(languagesDirectory, 'moda-interact-pt_PT.po'))
+		poFromFile(join(languagesDirectory, 'modainteract-pt_PT.po'))
 			.filter(({ id }) => id)
 			.map(({ id, translations }) => [id, translations[0]])
 	);

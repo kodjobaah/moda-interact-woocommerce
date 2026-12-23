@@ -4,13 +4,13 @@ import { __, sprintf } from '@wordpress/i18n';
 function effectiveOffer(mode) {
 	switch (mode) {
 		case 'NONE':
-			return __('Do not offer a discount', 'moda-interact');
+			return __('Do not offer a discount', 'modainteract');
 		case 'FIXED':
-			return __('Specific discount', 'moda-interact');
+			return __('Specific discount', 'modainteract');
 		case 'AI_BEST_APPLICABLE':
-			return __('AI-selected applicable discount', 'moda-interact');
+			return __('AI-selected applicable discount', 'modainteract');
 		default:
-			return __('Unavailable', 'moda-interact');
+			return __('Unavailable', 'modainteract');
 	}
 }
 
@@ -19,11 +19,11 @@ function effectiveFollowUp(data, placeholder) {
 		return placeholder;
 	}
 	if (!data.followUpEnabled) {
-		return __('Effective follow-up: disabled', 'moda-interact');
+		return __('Effective follow-up: disabled', 'modainteract');
 	}
 	return sprintf(
 		/* translators: %d: minutes until automatic follow-up. */
-		__('Effective follow-up: %d minutes', 'moda-interact'),
+		__('Effective follow-up: %d minutes', 'modainteract'),
 		data.followUpDelayMinutes
 	);
 }
@@ -34,31 +34,31 @@ export function RecoveryEffectiveSummary({ state, onRetry }) {
 	const data = ready ? state.data : null;
 	const placeholder =
 		state?.status === 'LOADING'
-			? __('Loading…', 'moda-interact')
-			: __('Unavailable', 'moda-interact');
+			? __('Loading…', 'modainteract')
+			: __('Unavailable', 'modainteract');
 	const cards = [
 		{
-			label: __('Recovery start', 'moda-interact'),
+			label: __('Recovery start', 'modainteract'),
 			value: data
 				? sprintf(
 						/* translators: %d: number of minutes before recovery starts. */
-						__('Effective value: %d minutes', 'moda-interact'),
+						__('Effective value: %d minutes', 'modainteract'),
 						data.recoveryDelayMinutes
 					)
 				: placeholder,
 		},
 		{
-			label: __('Recovery offer', 'moda-interact'),
+			label: __('Recovery offer', 'modainteract'),
 			value: data
 				? sprintf(
 						/* translators: %s: effective offer setting. */
-						__('Currently active: %s', 'moda-interact'),
+						__('Currently active: %s', 'modainteract'),
 						effectiveOffer(data.recoveryOfferMode)
 					)
 				: placeholder,
 		},
 		{
-			label: __('No-response follow-up', 'moda-interact'),
+			label: __('No-response follow-up', 'modainteract'),
 			value: effectiveFollowUp(data, placeholder),
 		},
 	];
@@ -73,7 +73,7 @@ export function RecoveryEffectiveSummary({ state, onRetry }) {
 				},
 				__(
 					'Effective settings include an administrator override',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		);
@@ -83,7 +83,7 @@ export function RecoveryEffectiveSummary({ state, onRetry }) {
 			createElement(
 				'button',
 				{ type: 'button', className: 'button', onClick: onRetry },
-				__('Retry recovery summary', 'moda-interact')
+				__('Retry recovery summary', 'modainteract')
 			)
 		);
 	}
@@ -91,7 +91,7 @@ export function RecoveryEffectiveSummary({ state, onRetry }) {
 		'div',
 		{
 			className: 'moda-interact-recovery__effective-grid',
-			'aria-label': __('Effective recovery settings', 'moda-interact'),
+			'aria-label': __('Effective recovery settings', 'modainteract'),
 		},
 		...cards.map(({ label, value }) =>
 			createElement(

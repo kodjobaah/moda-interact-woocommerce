@@ -13,36 +13,36 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 	const busy = state.status === 'LOADING' || state.status === 'IDLE';
 	let message = null;
 	if (busy) {
-		message = __('Loading usage history…', 'moda-interact');
+		message = __('Loading usage history…', 'modainteract');
 	} else if (state.status === 'UNAVAILABLE') {
 		message = __(
 			'Usage history is currently unavailable for this store.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (state.status === 'RECONNECT') {
 		message = __(
 			'The local connection needs to be re-established. Your Moda account and store data have not been removed.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (state.status === 'DENIED') {
 		message = __(
 			'You do not have permission to view usage history.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (state.status === 'INVALID_CURSOR') {
 		message = __(
 			'This usage history page is no longer valid. Clear the selection to start again.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (state.status === 'INVALID_PERIOD') {
 		message = __(
 			'The selected billing period is unavailable.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (state.status === 'FAILED') {
 		message = __(
 			'Usage history could not be loaded. Please try again.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	return createElement(
@@ -56,15 +56,15 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 			'nav',
 			{
 				className: 'moda-usage__breadcrumb',
-				'aria-label': __('Billing', 'moda-interact'),
+				'aria-label': __('Billing', 'modainteract'),
 			},
 			createElement(
 				'a',
 				{ href: BILLING_HREF },
-				__('Back to billing', 'moda-interact')
+				__('Back to billing', 'modainteract')
 			),
 			createElement('span', { 'aria-hidden': true }, ' / '),
-			createElement('span', null, __('Usage history', 'moda-interact'))
+			createElement('span', null, __('Usage history', 'modainteract'))
 		),
 		createElement(
 			'div',
@@ -78,14 +78,14 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 					createElement(
 						'h1',
 						{ id: 'moda-usage-title' },
-						__('Usage history', 'moda-interact')
+						__('Usage history', 'modainteract')
 					),
 					createElement(
 						'p',
 						null,
 						__(
 							'Review your recorded recovery conversation usage.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				),
@@ -100,7 +100,7 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 							state.status === 'DENIED',
 						onClick: history.refresh,
 					},
-					__('Refresh', 'moda-interact')
+					__('Refresh', 'modainteract')
 				)
 			),
 			createElement(UsageHistoryToolbar, { history, locale }),
@@ -131,7 +131,7 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 									},
 									__(
 										'Reconnect Moda Interact',
-										'moda-interact'
+										'modainteract'
 									)
 								)
 							: null,
@@ -144,7 +144,7 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 										className: 'button',
 										onClick: history.clearCursor,
 									},
-									__('Clear filters', 'moda-interact')
+									__('Clear filters', 'modainteract')
 								)
 							: null,
 						state.status === 'FAILED'
@@ -155,7 +155,7 @@ export function UsageHistoryView({ history, locale = resolveBillingLocale() }) {
 										className: 'button',
 										onClick: history.refresh,
 									},
-									__('Retry', 'moda-interact')
+									__('Retry', 'modainteract')
 								)
 							: null
 					)

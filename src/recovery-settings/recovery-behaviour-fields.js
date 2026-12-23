@@ -56,11 +56,11 @@ function MinutesInput({ name, value, min, error, disabled, onChange }) {
 					name === 'recoveryDelayMinutes'
 						? __(
 								'Enter a whole number of minutes between 0 and 10,080.',
-								'moda-interact'
+								'modainteract'
 							)
 						: __(
 								'Enter a whole number of minutes between 60 and 10,080.',
-								'moda-interact'
+								'modainteract'
 							)
 				)
 			: null
@@ -97,10 +97,10 @@ export function RecoveryBehaviourFields({
 			},
 			createElement(StepHeading, {
 				number: 1,
-				title: __('Recovery offer', 'moda-interact'),
+				title: __('Recovery offer', 'modainteract'),
 				description: __(
 					'Discount assistance follows the offer choice below, for both Free and Paid plans. Follow-ups remain separately chargeable.',
-					'moda-interact'
+					'modainteract'
 				),
 			}),
 			couponPreview ??
@@ -113,10 +113,10 @@ export function RecoveryBehaviourFields({
 			{ className: 'moda-recovery-behaviour__section' },
 			createElement(StepHeading, {
 				number: 2,
-				title: __('Recovery start', 'moda-interact'),
+				title: __('Recovery start', 'modainteract'),
 				description: __(
 					'Start recovery after (minutes) of checkout inactivity',
-					'moda-interact'
+					'modainteract'
 				),
 			}),
 			createElement(
@@ -130,7 +130,7 @@ export function RecoveryBehaviourFields({
 						{ htmlFor: 'woo-recovery-recoveryDelayMinutes' },
 						__(
 							'Start recovery after (minutes) of checkout inactivity',
-							'moda-interact'
+							'modainteract'
 						)
 					),
 					createElement(MinutesInput, {
@@ -154,11 +154,11 @@ export function RecoveryBehaviourFields({
 								/* translators: %d: effective recovery delay in minutes. */
 								__(
 									'Effective value: %d minutes',
-									'moda-interact'
+									'modainteract'
 								),
 								effective.recoveryDelayMinutes
 							)
-						: __('Unavailable', 'moda-interact')
+						: __('Unavailable', 'modainteract')
 				)
 			)
 		),
@@ -167,10 +167,10 @@ export function RecoveryBehaviourFields({
 			{ className: 'moda-recovery-behaviour__section' },
 			createElement(StepHeading, {
 				number: 3,
-				title: __('No-response follow-up', 'moda-interact'),
+				title: __('No-response follow-up', 'modainteract'),
 				description: __(
 					'Send one follow-up when the customer has not replied',
-					'moda-interact'
+					'modainteract'
 				),
 			}),
 			createElement(
@@ -191,7 +191,7 @@ export function RecoveryBehaviourFields({
 					}),
 					__(
 						'Send one follow-up when the customer has not replied',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 				createElement(
@@ -200,7 +200,7 @@ export function RecoveryBehaviourFields({
 					createElement(
 						'label',
 						{ htmlFor: 'woo-recovery-followUpDelayMinutes' },
-						__('After (minutes)', 'moda-interact')
+						__('After (minutes)', 'modainteract')
 					),
 					createElement(MinutesInput, {
 						name: 'followUpDelayMinutes',
@@ -218,7 +218,7 @@ export function RecoveryBehaviourFields({
 				{ className: 'moda-recovery-behaviour__credit-note' },
 				__(
 					'If the customer replies, continuing the recovery conversation does not use another recovery credit. If Moda sends the scheduled follow-up, that follow-up is a new proactive recovery attempt and uses another recovery credit. Follow-up timing is measured from the last proactive recovery message sent.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -227,10 +227,10 @@ export function RecoveryBehaviourFields({
 			{ className: 'moda-recovery-behaviour__section' },
 			createElement(StepHeading, {
 				number: 4,
-				title: __('Initial recovery notice', 'moda-interact'),
+				title: __('Initial recovery notice', 'modainteract'),
 				description: __(
 					'Choose whether to receive a notice when the first recovery outreach starts.',
-					'moda-interact'
+					'modainteract'
 				),
 			}),
 			createElement(
@@ -248,7 +248,7 @@ export function RecoveryBehaviourFields({
 				}),
 				__(
 					'Notify me when initial recovery outreach starts',
-					'moda-interact'
+					'modainteract'
 				)
 			),
 			createElement(
@@ -256,7 +256,7 @@ export function RecoveryBehaviourFields({
 				{ className: 'moda-recovery-behaviour__credit-note' },
 				__(
 					'This notice does not change customer messages or recovery credit use.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		)

@@ -6,32 +6,32 @@ const FINISHED = new Set(['SENT', 'FAILED', 'CANCELLED']);
 function statusLabel(command) {
 	if (FINISHED.has(command.state)) {
 		if (command.state === 'SENT') {
-			return __('Provider confirmed sent.', 'moda-interact');
+			return __('Provider confirmed sent.', 'modainteract');
 		}
 		if (command.state === 'FAILED') {
-			return __('Message failed.', 'moda-interact');
+			return __('Message failed.', 'modainteract');
 		}
-		return __('Message cancelled.', 'moda-interact');
+		return __('Message cancelled.', 'modainteract');
 	}
 	if (command.moderationStatus === 'moderation_blocked') {
-		return __('Message blocked. Nothing was sent.', 'moda-interact');
+		return __('Message blocked. Nothing was sent.', 'modainteract');
 	}
 	if (command.moderationStatus === 'moderation_review_required') {
-		return __('Message requires review.', 'moda-interact');
+		return __('Message requires review.', 'modainteract');
 	}
 	if (command.moderationStatus === 'moderation_retryable_error') {
 		return __(
 			'Message screening unavailable. Check status before retrying.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	if (command.moderationStatus === 'moderation_pending') {
-		return __('Checking message…', 'moda-interact');
+		return __('Checking message…', 'modainteract');
 	}
 	if (['ACCEPTED', 'CLAIMED', 'DISPATCH_ADMITTED'].includes(command.state)) {
-		return __('Accepted / queued. Not yet sent.', 'moda-interact');
+		return __('Accepted / queued. Not yet sent.', 'modainteract');
 	}
-	return __('Delivery outcome unknown. Check status.', 'moda-interact');
+	return __('Delivery outcome unknown. Check status.', 'modainteract');
 }
 
 // A manual status read must have visible feedback even when FAILED remains FAILED.
@@ -48,7 +48,7 @@ export function HumanCommandStatus({ human }) {
 			role: 'status',
 			'aria-live': 'polite',
 		},
-		createElement('strong', null, __('Status', 'moda-interact')),
+		createElement('strong', null, __('Status', 'modainteract')),
 		createElement('p', null, statusLabel(command)),
 		checked && !Number.isNaN(checked.getTime())
 			? createElement(
@@ -56,7 +56,7 @@ export function HumanCommandStatus({ human }) {
 					{
 						className: 'moda-recovery-detail__checked',
 					},
-					__('Status', 'moda-interact'),
+					__('Status', 'modainteract'),
 					': ',
 					createElement(
 						'time',
@@ -80,8 +80,8 @@ export function HumanCommandStatus({ human }) {
 					onClick: human.onCheckStatus,
 				},
 				human.checking
-					? __('Checking…', 'moda-interact')
-					: __('Check status', 'moda-interact')
+					? __('Checking…', 'modainteract')
+					: __('Check status', 'modainteract')
 			),
 			FINISHED.has(command.state)
 				? createElement(
@@ -92,7 +92,7 @@ export function HumanCommandStatus({ human }) {
 							disabled: human.busy || human.checking,
 							onClick: human.onAcknowledge,
 						},
-						__('Done', 'moda-interact')
+						__('Done', 'modainteract')
 					)
 				: null
 		)

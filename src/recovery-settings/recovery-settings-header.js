@@ -14,7 +14,7 @@ export function RecoverySettingsHeader({ summaryState, onRefreshSummary }) {
 			createElement(
 				'h2',
 				{ id: 'moda-interact-recovery-heading' },
-				__('Recovery Settings', 'moda-interact')
+				__('Recovery Settings', 'modainteract')
 			),
 			createElement(
 				'a',
@@ -22,7 +22,7 @@ export function RecoverySettingsHeader({ summaryState, onRefreshSummary }) {
 					className: 'button moda-interact-setup-link',
 					href: SETUP_URL,
 				},
-				__('Setup', 'moda-interact')
+				__('Setup', 'modainteract')
 			)
 		),
 		createElement(RecoveryEffectiveSummary, {

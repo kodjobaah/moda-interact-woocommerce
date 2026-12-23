@@ -53,7 +53,7 @@ export function MessageTranslation({
 			? createElement(
 					'label',
 					null,
-					__('Reply language', 'moda-interact'),
+					__('Reply language', 'modainteract'),
 					createElement(
 						'select',
 						{
@@ -99,10 +99,10 @@ export function MessageTranslation({
 				},
 			},
 			busy
-				? __('Translating…', 'moda-interact')
+				? __('Translating…', 'modainteract')
 				: sprintf(
 						/* translators: %s is a language name. */
-						__('Translate to %s', 'moda-interact'),
+						__('Translate to %s', 'modainteract'),
 						labels.of(target) ?? target
 					)
 		),
@@ -126,7 +126,7 @@ export function MessageTranslation({
 									disabled,
 									onClick: () => onUse(result.text),
 								},
-								__('Use translation', 'moda-interact')
+								__('Use translation', 'modainteract')
 							)
 						: null
 				)
@@ -136,7 +136,7 @@ export function MessageTranslation({
 						{ role: 'status' },
 						__(
 							'Translation unavailable. The original text is still available.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null

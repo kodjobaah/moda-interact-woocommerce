@@ -23,25 +23,25 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 	const pending = status === 'READY' && grantStatus === 'PENDING';
 	let message;
 	if (status === 'LOADING' || status === 'IDLE') {
-		message = __('Checking…', 'moda-interact');
+		message = __('Checking…', 'modainteract');
 	} else if (status === 'ERROR') {
 		message = __(
 			'Read access could not be checked. Your Moda connection is unchanged.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (connected) {
-		message = __('Read access approved', 'moda-interact');
+		message = __('Read access approved', 'modainteract');
 	} else if (pending) {
-		message = __('Awaiting WooCommerce approval', 'moda-interact');
+		message = __('Awaiting WooCommerce approval', 'modainteract');
 	} else if (approvalNotCompleted) {
 		message = __(
 			'Approval was not completed or has expired',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (grantStatus === 'REAUTHORIZATION_REQUIRED') {
-		message = __('Read access needs approval again', 'moda-interact');
+		message = __('Read access needs approval again', 'modainteract');
 	} else {
-		message = __('Read access not enabled', 'moda-interact');
+		message = __('Read access not enabled', 'modainteract');
 	}
 	const confirmRevoke = () => {
 		// Explicit merchant confirmation is required before revoking read access.
@@ -50,7 +50,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 			globalThis.confirm?.(
 				__(
 					'Stop Moda Interact from reading store data?',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		) {
@@ -72,13 +72,13 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 			createElement(
 				'h2',
 				{ id: 'moda-interact-read-access-title' },
-				__('Store read access', 'moda-interact')
+				__('Store read access', 'modainteract')
 			),
 			connected
 				? createElement(
 						'span',
 						{ className: 'moda-interact-status' },
-						__('Connected', 'moda-interact')
+						__('Connected', 'modainteract')
 					)
 				: null
 		),
@@ -87,7 +87,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 			null,
 			__(
 				'Allow Moda Interact to read store data. WooCommerce will ask you to approve read-only access.',
-				'moda-interact'
+				'modainteract'
 			)
 		),
 		createElement(
@@ -115,7 +115,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 							rel: 'noopener noreferrer',
 							referrerPolicy: 'no-referrer',
 						},
-						__('Open WooCommerce approval', 'moda-interact')
+						__('Open WooCommerce approval', 'modainteract')
 					)
 				)
 			: null,
@@ -125,7 +125,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 					{ className: 'moda-interact-read-access__hint' },
 					__(
 						'Approval opens in a new tab. Return here to check the result.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -135,7 +135,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 					{ className: 'moda-interact-read-access__hint' },
 					__(
 						'To revoke the key at the store, open WooCommerce > Settings > Advanced > REST API.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -152,8 +152,8 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 							onClick: onStart,
 						},
 						pendingAction === 'start'
-							? __('Checking…', 'moda-interact')
-							: __('Allow read access', 'moda-interact')
+							? __('Checking…', 'modainteract')
+							: __('Allow read access', 'modainteract')
 					)
 				: null,
 			connected
@@ -165,7 +165,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 							disabled: busy,
 							onClick: confirmRevoke,
 						},
-						__('Stop read access', 'moda-interact')
+						__('Stop read access', 'modainteract')
 					)
 				: null,
 			status !== 'LOADING' && status !== 'IDLE'
@@ -177,7 +177,7 @@ export function ReadAccessPanel({ state, onStart, onRefresh, onRevoke }) {
 							disabled: busy,
 							onClick: onRefresh,
 						},
-						__('Check access', 'moda-interact')
+						__('Check access', 'modainteract')
 					)
 				: null
 		)

@@ -7,21 +7,21 @@ const display = (value) =>
 
 function offerStatus(offer, isCurrent, locked) {
 	if (isCurrent) {
-		return __('Current promotion', 'moda-interact');
+		return __('Current promotion', 'modainteract');
 	}
 	if (offer.exhausted) {
-		return __('Exhausted', 'moda-interact');
+		return __('Exhausted', 'modainteract');
 	}
 	if (offer.previouslyClaimed) {
-		return __('Previously claimed', 'moda-interact');
+		return __('Previously claimed', 'modainteract');
 	}
 	if (locked) {
-		return __('Selection locked', 'moda-interact');
+		return __('Selection locked', 'modainteract');
 	}
 	if (!offer.eligible || !offer.selectable) {
-		return __('Not available', 'moda-interact');
+		return __('Not available', 'modainteract');
 	}
-	return __('Available now', 'moda-interact');
+	return __('Available now', 'modainteract');
 }
 
 /**
@@ -75,7 +75,7 @@ export function PromotionCards({
 						{ className: 'moda-promotions__credit' },
 						sprintf(
 							/* translators: %s: promotional recovery-credit quantity. */
-							__('%s credits', 'moda-interact'),
+							__('%s credits', 'modainteract'),
 							formatQuantity(offer.quantity)
 						)
 					)
@@ -95,7 +95,7 @@ export function PromotionCards({
 					{ className: 'moda-promotions__meta' },
 					sprintf(
 						/* translators: %s: promotion expiry date supplied by merchant API. */
-						__('Expires %s', 'moda-interact'),
+						__('Expires %s', 'modainteract'),
 						formatDate(offer.expiresAt)
 					)
 				),
@@ -109,7 +109,7 @@ export function PromotionCards({
 						title: !onSelect
 							? __(
 									'This section is not yet available for WooCommerce.',
-									'moda-interact'
+									'modainteract'
 								)
 							: undefined,
 						onClick: () => {
@@ -121,8 +121,8 @@ export function PromotionCards({
 						},
 					},
 					isCurrent
-						? __('Current promotion', 'moda-interact')
-						: __('Select promotion', 'moda-interact')
+						? __('Current promotion', 'modainteract')
+						: __('Select promotion', 'modainteract')
 				)
 			);
 		})
@@ -144,7 +144,7 @@ export function PromotionPager({ page = 1, totalPages = 1, onPage = null }) {
 		'nav',
 		{
 			className: 'moda-promotions__pager',
-			'aria-label': __('Promotions', 'moda-interact'),
+			'aria-label': __('Promotions', 'modainteract'),
 		},
 		createElement(
 			'button',
@@ -154,14 +154,14 @@ export function PromotionPager({ page = 1, totalPages = 1, onPage = null }) {
 				disabled: !onPage || page <= 1,
 				onClick: () => onPage(page - 1),
 			},
-			__('Previous', 'moda-interact')
+			__('Previous', 'modainteract')
 		),
 		createElement(
 			'span',
 			null,
 			sprintf(
 				/* translators: 1: current page; 2: total pages. */
-				__('Page %1$s of %2$s', 'moda-interact'),
+				__('Page %1$s of %2$s', 'modainteract'),
 				String(page),
 				String(totalPages)
 			)
@@ -174,7 +174,7 @@ export function PromotionPager({ page = 1, totalPages = 1, onPage = null }) {
 				disabled: !onPage || page >= totalPages,
 				onClick: () => onPage(page + 1),
 			},
-			__('Next', 'moda-interact')
+			__('Next', 'modainteract')
 		)
 	);
 }

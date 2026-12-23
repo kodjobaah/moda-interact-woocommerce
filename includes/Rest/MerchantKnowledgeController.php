@@ -210,6 +210,7 @@ final class MerchantKnowledgeController {
 		if ( array() !== $details ) $payload['details'] = $details;
 		try {
 			$encoded = wp_json_encode( $payload );
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- This local trace runs only when explicitly enabled and excludes upload data.
 			if ( is_string( $encoded ) ) @error_log( '[moda-interact] ' . $encoded );
 		} catch ( \Throwable $ignored ) {
 			// Diagnostics must not affect upload or error handling.

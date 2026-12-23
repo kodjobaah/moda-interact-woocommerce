@@ -17,12 +17,12 @@ function windowDeadline(expires, timeZone) {
 // Shopify-aligned control and availability region; no message submission here.
 export function HumanModeControls({ summary, human }) {
 	const actions = humanActionAvailability(summary);
-	let modeLabel = __('Unavailable', 'moda-interact');
+	let modeLabel = __('Unavailable', 'modainteract');
 	if (actions.mode === 'HUMAN') {
-		modeLabel = __('Merchant in control', 'moda-interact');
+		modeLabel = __('Merchant in control', 'modainteract');
 	}
 	if (actions.mode === 'AI') {
-		modeLabel = __('Moda assistant', 'moda-interact');
+		modeLabel = __('Moda assistant', 'modainteract');
 	}
 	const busy = human?.busy || human?.checking || !!human?.command;
 	const deadline = actions.windowOpen
@@ -32,7 +32,7 @@ export function HumanModeControls({ summary, human }) {
 		'div',
 		{
 			className: 'moda-recovery-detail__human-controls',
-			'aria-label': __('Human conversation controls', 'moda-interact'),
+			'aria-label': __('Human conversation controls', 'modainteract'),
 		},
 		createElement(
 			'div',
@@ -55,7 +55,7 @@ export function HumanModeControls({ summary, human }) {
 							disabled: busy,
 							onClick: human.onTakeOver,
 						},
-						__('Take Over', 'moda-interact')
+						__('Take Over', 'modainteract')
 					)
 				: null,
 			actions.canResumeAI
@@ -67,7 +67,7 @@ export function HumanModeControls({ summary, human }) {
 							disabled: busy,
 							onClick: human.onResumeAI,
 						},
-						__('Resume AI', 'moda-interact')
+						__('Resume AI', 'modainteract')
 					)
 				: null
 		),
@@ -78,8 +78,8 @@ export function HumanModeControls({ summary, human }) {
 				'p',
 				null,
 				actions.windowOpen && deadline
-					? `${__('Customer reply window open until', 'moda-interact')} ${deadline}`
-					: __('Customer service window closed.', 'moda-interact')
+					? `${__('Customer reply window open until', 'modainteract')} ${deadline}`
+					: __('Customer service window closed.', 'modainteract')
 			),
 			actions.suspended
 				? createElement(
@@ -87,7 +87,7 @@ export function HumanModeControls({ summary, human }) {
 						null,
 						__(
 							'Human messaging is unavailable for this store.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null,
@@ -97,7 +97,7 @@ export function HumanModeControls({ summary, human }) {
 						null,
 						__(
 							'Take Over to reply as the merchant.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null,
@@ -111,11 +111,11 @@ export function HumanModeControls({ summary, human }) {
 						actions.followUpUsed
 							? __(
 									'The recovery follow-up was already used.',
-									'moda-interact'
+									'modainteract'
 								)
 							: __(
 									'No server-approved recovery follow-up template is currently available.',
-									'moda-interact'
+									'modainteract'
 								)
 					)
 				: null

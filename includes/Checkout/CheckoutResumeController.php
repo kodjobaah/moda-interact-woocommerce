@@ -52,13 +52,17 @@ final class CheckoutResumeController {
 	}
 
 	public function dispatch(): void {
-		$uri = (string) ( $_SERVER['REQUEST_URI'] ?? '/' );
-		$path = (string) ( parse_url( $uri, PHP_URL_PATH ) ?? '/' );
-		$method = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
-		$query = isset( $_SERVER['QUERY_STRING'] ) ? self::parseQuery( (string) $_SERVER['QUERY_STRING'] ) : array();
-		$result = $this->handleRequest( $method, $path, $query, $_POST, $_SERVER );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The parsed path must match the store home path before handling a recovery.
+		$uri = (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' );
+		$path = (string) ( wp_parse_url( $uri, PHP_URL_PATH ) ?? '/' );
+		$method = strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parseQuery() rejects duplicate fields and the dispatcher validates the link token without rewriting it.
+		$query = isset( $_SERVER['QUERY_STRING'] ) ? self::parseQuery( (string) wp_unslash( $_SERVER['QUERY_STRING'] ) ) : array();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- handleRequest() verifies the recovery session nonce before processing a POST.
+		$result = $this->handleRequest( $method, $path, $query, wp_unslash( $_POST ), wp_unslash( $_SERVER ) );
 		if ( null === $result ) {
-			if ( null !== self::failureMessage( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null ) ) nocache_headers();
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only controls caching for a read-only notice.
+			if ( null !== self::failureMessage( sanitize_text_field( wp_unslash( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? '' ) ) ) ) nocache_headers();
 			return;
 		}
 		foreach ( $result['headers'] as $name => $value ) header( $name . ': ' . $value, true );
@@ -67,7 +71,10 @@ final class CheckoutResumeController {
 			exit;
 		}
 		if ( function_exists( 'status_header' ) ) status_header( $result['status'] );
-		if ( 'HEAD' !== $method && '' !== $result['body'] ) echo $result['body'];
+		if ( 'HEAD' !== $method && '' !== $result['body'] ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- confirmationPage() escapes each inserted field and includes the confirmation script.
+			echo $result['body'];
+		}
 		exit;
 	}
 
@@ -312,7 +319,7 @@ final class CheckoutResumeController {
 	private static function confirmationPage( string $recovery_id, string $token, string $nonce, string $mode, bool $automatic ): string {
 		$action = self::escapeAttribute( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
-		$title = esc_html__( 'Restore your basket?', 'moda-interact' );
+		$title = esc_html__( 'Restore your basket?', 'modainteract' );
 		$submit = $automatic ? '<script nonce="' . self::escapeAttribute( $nonce ) . '">(() => {' .
 			'const form = document.getElementById("moda-restore-form");const submit = () => {' .
 			'if (document.visibilityState !== "visible" || document.prerendering) return;' .
@@ -322,26 +329,27 @@ final class CheckoutResumeController {
 			. '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
 			. '<title>' . $title . '</title>'
 			. '</head><body><main>'
-			. '<h1>' . esc_html__( 'Restore your basket?', 'moda-interact' ) . '</h1>'
+			. '<h1>' . esc_html__( 'Restore your basket?', 'modainteract' ) . '</h1>'
 			. '<form id="moda-restore-form" method="post" action="' . $action . '">'
 			. '<input type="hidden" name="moda_interact_resume" value="1">'
 			. '<input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '">'
 			. '<input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '">'
 			. '<input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '">'
 			. '<input type="hidden" name="confirm" value="' . self::escapeAttribute( $mode ) . '">'
-			. '<button type="submit">' . esc_html__( 'Continue to checkout', 'moda-interact' ) . '</button>'
+			. '<button type="submit">' . esc_html__( 'Continue to checkout', 'modainteract' ) . '</button>'
 			. '</form></main>' . $submit . '</body></html>';
 	}
 
 	public function renderUnavailableNotice(): void {
-		$message = self::failureMessage( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? null );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice, selected from fixed translated messages.
+		$message = self::failureMessage( sanitize_text_field( wp_unslash( $_GET[ self::UNAVAILABLE_NOTICE_QUERY ] ?? '' ) ) );
 		if ( null === $message ) return;
 		?>
 		<aside id="moda-interact-restore-notice"
-			data-query-key="<?php echo self::escapeAttribute( self::UNAVAILABLE_NOTICE_QUERY ); ?>"
+			data-query-key="<?php echo esc_attr( self::UNAVAILABLE_NOTICE_QUERY ); ?>"
 			style="position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:1000;box-sizing:border-box;width:min(24rem,calc(100% - 2rem));padding:1rem;background:#fff;color:#1d2327;border:1px solid #767676;border-radius:.5rem;box-shadow:0 .25rem 1rem #0003;">
-			<p role="alert" style="margin:0 0 .5rem;"><?php echo $message; ?></p>
-			<button type="button" hidden><?php echo esc_html__( 'Close', 'moda-interact' ); ?></button>
+			<p role="alert" style="margin:0 0 .5rem;"><?php echo esc_html( $message ); ?></p>
+			<button type="button" hidden><?php echo esc_html__( 'Close', 'modainteract' ); ?></button>
 		</aside>
 		<script>
 			(() => {
@@ -364,11 +372,11 @@ final class CheckoutResumeController {
 
 	private static function failureMessage( mixed $reason ): ?string {
 		return match ( $reason ) {
-			'1' => esc_html__( 'This recovery link can no longer restore your basket.', 'moda-interact' ),
-			'session' => esc_html__( 'Your checkout session could not be confirmed. Open the recovery link again in this browser.', 'moda-interact' ),
-			'store' => esc_html__( 'This store cannot restore saved baskets right now. You can continue shopping or contact the store.', 'moda-interact' ),
-			'basket' => esc_html__( 'The store could not rebuild your saved basket. Check product availability or contact the store for help.', 'moda-interact' ),
-			'temporary' => esc_html__( 'The store could not finish restoring your basket. Please open the recovery link and try again.', 'moda-interact' ),
+			'1' => __( 'This recovery link can no longer restore your basket.', 'modainteract' ),
+			'session' => __( 'Your checkout session could not be confirmed. Open the recovery link again in this browser.', 'modainteract' ),
+			'store' => __( 'This store cannot restore saved baskets right now. You can continue shopping or contact the store.', 'modainteract' ),
+			'basket' => __( 'The store could not rebuild your saved basket. Check product availability or contact the store for help.', 'modainteract' ),
+			'temporary' => __( 'The store could not finish restoring your basket. Please open the recovery link and try again.', 'modainteract' ),
 			default => null,
 		};
 	}
@@ -407,7 +415,7 @@ final class CheckoutResumeController {
 	}
 
 	private static function isHomePath( string $path ): bool {
-		$home_path = (string) ( parse_url( home_url( '/' ), PHP_URL_PATH ) ?? '/' );
+		$home_path = (string) ( wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ?? '/' );
 		$home_path = '/' . trim( $home_path, '/' );
 		if ( '/' === $home_path ) return '/' === $path;
 		return rtrim( $home_path, '/' ) . '/' === $path || rtrim( $home_path, '/' ) === $path;
@@ -416,8 +424,8 @@ final class CheckoutResumeController {
 	private static function sameOrigin( array $server ): bool {
 		$origin = $server['HTTP_ORIGIN'] ?? '';
 		if ( ! is_string( $origin ) || '' === $origin || false !== strpos( $origin, '/' , 8 ) ) return false;
-		$expected = parse_url( home_url( '/' ) );
-		$actual = parse_url( $origin );
+		$expected = wp_parse_url( home_url( '/' ) );
+		$actual = wp_parse_url( $origin );
 		return is_array( $expected ) && is_array( $actual ) &&
 			strtolower( (string) ( $expected['scheme'] ?? '' ) ) === strtolower( (string) ( $actual['scheme'] ?? '' ) ) &&
 			strtolower( (string) ( $expected['host'] ?? '' ) ) === strtolower( (string) ( $actual['host'] ?? '' ) ) &&

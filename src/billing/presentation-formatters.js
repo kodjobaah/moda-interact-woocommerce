@@ -39,7 +39,7 @@ export function formatMoney(
 
 export function formatDate(value, locale = resolveBillingLocale()) {
 	if (!value) {
-		return __('Not applicable', 'moda-interact');
+		return __('Not applicable', 'modainteract');
 	}
 	return new Intl.DateTimeFormat(locale, {
 		dateStyle: 'medium',

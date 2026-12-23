@@ -9,32 +9,32 @@ function knowledgeErrorMessage(status) {
 		case 'UNAVAILABLE':
 			return __(
 				'This section is not yet available for WooCommerce.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'DENIED':
 			return __(
 				'You do not have permission to manage knowledge sources.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'SAVED_NEEDS_REFRESH':
 			return __(
 				'The changes were saved, but the knowledge sources could not be refreshed. Retry to load the latest list.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'VERIFY_REQUIRED':
 			return __(
 				'We could not confirm whether your knowledge source changes were saved. Refresh the list before trying again.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'CONFLICT':
 			return __(
 				'Knowledge sources changed elsewhere. Refresh to review them.',
-				'moda-interact'
+				'modainteract'
 			);
 		default:
 			return __(
 				'Knowledge sources could not be loaded. Try again later.',
-				'moda-interact'
+				'modainteract'
 			);
 	}
 }
@@ -55,7 +55,7 @@ export function MerchantKnowledgePanel({
 		Number.isSafeInteger(configured) && Number.isSafeInteger(limit)
 			? sprintf(
 					/* translators: 1: configured sources; 2: permitted sources. */
-					__('%1$s of %2$s sources configured', 'moda-interact'),
+					__('%1$s of %2$s sources configured', 'modainteract'),
 					String(configured),
 					String(limit)
 				)
@@ -76,7 +76,7 @@ export function MerchantKnowledgePanel({
 			createElement(
 				'strong',
 				{ id: 'merchant-knowledge-title' },
-				__('Merchant Knowledge', 'moda-interact')
+				__('Merchant Knowledge', 'modainteract')
 			),
 			entitled && count ? createElement('small', null, count) : null
 		),
@@ -90,7 +90,7 @@ export function MerchantKnowledgePanel({
 						{ className: 'moda-knowledge__notice', role: 'status' },
 						__(
 							'Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null,
@@ -116,7 +116,7 @@ export function MerchantKnowledgePanel({
 										disabled: busy,
 										onClick: onRefresh,
 									},
-									__('Refresh', 'moda-interact')
+									__('Refresh', 'modainteract')
 								)
 							: null
 					)
@@ -127,7 +127,7 @@ export function MerchantKnowledgePanel({
 						{ role: 'status' },
 						__(
 							'Merchant Knowledge configuration is unavailable on the current plan.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null,
@@ -136,8 +136,8 @@ export function MerchantKnowledgePanel({
 						'p',
 						{ role: 'status' },
 						status === 'LOADING' || state.phase === 'HASHING'
-							? __('Loading…', 'moda-interact')
-							: __('Saving…', 'moda-interact')
+							? __('Loading…', 'modainteract')
+							: __('Saving…', 'modainteract')
 					)
 				: null,
 			state.error
@@ -158,7 +158,7 @@ export function MerchantKnowledgePanel({
 							className: 'button',
 							onClick: () => onAction('cancelUpload'),
 						},
-						__('Cancel upload', 'moda-interact')
+						__('Cancel upload', 'modainteract')
 					)
 				: null,
 			!ready && !busy
@@ -170,7 +170,7 @@ export function MerchantKnowledgePanel({
 								: 'alert',
 						},
 						status === 'IDLE'
-							? __('Loading…', 'moda-interact')
+							? __('Loading…', 'modainteract')
 							: knowledgeErrorMessage(status)
 					)
 				: null,
@@ -201,7 +201,7 @@ export function MerchantKnowledgePanel({
 							className: 'button',
 							onClick: onRefresh,
 						},
-						__('Retry', 'moda-interact')
+						__('Retry', 'modainteract')
 					)
 				: null
 		)

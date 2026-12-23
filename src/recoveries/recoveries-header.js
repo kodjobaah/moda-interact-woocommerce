@@ -11,14 +11,14 @@ export function RecoveriesHeader({ onRefresh, disabled = false }) {
 			createElement(
 				'h1',
 				{ id: 'moda-recoveries-heading' },
-				__('Recoveries', 'moda-interact')
+				__('Recoveries', 'modainteract')
 			),
 			createElement(
 				'p',
 				null,
 				__(
 					'Browse recovery attempts and their latest outcomes.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -30,7 +30,7 @@ export function RecoveriesHeader({ onRefresh, disabled = false }) {
 				disabled: disabled || !onRefresh,
 				onClick: onRefresh,
 			},
-			__('Refresh', 'moda-interact')
+			__('Refresh', 'modainteract')
 		)
 	);
 }

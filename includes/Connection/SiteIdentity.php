@@ -26,8 +26,8 @@ final class SiteIdentity {
 		}
 
 		$canonical = $this->currentCanonicalUrl();
-		$home      = parse_url( $canonical );
-		$rest      = parse_url( (string) rest_url( 'moda-interact/v1/connection/challenge' ) );
+		$home      = wp_parse_url( $canonical );
+		$rest      = wp_parse_url( (string) rest_url( 'moda-interact/v1/connection/challenge' ) );
 		if ( ! is_array( $home ) || ! is_array( $rest ) ) {
 			throw new SiteIdentityException( 'rest_url_invalid' );
 		}
@@ -53,7 +53,7 @@ final class SiteIdentity {
 		if ( strlen( $input ) > 512 || str_contains( $input, '?' ) || str_contains( $input, '#' ) ) {
 			throw new SiteIdentityException( 'site_url_invalid' );
 		}
-		$parts = parse_url( $input );
+		$parts = wp_parse_url( $input );
 		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
 			throw new SiteIdentityException( 'site_url_invalid' );
 		}

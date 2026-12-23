@@ -37,17 +37,17 @@ export function supportSystemHref(message) {
 export function supportSystemActionLabel(message) {
 	return message.systemCode === 'RECOVERY_INITIAL_OUTREACH_SENT' &&
 		supportSystemHref(message)
-		? __('View conversation', 'moda-interact')
-		: __('View billing', 'moda-interact');
+		? __('View conversation', 'modainteract')
+		: __('View billing', 'modainteract');
 }
 
 export function SupportMessageCard({ message, onTranslate }) {
 	const [original, setOriginal] = useState(false);
-	let sender = __('Moda Support', 'moda-interact');
+	let sender = __('Moda Support', 'modainteract');
 	if (message.kind === 'MERCHANT') {
-		sender = __('You', 'moda-interact');
+		sender = __('You', 'modainteract');
 	} else if (message.kind === 'SYSTEM') {
-		sender = __('System', 'moda-interact');
+		sender = __('System', 'modainteract');
 	}
 	const translated =
 		message.isTranslated === true &&
@@ -62,8 +62,8 @@ export function SupportMessageCard({ message, onTranslate }) {
 	if (notReady) {
 		body =
 			message.state === 'FAILED'
-				? __('Translation unavailable', 'moda-interact')
-				: __('Translation pending', 'moda-interact');
+				? __('Translation unavailable', 'modainteract')
+				: __('Translation pending', 'modainteract');
 	} else if (original) {
 		body = message.originalBody;
 	} else {
@@ -98,7 +98,7 @@ export function SupportMessageCard({ message, onTranslate }) {
 				? createElement(
 						'span',
 						{ className: 'moda-support__unread' },
-						__('Unread', 'moda-interact')
+						__('Unread', 'modainteract')
 					)
 				: null
 		),
@@ -112,8 +112,8 @@ export function SupportMessageCard({ message, onTranslate }) {
 						onClick: () => setOriginal((value) => !value),
 					},
 					original
-						? __('View translation', 'moda-interact')
-						: __('View original', 'moda-interact')
+						? __('View translation', 'modainteract')
+						: __('View original', 'modainteract')
 				)
 			: null,
 		onTranslate &&

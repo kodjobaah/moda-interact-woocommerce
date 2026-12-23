@@ -202,14 +202,14 @@ final class Runtime {
 		if ( null === $this->woocommerce_version ) {
 			$message = __(
 				'Moda Interact requires WooCommerce 11.0 or later to be installed and active.',
-				'moda-interact'
+				'modainteract'
 			);
 		} else {
 			$message = sprintf(
 				/* translators: 1: minimum supported WooCommerce version, 2: detected WooCommerce version. */
 				__(
 					'Moda Interact requires WooCommerce %1$s or later. Detected version: %2$s.',
-					'moda-interact'
+					'modainteract'
 				),
 				self::MINIMUM_WOOCOMMERCE_VERSION,
 				$this->woocommerce_version

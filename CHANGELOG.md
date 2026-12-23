@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Include the GPLv3 license and link to the plugin source and build instructions.
+- Align checkout input handling, output escaping, and database queries with WordPress plugin checks.
+- Accept the shared Italian label Email in localization checks.
+
 ## 0.1.1
 
 - See the [GitHub release notes](https://github.com/kodjobaah/moda-interact-woocommerce/releases/tag/v0.1.1).

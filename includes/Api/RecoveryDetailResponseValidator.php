@@ -128,7 +128,7 @@ final class RecoveryDetailResponseValidator {
 	private static function previewUrl( mixed $value, bool $image = false ): bool {
 		if ( null === $value ) return true;
 		if ( ! is_string( $value ) || strlen( $value ) > 16384 || preg_match( '/[\x00-\x20\x7f]/', $value ) || str_contains( $value, '\\' ) ) return false;
-		$parts = parse_url( $value );
+		$parts = wp_parse_url( $value );
 		return is_array( $parts ) && ! empty( $parts['host'] ) && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) &&
 			in_array( strtolower( $parts['scheme'] ?? '' ), $image ? array( 'https' ) : array( 'https', 'http' ), true );
 	}

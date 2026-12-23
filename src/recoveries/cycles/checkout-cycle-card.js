@@ -8,7 +8,7 @@ import { CheckoutCycleConversation } from './checkout-cycle-conversation';
 export function checkoutCycleLabel(cycle) {
 	return sprintf(
 		/* translators: %d: recovery cycle number for the same checkout. */
-		__('Recovery cycle %d', 'moda-interact'),
+		__('Recovery cycle %d', 'modainteract'),
 		cycle
 	);
 }

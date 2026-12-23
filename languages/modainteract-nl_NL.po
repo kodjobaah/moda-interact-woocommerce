@@ -2,21 +2,21 @@
 # Review source: languages/moda-interact.pot
 msgid ""
 msgstr ""
-"Project-Id-Version: Moda Interact 0.1.1\n"
+"Project-Id-Version: Moda Interact 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"Language-Team: Swedish\n"
-"Language: sv_SE\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: moda-interact\n"
+"X-Domain: modainteract\n"
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
 msgid "%1$s per month"
-msgstr "%1$s per månad"
+msgstr "%1$s per maand"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -28,234 +28,236 @@ msgid ""
 "A billing change is already in progress. Refresh the billing summary before "
 "trying again."
 msgstr ""
-"En faktureringsändring pågår redan. Uppdatera faktureringsöversikten innan "
-"du försöker igen."
+"Er wordt al een factureringswijziging verwerkt. Vernieuw het "
+"factureringsoverzicht voordat u het opnieuw probeert."
 
 #: src/recovery-settings/category-profile-summary.js:45
 msgid "A category change is pending publication."
-msgstr "En kategoriändring väntar på publicering."
+msgstr "Een categoriewijziging wacht op publicatie."
 
 #: src/recovery-settings/recovery-effective-summary.js:11
 msgid "AI-selected applicable discount"
-msgstr "AI-vald tillämplig rabatt"
+msgstr "Door AI geselecteerde toepasselijke korting"
 
 #: src/overview-screen.js:59
 msgid "Account setup"
-msgstr "Kontoinställning"
+msgstr "Account instellen"
 
 #: src/overview-screen.js:85
 #: src/recovery-settings/category-profile-summary.js:25
 msgid "Active category"
-msgstr "Aktiv kategori"
+msgstr "Actieve categorie"
 
 #: src/recovery-settings/category-profile-summary.js:37
 msgid "Active mapping count"
-msgstr "Antal aktiva mappningar"
+msgstr "Aantal actieve toewijzingen"
 
 #: src/read-access/read-access-panel.js:35
 msgid ""
 "Allow Moda Interact to read store data. WooCommerce will ask you to approve "
 "read-only access."
 msgstr ""
-"Tillåt Moda Interact att läsa butiksdata. WooCommerce ber dig godkänna "
-"åtkomst med enbart läsrättigheter."
+"Sta Moda Interact toe om winkelgegevens te lezen. WooCommerce vraagt je om "
+"alleen-lezen toegang goed te keuren."
 
 #: src/read-access/read-access-panel.js:50
 msgid "Allow read access"
-msgstr "Tillåt läsåtkomst"
+msgstr "Leestoegang toestaan"
 
 #: src/recovery-settings/recovery-settings-screen.js:9
 msgid ""
 "Another administrator changed the store category. Refresh the categories, "
 "review the latest selection, then save again."
 msgstr ""
-"En annan administratör har ändrat butikskategorin. Uppdatera kategorierna, "
-"granska det senaste valet och spara igen."
+"Een andere beheerder heeft de winkelcategorie gewijzigd. Vernieuw de "
+"categorieën, controleer de nieuwste selectie en sla opnieuw op."
 
 #: src/read-access/read-access-panel.js:43
 msgid "Approval opens in a new tab. Return here to check the result."
 msgstr ""
-"Godkännandet öppnas i en ny flik. Kom tillbaka hit för att kontrollera "
-"resultatet."
+"De goedkeuring wordt in een nieuw tabblad geopend. Kom hier terug om het "
+"resultaat te controleren."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Approval was not completed or has expired"
-msgstr "Godkännandet slutfördes inte eller har gått ut"
+msgstr "De goedkeuring is niet voltooid of is verlopen"
 
 #: src/read-access/read-access-panel.js:18
 msgid "Awaiting WooCommerce approval"
-msgstr "Väntar på godkännande från WooCommerce"
+msgstr "Wachten op goedkeuring van WooCommerce"
 
 #: includes/Admin/NativeNavigation.php:42 src/billing/hero.js:14
 #: src/billing/hero.js:34 src/page/surface-navigation.js:6
 msgid "Billing"
-msgstr "Fakturering"
+msgstr "Facturering"
 
 #: src/billing/plan-catalogue.js:30
 msgid "Billing change in progress"
-msgstr "Faktureringsändring pågår"
+msgstr "Factureringswijziging wordt verwerkt"
 
 #: src/billing-screen.js:15
 msgid "Billing data could not be verified. Try again later."
-msgstr "Faktureringsuppgifterna kunde inte verifieras. Försök igen senare."
+msgstr ""
+"De factureringsgegevens konden niet worden geverifieerd. Probeer het later "
+"opnieuw."
 
 #: src/billing-screen.js:11
 msgid ""
 "Billing is temporarily unavailable. Your current billing state has not "
 "changed."
 msgstr ""
-"Faktureringen är tillfälligt otillgänglig. Din nuvarande faktureringsstatus "
-"har inte ändrats."
+"Facturering is tijdelijk niet beschikbaar. Uw huidige factureringsstatus is "
+"niet gewijzigd."
 
 #: src/billing/notices.js:30
 msgid ""
 "Billing needs attention. Plan changes are unavailable while Moda verifies "
 "billing status."
 msgstr ""
-"Faktureringen behöver ses över. Abonnemangsbyten är inte tillgängliga medan "
-"Moda verifierar faktureringsstatus."
+"De facturering vereist aandacht. Abonnementswijzigingen zijn niet "
+"beschikbaar zolang Moda de factureringsstatus controleert."
 
 #: src/billing/summary.js:111
 msgid "Billing period"
-msgstr "Faktureringsperiod"
+msgstr "Factureringsperiode"
 
 #: src/billing-screen.js:19
 msgid "Billing setup is not complete for this store."
-msgstr "Faktureringen är inte färdigkonfigurerad för den här butiken."
+msgstr "De facturering is voor deze winkel nog niet volledig ingesteld."
 
 #: src/billing/top-up-section.js
 msgid "Buy %s credits"
-msgstr "Köp %s krediter"
+msgstr "%s tegoed kopen"
 
 #: src/billing/cancel-dialog.js:55
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:124
 msgid "Cancel upload"
-msgstr "Avbryt uppladdning"
+msgstr "Upload annuleren"
 
 msgid "Cancel recurring plan?"
-msgstr "Säga upp löpande abonnemang?"
+msgstr "Doorlopend abonnement annuleren?"
 
 #: src/billing/summary.js:179
 msgid "Cancel subscription"
-msgstr "Säg upp abonnemang"
+msgstr "Abonnement annuleren"
 
 #: src/billing/notices.js:46
 msgid "Cancellation request accepted."
-msgstr "Begäran om uppsägning har godkänts."
+msgstr "Annuleringsverzoek geaccepteerd."
 
 #: src/billing/notices.js:93
 msgid "Cancellation status unavailable"
-msgstr "Uppsägningsstatus är inte tillgänglig"
+msgstr "Annuleringsstatus niet beschikbaar"
 
 #: src/overview-screen.js:33
 msgid "Category ID"
-msgstr "Kategori-ID"
+msgstr "Categorie-ID"
 
 #: src/recovery-settings/recovery-settings-screen.js:21
 msgid "Category settings could not be loaded. Refresh categories to retry."
 msgstr ""
-"Kategoriinställningarna kunde inte läsas in. Uppdatera kategorierna och "
-"försök igen."
+"De categorie-instellingen konden niet worden geladen. Vernieuw de "
+"categorieën om het opnieuw te proberen."
 
 #: src/read-access/read-access-panel.js:54
 msgid "Check access"
-msgstr "Kontrollera åtkomst"
+msgstr "Toegang controleren"
 
 #: src/recovery-settings/recovery-settings-screen.js:117
 msgid "Checking saved category…"
-msgstr "Kontrollerar sparad kategori…"
+msgstr "Opgeslagen categorie controleren…"
 
 #: src/page/connection-panel.js:18
 msgid "Checking the connection to Moda Interact…"
-msgstr "Kontrollerar anslutningen till Moda Interact…"
+msgstr "Verbinding met Moda Interact controleren…"
 
 #: src/page/connection-panel.js:108 src/page/connection-panel.js:164
 msgid "Checking…"
-msgstr "Kontrollerar…"
+msgstr "Controleren…"
 
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
-msgstr "Välj abonnemang"
+msgstr "Abonnement kiezen"
 
 #: src/recovery-settings/recovery-settings-screen.js:107
 msgid ""
 "Choose the type of store to personalize your CommerceAgent assistant. Your "
 "Free plan stays active."
 msgstr ""
-"Välj butikstyp för att anpassa din CommerceAgent-assistent. Ditt Free-"
-"abonnemang förblir aktivt."
+"Kies het type winkel om uw CommerceAgent-assistent te personaliseren. Uw "
+"Free-abonnement blijft actief."
 
 #: src/billing/cancel-dialog.js:93
 msgid "Confirm cancellation"
-msgstr "Bekräfta uppsägning"
+msgstr "Annulering bevestigen"
 
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
-msgstr "Kontrollera köpstatus"
+msgstr "Aankoopstatus controleren"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
-msgstr "Anslut till Moda Interact"
+msgstr "Verbinding maken met Moda Interact"
 
 #: src/page/connection-panel.js:78 src/page/connection-panel.js:199
 msgid "Connected"
-msgstr "Ansluten"
+msgstr "Verbonden"
 
 #: src/page/connection-panel.js:42
 msgid "Connecting…"
-msgstr "Ansluter…"
+msgstr "Verbinden…"
 
 #: src/page/connection-panel.js:77 src/page/connection-panel.js:193
 msgid "Connection"
-msgstr "Anslutning"
+msgstr "Verbinding"
 
 #: src/overview-screen.js:131
 msgid "Country code"
-msgstr "Landskod"
+msgstr "Landcode"
 
 #: src/billing/hero.js:23 src/billing/plan-catalogue.js:28
 #: src/billing/summary.js:146
 msgid "Current plan"
-msgstr "Nuvarande abonnemang"
+msgstr "Huidig abonnement"
 
 #. translators: %s: effective offer setting.
 #: src/recovery-settings/recovery-effective-summary.js:55
 msgid "Currently active: %s"
-msgstr "För närvarande aktiv: %s"
+msgstr "Momenteel actief: %s"
 
 #: src/recovery-settings/recovery-effective-summary.js:7
 msgid "Do not offer a discount"
-msgstr "Erbjud ingen rabatt"
+msgstr "Geen korting aanbieden"
 
 #. translators: %d: minutes until automatic follow-up.
 #: src/recovery-settings/recovery-effective-summary.js:26
 msgid "Effective follow-up: %d minutes"
-msgstr "Gällande uppföljning: %d minuter"
+msgstr "Effectieve opvolging: %d minuten"
 
 #: src/recovery-settings/recovery-effective-summary.js:22
 msgid "Effective follow-up: disabled"
-msgstr "Gällande uppföljning: inaktiverad"
+msgstr "Effectieve opvolging: uitgeschakeld"
 
 #: src/recovery-settings/recovery-effective-summary.js:94
 msgid "Effective recovery settings"
-msgstr "Gällande återställningsinställningar"
+msgstr "Effectieve herstelinstellingen"
 
 #: src/recovery-settings/recovery-effective-summary.js:74
 msgid "Effective settings include an administrator override"
-msgstr "Gällande inställningar innehåller en administratörsåsidosättning"
+msgstr "Effectieve instellingen bevatten een beheerdersaanpassing"
 
 #. translators: %d: number of minutes before recovery starts.
 #: src/recovery-settings/recovery-effective-summary.js:45
 msgid "Effective value: %d minutes"
-msgstr "Gällande värde: %d minuter"
+msgstr "Effectieve waarde: %d minuten"
 
 #: src/billing/summary.js:112
 msgid "Monthly"
-msgstr "Månadsvis"
+msgstr "Maandelijks"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
-msgstr "Utvalt"
+msgstr "Uitgelicht"
 
 #: src/billing/plan-catalogue.js:61 src/billing/summary.js:97
 msgid "Free"
@@ -263,39 +265,39 @@ msgstr "Free"
 
 #: src/billing/cancel-dialog.js:76
 msgid "Keep current plan"
-msgstr "Behåll nuvarande abonnemang"
+msgstr "Huidig abonnement behouden"
 
 #: src/overview-screen.js:123
 msgid "Language tag"
-msgstr "Språkkod"
+msgstr "Taalcode"
 
 #: src/billing/capacity-summary.js:28
 msgid "Lifetime Free credits remaining"
-msgstr "Återstående livstidskrediter i Free"
+msgstr "Resterende levenslange Free-tegoeden"
 
 #: src/billing/plan-catalogue.js:78
 msgid "Lifetime recovery credits"
-msgstr "Livstidskrediter för återställning"
+msgstr "Levenslange hersteltegoeden"
 
 #: src/billing/plan-catalogue.js:132
 msgid "Loading available plans…"
-msgstr "Läser in tillgängliga abonnemang…"
+msgstr "Beschikbare abonnementen laden…"
 
 #: src/billing-screen.js:64
 msgid "Loading billing summary…"
-msgstr "Läser in faktureringsöversikt…"
+msgstr "Factureringsoverzicht laden…"
 
 #: src/recovery-settings/recovery-settings-screen.js:121
 msgid "Loading store categories…"
-msgstr "Läser in butikskategorier…"
+msgstr "Winkelcategorieën laden…"
 
 #: src/overview-screen.js:152
 msgid "Loading store overview…"
-msgstr "Läser in butiksöversikt…"
+msgstr "Winkeloverzicht laden…"
 
 #: src/recovery-settings/recovery-effective-summary.js:37
 msgid "Loading…"
-msgstr "Läser in…"
+msgstr "Laden…"
 
 #. Plugin Name of the plugin
 #: moda-interact.php includes/Admin/NativeNavigation.php:21
@@ -309,8 +311,8 @@ msgid ""
 "Moda Interact cannot be reached right now. The local connection has not been "
 "removed."
 msgstr ""
-"Moda Interact kan inte nås just nu. Den lokala anslutningen har inte tagits "
-"bort."
+"Moda Interact is momenteel niet bereikbaar. De lokale verbinding is niet "
+"verwijderd."
 
 #. translators: 1: minimum supported WooCommerce version, 2: detected WooCommerce version.
 #: includes/Runtime.php:93
@@ -318,96 +320,98 @@ msgstr ""
 msgid ""
 "Moda Interact requires WooCommerce %1$s or later. Detected version: %2$s."
 msgstr ""
-"Moda Interact kräver WooCommerce %1$s eller senare. Upptäckt version: %2$s."
+"Voor Moda Interact is WooCommerce %1$s of hoger vereist. Gedetecteerde "
+"versie: %2$s."
 
 #: includes/Runtime.php:86
 msgid ""
 "Moda Interact requires WooCommerce 11.0 or later to be installed and active."
 msgstr ""
-"Moda Interact kräver att WooCommerce 11.0 eller senare är installerat och "
-"aktiverat."
+"Voor Moda Interact moet WooCommerce 11.0 of hoger geïnstalleerd en actief "
+"zijn."
 
 #: src/recovery-settings/recovery-navigation.js:9
 msgid "Moda Interact sections"
-msgstr "Moda Interact-avsnitt"
+msgstr "Moda Interact-onderdelen"
 
 #: src/page/connection-panel.js:127
 msgid ""
 "Moda Interact service connectivity is not configured for this plugin "
 "installation. Contact your site administrator."
 msgstr ""
-"Anslutningen till Moda Interact-tjänsten är inte konfigurerad för den här "
-"installationen av tillägget. Kontakta webbplatsadministratören."
+"De verbinding met de Moda Interact-service is niet ingesteld voor deze "
+"plugininstallatie. Neem contact op met uw sitebeheerder."
 
 #: src/overview-screen.js:32
 msgid "Name"
-msgstr "Namn"
+msgstr "Naam"
 
 #: src/billing/summary.js:115
 msgid "Next included allowance reset"
-msgstr "Nästa återställning av inkluderad kvot"
+msgstr "Volgende vernieuwing van inbegrepen tegoeden"
 
 #: src/billing/summary.js:158
 msgid "No current plan details are available."
-msgstr "Det finns inga uppgifter om det nuvarande abonnemanget."
+msgstr "Er zijn geen gegevens over het huidige abonnement beschikbaar."
 
 #: src/recovery-settings/category-mappings.js:14
 msgid "No optional taxonomy mappings are available for this category."
-msgstr "Det finns inga valfria taxonomimappningar för den här kategorin."
+msgstr ""
+"Er zijn geen optionele taxonomietoewijzingen beschikbaar voor deze categorie."
 
 #: src/billing/notices.js:38
 msgid "No recurring billing contract is available for this store."
-msgstr "Det finns inget avtal om återkommande fakturering för den här butiken."
+msgstr ""
+"Voor deze winkel is geen contract voor terugkerende facturering beschikbaar."
 
 #: src/billing/summary.js:103
 msgid "No recurring charge"
-msgstr "Ingen återkommande avgift"
+msgstr "Geen terugkerende kosten"
 
 #: src/billing/top-up-section.js:262
 msgid "No top-ups are currently available for this subscription."
-msgstr ""
-"Det finns för närvarande inga påfyllningar för den här prenumerationen."
+msgstr "Er zijn momenteel geen top-ups beschikbaar voor dit abonnement."
 
 #: src/recovery-settings/recovery-effective-summary.js:61
 msgid "No-response follow-up"
-msgstr "Uppföljning utan svar"
+msgstr "Opvolging bij uitblijven van antwoord"
 
 #: src/billing/presentation-formatters.js:42
 msgid "Not applicable"
-msgstr "Ej tillämpligt"
+msgstr "Niet van toepassing"
 
 #: src/overview-screen.js:49
 msgid "Not available"
-msgstr "Inte tillgängligt"
+msgstr "Niet beschikbaar"
 
 #: src/overview-screen.js:25
 #: src/recovery-settings/category-profile-summary.js:5
 msgid "Not selected"
-msgstr "Inte valt"
+msgstr "Niet geselecteerd"
 
 #: src/read-access/read-access-panel.js:39
 msgid "Open WooCommerce approval"
-msgstr "Öppna WooCommerce-godkännande"
+msgstr "WooCommerce-goedkeuring openen"
 
 #: src/recovery-settings/category-mappings.js:26
 msgid "Optional taxonomy mappings"
-msgstr "Valfria taxonomimappningar"
+msgstr "Optionele taxonomietoewijzingen"
 
 #: includes/Admin/NativeNavigation.php:34
 #: includes/Admin/NativeNavigation.php:35 src/overview-screen.js:202
 #: src/page/surface-navigation.js:5
 #: src/recovery-settings/recovery-navigation.js:12
 msgid "Overview"
-msgstr "Översikt"
+msgstr "Overzicht"
 
 #: src/billing/cancel-dialog.js:60
 msgid ""
 "Paid access remains available until cancellation is verified and the prepaid "
 "term ends. This request does not immediately change your current plan."
 msgstr ""
-"Betald åtkomst är fortsatt tillgänglig tills uppsägningen har verifierats "
-"och den förbetalda perioden har löpt ut. Den här begäran ändrar inte ditt "
-"nuvarande abonnemang omedelbart."
+"Betaalde toegang blijft beschikbaar totdat de annulering is bevestigd en de "
+"vooruitbetaalde periode afloopt. Dit verzoek wijzigt uw huidige abonnement "
+"niet onmiddellijk."
 
 #: src/billing/notices.js:21
 msgid ""
@@ -415,528 +419,536 @@ msgid ""
 "remaining lifetime Free credits remain usable; promotional credits follow "
 "their existing eligibility."
 msgstr ""
-"Inkluderade krediter i det betalda abonnemanget är tillfälligt "
-"otillgängliga. Köpta krediter och återstående livstidskrediter i Free kan "
-"fortfarande användas. Kampanjkrediter omfattas av sina befintliga villkor."
+"De inbegrepen tegoeden van het betaalde abonnement zijn tijdelijk niet "
+"beschikbaar. Gekochte tegoeden en resterende levenslange Free-tegoeden "
+"blijven bruikbaar; promotietegoeden blijven onderworpen aan hun bestaande "
+"voorwaarden."
 
 #: src/billing/capacity-summary.js:16
 msgid "Paid included credits remaining"
-msgstr "Återstående inkluderade krediter i betalt abonnemang"
+msgstr "Resterende inbegrepen tegoeden van het betaalde abonnement"
 
 #: src/billing/summary.js:98
 msgid "Paid recurring"
-msgstr "Betalt löpande abonnemang"
+msgstr "Betaald doorlopend abonnement"
 
 #: src/billing/summary.js:120
 msgid "Paid subscription ends"
-msgstr "Det betalda abonnemanget upphör"
+msgstr "Betaald abonnement eindigt"
 
 #: src/billing/top-up-section.js
 msgid "Payment confirmed. Credits are being activated."
-msgstr "Betalningen är bekräftad. Krediterna aktiveras."
+msgstr "Betaling bevestigd. De tegoeden worden geactiveerd."
 
 #: src/overview-screen.js:95
 #: src/recovery-settings/category-profile-summary.js:29
 msgid "Pending category"
-msgstr "Väntande kategori"
+msgstr "Categorie in behandeling"
 
 #: src/recovery-settings/category-profile-summary.js:55
 msgid "Pending prompt template:"
-msgstr "Väntande promptmall:"
+msgstr "Openstaande promptsjabloon:"
 
 #: src/overview-screen.js:107
 msgid "Pending selection date"
-msgstr "Datum för väntande val"
+msgstr "Datum van openstaande selectie"
 
 #: src/billing/summary.js:91
 msgid "Plan"
-msgstr "Abonnemang"
+msgstr "Abonnement"
 
 #: src/billing/plan-catalogue.js:122
 msgid "Plan management is unavailable for the current billing state."
-msgstr "Abonnemang kan inte hanteras med nuvarande faktureringsstatus."
+msgstr ""
+"Abonnementen kunnen bij de huidige factureringsstatus niet worden beheerd."
 
 #: src/billing/notices.js:68
 msgid "Plan status unavailable"
-msgstr "Abonnemangsstatus är inte tillgänglig"
+msgstr "Abonnementsstatus niet beschikbaar"
 
 #: src/billing/summary.js:95
 msgid "Plan type"
-msgstr "Abonnemangstyp"
+msgstr "Type abonnement"
 
 #: src/billing/hero.js:50
 msgid "Add more conversations or change your plan."
-msgstr "Lägg till fler konversationer eller byt abonnemang."
+msgstr "Voeg meer gesprekken toe of wijzig je abonnement."
 
 #: src/billing/hero.js:38
 msgid "Add top-up"
-msgstr "Lägg till påfyllning"
+msgstr "Top-up toevoegen"
 
 #: src/billing/hero.js:39
 msgid "Change plan"
-msgstr "Byt plan"
+msgstr "Abonnement wijzigen"
 
 #: src/billing/plan-catalogue.js
 msgid "No other plans are currently available."
-msgstr "Det finns inga andra abonnemang tillgängliga just nu."
+msgstr "Er zijn momenteel geen andere abonnementen beschikbaar."
 
 #: src/billing/top-up-section.js
 msgid "Predefined credit bundles"
-msgstr "Fördefinierade kreditpaket"
+msgstr "Vooraf bepaalde bundels met tegoed"
 
 #: src/billing/capacity-summary.js:33
 msgid "Promotional credits remaining"
-msgstr "Återstående kampanjkrediter"
+msgstr "Resterende promotietegoeden"
 
 #: includes/Admin/NativeNavigation.php:43
 msgid "Promotions"
-msgstr "Kampanjer"
+msgstr "Promoties"
 
 #: src/billing/top-up-section.js
 msgid "Purchase pending"
-msgstr "Köp väntar"
+msgstr "Aankoop in behandeling"
 
 #: src/billing/capacity-summary.js:38
 msgid "Purchased credits available"
-msgstr "Tillgängliga köpta krediter"
+msgstr "Beschikbare gekochte tegoeden"
 
 #: src/read-access/read-access-panel.js:16
 msgid "Read access approved"
-msgstr "Läsåtkomst godkänd"
+msgstr "Leestoegang goedgekeurd"
 
 #: src/read-access/read-access-panel.js:14
 msgid "Read access could not be checked. Your Moda connection is unchanged."
 msgstr ""
-"Läsåtkomsten kunde inte kontrolleras. Din Moda-anslutning är oförändrad."
+"De leestoegang kon niet worden gecontroleerd. Je Moda-verbinding is niet "
+"gewijzigd."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Read access needs approval again"
-msgstr "Läsåtkomsten behöver godkännas igen"
+msgstr "Leestoegang moet opnieuw worden goedgekeurd"
 
 #: src/read-access/read-access-panel.js:22
 msgid "Read access not enabled"
-msgstr "Läsåtkomst är inte aktiverad"
+msgstr "Leestoegang niet ingeschakeld"
 
 #: src/page/connection-panel.js:69
 msgid "Reconnect Moda Interact"
-msgstr "Återanslut till Moda Interact"
+msgstr "Opnieuw verbinden met Moda Interact"
 
 #: src/page/connection-panel.js:68
 msgid "Reconnecting…"
-msgstr "Återansluter…"
+msgstr "Opnieuw verbinden…"
 
 #: includes/Admin/NativeNavigation.php:41
 msgid "Recoveries"
-msgstr "Återvinningar"
+msgstr "Herstelpogingen"
 
 #: src/page/surface-navigation.js:7
 #: src/recovery-settings/recovery-navigation.js:15
 #: src/recovery-settings/recovery-settings-header.js:21
 msgid "Recovery Settings"
-msgstr "Återställningsinställningar"
+msgstr "Herstelinstellingen"
 
 #: src/billing/capacity-summary.js:49
 msgid "Recovery capacity"
-msgstr "Återställningskapacitet"
+msgstr "Herstelcapaciteit"
 
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
-msgstr "Återställningskrediter"
+msgstr "Hersteltegoeden"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"
-msgstr "Återställningserbjudande"
+msgstr "Herstelaanbod"
 
 #: includes/Admin/NativeNavigation.php:45
 #: src/recovery-settings/recovery-settings-header.js:16
 msgid "Recovery settings"
-msgstr "Återställningsinställningar"
+msgstr "Herstelinstellingen"
 
 #: src/recovery-settings/recovery-effective-summary.js:41
 msgid "Recovery start"
-msgstr "Start av återställning"
+msgstr "Herstel starten"
 
 #: src/billing/summary.js:101
 msgid "Recurring amount"
-msgstr "Återkommande belopp"
+msgstr "Terugkerend bedrag"
 
 #: src/billing/notices.js:19
 msgid "Recurring billing recovery is required."
-msgstr "Återställning av återkommande fakturering krävs."
+msgstr "Herstel van terugkerende facturering is vereist."
 
 #: src/billing-screen.js:93 src/billing/hero.js:70
 msgid "Refresh billing"
-msgstr "Uppdatera fakturering"
+msgstr "Facturering vernieuwen"
 
 #: src/recovery-settings/recovery-settings-screen.js:164
 msgid "Refresh categories"
-msgstr "Uppdatera kategorier"
+msgstr "Categorieën vernieuwen"
 
 #: src/overview-screen.js:229
 msgid "Refresh overview"
-msgstr "Uppdatera översikt"
+msgstr "Overzicht vernieuwen"
 
 #: src/overview-screen.js:228
 msgid "Refreshing…"
-msgstr "Uppdaterar…"
+msgstr "Vernieuwen…"
 
 #: src/page/connection-panel.js:109 src/page/connection-panel.js:165
 msgid "Retry"
-msgstr "Försök igen"
+msgstr "Opnieuw proberen"
 
 #: src/billing/plan-catalogue.js:147
 msgid "Retry plan catalogue"
-msgstr "Försök läsa in abonnemangskatalogen igen"
+msgstr "Abonnementencatalogus opnieuw laden"
 
 #: src/recovery-settings/recovery-effective-summary.js:86
 msgid "Retry recovery summary"
-msgstr "Läs in återställningsöversikten igen"
+msgstr "Hersteloverzicht opnieuw laden"
 
 #: src/recovery-settings/recovery-settings-screen.js:176
 msgid "Save category"
-msgstr "Spara kategori"
+msgstr "Categorie opslaan"
 
 #: src/recovery-settings/recovery-settings-screen.js:175
 msgid "Saving…"
-msgstr "Sparar…"
+msgstr "Opslaan…"
 
 #: src/billing/summary.js:131
 msgid "Scheduled to end"
-msgstr "Schemalagt att upphöra"
+msgstr "Gepland om te eindigen"
 
 #: src/recovery-settings/category-selector.js:33
 msgid "Select a store category"
-msgstr "Välj en butikskategori"
+msgstr "Selecteer een winkelcategorie"
 
 #: src/overview-screen.js:103
 #: src/recovery-settings/category-profile-summary.js:33
 msgid "Selection generation"
-msgstr "Urvalsversion"
+msgstr "Selectieversie"
 
 #: src/overview-screen.js:66
 msgid "Setup completed"
-msgstr "Konfigurationen klar"
+msgstr "Installatie voltooid"
 
 #: src/overview-screen.js:67
 msgid "Setup not completed"
-msgstr "Konfigurationen inte klar"
+msgstr "Installatie niet voltooid"
 
 #: src/overview-screen.js:64
 msgid "Setup status"
-msgstr "Konfigurationsstatus"
+msgstr "Installatiestatus"
 
 #: src/overview-screen.js:34
 msgid "Slug"
-msgstr "Kortnamn"
+msgstr "URL-identificatie"
 
 #: src/recovery-settings/recovery-effective-summary.js:9
 msgid "Specific discount"
-msgstr "Specifik rabatt"
+msgstr "Specifieke korting"
 
 #: src/billing/top-up-section.js
 msgid "Starting purchase"
-msgstr "Startar köpet"
+msgstr "Aankoop wordt gestart"
 
 #: src/billing/notices.js:74
 msgid "Starting the cancellation request"
-msgstr "Påbörjar begäran om uppsägning"
+msgstr "Annuleringsverzoek starten"
 
 #: src/billing/notices.js:52
 msgid "Starting the plan change"
-msgstr "Påbörjar abonnemangsbyte"
+msgstr "Abonnementswijziging starten"
 
 #: src/read-access/read-access-panel.js:25
 msgid "Stop Moda Interact from reading store data?"
-msgstr "Hindra Moda Interact från att läsa butiksdata?"
+msgstr "Voorkomen dat Moda Interact winkelgegevens leest?"
 
 #: src/read-access/read-access-panel.js:52
 msgid "Stop read access"
-msgstr "Stoppa läsåtkomst"
+msgstr "Leestoegang stoppen"
 
 #: src/overview-screen.js:69
 msgid "Store"
-msgstr "Butik"
+msgstr "Winkel"
 
 #: src/recovery-settings/recovery-settings-screen.js:94
 msgid "Store & assistant context"
-msgstr "Butiks- och assistentkontext"
+msgstr "Winkel- en assistentcontext"
 
 #: src/overview-screen.js:71
 msgid "Store added"
-msgstr "Butik tillagd"
+msgstr "Winkel toegevoegd"
 
 #: src/recovery-settings/category-selector.js:20
 #: src/recovery-settings/recovery-settings-screen.js:102
 msgid "Store category"
-msgstr "Butikskategori"
+msgstr "Winkelcategorie"
 
 #: src/recovery-settings/recovery-settings-screen.js:33
 msgid "Store category and assistant prompt activated."
-msgstr "Butikskategori och assistentprompt har aktiverats."
+msgstr "Winkelcategorie en assistentprompt geactiveerd."
 
 #: src/recovery-settings/recovery-settings-screen.js:37
 msgid ""
 "Store category saved, but the updated settings could not be loaded. Refresh "
 "to confirm the active category."
 msgstr ""
-"Butikskategorin sparades, men de uppdaterade inställningarna kunde inte "
-"läsas in. Uppdatera för att bekräfta den aktiva kategorin."
+"Winkelcategorie opgeslagen, maar de bijgewerkte instellingen konden niet "
+"worden geladen. Vernieuw om de actieve categorie te bevestigen."
 
 #: src/overview-screen.js:114
 msgid "Store context"
-msgstr "Butikskontext"
+msgstr "Winkelcontext"
 
 #: src/overview-screen.js:119
 msgid "Store locale"
-msgstr "Butiksspråk"
+msgstr "Winkeltaal"
 
 #: src/overview-screen.js:78
 msgid "Store profile"
-msgstr "Butiksprofil"
+msgstr "Winkelprofiel"
 
 #: src/read-access/read-access-panel.js:32
 msgid "Store read access"
-msgstr "Läsåtkomst till butiken"
+msgstr "Leestoegang tot winkelgegevens"
 
 #: src/overview-screen.js:241
 msgid ""
 "Store settings could not be synchronized. Your connection is unchanged. "
 "Please retry."
 msgstr ""
-"Butiksinställningarna kunde inte synkroniseras. Din anslutning är "
-"oförändrad. Försök igen."
+"De winkelinstellingen konden niet worden gesynchroniseerd. Uw verbinding is "
+"ongewijzigd. Probeer het opnieuw."
 
 #: src/overview-screen.js:251
 msgid "Store settings synchronized."
-msgstr "Butiksinställningarna har synkroniserats."
+msgstr "Winkelinstellingen gesynchroniseerd."
 
 #: src/billing/summary.js:175
 msgid "Submitting cancellation…"
-msgstr "Skickar uppsägning…"
+msgstr "Annulering verzenden…"
 
 #: src/billing/cancel-dialog.js:92 src/billing/plan-catalogue.js:32
 msgid "Submitting…"
-msgstr "Skickar…"
+msgstr "Verzenden…"
 
 #: src/billing/summary.js:130
 msgid "Subscription status"
-msgstr "Abonnemangsstatus"
+msgstr "Abonnementsstatus"
 
 #: src/billing/hero.js:37
 msgid "Summary"
-msgstr "Sammanfattning"
+msgstr "Samenvatting"
 
 #: includes/Admin/NativeNavigation.php:44
 msgid "Support"
-msgstr "Hjälp"
+msgstr "Ondersteuning"
 
 #: src/billing/plan-catalogue.js:36
 msgid "Switch to plan"
-msgstr "Byt till abonnemang"
+msgstr "Overstappen naar abonnement"
 
 #: src/overview-screen.js:217
 msgid "Sync store settings"
-msgstr "Synkronisera butiksinställningar"
+msgstr "Winkelinstellingen synchroniseren"
 
 #: src/overview-screen.js:216
 msgid "Syncing…"
-msgstr "Synkroniserar…"
+msgstr "Synchroniseren…"
 
 #: src/billing/capacity-summary.js:18
 msgid "Temporarily unavailable"
-msgstr "Tillfälligt otillgängligt"
+msgstr "Tijdelijk niet beschikbaar"
 
 #: src/billing-screen.js:76
 msgid ""
 "The Moda Interact connection needs attention before billing can be loaded."
 msgstr ""
-"Anslutningen till Moda Interact behöver ses över innan "
-"faktureringsuppgifterna kan läsas in."
+"De verbinding met Moda Interact vereist aandacht voordat "
+"factureringsgegevens kunnen worden geladen."
 
 #: src/recovery-settings/recovery-settings-screen.js:17
 msgid ""
 "The Moda Interact connection needs attention before categories can be "
 "updated."
 msgstr ""
-"Anslutningen till Moda Interact behöver ses över innan kategorierna kan "
-"uppdateras."
+"De verbinding met Moda Interact vereist aandacht voordat categorieën kunnen "
+"worden bijgewerkt."
 
 #: src/overview-screen.js:162
 msgid ""
 "The Moda Interact connection needs attention before store data can be loaded."
 msgstr ""
-"Anslutningen till Moda Interact behöver ses över innan butiksuppgifterna kan "
-"läsas in."
+"De verbinding met Moda Interact vereist aandacht voordat winkelgegevens "
+"kunnen worden geladen."
 
 #: src/billing-screen.js:35
 msgid ""
 "The billing change could not be completed. Your current plan remains "
 "unchanged."
 msgstr ""
-"Faktureringsändringen kunde inte slutföras. Ditt nuvarande abonnemang "
-"förblir oförändrat."
+"De factureringswijziging kon niet worden voltooid. Uw huidige abonnement "
+"blijft ongewijzigd."
 
 #: src/billing-screen.js:46
 msgid "The billing request failed. Try again."
-msgstr "Faktureringsbegäran misslyckades. Försök igen."
+msgstr "Het factureringsverzoek is mislukt. Probeer het opnieuw."
 
 #: src/billing/notices.js:82
 msgid "The cancellation needs reconciliation. Do not retry it automatically."
-msgstr "Uppsägningen behöver stämmas av. Försök inte automatiskt igen."
+msgstr ""
+"De annulering moet worden gecontroleerd. Probeer het niet automatisch "
+"opnieuw."
 
 #: src/page/connection-panel.js:211
 msgid ""
 "The connection could not be completed. Check your connection and try again."
 msgstr ""
-"Anslutningen kunde inte slutföras. Kontrollera din anslutning och försök "
-"igen."
+"De verbinding kon niet worden voltooid. Controleer uw verbinding en probeer "
+"het opnieuw."
 
 #: src/page/connection-panel.js:150
 msgid "The connection status could not be checked. Try again."
-msgstr "Anslutningens status kunde inte kontrolleras. Försök igen."
+msgstr ""
+"De verbindingsstatus kon niet worden gecontroleerd. Probeer het opnieuw."
 
 #: src/page/connection-panel.js:173
 msgid "The connection status is unavailable. Contact support for help."
 msgstr ""
-"Anslutningens status är inte tillgänglig. Kontakta supporten för hjälp."
+"De verbindingsstatus is niet beschikbaar. Neem contact op met ondersteuning "
+"voor hulp."
 
 #: src/recovery-settings/recovery-settings-screen.js:25
 msgid ""
 "The latest store settings do not show your change. Review the selection and "
 "try saving again."
 msgstr ""
-"De senaste butiksinställningarna visar inte din ändring. Granska valet och "
-"försök spara igen."
+"De nieuwste winkelinstellingen tonen uw wijziging niet. Controleer de "
+"selectie en probeer opnieuw op te slaan."
 
 #: src/page/connection-panel.js:54
 msgid ""
 "The local connection needs to be re-established. Your Moda account and store "
 "data have not been removed."
 msgstr ""
-"Den lokala anslutningen måste återupprättas. Ditt Moda-konto och dina "
-"butiksuppgifter har inte tagits bort."
+"De lokale verbinding moet opnieuw tot stand worden gebracht. Uw Moda-account "
+"en winkelgegevens zijn niet verwijderd."
 
 #: src/billing/plan-catalogue.js:142
 msgid "The plan catalogue could not be loaded."
-msgstr "Abonnemangskatalogen kunde inte läsas in."
+msgstr "De abonnementencatalogus kon niet worden geladen."
 
 #: src/billing/notices.js:57
 msgid "The plan change needs reconciliation. Do not retry it automatically."
-msgstr "Abonnemangsbytet behöver stämmas av. Försök inte automatiskt igen."
+msgstr ""
+"De abonnementswijziging moet worden gecontroleerd. Probeer het niet "
+"automatisch opnieuw."
 
 #: src/billing-screen.js:31
 msgid ""
 "The provider result is not yet known. Refresh the billing summary or contact "
 "support; do not retry automatically."
 msgstr ""
-"Resultatet från leverantören är ännu inte känt. Uppdatera "
-"faktureringsöversikten eller kontakta supporten. Försök inte automatiskt "
-"igen."
+"De uitkomst bij de aanbieder is nog onbekend. Vernieuw het "
+"factureringsoverzicht of neem contact op met ondersteuning; probeer het niet "
+"automatisch opnieuw."
 
 #: src/billing/top-up-section.js
 msgid "The purchase could not be started."
-msgstr "Köpet kunde inte startas."
+msgstr "De aankoop kon niet worden gestart."
 
 #: src/page/connection-panel.js:137
 msgid ""
 "The saved local connection could not be verified. Contact support for help "
 "restoring the connection."
 msgstr ""
-"Den sparade lokala anslutningen kunde inte verifieras. Kontakta supporten "
-"för att få hjälp med att återställa anslutningen."
+"De opgeslagen lokale verbinding kon niet worden geverifieerd. Neem contact "
+"op met ondersteuning om de verbinding te herstellen."
 
 #: src/recovery-settings/recovery-settings-screen.js:13
 msgid ""
 "The selected category or prompt is no longer available. Refresh the "
 "catalogue and choose an available category."
 msgstr ""
-"Den valda kategorin eller prompten är inte längre tillgänglig. Uppdatera "
-"katalogen och välj en tillgänglig kategori."
+"De geselecteerde categorie of prompt is niet meer beschikbaar. Vernieuw de "
+"catalogus en kies een beschikbare categorie."
 
 #: src/overview-screen.js:182
 msgid "The store overview could not be verified. Try again."
-msgstr "Butiksöversikten kunde inte verifieras. Försök igen."
+msgstr "Het winkeloverzicht kon niet worden geverifieerd. Probeer het opnieuw."
 
 #: src/overview-screen.js:172
 msgid ""
 "The store overview is temporarily unavailable. Your connection and store "
 "data have not been changed."
 msgstr ""
-"Butiksöversikten är tillfälligt otillgänglig. Din anslutning och dina "
-"butiksuppgifter har inte ändrats."
+"Het winkeloverzicht is tijdelijk niet beschikbaar. Uw verbinding en "
+"winkelgegevens zijn niet gewijzigd."
 
 #: src/recovery-settings/recovery-settings-screen.js:137
 msgid "There are currently no selectable store categories."
-msgstr "Det finns för närvarande inga butikskategorier att välja."
+msgstr "Er zijn momenteel geen selecteerbare winkelcategorieën."
 
 #: src/page/connection-panel.js:117
 msgid ""
 "This WordPress site address differs from the address used for the Moda "
 "Interact connection. Contact support before changing the connection."
 msgstr ""
-"Adressen till den här WordPress-webbplatsen skiljer sig från adressen som "
-"användes för anslutningen till Moda Interact. Kontakta supporten innan du "
-"ändrar anslutningen."
+"Het adres van deze WordPress-site wijkt af van het adres dat voor de "
+"verbinding met Moda Interact is gebruikt. Neem contact op met ondersteuning "
+"voordat u de verbinding wijzigt."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This bundle already has a pending purchase. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"Ett köp av det här paketet väntar redan. Uppdatera faktureringsöversikten "
-"innan du försöker igen."
+"Voor deze bundel is al een aankoop in behandeling. Vernieuw het "
+"factureringsoverzicht voordat u het opnieuw probeert."
 
 #: src/billing/top-up-section.js
 msgid "This bundle is no longer available."
-msgstr "Det här paketet är inte längre tillgängligt."
+msgstr "Deze bundel is niet meer beschikbaar."
 
 #: src/billing-screen.js:39
 msgid "This plan is no longer available. Refresh the plan catalogue."
 msgstr ""
-"Det här abonnemanget är inte längre tillgängligt. Uppdatera "
-"abonnemangskatalogen."
+"Dit abonnement is niet meer beschikbaar. Vernieuw de abonnementencatalogus."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This purchase attempt could not be verified. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"Köpet kunde inte verifieras. Uppdatera faktureringsöversikten innan du "
-"försöker igen."
+"Deze aankooppoging kon niet worden geverifieerd. Vernieuw het "
+"factureringsoverzicht voordat u het opnieuw probeert."
 
 #: includes/Admin/NativeNavigation.php:85
 msgid "This section is not yet available for WooCommerce."
-msgstr "Det här avsnittet är ännu inte tillgängligt för WooCommerce."
+msgstr "Dit onderdeel is nog niet beschikbaar voor WooCommerce."
 
 #: src/page/connection-panel.js:28
 msgid "This store is not connected to Moda Interact."
-msgstr "Den här butiken är inte ansluten till Moda Interact."
+msgstr "Deze winkel is niet verbonden met Moda Interact."
 
 #: src/overview-screen.js:127
 msgid "Time zone"
-msgstr "Tidszon"
+msgstr "Tijdzone"
 
 #: src/read-access/read-access-panel.js:46
 msgid ""
 "To revoke the key at the store, open WooCommerce > Settings > Advanced > "
 "REST API."
 msgstr ""
-"För att återkalla nyckeln i butiken, öppna WooCommerce > Inställningar > "
-"Avancerat > REST API."
+"Om de sleutel in de winkel in te trekken, ga naar WooCommerce > Instellingen "
+"> Geavanceerd > REST API."
 
 #: src/billing/plan-catalogue.js:26
 #: src/recovery-settings/recovery-effective-summary.js:13
 #: src/recovery-settings/recovery-effective-summary.js:38
 msgid "Unavailable"
-msgstr "Inte tillgängligt"
+msgstr "Niet beschikbaar"
 
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
 msgstr ""
-"Vi kunde inte bekräfta om din kategori sparades. Uppdatera kategorierna "
-"innan du försöker igen."
+"We konden niet bevestigen of uw categorie is opgeslagen. Vernieuw de "
+"categorieën voordat u het opnieuw probeert."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -944,245 +956,247 @@ msgstr "WooCommerce"
 
 #: src/page/connection-panel.js:82
 msgid "WordPress site"
-msgstr "WordPress-webbplats"
+msgstr "WordPress-site"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased recovery credits"
-msgstr "Köpta återställningskrediter"
+msgstr "Gekochte herstelcredits"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased credit history"
-msgstr "Historik över köpta krediter"
+msgstr "Geschiedenis van gekochte credits"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Review purchased credit lots and request refunds for unused credits."
-msgstr "Se köpta kreditpaket och begär återbetalning för oanvända krediter."
+msgstr ""
+"Bekijk gekochte creditpakketten en vraag terugbetaling aan voor ongebruikte "
+"credits."
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Manage purchased credits"
-msgstr "Hantera köpta krediter"
+msgstr "Gekochte credits beheren"
 
 #: src/billing/plan-catalogue.js
 msgid "Subscription plans"
-msgstr "Prenumerationsplaner"
+msgstr "Abonnementen"
 
 #: src/billing/plan-catalogue.js
 msgid "Choose the plan that fits your recovery volume"
-msgstr "Välj planen som passar din återhämtningsvolym"
+msgstr "Kies het abonnement dat past bij je herstelvolume"
 
 msgid "Awaiting confirmation"
-msgstr "Väntar på bekräftelse"
+msgstr "Wachten op bevestiging"
 
 msgid "Active"
-msgstr "Aktiv"
+msgstr "Actief"
 
 msgid "Refund pending"
-msgstr "Återbetalning väntar"
+msgstr "Terugbetaling in behandeling"
 
 msgid "Completed"
-msgstr "Slutförd"
+msgstr "Voltooid"
 
 msgid "Refunded"
-msgstr "Återbetald"
+msgstr "Terugbetaald"
 
 msgid "Refund request being prepared"
-msgstr "Återbetalningsbegäran förbereds"
+msgstr "Terugbetalingsverzoek wordt voorbereid"
 
 msgid "Refund completed"
-msgstr "Återbetalning slutförd"
+msgstr "Terugbetaling voltooid"
 
 msgid "Refund rejected"
-msgstr "Återbetalning nekad"
+msgstr "Terugbetaling afgewezen"
 
 msgid "Refund cancelled"
-msgstr "Återbetalning avbruten"
+msgstr "Terugbetaling geannuleerd"
 
 msgid "Refund needs review"
-msgstr "Återbetalning behöver granskas"
+msgstr "Terugbetaling moet worden beoordeeld"
 
 msgid "Original credits"
-msgstr "Ursprungliga krediter"
+msgstr "Oorspronkelijke credits"
 
 msgid "Current credits"
-msgstr "Aktuella krediter"
+msgstr "Huidige credits"
 
 msgid "Reserved / in progress"
-msgstr "Reserverade / pågår"
+msgstr "Gereserveerd / in behandeling"
 
 msgid "Available now"
-msgstr "Tillgängliga nu"
+msgstr "Nu beschikbaar"
 
 msgid "Credits held for refund"
-msgstr "Krediter reserverade för återbetalning"
+msgstr "Credits gereserveerd voor terugbetaling"
 
 msgid "Purchase date"
-msgstr "Köpdatum"
+msgstr "Aankoopdatum"
 
 msgid "Original purchase amount"
-msgstr "Ursprungligt köpbelopp"
+msgstr "Oorspronkelijk aankoopbedrag"
 
 msgid "Purchase"
-msgstr "Köp"
+msgstr "Aankoop"
 
 msgid "All"
-msgstr "Alla"
+msgstr "Alles"
 
 msgid "Purchase history filters"
-msgstr "Filter för köphistorik"
+msgstr "Filters voor aankoopgeschiedenis"
 
 msgid "This purchase already has a refund request."
-msgstr "Det finns redan en återbetalningsbegäran för detta köp."
+msgstr "Voor deze aankoop is al een terugbetaling aangevraagd."
 
 msgid "This purchase is not eligible for a refund."
-msgstr "Detta köp kan inte återbetalas."
+msgstr "Deze aankoop komt niet in aanmerking voor terugbetaling."
 
 msgid "Request refund on WooCommerce.com"
-msgstr "Begär återbetalning på WooCommerce.com"
+msgstr "Terugbetaling aanvragen op WooCommerce.com"
 
 msgid "Opens WooCommerce.com in a new tab"
-msgstr "Öppnar WooCommerce.com i en ny flik"
+msgstr "Opent WooCommerce.com in een nieuw tabblad"
 
 msgid "Purchase history pages"
-msgstr "Sidor i köphistoriken"
+msgstr "Pagina's van de aankoopgeschiedenis"
 
 msgid "%s per page"
-msgstr "%s per sida"
+msgstr "%s per pagina"
 
 msgid "%1$s–%2$s of %3$s"
-msgstr "%1$s-%2$s av %3$s"
+msgstr "%1$s-%2$s van %3$s"
 
 msgid "Previous"
-msgstr "Föregående"
+msgstr "Vorige"
 
 msgid "Page %1$s of %2$s"
-msgstr "Sida %1$s av %2$s"
+msgstr "Pagina %1$s van %2$s"
 
 msgid "Next"
-msgstr "Nästa"
+msgstr "Volgende"
 
 msgid "Loading purchase history…"
-msgstr "Läser in köphistorik…"
+msgstr "Aankoopgeschiedenis laden…"
 
 msgid "Purchase history could not be loaded. Please try again."
-msgstr "Det gick inte att läsa in köphistoriken. Försök igen."
+msgstr "De aankoopgeschiedenis kon niet worden geladen. Probeer het opnieuw."
 
 msgid "No purchases match this view."
-msgstr "Inga köp matchar den här vyn."
+msgstr "Geen aankopen komen overeen met deze weergave."
 
 msgid "Back to billing"
-msgstr "Tillbaka till fakturering"
+msgstr "Terug naar facturering"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
-msgstr "Alla statusar"
+msgstr "Alle statussen"
 
 #: src/recoveries/filters/recovery-filter-form.js:91
 msgid "Apply filters"
-msgstr "Använd filter"
+msgstr "Filters toepassen"
 
 #: src/recoveries/recoveries-header.js:12
 msgid "Browse recovery attempts and their latest outcomes."
-msgstr "Se återvinningsförsök och deras senaste resultat."
+msgstr "Bekijk herstelpogingen en hun laatste resultaten."
 
 #: src/recoveries/filters/recovery-filter-form.js:9
 #: src/recoveries/list/recovery-status-badge.js:10
 msgid "Cancelled"
-msgstr "Avbruten"
+msgstr "Geannuleerd"
 
 #: src/recoveries/list/recovery-row.js:33
 msgid "Checkout value"
-msgstr "Kassavärde"
+msgstr "Checkoutwaarde"
 
 #. translators: %s: checkout date.
 #: src/recoveries/list/recovery-row.js:25
 msgid "Checkout · %s"
-msgstr "Kassa · %s"
+msgstr "Checkout · %s"
 
 #: src/recoveries/filters/recovery-filter-form.js:101
 msgid "Choose valid dates, up to 366 days, ending no later than today."
-msgstr "Välj giltiga datum, högst 366 dagar, som slutar senast idag."
+msgstr "Kies geldige datums, maximaal 366 dagen, eindigend uiterlijk vandaag."
 
 #: src/recoveries/filters/recovery-filter-panel.js:37
 msgid "Clear filters"
-msgstr "Rensa filter"
+msgstr "Filters wissen"
 
 #: src/recoveries/filters/recovery-date-presets.js:8
 #: src/recoveries/filters/recovery-date-presets.js:40
 msgid "Custom dates"
-msgstr "Egna datum"
+msgstr "Aangepaste datums"
 
 #: src/recoveries/list/recovery-status-badge.js:5
 msgid "Detected"
-msgstr "Upptäckt"
+msgstr "Gedetecteerd"
 
 #: src/recoveries/list/recovery-status-badge.js:7
 msgid "Engaged"
-msgstr "Engagerad"
+msgstr "Betrokken"
 
 #: src/recoveries/filters/recovery-filter-form.js:8
 #: src/recoveries/list/recovery-status-badge.js:9
 msgid "Expired"
-msgstr "Utgången"
+msgstr "Verlopen"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "From"
-msgstr "Från"
+msgstr "Van"
 
 #: src/recoveries/list/recovery-row.js:22
 msgid "Guest"
-msgstr "Gäst"
+msgstr "Gast"
 
 #: src/recoveries/filters/recovery-date-presets.js:7
 msgid "Last 30 days"
-msgstr "Senaste 30 dagarna"
+msgstr "Afgelopen 30 dagen"
 
 #: src/recoveries/filters/recovery-date-presets.js:6
 msgid "Last 7 days"
-msgstr "Senaste 7 dagarna"
+msgstr "Afgelopen 7 dagen"
 
 #: src/recoveries/states/recovery-results-state.js:7
 msgid "Loading recoveries…"
-msgstr "Laddar återvinningar…"
+msgstr "Herstelpogingen laden…"
 
 #: src/recoveries/list/recovery-status-badge.js:6
 msgid "Message sent"
-msgstr "Meddelande skickat"
+msgstr "Bericht verzonden"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No matching recoveries"
-msgstr "Inga matchande återvinningar"
+msgstr "Geen passende herstelpogingen"
 
 #: src/recoveries/filters/recovery-filter-form.js:6
 msgid "Ongoing"
-msgstr "Pågående"
+msgstr "Lopend"
 
 #: src/recoveries/states/recovery-results-state.js:9
 msgid "Recoveries could not be loaded."
-msgstr "Återvinningar kunde inte laddas."
+msgstr "Herstelpogingen konden niet worden geladen."
 
 #: src/recoveries/states/recovery-results-state.js:6
 msgid "Recovery data is not connected."
-msgstr "Återställningsdata är ännu inte anslutna."
+msgstr "Herstelgegevens zijn nog niet gekoppeld."
 
 #: src/recoveries/list/recovery-pagination.js:9
 msgid "Recovery pages"
-msgstr "Återvinningssidor"
+msgstr "Herstelpagina’s"
 
 #: src/recoveries/states/recovery-results-state.js:20
 msgid "Recovery records will appear after the read API is connected."
-msgstr "Återställningsposter visas när läs-API:et är anslutet."
+msgstr "Herstelrecords verschijnen zodra de lees-API is gekoppeld."
 
 #: src/recoveries/recoveries-header.js:22
 msgid "Refresh"
-msgstr "Uppdatera"
+msgstr "Vernieuwen"
 
 #: src/recoveries/filters/recovery-filter-form.js:54
 msgid "Search customer"
-msgstr "Sök kund"
+msgstr "Klant zoeken"
 
 #: src/recoveries/list/recovery-row.js:35
 msgid "Started"
-msgstr "Startad"
+msgstr "Gestart"
 
 #: src/recoveries/filters/recovery-filter-form.js:70
 #: src/recoveries/list/recovery-row.js:31
@@ -1191,48 +1205,48 @@ msgstr "Status"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "To"
-msgstr "Till"
+msgstr "Tot"
 
 #: src/recoveries/filters/recovery-date-presets.js:5
 msgid "Today"
-msgstr "Idag"
+msgstr "Vandaag"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No recoveries yet"
-msgstr "Inga återvinningar ännu"
+msgstr "Nog geen herstelpogingen"
 
 #: src/recoveries/states/recovery-results-state.js:32
 msgid "Recovery records will appear here when recovery starts."
-msgstr "Poster visas här när en återvinning börjar."
+msgstr "Gegevens verschijnen hier zodra een herstelpoging begint."
 
 #: src/recoveries/states/recovery-results-state.js:35
 msgid "Try another date range, customer or status."
-msgstr "Prova ett annat datumintervall, en annan kund eller status."
+msgstr "Probeer een ander datumbereik, een andere klant of status."
 
 #: includes/Checkout/CheckoutOutreachOfferChoicePresenter.php:61
 msgid "Try the offered coupons instead"
-msgstr "Prova de erbjudna kupongerna i stället"
+msgstr "Probeer in plaats daarvan de aangeboden coupons"
 
 #: src/recoveries/detail/conversation/conversation-message.js:36
 msgid "Automated message"
-msgstr "Automatiskt meddelande"
+msgstr "Automatisch bericht"
 
 #: src/recoveries/detail/recovery-detail-screen.js:16
 msgid "Back to recoveries"
-msgstr "Tillbaka till återvinningar"
+msgstr "Terug naar herstelacties"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:18
 #: src/recoveries/detail/conversation/conversation-panel.js:26
 msgid "Conversation"
-msgstr "Konversation"
+msgstr "Gesprek"
 
 #: src/recoveries/detail/conversation/conversation-message.js:35
 msgid "Customer"
-msgstr "Kund"
+msgstr "Klant"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:30
 msgid "Jump to latest"
-msgstr "Gå till de senaste"
+msgstr "Naar nieuwste berichten"
 
 #: src/recoveries/detail/conversation/conversation-message.js:34
 msgid "Moda assistant"
@@ -1240,99 +1254,99 @@ msgstr "Moda-assistent"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:39
 msgid "No conversation recorded."
-msgstr "Ingen konversation registrerad."
+msgstr "Geen gesprek vastgelegd."
 
 #: src/recoveries/detail/context/related-recoveries.js:32
 msgid "No related recoveries."
-msgstr "Inga relaterade återvinningar."
+msgstr "Geen gerelateerde herstelacties."
 
 #: src/recoveries/detail/recovery-detail-header.js:14
 #: src/recoveries/detail/recovery-detail-header.js:17
 msgid "Recovery details"
-msgstr "Återställningsdetaljer"
+msgstr "Details herstelactie"
 
 #: src/recoveries/detail/recovery-detail-screen.js:20
 msgid "Recovery unavailable."
-msgstr "Återvinning ej tillgänglig."
+msgstr "Herstelactie niet beschikbaar."
 
 #: src/recoveries/detail/context/related-recoveries.js:15
 #: src/recoveries/detail/context/related-recoveries.js:35
 msgid "Related recoveries"
-msgstr "Relaterade återvinningar"
+msgstr "Gerelateerde herstelacties"
 
 #: src/recoveries/detail/conversation/conversation-message.js:37
 msgid "Team member"
-msgstr "Teammedlem"
+msgstr "Teamlid"
 
 #: src/recoveries/detail/states/detail-section-state.js:8
 msgid "This section could not be loaded."
-msgstr "Det här avsnittet kunde inte läsas in."
+msgstr "Dit onderdeel kon niet worden geladen."
 
 #: src/recoveries/detail/conversation/conversation-message.js:51
 msgid "Transcription unavailable"
-msgstr "Transkribering saknas"
+msgstr "Transcriptie niet beschikbaar"
 
 #: src/recoveries/detail/conversation/conversation-message.js:38
 msgid "Unknown sender"
-msgstr "Okänd avsändare"
+msgstr "Onbekende afzender"
 
 #: src/recoveries/detail/conversation/conversation-message.js:54
 msgid "Unsupported message"
-msgstr "Meddelandet stöds inte"
+msgstr "Niet-ondersteund bericht"
 
 #: src/recoveries/detail/conversation/conversation-message.js:48
 msgid "Voice message"
-msgstr "Röstmeddelande"
+msgstr "Spraakbericht"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Pending"
-msgstr "Väntar"
+msgstr "In afwachting"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Sent"
-msgstr "Skickat"
+msgstr "Verzonden"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Delivered"
-msgstr "Levererat"
+msgstr "Afgeleverd"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Read"
-msgstr "Läst"
+msgstr "Gelezen"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Failed"
-msgstr "Misslyckades"
+msgstr "Mislukt"
 
 #: src/recovery-settings/recovery-behaviour-panel.js:62
 msgid "Save recovery behaviour"
-msgstr "Spara återställningsbeteende"
+msgstr "Herstelgedrag opslaan"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:56
 msgid "Review the recovery settings and try again."
-msgstr "Kontrollera inställningarna och försök igen."
+msgstr "Controleer de instellingen en probeer het opnieuw."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:89
 msgid ""
 "Discount assistance follows the offer choice below, for both Free and Paid "
 "plans. Follow-ups remain separately chargeable."
 msgstr ""
-"Rabatthjälpen följer valet nedan i både gratis och betalda planer. "
-"Uppföljningar debiteras separat."
+"Kortingshulp volgt de onderstaande keuze voor gratis en betaalde "
+"abonnementen. Vervolgberichten worden apart berekend."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:104
 #: src/recovery-settings/recovery-behaviour-fields.js:118
 msgid "Start recovery after (minutes) of checkout inactivity"
-msgstr "Starta återställning efter (minuter) utan aktivitet i kassan"
+msgstr "Herstel starten na (minuten) inactiviteit bij het afrekenen"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:151
 #: src/recovery-settings/recovery-behaviour-fields.js:169
 msgid "Send one follow-up when the customer has not replied"
-msgstr "Skicka en uppföljning när kunden inte har svarat"
+msgstr "Eén opvolging sturen als de klant niet heeft gereageerd"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:179
 msgid "After (minutes)"
-msgstr "Efter (minuter)"
+msgstr "Na (minuten)"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:195
 msgid ""
@@ -1341,308 +1355,312 @@ msgid ""
 "up is a new proactive recovery attempt and uses another recovery credit. "
 "Follow-up timing is measured from the last proactive recovery message sent."
 msgstr ""
-"Ett kundsvar använder inte en extra återställningskredit. En schemalagd "
-"uppföljning är ett nytt proaktivt försök och använder en extra kredit. Tiden "
-"mäts från det senast skickade proaktiva meddelandet."
+"Een antwoord van de klant gebruikt geen extra hersteltegoed. Een geplande "
+"opvolging is een nieuwe proactieve poging en gebruikt extra hersteltegoed. "
+"De tijd wordt gemeten vanaf het laatst verzonden proactieve bericht."
 
 #: src/recovery-settings/recovery-offer-choices.js:63
 msgid "WooCommerce coupon selection is not yet available."
-msgstr "Val av WooCommerce-kuponger är ännu inte tillgängligt."
+msgstr "Het selecteren van WooCommerce-kortingsbonnen is nog niet beschikbaar."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour saved."
-msgstr "Återställningsbeteendet har sparats."
+msgstr "Herstelgedrag opgeslagen."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid ""
 "Recovery settings changed elsewhere. Refresh to review the latest policy "
 "before saving again. Your edits are still visible."
 msgstr ""
-"Återställningsinställningarna har ändrats på annat håll. Uppdatera och "
-"granska den senaste policyn innan du sparar igen. Dina ändringar visas "
-"fortfarande."
+"De herstelinstellingen zijn elders gewijzigd. Vernieuw om het nieuwste "
+"beleid te bekijken voordat je opnieuw opslaat. Je wijzigingen blijven "
+"zichtbaar."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour could not be saved. Your edits are still visible."
 msgstr ""
-"Återställningsbeteendet kunde inte sparas. Dina ändringar visas fortfarande."
+"Het herstelgedrag kon niet worden opgeslagen. Je wijzigingen blijven "
+"zichtbaar."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery settings could not be loaded. Refresh to retry."
 msgstr ""
-"Återställningsinställningarna kunde inte läsas in. Uppdatera och försök igen."
+"De herstelinstellingen konden niet worden geladen. Vernieuw om opnieuw te "
+"proberen."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Refreshing will replace unsaved recovery changes."
-msgstr "Uppdatering ersätter osparade återställningsändringar."
+msgstr "Vernieuwen vervangt niet-opgeslagen herstelwijzigingen."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 0 and 10,080."
-msgstr "Ange ett helt antal minuter mellan 0 och 10 080."
+msgstr "Voer een geheel aantal minuten in tussen 0 en 10.080."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 60 and 10,080."
-msgstr "Ange ett helt antal minuter mellan 60 och 10 080."
+msgstr "Voer een geheel aantal minuten in tussen 60 en 10.080."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Browse coupons"
-msgstr "Bläddra bland kuponger"
+msgstr "Coupons bekijken"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid ""
 "Preview only. Coupon choices are not saved or used in recovery messages."
 msgstr ""
-"Endast förhandsgranskning. Valda kuponger sparas inte och används inte i "
-"återställningsmeddelanden."
+"Alleen voorbeeld. Geselecteerde coupons worden niet opgeslagen of gebruikt "
+"in herstelberichten."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search coupons"
-msgstr "Sök kuponger"
+msgstr "Coupons zoeken"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search"
-msgstr "Sök"
+msgstr "Zoeken"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Coupons could not be loaded."
-msgstr "Det gick inte att läsa in kupongerna."
+msgstr "Coupons konden niet worden geladen."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "No coupons found."
-msgstr "Inga kuponger hittades."
+msgstr "Geen coupons gevonden."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Review required"
-msgstr "Kräver kontroll"
+msgstr "Controle vereist"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Select for preview: %s"
-msgstr "Välj för förhandsgranskning: %s"
+msgstr "Selecteren voor voorbeeld: %s"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "%s selected"
-msgstr "%s valda"
+msgstr "%s geselecteerd"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Select at least one coupon."
-msgstr "Välj minst en kupong."
+msgstr "Selecteer ten minste één kortingsbon."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Discard changes"
-msgstr "Kasta ändringar"
+msgstr "Wijzigingen ongedaan maken"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "No discount will be offered."
-msgstr "Ingen rabatt kommer att erbjudas."
+msgstr "Er wordt geen korting aangeboden."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "This saves your preference; it does not send or redeem a coupon."
-msgstr "Detta sparar bara ditt val; ingen kupong skickas eller löses in."
+msgstr ""
+"Hiermee wordt alleen je voorkeur opgeslagen; er wordt geen coupon verzonden "
+"of ingewisseld."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Coupon synchronisation is pending or unavailable."
-msgstr "Kupongsynkroniseringen väntar eller är inte tillgänglig."
+msgstr "Het synchroniseren van coupons is in behandeling of niet beschikbaar."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Retry coupons"
-msgstr "Försök läsa in kuponger igen"
+msgstr "Coupons opnieuw laden"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "WooCommerce determines whether a coupon can be redeemed."
-msgstr "WooCommerce avgör om en kupong kan lösas in."
+msgstr "WooCommerce bepaalt of een coupon kan worden ingewisseld."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Choose promotional recovery credits available to your store."
-msgstr ""
-"Välj kampanjkrediter för återhämtning som är tillgängliga för din butik."
+msgstr "Kies promotionele herstelcredits die beschikbaar zijn voor je winkel."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Current promotion"
-msgstr "Aktuell kampanj"
+msgstr "Huidige promotie"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Available promotions"
-msgstr "Tillgängliga kampanjer"
+msgstr "Beschikbare promoties"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion history"
-msgstr "Kampanjhistorik"
+msgstr "Promotiegeschiedenis"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion offers are not yet available for WooCommerce."
-msgstr "Kampanjerbjudanden är ännu inte tillgängliga för WooCommerce."
+msgstr "Promotieaanbiedingen zijn nog niet beschikbaar voor WooCommerce."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Select promotion"
-msgstr "Välj kampanj"
+msgstr "Promotie selecteren"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotions available."
-msgstr "Inga tillgängliga kampanjer."
+msgstr "Geen promoties beschikbaar."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotion history."
-msgstr "Ingen kampanjhistorik."
+msgstr "Geen promotiegeschiedenis."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "%s credits"
-msgstr "%s krediter"
+msgstr "%s tegoedpunten"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Expires %s"
-msgstr "Löper ut %s"
+msgstr "Verloopt op %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Remaining %s"
-msgstr "Återstår: %s"
+msgstr "Resterend: %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Previously claimed"
-msgstr "Tidigare utnyttjad"
+msgstr "Eerder geclaimd"
 
 #: src/promotions/presentation.js
 msgid "Exhausted"
-msgstr "Förbrukad"
+msgstr "Opgebruikt"
 
 #: src/promotions/presentation.js
 msgid "Granted %s"
-msgstr "Beviljade: %s"
+msgstr "Toegekend: %s"
 
 #: src/promotions/presentation.js
 msgid "Used %s"
-msgstr "Använda: %s"
+msgstr "Gebruikt: %s"
 
 #: src/promotions/presentation.js
 msgid "Selected %s"
-msgstr "Vald %s"
+msgstr "Geselecteerd op %s"
 
 msgid "Contact Moda support and review your messages."
-msgstr "Kontakta Moda-supporten och se dina meddelanden."
+msgstr "Neem contact op met Moda Support en bekijk uw berichten."
 
 msgid "Support messages are not yet available for WooCommerce."
-msgstr "Supportmeddelanden är ännu inte tillgängliga för WooCommerce."
+msgstr "Supportberichten zijn nog niet beschikbaar voor WooCommerce."
 
 msgid "Support messages could not be loaded."
-msgstr "Det gick inte att läsa in supportmeddelanden."
+msgstr "Supportberichten konden niet worden geladen."
 
 msgid "No messages yet."
-msgstr "Inga meddelanden ännu."
+msgstr "Nog geen berichten."
 
 msgid "Support thread"
-msgstr "Supporttråd"
+msgstr "Supportgesprek"
 
 msgid "Support pages"
-msgstr "Supportsidor"
+msgstr "Supportpagina’s"
 
 msgid "You"
-msgstr "Du"
+msgstr "U"
 
 msgid "System"
-msgstr "Systemmeddelande"
+msgstr "Systeem"
 
 msgid "Moda Support"
-msgstr "Moda-support"
+msgstr "Ondersteuning van Moda"
 
 msgid "Unread"
-msgstr "Oläst"
+msgstr "Ongelezen"
 
 msgid "Translation unavailable"
-msgstr "Översättning saknas"
+msgstr "Vertaling niet beschikbaar"
 
 msgid "Translation pending"
-msgstr "Översättning väntar"
+msgstr "Vertaling in behandeling"
 
 msgid "View translation"
-msgstr "Visa översättning"
+msgstr "Vertaling bekijken"
 
 msgid "View original"
-msgstr "Visa original"
+msgstr "Origineel bekijken"
 
 msgid "View conversation"
-msgstr "Visa konversation"
+msgstr "Gesprek bekijken"
 
 msgid "View billing"
-msgstr "Visa fakturering"
+msgstr "Facturering bekijken"
 
 msgid "Contact support"
-msgstr "Kontakta support"
+msgstr "Contact opnemen met support"
 
 msgid "Message"
-msgstr "Meddelande"
+msgstr "Bericht"
 
 msgid "Sending…"
-msgstr "Skickar…"
+msgstr "Verzenden…"
 
 msgid "Send"
-msgstr "Skicka"
+msgstr "Verzenden"
 
 msgid "Sending support messages is not yet available for WooCommerce."
-msgstr "Det går ännu inte att skicka supportmeddelanden i WooCommerce."
+msgstr ""
+"Het verzenden van supportberichten is nog niet beschikbaar voor WooCommerce."
 
 msgid "Enter 1 to 500 characters."
-msgstr "Ange 1 till 500 tecken."
+msgstr "Voer 1 tot 500 tekens in."
 
 msgid "The message could not be sent."
-msgstr "Meddelandet kunde inte skickas."
+msgstr "Het bericht kon niet worden verzonden."
 
 msgid "You do not have permission to view support messages."
-msgstr "Du har inte behörighet att visa supportmeddelanden."
+msgstr "U hebt geen toestemming om supportberichten te bekijken."
 
 #: src/recovery-settings/feature-preferences-panel.js:8
 msgid "Feature preferences are not yet available for this WooCommerce store. No feature settings have been changed."
-msgstr "Funktionsinställningar är ännu inte tillgängliga för denna WooCommerce-butik. Inga inställningar har ändrats."
+msgstr "Functievoorkeuren zijn nog niet beschikbaar voor deze WooCommerce-winkel. Er zijn geen instellingen gewijzigd."
 
 #: src/recovery-settings/feature-preferences-panel.js:13
 msgid "You do not have permission to view these feature settings."
-msgstr "Du har inte behörighet att visa dessa funktionsinställningar."
+msgstr "Je hebt geen toestemming om deze functie-instellingen te bekijken."
 
 #: src/recovery-settings/feature-preferences-panel.js:18
 msgid "Feature settings changed elsewhere. Refresh to review the latest settings."
-msgstr "Funktionsinställningar har ändrats någon annanstans. Uppdatera för att se de senaste."
+msgstr "Functie-instellingen zijn elders gewijzigd. Vernieuw om de laatste instellingen te zien."
 
 #: src/recovery-settings/feature-preferences-panel.js:23
 msgid "Feature settings could not be loaded or saved. Refresh to retry."
-msgstr "Det gick inte att läsa in eller spara funktionsinställningar. Uppdatera och försök igen."
+msgstr "Functie-instellingen konden niet worden geladen of opgeslagen. Vernieuw en probeer opnieuw."
 
 #: src/recovery-settings/feature-preferences-panel.js:95
 msgid "Conversation features"
-msgstr "Samtalsfunktioner"
+msgstr "Gespreksfuncties"
 
 #: src/recovery-settings/feature-preferences-panel.js:97
 msgid "Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only."
-msgstr "Grundläggande konversationsfunktioner är alltid aktiverade. Du kan slå på eller av valfria funktioner; ändringar gäller endast nya konversationer."
+msgstr "Kernfuncties voor gesprekken zijn altijd ingeschakeld. Je kunt optionele functies in- of uitschakelen; wijzigingen gelden alleen voor nieuwe gesprekken."
 
 #: src/recovery-settings/feature-preferences-panel.js:113
 msgid "No eligible features are available on your current plan."
-msgstr "Inga tillgängliga funktioner i din nuvarande plan."
+msgstr "Geen geschikte functies beschikbaar in uw huidige abonnement."
 
 #: src/recovery-settings/feature-preferences-panel.js:141
 msgid "Optional"
-msgstr "Valfri"
+msgstr "Optioneel"
 
 #: src/recovery-settings/feature-preferences-panel.js:41
 msgid "Always enabled"
-msgstr "Alltid aktiverad"
+msgstr "Altijd ingeschakeld"
 
 #: src/recovery-settings/feature-preferences-panel.js:44 src/recovery-settings/whatsapp-consent-guidance.js:51
 msgid "Currently enabled"
-msgstr "Aktiverad nu"
+msgstr "Momenteel ingeschakeld"
 
 #: src/recovery-settings/feature-preferences-panel.js:45 src/recovery-settings/whatsapp-consent-guidance.js:52
 msgid "Currently disabled"
-msgstr "Inaktiverad nu"
+msgstr "Momenteel uitgeschakeld"
 
 #: src/recovery-settings/feature-preferences-panel.js:160
 msgid "Refresh features"
-msgstr "Uppdatera funktioner"
+msgstr "Functies vernieuwen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:28
 msgid "Source name"
-msgstr "Källnamn"
+msgstr "Naam van de bron"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:30
 msgid "Purpose"
-msgstr "Syfte"
+msgstr "Doel"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:36
 msgid "URL"
@@ -1650,1325 +1668,1324 @@ msgstr "URL (https)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:45
 msgid "Add web page"
-msgstr "Lägg till webbsida"
+msgstr "Webpagina toevoegen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:46
 msgid "Upload file"
-msgstr "Ladda upp fil"
+msgstr "Bestand uploaden"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:16
 msgid "You do not have permission to manage knowledge sources."
-msgstr "Du har inte behörighet att hantera kunskapskällor."
+msgstr "Je hebt geen toestemming om kennisbronnen te beheren."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:17
 msgid "Knowledge sources changed elsewhere. Refresh to review them."
-msgstr "Kunskapskällorna har ändrats någon annanstans. Uppdatera för att granska dem."
+msgstr "Kennisbronnen zijn elders gewijzigd. Vernieuw om ze te bekijken."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:18
 msgid "Knowledge sources could not be loaded. Try again later."
-msgstr "Det gick inte att läsa in kunskapskällorna. Försök igen senare."
+msgstr "Kennisbronnen konden niet worden geladen. Probeer het later opnieuw."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:24
 msgid "Merchant Knowledge"
-msgstr "Butikskunskap"
+msgstr "Winkelkennis"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "Merchant Knowledge configuration is unavailable on the current plan."
-msgstr "Konfiguration av butikskunskap är inte tillgänglig med den aktuella planen."
+msgstr "De configuratie van winkelkennis is niet beschikbaar in het huidige abonnement."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:7
 msgid "Ready"
-msgstr "Klar"
+msgstr "Gereed"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:10
 msgid "Processing"
-msgstr "Bearbetar"
+msgstr "Wordt verwerkt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:18
 msgid "No knowledge sources configured."
-msgstr "Inga kunskapskällor är konfigurerade."
+msgstr "Geen kennisbronnen geconfigureerd."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:20
 msgid "Move source up"
-msgstr "Flytta källa uppåt"
+msgstr "Bron omhoog verplaatsen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:21
 msgid "Move source down"
-msgstr "Flytta källa nedåt"
+msgstr "Bron omlaag verplaatsen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:23
 msgid "Edit"
-msgstr "Redigera"
+msgstr "Bewerken"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:24
 msgid "Replace file"
-msgstr "Ersätt fil"
+msgstr "Bestand vervangen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:25
 msgid "Delete"
-msgstr "Ta bort"
+msgstr "Verwijderen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:38
 msgid "Processing failed"
-msgstr "Bearbetningen misslyckades"
+msgstr "Verwerking mislukt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "%1$s of %2$s sources configured"
-msgstr "%1$s av %2$s källor konfigurerade"
+msgstr "%1$s van %2$s bronnen geconfigureerd"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:62
 msgid "%s active content units"
-msgstr "%s aktiva innehållsenheter"
+msgstr "%s actieve inhoudseenheden"
 
 msgid "CSV spreadsheet"
-msgstr "CSV-kalkylblad"
+msgstr "CSV-spreadsheet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:37
 msgid "Company information"
-msgstr "Företagsinformation"
+msgstr "Bedrijfsinformatie"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:87
 msgid "Configured — over current source limit"
-msgstr "Konfigurerad — över aktuell källgräns"
+msgstr "Geconfigureerd — boven huidige bronlimiet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:72
 msgid "Configured — processing paused"
-msgstr "Konfigurerad — bearbetning pausad"
+msgstr "Geconfigureerd — verwerking gepauzeerd"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:82
 msgid "Configured — source type unavailable"
-msgstr "Konfigurerad — källtypen är inte tillgänglig"
+msgstr "Geconfigureerd — brontype niet beschikbaar"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:77
 msgid "Configured — unavailable on current plan"
-msgstr "Konfigurerad — inte tillgänglig med aktuell plan"
+msgstr "Geconfigureerd — niet beschikbaar in huidig abonnement"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:39
 msgid "Customer support"
-msgstr "Kundsupport"
+msgstr "Klantenservice"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:79
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:40
 msgid "Data format"
-msgstr "Dataformat"
+msgstr "Gegevensformaat"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:62
 msgid "Excel spreadsheet (.xlsx)"
-msgstr "Excel-kalkylblad (.xlsx)"
+msgstr "Excel-spreadsheet (.xlsx)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:3
 msgid "File"
-msgstr "Fil"
+msgstr "Bestand"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:43
 msgid "Frequently asked questions"
-msgstr "Vanliga frågor"
+msgstr "Veelgestelde vragen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
 msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
-msgstr "Inläsning och hämtning är inaktiverade tills Butikskunskap aktiveras. Konfigurerade källor behålls."
+msgstr "Inname en ophalen zijn uitgeschakeld totdat Winkelkennis is ingeschakeld. Geconfigureerde bronnen blijven behouden."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:50
 msgid "Language"
-msgstr "Språk"
+msgstr "Taal"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:68
 msgid "Last processed %s"
-msgstr "Senast bearbetad: %s"
+msgstr "Laatst verwerkt: %s"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:108
 msgid "Maximum upload size: %s bytes"
-msgstr "Maximal uppladdningsstorlek: %s byte"
+msgstr "Maximale uploadgrootte: %s bytes"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:57
 msgid "No URL recorded"
-msgstr "Ingen URL registrerad"
+msgstr "Geen URL vastgelegd"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:50
 msgid "No web page source types are available for this plan."
-msgstr "Inga källtyper för webbsidor är tillgängliga för den här planen."
+msgstr "Er zijn voor dit abonnement geen bronsoorten voor webpagina’s beschikbaar."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:41
 msgid "Policies"
-msgstr "Policyer"
+msgstr "Beleid"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:49
 msgid "Pricing"
-msgstr "Priser"
+msgstr "Prijzen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:45
 msgid "Product information"
-msgstr "Produktinformation"
+msgstr "Productinformatie"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:119
 msgid "Reprocess"
-msgstr "Bearbeta igen"
+msgstr "Opnieuw verwerken"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:38
 msgid "Save"
-msgstr "Spara"
+msgstr "Opslaan"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:47
 msgid "Shipping and delivery"
-msgstr "Frakt och leverans"
+msgstr "Verzending en bezorging"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:99
 msgid "Superseded"
-msgstr "Ersatt"
+msgstr "Vervangen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:92
 msgid "This page updates automatically while the source is processing."
-msgstr "Den här sidan uppdateras automatiskt medan källan bearbetas."
+msgstr "Deze pagina wordt automatisch bijgewerkt terwijl de bron wordt verwerkt."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:58
 msgid "Web page"
-msgstr "Webbsida"
+msgstr "Webpagina"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "avkortad"
+msgstr "afgekapt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "avkortad"
+msgstr "afgekapt"
 #: src/usage-history/usage-history-toolbar.js
 msgid "All events"
-msgstr "Alla händelser"
+msgstr "Alle gebeurtenissen"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Billing periods"
-msgstr "Faktureringsperioder"
+msgstr "Factureringsperioden"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Current usage"
-msgstr "Aktuell användning"
+msgstr "Huidig gebruik"
 
 #: src/usage-history/usage-history-results.js
 msgid "Event type"
-msgstr "Händelsetyp"
+msgstr "Gebeurtenistype"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime usage"
-msgstr "Livstidsanvändning"
+msgstr "Levenslang gebruik"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Loading usage history…"
-msgstr "Läser in användningshistorik…"
+msgstr "Gebruiksgeschiedenis laden…"
 
 #: src/usage-history/usage-history-results.js
 msgid "No recorded usage for this period."
-msgstr "Ingen användning registrerad för denna period."
+msgstr "Geen gebruik geregistreerd voor deze periode."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Past paid usage"
-msgstr "Tidigare betald användning"
+msgstr "Eerder betaald gebruik"
 
 #: src/billing-screen.js
 msgid "Quantity"
-msgstr "Antal"
+msgstr "Aantal"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded at"
-msgstr "Registrerad den"
+msgstr "Geregistreerd op"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded usage"
-msgstr "Registrerad användning"
+msgstr "Geregistreerd gebruik"
 
 #: src/recovery-summary-client.js
 msgid "Recovery"
-msgstr "Återställning"
+msgstr "Herstel"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recovery conversation"
-msgstr "Återställningskonversation"
+msgstr "Herstelgesprek"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Review your recorded recovery conversation usage."
-msgstr "Se registrerad användning av återställningskonversationer."
+msgstr "Bekijk je geregistreerde gebruik van herstelgesprekken."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Rows per page"
-msgstr "Rader per sida"
+msgstr "Rijen per pagina"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Select a period"
-msgstr "Välj period"
+msgstr "Selecteer een periode"
 
 #: src/usage-history/usage-history-screen.js
 msgid "The selected billing period is unavailable."
-msgstr "Den valda faktureringsperioden är inte tillgänglig."
+msgstr "De geselecteerde factureringsperiode is niet beschikbaar."
 
 #: src/usage-history/usage-history-screen.js
 msgid "This usage history page is no longer valid. Clear the selection to start again."
-msgstr "Den här historiksidan är inte längre giltig. Rensa valet och börja om."
+msgstr "Deze geschiedenispagina is niet meer geldig. Wis de selectie en begin opnieuw."
 
 #: src/usage-history/usage-history-results.js
 msgid "Unlinked"
-msgstr "Inte länkad"
+msgstr "Niet gekoppeld"
 
 #: src/billing-screen.js
 msgid "Usage history"
-msgstr "Användningshistorik"
+msgstr "Gebruiksgeschiedenis"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history could not be loaded. Please try again."
-msgstr "Det gick inte att läsa in användningshistoriken. Försök igen."
+msgstr "Gebruiksgeschiedenis kon niet worden geladen. Probeer opnieuw."
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history is currently unavailable for this store."
-msgstr "Användningshistoriken är för närvarande inte tillgänglig för den här butiken."
+msgstr "De gebruiksgeschiedenis is momenteel niet beschikbaar voor deze winkel."
 
 #: src/usage-history/usage-history-results.js
 msgid "Usage history pages"
-msgstr "Sidor med användningshistorik"
+msgstr "Pagina’s met gebruiksgeschiedenis"
 
 #: src/usage-history/usage-history-results.js
 msgid "View recovery"
-msgstr "Visa återställning"
+msgstr "Herstel bekijken"
 
 #: src/usage-history/usage-history-screen.js
 msgid "You do not have permission to view usage history."
-msgstr "Du har inte behörighet att visa användningshistorik."
+msgstr "Je hebt geen toestemming om de gebruiksgeschiedenis te bekijken."
 
 #: src/recovery-settings/store-assistant-context.js:23
 msgid "Store classification and reference material used by the assistant."
-msgstr "Butiksklassificering och referensmaterial som assistenten använder."
+msgstr "Winkelclassificatie en referentiemateriaal dat de assistent gebruikt."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:21
 msgid "The changes were saved, but the knowledge sources could not be refreshed. Retry to load the latest list."
-msgstr "Ändringarna sparades, men kunskapskällorna kunde inte uppdateras. Försök igen för att läsa in den senaste listan."
+msgstr "De wijzigingen zijn opgeslagen, maar de kennisbronnen konden niet worden vernieuwd. Probeer opnieuw om de nieuwste lijst te laden."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:26
 msgid "We could not confirm whether your knowledge source changes were saved. Refresh the list before trying again."
-msgstr "Vi kunde inte bekräfta om dina ändringar av kunskapskällorna sparades. Uppdatera listan innan du försöker igen."
+msgstr "We konden niet bevestigen of uw wijzigingen in de kennisbronnen zijn opgeslagen. Vernieuw de lijst voordat u het opnieuw probeert."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-form-fields.js:75 src/recovery-settings/merchant-knowledge/knowledge-forms.js:111
 msgid "Not included in your plan"
-msgstr "Ingår inte i ditt abonnemang"
+msgstr "Niet inbegrepen in je abonnement"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:289
 msgid "The selected file format is not included in your plan for this purpose."
-msgstr "Det valda filformatet ingår inte i ditt abonnemang för detta ändamål."
+msgstr "Het geselecteerde bestandsformaat is voor dit doel niet inbegrepen in je abonnement."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:316
 msgid "Remaining slots for file uploads: %1$s (shared with web pages; %2$s sources total)."
-msgstr "Återstående platser för filuppladdning: %1$s (delas med webbsidor; totalt %2$s källor)."
+msgstr "Beschikbare plekken voor bestandsuploads: %1$s (gedeeld met webpagina’s; in totaal %2$s bronnen)."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:114
 msgid "Your plan's shared knowledge-source limit has been reached."
-msgstr "Din abonnemangsgräns för delade kunskapskällor har nåtts."
+msgstr "De gedeelde limiet voor kennisbronnen van je abonnement is bereikt."
 
 #: src/promotions/history.js
 msgid "Selected"
-msgstr "Vald"
+msgstr "Geselecteerd"
 
 #: src/promotions/history.js
 msgid "Used"
-msgstr "Använd"
+msgstr "Gebruikt"
 
 #: src/promotions/history.js
 msgid "Closed"
-msgstr "Stängd"
+msgstr "Gesloten"
 
 #: src/promotions/history.js
 msgid "No longer eligible"
-msgstr "Inte längre berättigad"
+msgstr "Niet langer in aanmerking komend"
 
 #: src/promotions/history.js
 msgid "Reopened"
-msgstr "Återöppnad"
+msgstr "Heropend"
 
 #: src/promotions/promotions-screen.js
 msgid "You do not have permission to view promotions."
-msgstr "Du har inte behörighet att se kampanjer."
+msgstr "Je hebt geen toestemming om promoties te bekijken."
 
 #: src/promotions/promotions-screen.js
 msgid "Reconnect Moda Interact to view promotions."
-msgstr "Anslut Moda Interact igen för att se kampanjer."
+msgstr "Verbind Moda Interact opnieuw om promoties te bekijken."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. Refresh to see the latest offers."
-msgstr "Kampanjerna har ändrats. Uppdatera för att se de senaste erbjudandena."
+msgstr "De promoties zijn gewijzigd. Vernieuw om de nieuwste aanbiedingen te zien."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. The latest offers have been loaded."
-msgstr "Kampanjerna har ändrats. De senaste erbjudandena har lästs in."
+msgstr "De promoties zijn gewijzigd. De nieuwste aanbiedingen zijn geladen."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotion is no longer eligible. The latest offers have been loaded."
-msgstr "Kampanjen är inte längre berättigad. De senaste erbjudandena har lästs in."
+msgstr "De promotie komt niet meer in aanmerking. De nieuwste aanbiedingen zijn geladen."
 
 #: src/usage-history/usage-history-results.js
 msgid "Charged against"
-msgstr "Debiterat från"
+msgstr "Afgeschreven van"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime Free credits"
-msgstr "Livslånga gratiskrediter"
+msgstr "Levenslange gratis credits"
 
 #: src/usage-history/usage-history-results.js
 msgid "Included plan allowance"
-msgstr "Inkluderad planpott"
+msgstr "Inbegrepen abonnementstegoed"
 
 #: src/usage-history/usage-history-results.js
 msgid "Purchased top-up"
-msgstr "Köpt påfyllning"
+msgstr "Aangekocht extra tegoed"
 
 #: src/usage-history/usage-history-results.js
 msgid "Promotional credits"
-msgstr "Kampanjkrediter"
+msgstr "Promotiecredits"
 
 #: src/usage-history/usage-history-results.js
 msgid "Unattributed"
-msgstr "Inte tillskrivet"
+msgstr "Niet toegewezen"
 
 #: src/promotions/presentation.js
 msgid "Selection locked"
-msgstr "Val låst"
+msgstr "Selectie vergrendeld"
 
 #. translators: %s: current promotion expiry date.
 #: src/promotions/promotions-screen.js
 msgid "You cannot select another promotion until your current promotion expires (%s)."
-msgstr "Du kan inte välja en annan kampanj förrän den nuvarande löper ut (%s)."
+msgstr "Je kunt pas een andere promotie selecteren wanneer de huidige is verlopen (%s)."
 
 #: includes/Checkout/CheckoutConsentCheckbox.php:37
 msgid "Send me WhatsApp shopping updates, reminders and offers."
-msgstr "Skicka shoppinguppdateringar, påminnelser och erbjudanden till mig via WhatsApp."
+msgstr "Stuur mij via WhatsApp winkelupdates, herinneringen en aanbiedingen."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:32
 msgid "WhatsApp checkout-recovery permission"
-msgstr "Samtycke till WhatsApp-påminnelser om ofullständiga köp"
+msgstr "Toestemming voor WhatsApp-herinneringen bij onafgeronde bestellingen"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Show WhatsApp consent checkbox at checkout"
-msgstr "Visa kryssruta för WhatsApp-samtycke i kassan"
+msgstr "Selectievakje voor WhatsApp-toestemming weergeven bij het afrekenen"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
-msgstr "Välj om en valfri kryssruta för WhatsApp-samtycke ska visas i kassan. Den är avmarkerad för kunder som ännu inte har gett sitt samtycke."
+msgstr "Kies of je bij het afrekenen een optioneel selectievakje voor WhatsApp-toestemming wilt weergeven. Het is uitgeschakeld voor klanten die nog geen toestemming hebben gegeven."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
-msgstr "Aktivera återställning via WhatsApp för avbrutna köp med verifierat kundsamtycke."
+msgstr "Schakel herstel via WhatsApp in voor afgebroken aankopen met geverifieerde toestemming van de klant."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."
-msgstr "Checkout Recovery kräver ett verifierat kundval, inte bara ett telefonnummer. Att lämna rutan omarkerad vid ett senare besök återkallar inte ett tidigare samtycke; kunder kan kontakta butiken för att återkalla det."
+msgstr "Checkout Recovery vereist een geverifieerde keuze van de klant, niet alleen een telefoonnummer. Het vakje later niet aanvinken trekt eerdere toestemming niet in; klanten kunnen daarvoor contact opnemen met de winkel."
 
 #: src/recoveries/customer-selection/selection-messages.js:6
 msgid "Check the phone format or ticket reference."
-msgstr "Kontrollera telefonformatet eller ärendereferensen."
+msgstr "Controleer het telefoonformaat of de ticketreferentie."
 
 #: src/recoveries/customer-selection/selection-messages.js:8
 msgid "No matching customer phone in this store."
-msgstr "Inget matchande kundtelefonnummer finns i butiken."
+msgstr "Geen overeenkomend klantnummer in deze winkel."
 
 #: src/recoveries/customer-selection/selection-messages.js:10
 msgid "Multiple phone records match. Contact support."
-msgstr "Flera telefonposter matchar. Kontakta support."
+msgstr "Meerdere telefoonrecords komen overeen. Neem contact op met support."
 
 #: src/recoveries/customer-selection/selection-messages.js:12
 msgid "Re-enabling requires the customer to have opted in."
-msgstr "Återaktivering kräver att kunden har samtyckt."
+msgstr "Opnieuw inschakelen vereist toestemming van de klant."
 
 #: src/recoveries/customer-selection/selection-messages.js:14
 msgid "Customer STOP cannot be cleared by the merchant."
-msgstr "Kundens STOP kan inte tas bort av handlaren."
+msgstr "Een STOP van de klant kan niet door de verkoper worden opgeheven."
 
 #: src/recoveries/customer-selection/selection-messages.js:16
 msgid "Only store administrators can manage this selection."
-msgstr "Endast butiksadministratörer kan hantera detta val."
+msgstr "Alleen winkelbeheerders mogen deze selectie beheren."
 
 #: src/recoveries/customer-selection/selection-messages.js:20
 msgid "Reconnect the store before changing recovery selection."
-msgstr "Anslut butiken igen innan du ändrar återhämtningsvalet."
+msgstr "Verbind de winkel opnieuw voordat u de herstelselectie wijzigt."
 
 #: src/recoveries/customer-selection/selection-messages.js:22
 msgid "Unable to verify the result. Look up the phone again."
-msgstr "Resultatet kunde inte verifieras. Sök efter numret igen."
+msgstr "Resultaat kon niet worden bevestigd. Zoek het nummer opnieuw op."
 
 #: src/recoveries/customer-selection/selection-panel.js:29
 msgid "Customer STOP blocks all WhatsApp contact."
-msgstr "Kundens STOP blockerar all kontakt via WhatsApp."
+msgstr "Een STOP van de klant blokkeert alle WhatsApp-contacten."
 
 #: src/recoveries/customer-selection/selection-panel.js:31
 msgid "Merchant recovery suppression is active."
-msgstr "Handlarens blockering av återhämtning är aktiv."
+msgstr "De herstelblokkering door de verkoper is actief."
 
 #: src/recoveries/customer-selection/selection-panel.js:33
 msgid "Customer phone is eligible for recovery selection."
-msgstr "Kundens nummer kan väljas för återhämtning."
+msgstr "Het klantnummer kan voor herstel worden geselecteerd."
 
 #: src/recoveries/customer-selection/selection-panel.js:34
 msgid "Customer phone is not eligible for recovery."
-msgstr "Kundens nummer är inte berättigat till återhämtning."
+msgstr "Het klantnummer komt niet in aanmerking voor herstel."
 
 #: src/recoveries/customer-selection/selection-panel.js:41
 msgid "Customer recovery selection"
-msgstr "Kundval för återhämtning"
+msgstr "Klantselectie voor herstel"
 
 #: src/recoveries/customer-selection/selection-panel.js:42
 msgid "Select an existing customer phone by international digits without +. Merchant selection never grants WhatsApp consent."
-msgstr "Välj ett befintligt kundnummer med internationella siffror utan +. Handlarens val ger aldrig WhatsApp-samtycke."
+msgstr "Selecteer een bestaand klantnummer met internationale cijfers zonder +. Een selectie door de verkoper verleent nooit WhatsApp-toestemming."
 
 #: src/recoveries/customer-selection/selection-panel.js:44
 msgid "Customer phone"
-msgstr "Kundens telefonnummer"
+msgstr "Telefoonnummer klant"
 
 #: src/recoveries/customer-selection/selection-panel.js:50
 msgid "Look up phone"
-msgstr "Sök telefonnummer"
+msgstr "Nummer opzoeken"
 
 #: src/recoveries/customer-selection/selection-panel.js:55
 msgid "WhatsApp consent: granted"
-msgstr "WhatsApp-samtycke: beviljat"
+msgstr "WhatsApp-toestemming: verleend"
 
 #: src/recoveries/customer-selection/selection-panel.js:56
 msgid "WhatsApp consent: not granted"
-msgstr "WhatsApp-samtycke: inte beviljat"
+msgstr "WhatsApp-toestemming: niet verleend"
 
 #: src/recoveries/customer-selection/selection-panel.js:59
 msgid "Selection was already recorded."
-msgstr "Detta val har redan registrerats."
+msgstr "Deze selectie is al vastgelegd."
 
 #: src/recoveries/customer-selection/selection-panel.js:60
 msgid "Customer recovery selection updated."
-msgstr "Kundens återhämtningsval uppdaterat."
+msgstr "Klantselectie voor herstel bijgewerkt."
 
 #: src/recoveries/customer-selection/selection-panel.js:64
 msgid "Suppress recovery"
-msgstr "Blockera återhämtning"
+msgstr "Herstel blokkeren"
 
 #: src/recoveries/customer-selection/selection-panel.js:67
 msgid "Re-enable recovery"
-msgstr "Återaktivera återhämtning"
+msgstr "Herstel opnieuw inschakelen"
 
 #: src/recoveries/customer-selection/selection-panel.js:69
 msgid "External support ticket reference"
-msgstr "Extern supportärendereferens"
+msgstr "Externe supportticketreferentie"
 
 #: src/recoveries/customer-selection/selection-panel.js:76
 msgid "I confirm the customer requested STOP outside WhatsApp."
-msgstr "Jag bekräftar att kunden begärde STOP utanför WhatsApp."
+msgstr "Ik bevestig dat de klant buiten WhatsApp om STOP heeft gevraagd."
 
 #: src/recoveries/customer-selection/selection-panel.js:80
 msgid "Record customer STOP"
-msgstr "Registrera kundens STOP"
+msgstr "STOP van klant vastleggen"
 
 #: src/recoveries/customer-selection/selection-panel.js:70
 msgid "Keep the ticket in your own records; Moda does not store this reference."
-msgstr "Spara ärendet i dina egna register; Moda lagrar inte denna referens."
+msgstr "Bewaar het ticket in uw eigen administratie; Moda slaat deze referentie niet op."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Checking message…"
-msgstr "Kontrollerar meddelandet…"
+msgstr "Bericht controleren…"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message blocked. Nothing was sent."
-msgstr "Meddelandet skickades inte — ändra det."
+msgstr "Bericht niet verzonden — pas het aan."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message requires review."
-msgstr "Det här meddelandet måste granskas innan det kan skickas."
+msgstr "Dit bericht moet worden beoordeeld voordat het kan worden verzonden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message screening unavailable. Check status before retrying."
-msgstr "Innehållskontrollen är tillfälligt otillgänglig. Meddelandet har inte skickats."
+msgstr "Inhoudscontrole is tijdelijk niet beschikbaar. Het bericht is niet verzonden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Accepted / queued. Not yet sent."
-msgstr "Ett svar i kö innebär inte att WhatsApp-utskicket är bekräftat."
+msgstr "Een antwoord in de wachtrij is nog geen bevestigde WhatsApp-verzending."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Provider confirmed sent."
-msgstr "Skickat"
+msgstr "Verzonden"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message failed."
-msgstr "Misslyckades"
+msgstr "Mislukt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message cancelled."
-msgstr "Inte skickat"
+msgstr "Niet verzonden"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Delivery outcome unknown. Check status."
-msgstr "Leverans inte bekräftad"
+msgstr "Aflevering niet bevestigd"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Conversation changed. Refresh before retrying."
-msgstr "Samtalskontrollen har ändrats. Uppdatera sidan innan du försöker igen."
+msgstr "Het gespreksbeheer is gewijzigd. Vernieuw de pagina voordat je het opnieuw probeert."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human messaging is unavailable for this store."
-msgstr "Mänskliga svar är för närvarande inaktiverade för den här butiken."
+msgstr "Menselijke antwoorden zijn momenteel uitgeschakeld voor deze winkel."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The customer service window is closed."
-msgstr "Svarsfönstret är stängt"
+msgstr "Antwoordvenster gesloten"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Recovery follow-up is not available."
-msgstr "Ingen uppföljning tillgänglig"
+msgstr "Geen opvolgbericht beschikbaar"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Approved follow-up template unavailable."
-msgstr "Ingen godkänd mall för återhämtningsuppföljning finns tillgänglig."
+msgstr "Er is geen goedgekeurde sjabloon voor een herstelopvolging beschikbaar."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Please revise the message."
-msgstr "Meddelandet skickades inte — ändra det."
+msgstr "Bericht niet verzonden — pas het aan."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Unable to confirm the command. Check status before retrying."
-msgstr "Meddelandet skickades inte. Kontrollera status innan du försöker igen."
+msgstr "Het bericht is niet verzonden. Controleer de status voordat je het opnieuw probeert."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human conversation controls"
-msgstr "Samtalskontroller"
+msgstr "Gespreksbeheer"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over"
-msgstr "Ta över"
+msgstr "Overnemen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Resume AI"
-msgstr "Återuppta AI"
+msgstr "AI hervatten"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer reply window open until"
-msgstr "Kunden kan svara fram till"
+msgstr "De klant kan reageren tot"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer service window closed."
-msgstr "Svarsfönstret är stängt"
+msgstr "Antwoordvenster gesloten"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over to reply as the merchant."
-msgstr "Ta över konversationen för att svara som butikens personal."
+msgstr "Neem het gesprek over om namens de winkel te antwoorden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The recovery follow-up was already used."
-msgstr "Uppföljningen har redan använts"
+msgstr "Opvolgbericht al gebruikt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "No server-approved recovery follow-up template is currently available."
-msgstr "Ingen godkänd mall för återhämtningsuppföljning finns tillgänglig."
+msgstr "Er is geen goedgekeurde sjabloon voor een herstelopvolging beschikbaar."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Retry same request"
-msgstr "Försök med samma begäran igen"
+msgstr "Dezelfde aanvraag opnieuw proberen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Check status"
-msgstr "Uppdatera status"
+msgstr "Status vernieuwen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Done"
-msgstr "Klar"
+msgstr "Gereed"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message blocked by moderation."
-msgstr "Meddelandet skickades inte — ändra det."
+msgstr "Bericht niet verzonden — pas het aan."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Moderation temporarily unavailable."
-msgstr "Innehållskontrollen är tillfälligt otillgänglig. Meddelandet har inte skickats."
+msgstr "Inhoudscontrole is tijdelijk niet beschikbaar. Het bericht is niet verzonden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Checkout basket"
-msgstr "Varukorg"
+msgstr "Winkelwagen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved checkout items unavailable."
-msgstr "Den sparade varukorgen är inte tillgänglig."
+msgstr "Het opgeslagen winkelmandje is niet beschikbaar."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Item unavailable"
-msgstr "Inte tillgänglig"
+msgstr "Niet beschikbaar"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Unit price"
-msgstr "Styckpris"
+msgstr "Stukprijs"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Line total"
-msgstr "Radsumma"
+msgstr "Regeltotaal"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved recovery total"
-msgstr "Sparat totalbelopp"
+msgstr "Opgeslagen totaal"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Some saved checkout details are unavailable."
-msgstr "Vissa uppgifter om varukorgen saknades när återhämtningen sparades."
+msgstr "Sommige gegevens van het winkelmandje waren niet beschikbaar toen het herstel werd opgeslagen."
 
 #. Description of the plugin
 #: moda-interact.php
 msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr ""
-"En grund för ett WooCommerce-administrationstillägg till Moda Interact."
+msgstr "Een WooCommerce-beheerextensie als basis voor Moda Interact."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
-msgstr "Ett svar i kö innebär inte att WhatsApp-utskicket är bekräftat."
+msgstr "Een antwoord in de wachtrij is nog geen bevestigde WhatsApp-verzending."
 
 msgid "Basket saved when this recovery was detected. Prices are not live."
-msgstr "Varukorgen sparades när den här återhämtningen upptäcktes. Priserna är inte aktuella."
+msgstr "Het winkelmandje is opgeslagen toen dit herstel werd vastgesteld. De prijzen zijn niet actueel."
 
 msgid "Follow-up"
-msgstr "Uppföljning"
+msgstr "Opvolgbericht"
 
 msgid "Initial outreach"
-msgstr "Första kontakten"
+msgstr "Eerste contact"
 
 msgid "Merchant in control"
-msgstr "Handlaren styr"
+msgstr "Winkelier aan het woord"
 
 msgid "Queue reply"
-msgstr "Köa svar"
+msgstr "Antwoord in wachtrij"
 
 msgid "Recovery activity"
-msgstr "Återställningsaktivitet"
+msgstr "Herstelactiviteit"
 
 msgid "Reply to customer"
-msgstr "Svara kunden"
+msgstr "Klant antwoorden"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "WhatsApp permission already granted"
-msgstr "WhatsApp-samtycke har redan getts"
+msgstr "Toestemming voor WhatsApp is al gegeven"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw WhatsApp permission"
-msgstr "Återkalla WhatsApp-samtycke"
+msgstr "WhatsApp-toestemming intrekken"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw your WhatsApp permission?"
-msgstr "Vill du återkalla ditt WhatsApp-samtycke?"
+msgstr "Wilt u uw WhatsApp-toestemming intrekken?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Enter a billing phone number to save WhatsApp permission."
-msgstr "Ange ett faktureringstelefonnummer för att spara WhatsApp-samtycket."
+msgstr "Voer een factuurtelefoonnummer in om WhatsApp-toestemming op te slaan."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Could not update WhatsApp permission. Please try again."
-msgstr "Det gick inte att uppdatera WhatsApp-samtycket. Försök igen."
+msgstr "De WhatsApp-toestemming kon niet worden bijgewerkt. Probeer het opnieuw."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "Ditt samtycke till WhatsApp-meddelanden har registrerats, men den aktuella behörigheten kunde inte bekräftas."
+msgstr "Je toestemming voor WhatsApp-berichten is vastgelegd, maar de huidige toestemming kon niet worden bevestigd."
 
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "Ditt samtycke till WhatsApp-meddelanden har registrerats, men den aktuella behörigheten kunde inte bekräftas."
+msgstr "Je toestemming voor WhatsApp-berichten is vastgelegd, maar de huidige toestemming kon niet worden bevestigd."
 msgid "Initial recovery notice"
-msgstr "Avisering om första återhämtningskontakten"
+msgstr "Melding bij eerste herstelbericht"
 
 msgid "Choose whether to receive a notice when the first recovery outreach starts."
-msgstr "Välj om du vill få en avisering när det första återhämtningsmeddelandet börjar."
+msgstr "Kies of je een melding wilt ontvangen wanneer het eerste herstelbericht begint."
 
 msgid "Notify me when initial recovery outreach starts"
-msgstr "Meddela mig när det första återhämtningsmeddelandet börjar"
+msgstr "Meld mij wanneer het eerste herstelbericht begint"
 
 msgid "This notice does not change customer messages or recovery credit use."
-msgstr "Aviseringen ändrar inte kundmeddelanden eller användningen av återhämtningskrediter."
+msgstr "Deze melding verandert niets aan klantberichten of het gebruik van herstelcredits."
 
 #: src/recovery-settings/ai-response-delay-panel.js:22
 msgid "AI response delay (minutes)"
-msgstr "Fördröjning av AI-svar (minuter)"
+msgstr "Vertraging AI-reactie (minuten)"
 
 #: src/recovery-settings/ai-response-delay-panel.js:44
 msgid "Enter a whole number from 0 to 30."
-msgstr "Ange ett heltal från 0 till 30."
+msgstr "Voer een geheel getal van 0 tot 30 in."
 
 #: src/recovery-settings/ai-response-delay-panel.js:53
 msgid "Human replies are immediate."
-msgstr "Mänskliga svar skickas direkt."
+msgstr "Reacties van medewerkers worden direct verzonden."
 
 #: src/recovery-settings/ai-response-delay-panel.js:181
 msgid "Save AI response delay"
-msgstr "Spara fördröjning av AI-svar"
+msgstr "Vertraging van AI-reactie opslaan"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync could not be completed. Refresh status or try again."
-msgstr "Varumärkessynkroniseringen kunde inte slutföras. Uppdatera statusen eller försök igen."
+msgstr "De merksynchronisatie is niet voltooid. Vernieuw de status of probeer het opnieuw."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync failed. Review the connection, then try again."
-msgstr "Varumärkessynkroniseringen misslyckades. Kontrollera anslutningen och försök igen."
+msgstr "Merksynchronisatie mislukt. Controleer de verbinding en probeer het opnieuw."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync is queued. Moda has not accepted it yet."
-msgstr "Varumärkessynkroniseringen ligger i kö. Moda har inte godkänt den ännu."
+msgstr "De merksynchronisatie staat in de wachtrij. Moda heeft deze nog niet geaccepteerd."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Edit your Site Name, Site Logo and Site Icon in WordPress Settings → General or Appearance → Editor. When you are ready, choose Sync branding to send the current details to Moda Interact."
-msgstr "Redigera webbplatsens namn, logotyp och ikon under WordPress Inställningar → Allmänt eller Utseende → Redigerare. Välj Synkronisera varumärke för att skicka aktuella uppgifter till Moda Interact."
+msgstr "Wijzig de sitenaam, het sitelogo en het sitepictogram via WordPress Instellingen → Algemeen of Weergave → Editor. Kies Synchroniseer huisstijl om de huidige gegevens naar Moda Interact te sturen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Last synchronised:"
-msgstr "Senast synkroniserad:"
+msgstr "Laatst gesynchroniseerd:"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Loading sync status…"
-msgstr "Läser in synkroniseringsstatus …"
+msgstr "Synchronisatiestatus laden…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda accepted these brand details. Background image processing may still be pending."
-msgstr "Moda har godkänt dessa varumärkesuppgifter. Bildbehandling i bakgrunden kan fortfarande pågå."
+msgstr "Moda heeft deze merkgegevens geaccepteerd. De beeldverwerking op de achtergrond kan nog bezig zijn."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda could not accept the branding yet. A retry is scheduled."
-msgstr "Moda kunde inte godkänna varumärket ännu. Ett nytt försök är schemalagt."
+msgstr "Moda kan het merk nog niet accepteren. Er is een nieuwe poging gepland."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet"
-msgstr "Inte synkroniserad ännu"
+msgstr "Nog niet gesynchroniseerd"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet."
-msgstr "Inte synkroniserad ännu."
+msgstr "Nog niet gesynchroniseerd."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Reconnect Moda Interact before synchronising branding."
-msgstr "Anslut Moda Interact igen innan du synkroniserar varumärket."
+msgstr "Maak opnieuw verbinding met Moda Interact voordat je het merk synchroniseert."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Refresh status"
-msgstr "Uppdatera status"
+msgstr "Status vernieuwen"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Requesting a branding sync…"
-msgstr "Begär synkronisering av varumärket …"
+msgstr "Merksynchronisatie aanvragen…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Store branding"
-msgstr "Butikens varumärke"
+msgstr "Huisstijl van de winkel"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync branding"
-msgstr "Synkronisera varumärke"
+msgstr "Huisstijl synchroniseren"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync status could not be loaded. Refresh to retry."
-msgstr "Det gick inte att läsa in synkroniseringsstatusen. Uppdatera för att försöka igen."
+msgstr "De synchronisatiestatus kan niet worden geladen. Vernieuw om het opnieuw te proberen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The local connection settings are invalid. Reconnect Moda Interact."
-msgstr "De lokala anslutningsinställningarna är ogiltiga. Anslut Moda Interact igen."
+msgstr "De lokale verbindingsinstellingen zijn ongeldig. Maak opnieuw verbinding met Moda Interact."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The site address changed. Reconnect Moda Interact to continue."
-msgstr "Webbplatsens adress har ändrats. Anslut Moda Interact igen för att fortsätta."
+msgstr "Het siteadres is gewijzigd. Maak opnieuw verbinding met Moda Interact om door te gaan."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The sync could not be queued. Check that Action Scheduler is available, then retry."
-msgstr "Det gick inte att lägga synkroniseringen i kö. Kontrollera att Action Scheduler är tillgängligt och försök igen."
+msgstr "De synchronisatie kan niet in de wachtrij worden geplaatst. Controleer of Action Scheduler beschikbaar is en probeer het opnieuw."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
-msgstr "Den här tiden visar när Moda godkände varumärkesuppgifterna. Bildbehandling i bakgrunden kan fortfarande pågå."
+msgstr "Dit tijdstip geeft aan wanneer Moda de merkgegevens heeft geaccepteerd. De beeldverwerking op de achtergrond kan nog bezig zijn."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
-msgstr "Alla kreditkällor"
+msgstr "Alle creditbronnen"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:6
 msgid "No submission recorded"
-msgstr "Ingen inskickning registrerad"
+msgstr "Geen verzending vastgelegd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:8
 msgid "Delivery not confirmed"
-msgstr "Leverans inte bekräftad"
+msgstr "Aflevering niet bevestigd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:10
 msgid "Accepted by WhatsApp — delivery not confirmed"
-msgstr "Accepterat av WhatsApp — leverans inte bekräftad"
+msgstr "Geaccepteerd door WhatsApp — bezorging niet bevestigd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:25
 msgid "No retry pending"
-msgstr "Inget nytt försök väntar"
+msgstr "Geen nieuwe poging in behandeling"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:27
 msgid "No retry decision recorded"
-msgstr "Inget beslut om nytt försök registrerat"
+msgstr "Geen besluit over nieuwe poging vastgelegd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:31
 msgid "Retry prepared"
-msgstr "Nytt försök förberett"
+msgstr "Nieuwe poging voorbereid"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:33
 msgid "Superseded by newer checkout activity"
-msgstr "Ersatt av nyare kassaaktivitet"
+msgstr "Vervangen door nieuwere checkoutactiviteit"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:35
 msgid "Retry cancelled"
-msgstr "Nytt försök avbrutet"
+msgstr "Nieuwe poging geannuleerd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:37
 msgid "Recovery closed"
-msgstr "Återställning avslutad"
+msgstr "Herstel gesloten"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:39
 msgid "Customer responded"
-msgstr "Kunden har svarat"
+msgstr "Klant heeft geantwoord"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:41
 msgid "Customer contact restricted"
-msgstr "Kundkontakt begränsad"
+msgstr "Klantcontact beperkt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:45
 msgid "No automatic retry"
-msgstr "Inget automatiskt nytt försök"
+msgstr "Geen automatische nieuwe poging"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:47
 msgid "Retry limit reached"
-msgstr "Gräns för nya försök nådd"
+msgstr "Maximumaantal pogingen bereikt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:49
 msgid "Retry configuration unavailable"
-msgstr "Konfiguration för nya försök otillgänglig"
+msgstr "Configuratie voor nieuwe pogingen niet beschikbaar"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:51
 msgid "Retries disabled"
-msgstr "Nya försök inaktiverade"
+msgstr "Nieuwe pogingen uitgeschakeld"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:53
 msgid "Service repair required"
-msgstr "Tjänsten behöver repareras"
+msgstr "Servicereparatie vereist"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:55
 msgid "Delivery review required"
-msgstr "Leveransen behöver granskas"
+msgstr "Bezorging moet worden beoordeeld"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:57
 msgid "Waiting for cooldown"
-msgstr "Väntar på att väntetiden löper ut"
+msgstr "Wachttijd loopt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:59
 msgid "Awaiting eligibility checks"
-msgstr "Väntar på behörighetskontroll"
+msgstr "Wacht op controle van geschiktheid"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "WhatsApp temporarily restricted marketing delivery."
-msgstr "WhatsApp har tillfälligt begränsat leverans av marknadsföringsmeddelanden."
+msgstr "WhatsApp heeft de bezorging van marketingberichten tijdelijk beperkt."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "The message could not be delivered to the recipient."
-msgstr "Meddelandet kunde inte levereras till mottagaren."
+msgstr "Het bericht kon niet bij de ontvanger worden bezorgd."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:72
 msgid "The recipient opted out of marketing messages."
-msgstr "Mottagaren har valt bort marknadsföringsmeddelanden."
+msgstr "De ontvanger heeft zich afgemeld voor marketingberichten."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:74
 msgid "A messaging service configuration issue requires attention."
-msgstr "Ett konfigurationsproblem i meddelandetjänsten kräver åtgärd."
+msgstr "Een configuratieprobleem van de berichtendienst vereist aandacht."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:76
 msgid "Temporary messaging service failure."
-msgstr "Tillfälligt fel i meddelandetjänsten."
+msgstr "Tijdelijke storing van de berichtendienst."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:78
 msgid "Messaging rate limit reached."
-msgstr "Gränsen för meddelandefrekvens nådd."
+msgstr "Berichtenlimiet bereikt."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:80
 msgid "Permanent delivery failure."
-msgstr "Permanent leveransfel."
+msgstr "Permanente bezorgfout."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:82
 msgid "Other delivery failure."
-msgstr "Annat leveransfel."
+msgstr "Andere bezorgfout."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:91
 msgid "No attributable credit record"
-msgstr "Ingen hänförlig kreditpost"
+msgstr "Geen toewijsbare tegoedregistratie"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:93
 msgid "Credit outcome unavailable"
-msgstr "Kreditstatus otillgänglig"
+msgstr "Tegoedstatus niet beschikbaar"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:95
 msgid "Credit reserved"
-msgstr "Kredit reserverad"
+msgstr "Tegoed gereserveerd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:97
 msgid "Credit outcome awaiting reconciliation"
-msgstr "Kredit väntar på avstämning"
+msgstr "Tegoed wacht op afstemming"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:99
 msgid "Reservation released"
-msgstr "Reservation släppt"
+msgstr "Reservering vrijgegeven"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:101
 msgid "Credit deduction recorded"
-msgstr "Kreditavdrag registrerat"
+msgstr "Tegoedafschrijving vastgelegd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:103
 msgid "Credit restored to spendable capacity"
-msgstr "Kredit återställd och tillgänglig"
+msgstr "Tegoed hersteld en beschikbaar"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:105
 msgid "Credit held for refund"
-msgstr "Kredit reserverad för återbetalning"
+msgstr "Tegoed gereserveerd voor terugbetaling"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:107
 msgid "Historical accounting correction only"
-msgstr "Endast historisk bokföringskorrigering"
+msgstr "Alleen historische boekhoudcorrectie"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:26
 msgid "Submission time"
-msgstr "Tidpunkt för inskickning"
+msgstr "Tijdstip van indiening"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:38
 msgid "Additional attempt"
-msgstr "Extra försök"
+msgstr "Extra poging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:39
 msgid "Original attempt"
-msgstr "Ursprungligt försök"
+msgstr "Oorspronkelijke poging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:82
 msgid "Credit outcome"
-msgstr "Kreditstatus"
+msgstr "Tegoedstatus"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:52
 msgid "Compensation recorded at"
-msgstr "Kompensation registrerad"
+msgstr "Compensatie vastgelegd op"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:69
 msgid "No delivery attempts recorded."
-msgstr "Inga leveransförsök registrerade."
+msgstr "Geen bezorgpogingen vastgelegd."
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:83
 msgid "Retry status"
-msgstr "Status för nytt försök"
+msgstr "Status nieuwe poging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:84
 msgid "Recorded earliest reconsideration"
-msgstr "Tidigaste registrerade omprövning"
+msgstr "Vroegste vastgelegde herbeoordeling"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:85
 msgid "Additional attempts recorded"
-msgstr "Registrerade extra försök"
+msgstr "Vastgelegde extra pogingen"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:86
 msgid "Remaining retry budget"
-msgstr "Återstående nya försök"
+msgstr "Resterende nieuwe pogingen"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:92
 msgid "Delivery history"
-msgstr "Leveranshistorik"
+msgstr "Bezorggeschiedenis"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:119
 msgid "WhatsApp delivery"
-msgstr "WhatsApp-leverans"
+msgstr "WhatsApp-bezorging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
-msgstr "Moda Interact hanterar behöriga nya försök automatiskt. Registrerade tider garanterar inte utskick."
+msgstr "Moda Interact beheert toegestane nieuwe pogingen automatisch. Vastgelegde tijdstippen garanderen geen verzending."
 
 msgid "Reply language"
-msgstr "Svarsspråk"
+msgstr "Taal van antwoord"
 
 #. translators: %s is a language name.
 #, php-format
 msgid "Translate to %s"
-msgstr "Översätt till %s"
+msgstr "Vertalen naar %s"
 
 msgid "Translating…"
-msgstr "Översätter…"
+msgstr "Bezig met vertalen…"
 
 msgid "Use translation"
-msgstr "Använd översättningen"
+msgstr "Vertaling gebruiken"
 
 msgid "Translation unavailable. The original text is still available."
-msgstr "Översättningen är inte tillgänglig. Originaltexten finns kvar."
+msgstr "Vertaling niet beschikbaar. De oorspronkelijke tekst blijft beschikbaar."
 
 msgid "Replay checkout publication"
-msgstr "Skicka kassahändelsen igen"
+msgstr "Afrekengebeurtenis opnieuw verzenden"
 
 msgid "Checkout replay queued."
-msgstr "Omsändningen av kassahändelsen har lagts i kö."
+msgstr "De nieuwe verzending is in de wachtrij geplaatst."
 
 msgid "Checkout replay could not be queued."
-msgstr "Omsändningen av kassahändelsen kunde inte läggas i kö."
+msgstr "De nieuwe verzending kon niet in de wachtrij worden geplaatst."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "Checkout Recovery was switched off for this store."
-msgstr "Återställning av kassan var avstängd för den här butiken."
+msgstr "Afrekenherstel was uitgeschakeld voor deze winkel."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
-msgstr "Återställning av kassan var inte tillgänglig för den här butiken när Moda försökte förbereda meddelandet. Kontrollera att funktionen är aktiverad och ingår i ditt abonnemang."
+msgstr "Afrekenherstel was niet beschikbaar voor deze winkel toen Moda het bericht probeerde voor te bereiden. Controleer of de functie is ingeschakeld en bij je abonnement is inbegrepen."
 
 #: src/recoveries/detail/conversation/conversation-message.js:80
 msgid "Image unavailable"
-msgstr "Bilden är inte tillgänglig"
+msgstr "Afbeelding niet beschikbaar"
 
 #: src/recoveries/detail/recovery-detail-presentation.js:89
 msgid "Not sent"
-msgstr "Inte skickat"
+msgstr "Niet verzonden"
 
 #: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
 msgid "Setup"
-msgstr "Konfiguration"
+msgstr "Installatie"
 
 #: src/recovery-settings/recovery-settings-screen.js:76
 msgid "Activation"
-msgstr "Aktivering"
+msgstr "Activering"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
 msgid "Checkout Recovery"
-msgstr "Återställning av kassan"
+msgstr "Afrekenherstel"
 
 #: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
 msgid "Recovery messages"
-msgstr "Återställningsmeddelanden"
+msgstr "Herstelberichten"
 
 #: src/recovery-settings/ai-response-delay-panel.js:148
 msgid "AI response delay"
-msgstr "Fördröjning för AI-svar"
+msgstr "Vertraging van AI-reacties"
 
 #: src/setup/setup-screen.js:59
 msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
-msgstr "Anslut butiken, konfigurera återställning via WhatsApp och kontrollera med ett testköp."
+msgstr "Verbind je winkel, stel WhatsApp-herstel in en controleer het met een testbestelling."
 
 #: src/setup/setup-screen.js:196
 msgid "Test checkout recovery"
-msgstr "Testa återställning av kassan"
+msgstr "Afrekenherstel testen"
 
 #: src/setup/setup-screen.js:204
 msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
-msgstr "Påbörja ett testköp, godkänn WhatsApp-meddelanden och lämna köpet oavslutat. Kontrollera att återställningen visas och svara på meddelandet för att testa konversationen."
+msgstr "Start een testbestelling, geef toestemming voor WhatsApp-berichten en rond de bestelling niet af. Controleer of het herstel verschijnt en beantwoord het bericht om het gesprek te testen."
 
 #: src/support/support-screen.js:56 src/support/support-thread.js:12
 msgid "System updates"
-msgstr "Systemmeddelanden"
+msgstr "Systeemmeldingen"
 
 #: src/support/support-thread.js:33
 msgid "No active system updates."
-msgstr "Inga aktiva systemmeddelanden."
+msgstr "Geen actieve systeemmeldingen."
 
 #: src/support/support-thread.js:85
 msgid "Archive read updates"
-msgstr "Arkivera lästa meddelanden"
+msgstr "Gelezen meldingen archiveren"
 
 #: src/support/support-thread.js:10 src/support/support-thread.js:74
 msgid "Archived updates"
-msgstr "Arkiverade meddelanden"
+msgstr "Gearchiveerde meldingen"
 
 #: src/support/support-thread.js:31
 msgid "No archived updates yet."
-msgstr "Inga arkiverade meddelanden ännu."
+msgstr "Er zijn nog geen gearchiveerde meldingen."
 
 #: src/support/support-thread.js:73
 msgid "Back to system updates"
-msgstr "Tillbaka till systemmeddelanden"
+msgstr "Terug naar systeemmeldingen"
 
 #: src/support/support-thread.js:142
 msgid "Newer"
-msgstr "Nyare"
+msgstr "Nieuwer"
 
 #: src/support/support-thread.js:162
 msgid "Older"
-msgstr "Äldre"
+msgstr "Ouder"
 
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
-msgstr "Det gick inte att arkivera meddelandena. Försök igen."
+msgstr "De meldingen konden niet worden gearchiveerd. Probeer het opnieuw."
 
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
-msgstr "Inga återställningskrediter tillgängliga"
+msgstr "Geen hersteltegoeden beschikbaar"
 
 #: includes/Checkout/CheckoutResumeController.php:187
 msgid "This recovery link can no longer restore your basket."
-msgstr "Det går inte längre att återställa din varukorg med den här länken."
+msgstr "Met deze herstellink kun je je winkelwagen niet meer herstellen."
 
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
-msgstr "Stäng"
+msgstr "Sluiten"
 
 #: src/recoveries/list/recovery-status-badge.js:14
 msgid "Checkout resumed"
-msgstr "Kassaflödet återupptogs"
+msgstr "Afrekenen hervat"
 
 #: src/recoveries/list/recovery-status-badge.js:15
 msgid "Order cancelled"
-msgstr "Beställningen avbröts"
+msgstr "Bestelling geannuleerd"
 
 #: src/recoveries/list/recovery-status-badge.js:16
 msgid "Checkout already completed"
-msgstr "Kassaflödet är redan slutfört"
+msgstr "Afrekenen al voltooid"
 
 #: src/recoveries/list/recovery-status-badge.js:17
 msgid "Checkout no longer found"
-msgstr "Kassaflödet hittades inte längre"
+msgstr "Afrekenproces niet meer gevonden"
 
 #: src/recoveries/list/recovery-status-badge.js:18
 msgid "Checkout could not be verified"
-msgstr "Kassaflödet kunde inte verifieras"
+msgstr "Afrekenproces kon niet worden geverifieerd"
 
 #: src/recoveries/list/recovery-status-badge.js:19
 msgid "Test recovery cancelled"
-msgstr "Teståterställningen avbröts"
+msgstr "Testherstel geannuleerd"
 
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
-msgstr "Kunden återvände till kassan, så de automatiska påminnelserna stoppades."
+msgstr "De klant is teruggekeerd naar de kassa. De automatische herinneringen zijn gestopt."
 
 #: src/recoveries/manual-approval-panel.js:55
 msgid "Awaiting approval"
-msgstr "Väntar på godkännande"
+msgstr "Wacht op goedkeuring"
 
 #: src/recoveries/manual-approval-panel.js:74
 msgid "Send recovery"
-msgstr "Skicka påminnelse"
+msgstr "Herinnering sturen"
 
 #: src/recoveries/manual-approval-panel.js:78
 msgid "Send selected recoveries"
-msgstr "Skicka valda påminnelser"
+msgstr "Geselecteerde herinneringen sturen"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Require approval before sending"
-msgstr "Kräv godkännande före utskick"
+msgstr "Goedkeuring vereisen vóór verzending"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Allow automatic outreach"
-msgstr "Tillåt automatiska påminnelser"
+msgstr "Automatische herinneringen toestaan"
 
 #: src/recoveries/manual-approval-panel.js:63
 msgid "Choose which checkouts to contact. Each approval allows only the first message."
-msgstr "Välj vilka varukorgar du vill följa upp. Varje godkännande gäller bara det första meddelandet."
+msgstr "Kies welke winkelwagens je wilt opvolgen. Elke goedkeuring geldt alleen voor het eerste bericht."
 
 #: src/recoveries/manual-approval-panel.js:64
 msgid "No checkouts are awaiting approval."
-msgstr "Inga varukorgar väntar på godkännande."
+msgstr "Geen winkelwagens wachten op goedkeuring."
 
 #: src/recoveries/manual-approval-panel.js:57
 msgid "Saved."
-msgstr "Sparat."
+msgstr "Opgeslagen."
 
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
-msgstr "Ändringen kunde inte sparas. Uppdatera sidan och försök igen."
+msgstr "De wijziging kon niet worden opgeslagen. Vernieuw de pagina en probeer het opnieuw."
 
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
-msgstr "Fortsätt till kassan"
+msgstr "Doorgaan naar afrekenen"
 
 msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
-msgstr "Din kassasession kunde inte bekräftas. Öppna återställningslänken igen i den här webbläsaren."
+msgstr "Je afrekensessie kon niet worden bevestigd. Open de herstellink opnieuw in deze browser."
 
 msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
-msgstr "Butiken kan inte återställa sparade varukorgar just nu. Du kan fortsätta handla eller kontakta butiken."
+msgstr "De winkel kan opgeslagen winkelwagens op dit moment niet herstellen. Je kunt verder winkelen of contact opnemen met de winkel."
 
 msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
-msgstr "Butiken kunde inte återskapa din sparade varukorg. Kontrollera om varorna finns eller kontakta butiken för hjälp."
+msgstr "De winkel kon je opgeslagen winkelwagen niet opnieuw samenstellen. Controleer de beschikbaarheid van de producten of vraag de winkel om hulp."
 
 msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
-msgstr "Butiken kunde inte slutföra återställningen av din varukorg. Öppna återställningslänken och försök igen."
+msgstr "De winkel kon het herstel van je winkelwagen niet voltooien. Open de herstellink en probeer het opnieuw."
 
 msgid "Restore your basket?"
-msgstr "Vill du återställa din varukorg?"
+msgstr "Wil je je winkelwagen herstellen?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
-msgstr "Samtycke till WhatsApp-meddelanden fanns registrerat när återställningsmeddelandet skickades."
+msgstr "De toestemming voor WhatsApp-berichten was vastgelegd toen het herstelbericht werd verzonden."
 
 msgid "Email"
-msgstr "E-post"
+msgstr "E-mail"
 
 msgid "Delivery failed"
-msgstr "Leveransen misslyckades"
+msgstr "Bezorging mislukt"
 
 #: src/recoveries/list/recovery-row.js:122
 msgid "Next retry from"
-msgstr "Nästa försök tidigast"
+msgstr "Volgende poging vanaf"
 
 #: src/recoveries/list/recovery-row.js:128
 msgid "Attempts made"
-msgstr "Antal gjorda försök"
+msgstr "Uitgevoerde pogingen"
 
 #: src/recoveries/list/recovery-row.js:161
 msgid "First send from"
-msgstr "Första utskick tidigast"
+msgstr "Eerste verzending vanaf"
 
 #: src/recoveries/list/recovery-row.js:169
 msgid "Delay reason"
-msgstr "Orsak till fördröjningen"
+msgstr "Reden van vertraging"
 
 #: src/recoveries/recoveries-presentation.js:66
 msgid "WhatsApp marketing cooldown"
-msgstr "Väntetid för marknadsföring på WhatsApp"
+msgstr "Wachttijd voor marketing op WhatsApp"
 
 #: src/recoveries/recoveries-screen.js:39
 msgid "Waiting to send"
-msgstr "Väntar på att skickas"
+msgstr "Wacht op verzending"
 
 #: src/recoveries/recoveries-screen.js:40
 msgid "Checkout history"
-msgstr "Kassahistorik"
+msgstr "Afrekenhistorie"
 
 #. translators: %d: recovery cycle number for the same checkout.
 #: src/recoveries/cycles/checkout-cycle-card.js:11
 msgid "Recovery cycle %d"
-msgstr "Återställningsomgång %d"
+msgstr "Herstelcyclus %d"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:36
 msgid "Earlier cycles"
-msgstr "Tidigare omgångar"
+msgstr "Eerdere cycli"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:13
 msgid "No earlier recovery cycles."
-msgstr "Inga tidigare återställningsomgångar."
+msgstr "Geen eerdere herstelcycli."
 
 #. translators: %s: plan name.
 #: src/billing/plan-catalogue.js
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
-msgstr "Vill du byta till %s? Din betalleverantör kan debitera ett proportionellt belopp i dag."
+msgstr "Overstappen naar %s? Je betalingsprovider kan vandaag een bedrag naar rato in rekening brengen."

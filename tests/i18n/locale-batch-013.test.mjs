@@ -19,7 +19,7 @@ import {
 
 const languagesDirectory = resolve(import.meta.dirname, '../../languages');
 const sourceKeys = new Set(
-	poFromFile(join(languagesDirectory, 'moda-interact.pot'))
+	poFromFile(join(languagesDirectory, 'modainteract.pot'))
 		.filter((entry) => entry.id)
 		.map(originalKey)
 );
@@ -101,7 +101,7 @@ test('WOO-013 provides all current messages with one-form plural metadata', () =
 	]);
 	for (const { locale } of batch) {
 		const entries = poFromFile(
-			join(languagesDirectory, `moda-interact-${locale}.po`)
+			join(languagesDirectory, `modainteract-${locale}.po`)
 		);
 		assert.equal(entries.length, sourceKeys.size + 1, locale);
 		assert.deepEqual(
@@ -139,7 +139,7 @@ test('WOO-013 produces native gettext and WordPress script assets', () => {
 		for (const { tag, locale, php, save, billing } of batch) {
 			assert.ok(result.translatedLanguages.includes(tag));
 			const mo = readFileSync(
-				join(outputDirectory, `moda-interact-${locale}.mo`)
+				join(outputDirectory, `modainteract-${locale}.mo`)
 			);
 			assert.equal(
 				moTranslation(
@@ -156,7 +156,7 @@ test('WOO-013 produces native gettext and WordPress script assets', () => {
 				readFileSync(
 					join(
 						outputDirectory,
-						`moda-interact-${locale}-moda-interact.json`
+						`modainteract-${locale}-moda-interact.json`
 					),
 					'utf8'
 				)
@@ -181,11 +181,11 @@ test('WOO-013 rejects missing messages, blanks and printf substitutions', () => 
 		for (const defect of ['missing-entry', 'blank', 'placeholder']) {
 			withTemporaryDirectory((directory) => {
 				copyFileSync(
-					join(languagesDirectory, 'moda-interact.pot'),
-					join(directory, 'moda-interact.pot')
+					join(languagesDirectory, 'modainteract.pot'),
+					join(directory, 'modainteract.pot')
 				);
 				const original = readFileSync(
-					join(languagesDirectory, `moda-interact-${locale}.po`),
+					join(languagesDirectory, `modainteract-${locale}.po`),
 					'utf8'
 				);
 				let broken;
@@ -203,7 +203,7 @@ test('WOO-013 rejects missing messages, blanks and printf substitutions', () => 
 				}
 				assert.notEqual(broken, original, `${locale}: ${defect}`);
 				writeFileSync(
-					join(directory, `moda-interact-${locale}.po`),
+					join(directory, `modainteract-${locale}.po`),
 					broken
 				);
 				assert.throws(
@@ -226,12 +226,12 @@ test('WOO-013 maps the five administrator languages and separates Chinese script
 	}
 	assert.equal(resolveUiCatalogue('xx_XX', 'zh_TW').tag, 'en');
 	const simplified = new Map(
-		poFromFile(join(languagesDirectory, 'moda-interact-zh_CN.po'))
+		poFromFile(join(languagesDirectory, 'modainteract-zh_CN.po'))
 			.filter((entry) => entry.id)
 			.map(({ id, translations }) => [id, translations[0]])
 	);
 	const traditional = new Map(
-		poFromFile(join(languagesDirectory, 'moda-interact-zh_TW.po'))
+		poFromFile(join(languagesDirectory, 'modainteract-zh_TW.po'))
 			.filter((entry) => entry.id)
 			.map(({ id, translations }) => [id, translations[0]])
 	);
@@ -251,14 +251,14 @@ test('WOO-013 maps the five administrator languages and separates Chinese script
 test('WOO-013 strict verification fails if any final language catalogue disappears', () => {
 	withTemporaryDirectory((directory) => {
 		for (const file of readdirSync(languagesDirectory)) {
-			if (file.endsWith('.po') || file === 'moda-interact.pot') {
+			if (file.endsWith('.po') || file === 'modainteract.pot') {
 				copyFileSync(
 					join(languagesDirectory, file),
 					join(directory, file)
 				);
 			}
 		}
-		rmSync(join(directory, 'moda-interact-zh_TW.po'));
+		rmSync(join(directory, 'modainteract-zh_TW.po'));
 		assert.throws(
 			() =>
 				compileCatalogues({

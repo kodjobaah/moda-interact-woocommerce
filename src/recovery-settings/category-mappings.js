@@ -13,7 +13,7 @@ export function CategoryMappings({
 			{ className: 'moda-interact-overview__empty' },
 			__(
 				'No optional taxonomy mappings are available for this category.',
-				'moda-interact'
+				'modainteract'
 			)
 		);
 	}
@@ -23,7 +23,7 @@ export function CategoryMappings({
 		createElement(
 			'legend',
 			null,
-			__('Optional taxonomy mappings', 'moda-interact')
+			__('Optional taxonomy mappings', 'modainteract')
 		),
 		mappings.map((mapping) =>
 			createElement(

@@ -2,9 +2,9 @@
 Contributors: modainteract
 Tags: woocommerce, store-management
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,6 +15,8 @@ Connect WooCommerce to Moda Interact for WhatsApp checkout recovery.
 The plugin adds a Moda Interact page to WooCommerce Admin. Administrators can connect their store, configure checkout recovery and the shopper's WhatsApp consent prompt, view recovery activity, and manage their Moda Interact plan and recovery credits. Moda Interact provides the hosted checkout recovery and WhatsApp messaging service.
 
 The browser application calls the local WordPress REST API. The PHP runtime stores the installation credential server-side and makes authenticated HTTPS requests to the Moda Interact service; the credential is not exposed to browser JavaScript.
+
+[Source code and build instructions](https://github.com/kodjobaah/moda-interact-woocommerce) are available in the public GitHub repository.
 
 == External services ==
 
@@ -30,11 +32,9 @@ The plugin does not initiate a Moda service request merely because it is install
 
 == Installation ==
 
-1. Upload the `moda-interact.zip` file through the WordPress Plugins screen or install it using your normal WordPress plugin deployment process.
+1. Install Moda Interact through the WordPress Plugins screen, or upload the plugin ZIP through that screen.
 2. Activate Moda Interact and WooCommerce.
 3. Open Moda Interact from the WooCommerce Admin navigation and connect the store as an administrator.
-
-The installed plugin directory and main file are `moda-interact/moda-interact.php`.
 
 == Frequently Asked Questions ==
 
@@ -51,6 +51,12 @@ No. An administrator must initiate connection from the Moda Interact page.
 No. Deactivation preserves the locally stored connection record.
 
 == Changelog ==
+
+= 0.1.2 =
+* Include the GPLv3 license and link to the plugin source and build instructions.
+* Improve compatibility with WordPress plugin checks for checkout, recovery, and API handling.
+* Accept the shared Italian label Email in localization checks.
+* Align the translation domain with the `modainteract` WordPress.org slug.
 
 = 0.1.1 =
 * See the [GitHub release notes](https://github.com/kodjobaah/moda-interact-woocommerce/releases/tag/v0.1.1).

@@ -16,11 +16,11 @@ export function billingNotices(data, state) {
 			createElement(
 				'span',
 				null,
-				__('Recurring billing recovery is required.', 'moda-interact'),
+				__('Recurring billing recovery is required.', 'modainteract'),
 				' ',
 				__(
 					'Paid included credits are temporarily unavailable. Purchased credits and remaining lifetime Free credits remain usable; promotional credits follow their existing eligibility.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		);
@@ -29,7 +29,7 @@ export function billingNotices(data, state) {
 		add(
 			__(
 				'Billing needs attention. Plan changes are unavailable while Moda verifies billing status.',
-				'moda-interact'
+				'modainteract'
 			)
 		);
 	}
@@ -37,32 +37,32 @@ export function billingNotices(data, state) {
 		add(
 			__(
 				'No recurring billing contract is available for this store.',
-				'moda-interact'
+				'modainteract'
 			)
 		);
 	}
 	if (state.notice === 'CANCEL_ACCEPTED') {
 		add(
-			__('Cancellation request accepted.', 'moda-interact'),
+			__('Cancellation request accepted.', 'modainteract'),
 			'moda-interact-billing-success'
 		);
 	}
 	if (state.data.pendingPlan) {
 		const labels = {
-			INITIATING: __('Starting the plan change', 'moda-interact'),
-			AWAITING_CONFIRMATION: __('Awaiting confirmation', 'moda-interact'),
+			INITIATING: __('Starting the plan change', 'modainteract'),
+			AWAITING_CONFIRMATION: __('Awaiting confirmation', 'modainteract'),
 			OUTCOME_UNKNOWN: __(
 				'The plan change needs reconciliation. Do not retry it automatically.',
-				'moda-interact'
+				'modainteract'
 			),
 		};
 		add(
 			sprintf(
 				/* translators: 1: plan name, 2: pending plan operation state. */
-				__('%1$s: %2$s', 'moda-interact'),
+				__('%1$s: %2$s', 'modainteract'),
 				state.data.pendingPlan.displayName,
 				labels[state.data.pendingPlan.state] ??
-					__('Plan status unavailable', 'moda-interact')
+					__('Plan status unavailable', 'modainteract')
 			)
 		);
 	}
@@ -70,18 +70,18 @@ export function billingNotices(data, state) {
 		const labels = {
 			INITIATING: __(
 				'Starting the cancellation request',
-				'moda-interact'
+				'modainteract'
 			),
-			AWAITING_CONFIRMATION: __('Awaiting confirmation', 'moda-interact'),
+			AWAITING_CONFIRMATION: __('Awaiting confirmation', 'modainteract'),
 			OUTCOME_UNKNOWN: __(
 				'The cancellation needs reconciliation. Do not retry it automatically.',
-				'moda-interact'
+				'modainteract'
 			),
-			CONFIRMED: __('Awaiting confirmation', 'moda-interact'),
+			CONFIRMED: __('Awaiting confirmation', 'modainteract'),
 		};
 		add(
 			labels[state.data.pendingCancellation.state] ??
-				__('Cancellation status unavailable', 'moda-interact')
+				__('Cancellation status unavailable', 'modainteract')
 		);
 	}
 	return notices;
