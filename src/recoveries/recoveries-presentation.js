@@ -8,7 +8,7 @@ import { resolveBillingLocale } from '../billing/presentation-formatters';
  */
 export function recoveryDisplayRows(data, locale = resolveBillingLocale()) {
 	return data.items.map((item) => {
-		let checkoutValue = __('Unavailable', 'moda-interact');
+		let checkoutValue = __('Unavailable', 'modainteract');
 		if (item.totalPrice !== null && item.currency !== null) {
 			try {
 				const numeric = Number(item.totalPrice);
@@ -25,7 +25,7 @@ export function recoveryDisplayRows(data, locale = resolveBillingLocale()) {
 				// Unknown currency/overflow never fabricates a money value.
 			}
 		}
-		let startedAt = __('Unavailable', 'moda-interact');
+		let startedAt = __('Unavailable', 'modainteract');
 		let nextAttemptAt = startedAt;
 		const firstSend = item.pendingRetry?.reason === 'RECIPIENT_COOLDOWN';
 		try {
@@ -68,7 +68,7 @@ export function recoveryDisplayRows(data, locale = resolveBillingLocale()) {
 							delayReason: firstSend
 								? __(
 										'WhatsApp marketing cooldown',
-										'moda-interact'
+										'modainteract'
 									)
 								: null,
 							attemptsMade: new Intl.NumberFormat(locale).format(
@@ -97,7 +97,7 @@ export function recoveryRangeLabel(data, locale = resolveBillingLocale()) {
 
 export function recoveryPaginationLabel(data, locale = resolveBillingLocale()) {
 	/* translators: 1: current page; 2: total number of pages. */
-	const template = __('Page %1$s of %2$s', 'moda-interact');
+	const template = __('Page %1$s of %2$s', 'modainteract');
 	return sprintf(
 		template,
 		new Intl.NumberFormat(locale).format(data.page),

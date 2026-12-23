@@ -90,19 +90,19 @@ export function BillingSummaryView({
 	const rows = currentPlan
 		? [
 				...dataRow(
-					__('Plan', 'moda-interact'),
+					__('Plan', 'modainteract'),
 					currentPlan.displayName
 				),
 				...dataRow(
-					__('Plan type', 'moda-interact'),
+					__('Plan type', 'modainteract'),
 					currentPlan.planKind === 'FREE'
-						? __('Free', 'moda-interact')
-						: __('Paid recurring', 'moda-interact')
+						? __('Free', 'modainteract')
+						: __('Paid recurring', 'modainteract')
 				),
 				...dataRow(
-					__('Recurring amount', 'moda-interact'),
+					__('Recurring amount', 'modainteract'),
 					currentPlan.planKind === 'FREE'
-						? __('No recurring charge', 'moda-interact')
+						? __('No recurring charge', 'modainteract')
 						: formatMoney(
 								currentPlan.recurringAmountMinor,
 								currentPlan.currency,
@@ -112,16 +112,16 @@ export function BillingSummaryView({
 				...(currentPlan.planKind === 'FREE'
 					? []
 					: dataRow(
-							__('Billing period', 'moda-interact'),
-							__('Monthly', 'moda-interact')
+							__('Billing period', 'modainteract'),
+							__('Monthly', 'modainteract')
 						)),
 				...dataRow(
-					__('Next included allowance reset', 'moda-interact'),
+					__('Next included allowance reset', 'modainteract'),
 					formatDate(currentPlan.currentPeriodEnd, locale)
 				),
 				...(currentPlan.cancelAtPeriodEnd
 					? dataRow(
-							__('Paid subscription ends', 'moda-interact'),
+							__('Paid subscription ends', 'modainteract'),
 							formatDate(
 								currentPlan.cancellationEffectiveAt,
 								locale
@@ -131,8 +131,8 @@ export function BillingSummaryView({
 					: []),
 				...(currentPlan.cancelAtPeriodEnd
 					? dataRow(
-							__('Subscription status', 'moda-interact'),
-							__('Scheduled to end', 'moda-interact')
+							__('Subscription status', 'modainteract'),
+							__('Scheduled to end', 'modainteract')
 						)
 					: []),
 			]
@@ -147,7 +147,7 @@ export function BillingSummaryView({
 			createElement(
 				SummaryCard,
 				{
-					title: __('Current plan', 'moda-interact'),
+					title: __('Current plan', 'modainteract'),
 					className: 'moda-interact-billing-card--current',
 				},
 				currentPlan
@@ -161,7 +161,7 @@ export function BillingSummaryView({
 							{ role: 'status' },
 							__(
 								'No current plan details are available.',
-								'moda-interact'
+								'modainteract'
 							)
 						),
 				canCancel
@@ -178,9 +178,9 @@ export function BillingSummaryView({
 							state.command === 'SUBMITTING'
 								? __(
 										'Submitting cancellation…',
-										'moda-interact'
+										'modainteract'
 									)
-								: __('Cancel subscription', 'moda-interact')
+								: __('Cancel subscription', 'modainteract')
 						)
 					: null,
 				cancelDialogOpen

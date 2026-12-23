@@ -65,7 +65,7 @@ test('WOO-014 release rejects a missing language asset', () => {
 			() =>
 				verifyReleaseAssets({
 					entries: entries.filter(
-						(name) => !name.endsWith('moda-interact-pt_PT.mo')
+						(name) => !name.endsWith('modainteract-pt_PT.mo')
 					),
 					readPackagedAsset,
 					languagesDirectory: directory,
@@ -78,7 +78,7 @@ test('WOO-014 release rejects a missing language asset', () => {
 test('WOO-014 release rejects stale/mismatched or extra translation assets', () => {
 	withCompiledRelease(({ entries, readPackagedAsset, directory }) => {
 		const changed = (name) =>
-			name.endsWith('moda-interact-zh_TW-moda-interact.json')
+			name.endsWith('modainteract-zh_TW-moda-interact.json')
 				? Buffer.from('{}', 'utf8')
 				: readPackagedAsset(name);
 		assert.throws(
@@ -95,7 +95,7 @@ test('WOO-014 release rejects stale/mismatched or extra translation assets', () 
 				verifyReleaseAssets({
 					entries: [
 						...entries,
-						'moda-interact/languages/moda-interact-xx_XX.mo',
+						'moda-interact/languages/modainteract-xx_XX.mo',
 					],
 					readPackagedAsset,
 					languagesDirectory: directory,

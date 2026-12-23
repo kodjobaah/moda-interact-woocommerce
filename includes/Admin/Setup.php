@@ -76,7 +76,7 @@ class Setup {
 				'before'
 			);
 		}
-		wp_set_script_translations( 'moda-interact', 'moda-interact', $plugin_path . '/languages' );
+		wp_set_script_translations( 'moda-interact', 'modainteract', $plugin_path . '/languages' );
 
 		wp_register_style(
 			'moda-interact',
@@ -105,7 +105,7 @@ class Setup {
 		wc_admin_register_page(
 			array(
 				'id'     => 'moda-interact',
-				'title'  => __( 'Moda Interact', 'moda-interact' ),
+				'title'  => __( 'Moda Interact', 'modainteract' ),
 				'parent' => 'woocommerce',
 				'path'   => '/moda-interact',
 			)

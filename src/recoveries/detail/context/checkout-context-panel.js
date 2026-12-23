@@ -7,9 +7,9 @@ import { RecoveryDeliveryPanel } from './recovery-delivery-panel';
 
 function CustomerCard({ name, email, phone }) {
 	const fields = [
-		[__('Name', 'moda-interact'), name],
-		[__('Email', 'moda-interact'), email],
-		[__('Customer phone', 'moda-interact'), phone],
+		[__('Name', 'modainteract'), name],
+		[__('Email', 'modainteract'), email],
+		[__('Customer phone', 'modainteract'), phone],
 	];
 	return createElement(
 		'section',
@@ -20,7 +20,7 @@ function CustomerCard({ name, email, phone }) {
 		createElement(
 			'h2',
 			{ id: 'moda-recovery-customer-title' },
-			__('Customer', 'moda-interact')
+			__('Customer', 'modainteract')
 		),
 		createElement(
 			'dl',
@@ -33,7 +33,7 @@ function CustomerCard({ name, email, phone }) {
 					createElement(
 						'dd',
 						{ dir: 'auto' },
-						value || __('Not available', 'moda-interact')
+						value || __('Not available', 'modainteract')
 					)
 				)
 			)
@@ -79,7 +79,7 @@ export function CheckoutContextPanel({
 				createElement(
 					'h2',
 					null,
-					__('Checkout basket', 'moda-interact')
+					__('Checkout basket', 'modainteract')
 				)
 			),
 			createElement(CheckoutBasket, { basket })
@@ -106,7 +106,7 @@ export function CheckoutContextPanel({
 				createElement(
 					'h2',
 					{ id: 'moda-recovery-related-title' },
-					__('Related recoveries', 'moda-interact')
+					__('Related recoveries', 'modainteract')
 				)
 			),
 			createElement(RelatedRecoveries, related)

@@ -6,22 +6,22 @@ export const featurePreferencesErrorMessage = (status) => {
 		case 'UNAVAILABLE':
 			return __(
 				'Feature preferences are not yet available for this WooCommerce store. No feature settings have been changed.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'DENIED':
 			return __(
 				'You do not have permission to view these feature settings.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'CONFLICT':
 			return __(
 				'Feature settings changed elsewhere. Refresh to review the latest settings.',
-				'moda-interact'
+				'modainteract'
 			);
 		default:
 			return __(
 				'Feature settings could not be loaded or saved. Refresh to retry.',
-				'moda-interact'
+				'modainteract'
 			);
 	}
 };
@@ -39,12 +39,12 @@ function FeatureCard({ feature, busy, onToggle }) {
 			'small',
 			null,
 			feature.required === false
-				? __('Optional', 'moda-interact')
-				: __('Always enabled', 'moda-interact'),
+				? __('Optional', 'modainteract')
+				: __('Always enabled', 'modainteract'),
 			' · ',
 			enabled
-				? __('Currently enabled', 'moda-interact')
-				: __('Currently disabled', 'moda-interact')
+				? __('Currently enabled', 'modainteract')
+				: __('Currently disabled', 'modainteract')
 		)
 	);
 	const className = `moda-interact-features__card${enabled ? ' is-selected' : ''}${feature.editable ? '' : ' is-core'}`;
@@ -129,14 +129,14 @@ export function FeaturePreferencesPanel(props) {
 				createElement(
 					'h2',
 					{ id: 'moda-interact-features-title' },
-					__('Conversation features', 'moda-interact')
+					__('Conversation features', 'modainteract')
 				),
 				createElement(
 					'p',
 					null,
 					__(
 						'Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			),
@@ -148,8 +148,8 @@ export function FeaturePreferencesPanel(props) {
 						className: 'moda-interact-features__status',
 					},
 					status === 'SAVING'
-						? __('Saving…', 'moda-interact')
-						: __('Loading…', 'moda-interact')
+						? __('Saving…', 'modainteract')
+						: __('Loading…', 'modainteract')
 				)
 			: null,
 		unavailable
@@ -171,7 +171,7 @@ export function FeaturePreferencesPanel(props) {
 					},
 					__(
 						'No eligible features are available on your current plan.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -198,7 +198,7 @@ export function FeaturePreferencesPanel(props) {
 						className: 'button moda-interact-features__refresh',
 						onClick: onRefresh,
 					},
-					__('Refresh features', 'moda-interact')
+					__('Refresh features', 'modainteract')
 				)
 			: null
 	);

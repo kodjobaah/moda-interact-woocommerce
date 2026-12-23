@@ -18,8 +18,8 @@ final class NativeNavigation {
 
 	public function register(): void {
 		$root_hook = add_menu_page(
-			__( 'Moda Interact', 'moda-interact' ),
-			__( 'Moda Interact', 'moda-interact' ),
+			__( 'Moda Interact', 'modainteract' ),
+			__( 'Moda Interact', 'modainteract' ),
 			self::CAPABILITY,
 			self::ROOT_SLUG,
 			array( $this, 'render_application' ),
@@ -31,20 +31,20 @@ final class NativeNavigation {
 		// Reuse the parent slug to avoid WordPress inserting a duplicate first item.
 		add_submenu_page(
 			self::ROOT_SLUG,
-			__( 'Overview', 'moda-interact' ),
-			__( 'Overview', 'moda-interact' ),
+			__( 'Overview', 'modainteract' ),
+			__( 'Overview', 'modainteract' ),
 			self::CAPABILITY,
 			self::ROOT_SLUG,
 			array( $this, 'render_application' )
 		);
 
-		$this->register_application( 'moda-interact-setup', __( 'Setup', 'moda-interact' ) );
-		$this->register_application( 'moda-interact-recoveries', __( 'Recoveries', 'moda-interact' ) );
-		$this->register_application( 'moda-interact-billing', __( 'Billing', 'moda-interact' ) );
-		$this->register_application( 'moda-interact-usage-history', __( 'Usage history', 'moda-interact' ) );
-		$this->register_application( 'moda-interact-promotions', __( 'Promotions', 'moda-interact' ) );
-		$this->register_application( 'moda-interact-support', __( 'Support', 'moda-interact' ) );
-		$this->register_application( 'moda-interact-recovery-settings', __( 'Recovery settings', 'moda-interact' ) );
+		$this->register_application( 'moda-interact-setup', __( 'Setup', 'modainteract' ) );
+		$this->register_application( 'moda-interact-recoveries', __( 'Recoveries', 'modainteract' ) );
+		$this->register_application( 'moda-interact-billing', __( 'Billing', 'modainteract' ) );
+		$this->register_application( 'moda-interact-usage-history', __( 'Usage history', 'modainteract' ) );
+		$this->register_application( 'moda-interact-promotions', __( 'Promotions', 'modainteract' ) );
+		$this->register_application( 'moda-interact-support', __( 'Support', 'modainteract' ) );
+		$this->register_application( 'moda-interact-recovery-settings', __( 'Recovery settings', 'modainteract' ) );
 	}
 
 	public function is_application_screen( string $screen_id ): bool {
@@ -84,7 +84,7 @@ final class NativeNavigation {
 				}
 				echo '<div class="wrap">';
 				echo '<h1>' . esc_html( $label ) . '</h1>';
-				echo '<p>' . esc_html( __( 'This section is not yet available for WooCommerce.', 'moda-interact' ) ) . '</p>';
+				echo '<p>' . esc_html( __( 'This section is not yet available for WooCommerce.', 'modainteract' ) ) . '</p>';
 				echo '</div>';
 			}
 		);

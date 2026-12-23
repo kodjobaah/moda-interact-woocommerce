@@ -49,13 +49,13 @@ export function CouponCataloguePreview() {
 				}
 			},
 		},
-		createElement('summary', null, __('Browse coupons', 'moda-interact')),
+		createElement('summary', null, __('Browse coupons', 'modainteract')),
 		createElement(
 			'p',
 			{ className: 'moda-coupon-preview__warning', role: 'note' },
 			__(
 				'Preview only. Coupon choices are not saved or used in recovery messages.',
-				'moda-interact'
+				'modainteract'
 			)
 		),
 		createElement(
@@ -72,7 +72,7 @@ export function CouponCataloguePreview() {
 			createElement(
 				'label',
 				null,
-				__('Search coupons', 'moda-interact'),
+				__('Search coupons', 'modainteract'),
 				createElement('input', {
 					type: 'search',
 					value: search,
@@ -83,28 +83,28 @@ export function CouponCataloguePreview() {
 			createElement(
 				'button',
 				{ type: 'submit', className: 'button' },
-				__('Search', 'moda-interact')
+				__('Search', 'modainteract')
 			)
 		),
 		state.status === 'LOADING'
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('Loading…', 'moda-interact')
+					__('Loading…', 'modainteract')
 				)
 			: null,
 		state.status === 'ERROR'
 			? createElement(
 					'p',
 					{ role: 'alert' },
-					__('Coupons could not be loaded.', 'moda-interact')
+					__('Coupons could not be loaded.', 'modainteract')
 				)
 			: null,
 		state.status === 'READY' && data.items.length === 0
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('No coupons found.', 'moda-interact')
+					__('No coupons found.', 'modainteract')
 				)
 			: null,
 		state.status === 'READY' && data.items.length > 0
@@ -119,7 +119,7 @@ export function CouponCataloguePreview() {
 					'nav',
 					{
 						className: 'moda-coupon-preview__pagination',
-						'aria-label': __('Browse coupons', 'moda-interact'),
+						'aria-label': __('Browse coupons', 'modainteract'),
 					},
 					createElement(
 						'button',
@@ -132,14 +132,14 @@ export function CouponCataloguePreview() {
 								setPage((value) => Math.max(1, value - 1));
 							},
 						},
-						__('Previous', 'moda-interact')
+						__('Previous', 'modainteract')
 					),
 					createElement(
 						'span',
 						null,
 						sprintf(
 							/* translators: 1: Current coupon catalogue page; 2: Total number of catalogue pages. */
-							__('Page %1$s of %2$s', 'moda-interact'),
+							__('Page %1$s of %2$s', 'modainteract'),
 							String(data.page),
 							String(data.totalPages)
 						)
@@ -155,7 +155,7 @@ export function CouponCataloguePreview() {
 								setPage((value) => value + 1);
 							},
 						},
-						__('Next', 'moda-interact')
+						__('Next', 'modainteract')
 					)
 				)
 			: null

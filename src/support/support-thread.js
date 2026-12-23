@@ -15,31 +15,31 @@ export function SupportThread({
 	const archived = view === 'archived';
 	const updates = archived || view === 'updates';
 	const heading = archived
-		? __('Archived updates', 'moda-interact')
+		? __('Archived updates', 'modainteract')
 		: updates
-			? __('System updates', 'moda-interact')
-			: __('Support thread', 'moda-interact');
+			? __('System updates', 'modainteract')
+			: __('Support thread', 'modainteract');
 	let notice = null;
 	if (status === 'UNAVAILABLE') {
 		notice = __(
 			'Support messages are not yet available for WooCommerce.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (status === 'DENIED') {
 		notice = __(
 			'You do not have permission to view support messages.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (status === 'LOADING') {
-		notice = __('Loading…', 'moda-interact');
+		notice = __('Loading…', 'modainteract');
 	} else if (status === 'ERROR') {
-		notice = __('Support messages could not be loaded.', 'moda-interact');
+		notice = __('Support messages could not be loaded.', 'modainteract');
 	} else if (status === 'READY' && items.length === 0) {
 		notice = archived
-			? __('No archived updates yet.', 'moda-interact')
+			? __('No archived updates yet.', 'modainteract')
 			: updates
-				? __('No active system updates.', 'moda-interact')
-				: __('No messages yet.', 'moda-interact');
+				? __('No active system updates.', 'modainteract')
+				: __('No messages yet.', 'modainteract');
 	}
 	return createElement(
 		'section',
@@ -59,7 +59,7 @@ export function SupportThread({
 					onClick: onRefresh,
 					disabled: !canRead || status === 'LOADING',
 				},
-				__('Refresh', 'moda-interact')
+				__('Refresh', 'modainteract')
 			)
 		),
 		updates && canRead
@@ -75,8 +75,8 @@ export function SupportThread({
 								onView(archived ? 'updates' : 'archived'),
 						},
 						archived
-							? __('Back to system updates', 'moda-interact')
-							: __('Archived updates', 'moda-interact')
+							? __('Back to system updates', 'modainteract')
+							: __('Archived updates', 'modainteract')
 					),
 					!archived &&
 						onArchive &&
@@ -90,7 +90,7 @@ export function SupportThread({
 									onClick: onArchive,
 									disabled: archiveStatus === 'ARCHIVING',
 								},
-								__('Archive read updates', 'moda-interact')
+								__('Archive read updates', 'modainteract')
 							)
 						: null
 				)
@@ -101,7 +101,7 @@ export function SupportThread({
 					{ role: 'alert' },
 					__(
 						'Could not archive updates. Please try again.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -120,7 +120,7 @@ export function SupportThread({
 			? createElement(
 					'button',
 					{ className: 'button', type: 'button', onClick: onRefresh },
-					__('Retry', 'moda-interact')
+					__('Retry', 'modainteract')
 				)
 			: null,
 		status === 'READY' && items.length
@@ -141,7 +141,7 @@ export function SupportThread({
 					'nav',
 					{
 						className: 'moda-support__pager',
-						'aria-label': __('Support pages', 'moda-interact'),
+						'aria-label': __('Support pages', 'modainteract'),
 					},
 					createElement(
 						'button',
@@ -152,15 +152,15 @@ export function SupportThread({
 							onClick: () => onPage(page - 1),
 						},
 						updates
-							? __('Newer', 'moda-interact')
-							: __('Previous', 'moda-interact')
+							? __('Newer', 'modainteract')
+							: __('Previous', 'modainteract')
 					),
 					createElement(
 						'span',
 						null,
 						sprintf(
 							/* translators: 1: current page, 2: total number of support pages. */
-							__('Page %1$s of %2$s', 'moda-interact'),
+							__('Page %1$s of %2$s', 'modainteract'),
 							page,
 							totalPages
 						)
@@ -174,8 +174,8 @@ export function SupportThread({
 							onClick: () => onPage(page + 1),
 						},
 						updates
-							? __('Older', 'moda-interact')
-							: __('Next', 'moda-interact')
+							? __('Older', 'modainteract')
+							: __('Next', 'modainteract')
 					)
 				)
 			: null

@@ -23,10 +23,10 @@ function field(label, value) {
 
 function DeliveryHistoryEntry({ item, stamp }) {
 	const times = [
-		[__('Submission time', 'moda-interact'), item.sentAt],
-		[__('Delivered', 'moda-interact'), item.deliveredAt],
-		[__('Read', 'moda-interact'), item.readAt],
-		[__('Failed', 'moda-interact'), item.failedAt],
+		[__('Submission time', 'modainteract'), item.sentAt],
+		[__('Delivered', 'modainteract'), item.deliveredAt],
+		[__('Read', 'modainteract'), item.readAt],
+		[__('Failed', 'modainteract'), item.failedAt],
 	];
 	return createElement(
 		'li',
@@ -35,8 +35,8 @@ function DeliveryHistoryEntry({ item, stamp }) {
 			'strong',
 			null,
 			item.retry
-				? __('Additional attempt', 'moda-interact')
-				: __('Original attempt', 'moda-interact')
+				? __('Additional attempt', 'modainteract')
+				: __('Original attempt', 'modainteract')
 		),
 		createElement('p', null, deliveryStateLabel(item.deliveryState)),
 		item.failureReason &&
@@ -47,9 +47,9 @@ function DeliveryHistoryEntry({ item, stamp }) {
 			...times
 				.filter(([, time]) => time !== null)
 				.map(([label, time]) => field(label, stamp(time))),
-			field(__('Credit outcome', 'moda-interact'), creditStateLabel(item.credit.state)),
+			field(__('Credit outcome', 'modainteract'), creditStateLabel(item.credit.state)),
 			item.credit.compensatedAt &&
-				field(__('Compensation recorded at', 'moda-interact'), stamp(item.credit.compensatedAt))
+				field(__('Compensation recorded at', 'modainteract'), stamp(item.credit.compensatedAt))
 		)
 	);
 }
@@ -59,14 +59,14 @@ function DeliverySlot({ slot, heading, stamp, locale }) {
 		? slot.history.find((item) => item.sequence === slot.currentSequence)
 		: null;
 	const count = (value) => value === null
-		? __('Not available', 'moda-interact')
+		? __('Not available', 'modainteract')
 		: formatQuantity(value, locale);
 	return createElement(
 		'section',
 		{ className: 'moda-recovery-detail__delivery-slot' },
 		createElement('h3', null, heading),
 		slot.state === 'MISSING'
-			? createElement('p', null, __('No delivery attempts recorded.', 'moda-interact'))
+			? createElement('p', null, __('No delivery attempts recorded.', 'modainteract'))
 			: createElement(
 					'div',
 					null,
@@ -79,17 +79,17 @@ function DeliverySlot({ slot, heading, stamp, locale }) {
 					createElement(
 						'dl',
 						null,
-						current && field(__('Credit outcome', 'moda-interact'), creditStateLabel(current.credit.state)),
-						field(__('Retry status', 'moda-interact'), retryStatusLabel(slot.retryStatus)),
-						slot.recordedNotBeforeAt && field(__('Recorded earliest reconsideration', 'moda-interact'), stamp(slot.recordedNotBeforeAt)),
-						field(__('Additional attempts recorded', 'moda-interact'), count(slot.additionalAttemptsRecorded)),
-						!(current?.deliveryState === 'NO_RECORDED_SUBMISSION' && !current.retry) && field(__('Remaining retry budget', 'moda-interact'), count(slot.additionalAttemptsRemaining))
+						current && field(__('Credit outcome', 'modainteract'), creditStateLabel(current.credit.state)),
+						field(__('Retry status', 'modainteract'), retryStatusLabel(slot.retryStatus)),
+						slot.recordedNotBeforeAt && field(__('Recorded earliest reconsideration', 'modainteract'), stamp(slot.recordedNotBeforeAt)),
+						field(__('Additional attempts recorded', 'modainteract'), count(slot.additionalAttemptsRecorded)),
+						!(current?.deliveryState === 'NO_RECORDED_SUBMISSION' && !current.retry) && field(__('Remaining retry budget', 'modainteract'), count(slot.additionalAttemptsRemaining))
 					),
 					slot.state === 'CURRENT' && slot.history.length > 0 &&
 						createElement(
 							'details',
 							null,
-							createElement('summary', null, __('Delivery history', 'moda-interact')),
+							createElement('summary', null, __('Delivery history', 'modainteract')),
 							createElement(
 								'ol',
 								null,
@@ -103,7 +103,7 @@ function DeliverySlot({ slot, heading, stamp, locale }) {
 /** Read only. Refresh reads a GET endpoint; it never schedules a send. */
 export function RecoveryDeliveryPanel({ status, data, timeZone, onRefresh }) {
 	const locale = resolveBillingLocale();
-	const stamp = (value) => formatDateTime(value, timeZone, locale) ?? __('Not available', 'moda-interact');
+	const stamp = (value) => formatDateTime(value, timeZone, locale) ?? __('Not available', 'modainteract');
 	const page = status === 'READY' ? data : null;
 	const busy = status === 'LOADING' || status === 'IDLE';
 	return createElement(
@@ -116,25 +116,25 @@ export function RecoveryDeliveryPanel({ status, data, timeZone, onRefresh }) {
 		createElement(
 			'div',
 			{ className: 'moda-recovery-detail__section-heading' },
-			createElement('h2', { id: 'moda-recovery-delivery-heading' }, __('WhatsApp delivery', 'moda-interact')),
+			createElement('h2', { id: 'moda-recovery-delivery-heading' }, __('WhatsApp delivery', 'modainteract')),
 			createElement(
 				'button',
 				{ className: 'button', type: 'button', disabled: busy || !onRefresh, onClick: onRefresh },
-				__('Refresh', 'moda-interact')
+				__('Refresh', 'modainteract')
 			)
 		),
 		page
 			? createElement(
 					'div',
 					null,
-					createElement('p', null, __('Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times.', 'moda-interact')),
-					createElement(DeliverySlot, { slot: page.initial, heading: __('Initial outreach', 'moda-interact'), stamp, locale }),
-					createElement(DeliverySlot, { slot: page.followUp, heading: __('Follow-up', 'moda-interact'), stamp, locale })
+					createElement('p', null, __('Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times.', 'modainteract')),
+					createElement(DeliverySlot, { slot: page.initial, heading: __('Initial outreach', 'modainteract'), stamp, locale }),
+					createElement(DeliverySlot, { slot: page.followUp, heading: __('Follow-up', 'modainteract'), stamp, locale })
 				)
 			: createElement(
 					'p',
 					{ role: 'status' },
-					busy ? __('Loading recoveries…', 'moda-interact') : __('This section could not be loaded.', 'moda-interact')
+					busy ? __('Loading recoveries…', 'modainteract') : __('This section could not be loaded.', 'modainteract')
 				)
 	);
 }

@@ -4,27 +4,27 @@ import { PurchaseRefundGuidance } from './purchase-history-guidance';
 import { formatDate, formatQuantity } from './presentation-formatters';
 
 const PURCHASE_LABELS = {
-	REQUESTED: __('Awaiting confirmation', 'moda-interact'),
-	ACTIVE: __('Active', 'moda-interact'),
-	WITHDRAWN: __('Refund pending', 'moda-interact'),
-	COMPLETED: __('Completed', 'moda-interact'),
-	REFUNDED: __('Refunded', 'moda-interact'),
+	REQUESTED: __('Awaiting confirmation', 'modainteract'),
+	ACTIVE: __('Active', 'modainteract'),
+	WITHDRAWN: __('Refund pending', 'modainteract'),
+	COMPLETED: __('Completed', 'modainteract'),
+	REFUNDED: __('Refunded', 'modainteract'),
 };
 const REFUND_LABELS = {
-	REQUESTED: __('Refund request being prepared', 'moda-interact'),
-	PROVIDER_ACTION_REQUIRED: __('Refund pending', 'moda-interact'),
-	COMPLETED: __('Refund completed', 'moda-interact'),
-	REJECTED: __('Refund rejected', 'moda-interact'),
-	CANCELLED: __('Refund cancelled', 'moda-interact'),
-	NEEDS_ATTENTION: __('Refund needs review', 'moda-interact'),
+	REQUESTED: __('Refund request being prepared', 'modainteract'),
+	PROVIDER_ACTION_REQUIRED: __('Refund pending', 'modainteract'),
+	COMPLETED: __('Refund completed', 'modainteract'),
+	REJECTED: __('Refund rejected', 'modainteract'),
+	CANCELLED: __('Refund cancelled', 'modainteract'),
+	NEEDS_ATTENTION: __('Refund needs review', 'modainteract'),
 };
 
 const FIELDS = [
-	['creditsGranted', __('Original credits', 'moda-interact')],
-	['currentAmount', __('Current credits', 'moda-interact')],
-	['reservedAmount', __('Reserved / in progress', 'moda-interact')],
-	['availableAmount', __('Available now', 'moda-interact')],
-	['heldForRefundAmount', __('Credits held for refund', 'moda-interact')],
+	['creditsGranted', __('Original credits', 'modainteract')],
+	['currentAmount', __('Current credits', 'modainteract')],
+	['reservedAmount', __('Reserved / in progress', 'modainteract')],
+	['availableAmount', __('Available now', 'modainteract')],
+	['heldForRefundAmount', __('Credits held for refund', 'modainteract')],
 ];
 
 /**
@@ -34,7 +34,7 @@ const FIELDS = [
  */
 function formatProviderAmount(money, locale) {
 	if (!money) {
-		return __('Not available', 'moda-interact');
+		return __('Not available', 'modainteract');
 	}
 	const n = Number(money.amount);
 	if (Number.isSafeInteger(Math.trunc(n)) && Number.isFinite(n)) {
@@ -54,7 +54,7 @@ function formatProviderAmount(money, locale) {
 export function PurchaseHistoryCard({ purchase, data, locale }) {
 	const dl = [
 		[
-			__('Purchase date', 'moda-interact'),
+			__('Purchase date', 'modainteract'),
 			formatDate(purchase.activatedAt ?? purchase.createdAt, locale),
 		],
 		...FIELDS.map(([field, label]) => [
@@ -62,7 +62,7 @@ export function PurchaseHistoryCard({ purchase, data, locale }) {
 			formatQuantity(purchase[field], locale),
 		]),
 		[
-			__('Original purchase amount', 'moda-interact'),
+			__('Original purchase amount', 'modainteract'),
 			formatProviderAmount(purchase.originalProviderPurchase, locale),
 		],
 	];
@@ -78,7 +78,7 @@ export function PurchaseHistoryCard({ purchase, data, locale }) {
 				createElement(
 					'h3',
 					null,
-					purchase.bundleLabel ?? __('Purchase', 'moda-interact')
+					purchase.bundleLabel ?? __('Purchase', 'modainteract')
 				),
 				createElement('p', null, purchase.planName)
 			),

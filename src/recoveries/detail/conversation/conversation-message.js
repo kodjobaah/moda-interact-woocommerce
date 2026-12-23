@@ -94,7 +94,7 @@ function SentParts({ parts }) {
 							createElement(
 								'p',
 								null,
-								__('Image unavailable', 'moda-interact')
+								__('Image unavailable', 'modainteract')
 							))
 					: null,
 				sent && part.body
@@ -149,15 +149,15 @@ function senderLabel(sender) {
 	// Keep gettext calls literal so WordPress translation extraction sees them.
 	switch (SENDER[sender]) {
 		case 'Moda assistant':
-			return __('Moda assistant', 'moda-interact');
+			return __('Moda assistant', 'modainteract');
 		case 'Customer':
-			return __('Customer', 'moda-interact');
+			return __('Customer', 'modainteract');
 		case 'Automated message':
-			return __('Automated message', 'moda-interact');
+			return __('Automated message', 'modainteract');
 		case 'Team member':
-			return __('Team member', 'moda-interact');
+			return __('Team member', 'modainteract');
 		default:
-			return __('Unknown sender', 'moda-interact');
+			return __('Unknown sender', 'modainteract');
 	}
 }
 
@@ -198,20 +198,20 @@ export function ConversationMessage({ message, translate, brand }) {
 		content = createElement(
 			'div',
 			null,
-			createElement('strong', null, __('Voice message', 'moda-interact')),
+			createElement('strong', null, __('Voice message', 'modainteract')),
 			message.text
 				? createElement(SafeMessageText, { text: message.text })
 				: createElement(
 						'p',
 						null,
-						__('Transcription unavailable', 'moda-interact')
+						__('Transcription unavailable', 'modainteract')
 					)
 		);
 	} else if (message.contentType !== 'TEXT') {
 		content = createElement(
 			'p',
 			null,
-			__('Unsupported message', 'moda-interact')
+			__('Unsupported message', 'modainteract')
 		);
 	}
 	return createElement(
@@ -255,21 +255,21 @@ export function ConversationMessage({ message, translate, brand }) {
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('Message blocked by moderation.', 'moda-interact')
+					__('Message blocked by moderation.', 'modainteract')
 				)
 			: null,
 		message.moderationStatus === 'REVIEW_REQUIRED'
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('Message requires review.', 'moda-interact')
+					__('Message requires review.', 'modainteract')
 				)
 			: null,
 		message.moderationStatus === 'RETRYABLE_ERROR'
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('Moderation temporarily unavailable.', 'moda-interact')
+					__('Moderation temporarily unavailable.', 'modainteract')
 				)
 			: null,
 		parts?.length ? null : receipt(message)

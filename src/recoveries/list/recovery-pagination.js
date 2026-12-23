@@ -12,7 +12,7 @@ export function RecoveryPagination({
 		'nav',
 		{
 			className: 'moda-recoveries__pagination',
-			'aria-label': __('Recovery pages', 'moda-interact'),
+			'aria-label': __('Recovery pages', 'modainteract'),
 		},
 		createElement(
 			'button',
@@ -22,7 +22,7 @@ export function RecoveryPagination({
 				disabled: !hasPrevious || !onPrevious,
 				onClick: onPrevious,
 			},
-			__('Previous', 'moda-interact')
+			__('Previous', 'modainteract')
 		),
 		pageLabel
 			? createElement(
@@ -39,7 +39,7 @@ export function RecoveryPagination({
 				disabled: !hasNext || !onNext,
 				onClick: onNext,
 			},
-			__('Next', 'moda-interact')
+			__('Next', 'modainteract')
 		)
 	);
 }

@@ -37,7 +37,7 @@ function editForm(source, data, disabled, onAction) {
 			},
 		},
 		field(
-			__('Source name', 'moda-interact'),
+			__('Source name', 'modainteract'),
 			createElement('input', {
 				name: 'name',
 				defaultValue: source.name,
@@ -48,7 +48,7 @@ function editForm(source, data, disabled, onAction) {
 		),
 		source.dataFormatKey === 'WEB_PAGE'
 			? field(
-					__('URL', 'moda-interact'),
+					__('URL', 'modainteract'),
 					createElement('input', {
 						name: 'url',
 						type: 'url',
@@ -60,13 +60,13 @@ function editForm(source, data, disabled, onAction) {
 				)
 			: null,
 		field(
-			__('Language', 'moda-interact'),
+			__('Language', 'modainteract'),
 			languageSelect(data, disabled, source.languageTag)
 		),
 		createElement(
 			'button',
 			{ type: 'submit', className: 'button button-primary', disabled },
-			__('Save', 'moda-interact')
+			__('Save', 'modainteract')
 		)
 	);
 }
@@ -101,7 +101,7 @@ function sourceDetails(source) {
 			source.uploadedFileName ??
 				source.revision?.requestedUrl ??
 				(source.dataFormatKey === 'WEB_PAGE'
-					? __('No URL recorded', 'moda-interact')
+					? __('No URL recorded', 'modainteract')
 					: '—')
 		),
 		Number.isSafeInteger(units)
@@ -110,10 +110,10 @@ function sourceDetails(source) {
 					null,
 					sprintf(
 						/* translators: %s: number of active content units. */
-						__('%s active content units', 'moda-interact'),
+						__('%s active content units', 'modainteract'),
 						String(units)
 					),
-					truncated ? ` · ${__('truncated', 'moda-interact')}` : ''
+					truncated ? ` · ${__('truncated', 'modainteract')}` : ''
 				)
 			: null,
 		date
@@ -122,7 +122,7 @@ function sourceDetails(source) {
 					null,
 					sprintf(
 						/* translators: %s: last processing date. */
-						__('Last processed %s', 'moda-interact'),
+						__('Last processed %s', 'modainteract'),
 						date
 					)
 				)
@@ -146,10 +146,10 @@ export function KnowledgeSourceCard({
 	);
 	const file = ['CSV', 'XLSX'].includes(source.dataFormatKey);
 	const buttons = [
-		['UP', __('Move source up', 'moda-interact'), index !== 0],
+		['UP', __('Move source up', 'modainteract'), index !== 0],
 		[
 			'DOWN',
-			__('Move source down', 'moda-interact'),
+			__('Move source down', 'modainteract'),
 			index !== sources.length - 1,
 		],
 	];
@@ -176,7 +176,7 @@ export function KnowledgeSourceCard({
 					},
 					__(
 						'This page updates automatically while the source is processing.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -184,7 +184,7 @@ export function KnowledgeSourceCard({
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('Processing failed', 'moda-interact')
+					__('Processing failed', 'modainteract')
 				)
 			: null,
 		createElement(
@@ -227,7 +227,7 @@ export function KnowledgeSourceCard({
 							onClick: () =>
 								onAction('refreshSource', { id: source.id }),
 						},
-						__('Refresh', 'moda-interact')
+						__('Refresh', 'modainteract')
 					)
 				: createElement(
 						'button',
@@ -242,7 +242,7 @@ export function KnowledgeSourceCard({
 							onClick: () =>
 								onAction('reprocessSource', { id: source.id }),
 						},
-						__('Reprocess', 'moda-interact')
+						__('Reprocess', 'modainteract')
 					),
 			file
 				? createElement(
@@ -251,7 +251,7 @@ export function KnowledgeSourceCard({
 						createElement(
 							'summary',
 							null,
-							__('Replace file', 'moda-interact')
+							__('Replace file', 'modainteract')
 						),
 						createElement(KnowledgeUploadForm, {
 							data,
@@ -265,7 +265,7 @@ export function KnowledgeSourceCard({
 			createElement(
 				'details',
 				{ className: 'moda-knowledge__action-disclosure' },
-				createElement('summary', null, __('Edit', 'moda-interact')),
+				createElement('summary', null, __('Edit', 'modainteract')),
 				editForm(
 					source,
 					data,
@@ -280,12 +280,12 @@ export function KnowledgeSourceCard({
 						createElement(
 							'summary',
 							null,
-							__('Delete', 'moda-interact')
+							__('Delete', 'modainteract')
 						),
 						createElement(
 							'p',
 							null,
-							__('Delete', 'moda-interact'),
+							__('Delete', 'modainteract'),
 							' — ',
 							source.name,
 							'?'
@@ -302,13 +302,13 @@ export function KnowledgeSourceCard({
 								onClick: () =>
 									onAction('deleteSource', { id: source.id }),
 							},
-							__('Delete', 'moda-interact')
+							__('Delete', 'modainteract')
 						)
 					)
 				: createElement(
 						'button',
 						{ type: 'button', className: 'button', disabled: true },
-						__('Delete', 'moda-interact')
+						__('Delete', 'modainteract')
 					)
 		)
 	);

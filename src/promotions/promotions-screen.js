@@ -6,32 +6,32 @@ import { formatDate, formatQuantity } from '../billing/presentation-formatters';
 
 function nonReadyMessage(status) {
 	if (status === 'LOADING' || status === 'IDLE') {
-		return __('Loading…', 'moda-interact');
+		return __('Loading…', 'modainteract');
 	}
 	if (status === 'DENIED') {
 		return __(
 			'You do not have permission to view promotions.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	if (status === 'RECONNECT_REQUIRED') {
 		return __(
 			'Reconnect Moda Interact to view promotions.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	if (status === 'CONFLICT') {
 		return __(
 			'Promotions changed. Refresh to see the latest offers.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	if (status === 'ERROR') {
-		return __('This section could not be loaded.', 'moda-interact');
+		return __('This section could not be loaded.', 'modainteract');
 	}
 	return __(
 		'Promotion offers are not yet available for WooCommerce.',
-		'moda-interact'
+		'modainteract'
 	);
 }
 
@@ -39,13 +39,13 @@ function noticeMessage(code) {
 	if (code === 'CONFLICT') {
 		return __(
 			'Promotions changed. The latest offers have been loaded.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	if (code === 'PROMOTION_INELIGIBLE') {
 		return __(
 			'Promotion is no longer eligible. The latest offers have been loaded.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	return null;
@@ -101,7 +101,7 @@ export function PromotionsScreen({
 		offerBody = createElement(
 			'p',
 			{ role: 'status', className: 'moda-promotions__empty' },
-			__('No promotions available.', 'moda-interact')
+			__('No promotions available.', 'modainteract')
 		);
 	} else {
 		offerBody = createElement(PromotionCards, {
@@ -125,19 +125,19 @@ export function PromotionsScreen({
 			createElement(
 				'span',
 				{ className: 'moda-promotions__eyebrow' },
-				__('Promotions', 'moda-interact')
+				__('Promotions', 'modainteract')
 			),
 			createElement(
 				'h1',
 				{ id: 'moda-promotions-heading' },
-				__('Promotions', 'moda-interact')
+				__('Promotions', 'modainteract')
 			),
 			createElement(
 				'p',
 				null,
 				__(
 					'Choose promotional recovery credits available to your store.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -151,26 +151,26 @@ export function PromotionsScreen({
 						createElement(
 							'span',
 							{ className: 'moda-promotions__eyebrow' },
-							__('Current promotion', 'moda-interact')
+							__('Current promotion', 'modainteract')
 						),
 						createElement(
 							'h2',
 							null,
-							__('Current promotion', 'moda-interact')
+							__('Current promotion', 'modainteract')
 						)
 					),
 					createElement(
 						'h3',
 						{ dir: 'auto' },
 						selected.merchantTitle ||
-							__('Unavailable', 'moda-interact')
+							__('Unavailable', 'modainteract')
 					),
 					createElement(
 						'p',
 						null,
 						sprintf(
 							/* translators: %s: remaining credits on the current promotion. */
-							__('Remaining %s', 'moda-interact'),
+							__('Remaining %s', 'modainteract'),
 							formatQuantity(selected.remainingQuantity ?? 0)
 						)
 					),
@@ -179,7 +179,7 @@ export function PromotionsScreen({
 						null,
 						sprintf(
 							/* translators: %s: selected promotion expiry date. */
-							__('Expires %s', 'moda-interact'),
+							__('Expires %s', 'modainteract'),
 							selected.expiresAt
 								? formatDate(selected.expiresAt)
 								: '—'
@@ -195,7 +195,7 @@ export function PromotionsScreen({
 						/* translators: %s: current promotion's expiry date. */
 						__(
 							'You cannot select another promotion until your current promotion expires (%s).',
-							'moda-interact'
+							'modainteract'
 						),
 						formatDate(selected.expiresAt)
 					)
@@ -220,12 +220,12 @@ export function PromotionsScreen({
 				createElement(
 					'span',
 					{ className: 'moda-promotions__eyebrow' },
-					__('Promotions', 'moda-interact')
+					__('Promotions', 'modainteract')
 				),
 				createElement(
 					'h2',
 					{ id: 'moda-promotions-offers-heading' },
-					__('Available promotions', 'moda-interact')
+					__('Available promotions', 'modainteract')
 				)
 			),
 			offerBody,
@@ -243,8 +243,8 @@ export function PromotionsScreen({
 									: onRefresh,
 						},
 						model.status === 'RECONNECT_REQUIRED'
-							? __('Reconnect Moda Interact', 'moda-interact')
-							: __('Refresh', 'moda-interact')
+							? __('Reconnect Moda Interact', 'modainteract')
+							: __('Refresh', 'modainteract')
 					)
 				: null,
 			ready && onRefresh
@@ -256,7 +256,7 @@ export function PromotionsScreen({
 							disabled: model.saving === true,
 							onClick: onRefresh,
 						},
-						__('Refresh', 'moda-interact')
+						__('Refresh', 'modainteract')
 					)
 				: null,
 			ready
@@ -282,7 +282,7 @@ export function PromotionsScreen({
 						createElement(
 							'h2',
 							null,
-							__('Promotion history', 'moda-interact')
+							__('Promotion history', 'modainteract')
 						)
 					),
 					createElement(

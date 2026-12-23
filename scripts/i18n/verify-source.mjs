@@ -7,7 +7,7 @@ import { isJavaScriptMessage, originalKey, poFromFile } from './gettext.mjs';
 const project = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const callPattern =
 	/\b(?:__|_e|_x|_n|_nx|esc_html__|esc_attr__|esc_html_e|esc_attr_e|esc_html_x|esc_attr_x)\s*\(/g;
-const literalPattern = /^\s*(['"])(.*?)\1\s*,\s*(['"])moda-interact\3\s*\)/s;
+const literalPattern = /^\s*(['"])(.*?)\1\s*,\s*(['"])modainteract\3\s*\)/s;
 
 function walk(directory, extension) {
 	return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -69,7 +69,7 @@ export function verifyTranslationSources({ root = project } = {}) {
 	assert.ok(description, 'WordPress plugin description could not be found');
 	keys.add(description[1]);
 	const template = poFromFile(
-		join(root, 'languages/moda-interact.pot')
+		join(root, 'languages/modainteract.pot')
 	).filter((entry) => entry.id);
 	assert.deepEqual(
 		keys,

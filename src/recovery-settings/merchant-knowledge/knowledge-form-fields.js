@@ -72,7 +72,7 @@ export function planUploadFormatOptions(permittedForPurpose) {
 			formatLabel(key) +
 				(permitted
 					? ''
-					: ` — ${__('Not included in your plan', 'moda-interact')}`)
+					: ` — ${__('Not included in your plan', 'modainteract')}`)
 		);
 	});
 }
@@ -80,7 +80,7 @@ export function planUploadFormatOptions(permittedForPurpose) {
 export function unavailableReason(kind) {
 	const label =
 		kind === 'addUrl'
-			? __('Add web page', 'moda-interact')
-			: __('Upload file', 'moda-interact');
-	return `${label} — ${__('Unavailable', 'moda-interact')}`;
+			? __('Add web page', 'modainteract')
+			: __('Upload file', 'modainteract');
+	return `${label} — ${__('Unavailable', 'modainteract')}`;
 }

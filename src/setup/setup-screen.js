@@ -23,17 +23,17 @@ function SetupCard({ title, href, children }) {
 
 function activationStatus(state) {
 	if (state?.status === 'IDLE' || state?.status === 'LOADING') {
-		return __('Checking…', 'moda-interact');
+		return __('Checking…', 'modainteract');
 	}
 	const recovery = state?.data?.features?.find(
 		(feature) => feature.key === 'checkout_recovery'
 	);
 	if (!recovery || !['READY', 'SAVED'].includes(state.status)) {
-		return __('Unavailable', 'moda-interact');
+		return __('Unavailable', 'modainteract');
 	}
 	return recovery.effective
-		? __('Currently enabled', 'moda-interact')
-		: __('Currently disabled', 'moda-interact');
+		? __('Currently enabled', 'modainteract')
+		: __('Currently disabled', 'modainteract');
 }
 
 export function SetupScreen({
@@ -52,13 +52,13 @@ export function SetupScreen({
 				className:
 					'moda-interact-recovery__hero moda-interact-setup__hero',
 			},
-			createElement('h1', null, __('Setup', 'moda-interact')),
+			createElement('h1', null, __('Setup', 'modainteract')),
 			createElement(
 				'p',
 				null,
 				__(
 					'Connect your store, configure WhatsApp recovery, and verify a test checkout.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -92,7 +92,7 @@ export function SetupScreen({
 						{
 							title: __(
 								'WhatsApp checkout-recovery permission',
-								'moda-interact'
+								'modainteract'
 							),
 							href: RECOVERY_SETTINGS_URL + '#whatsapp-consent',
 						},
@@ -101,7 +101,7 @@ export function SetupScreen({
 					createElement(
 						SetupCard,
 						{
-							title: __('Checkout Recovery', 'moda-interact'),
+							title: __('Checkout Recovery', 'modainteract'),
 							href: RECOVERY_SETTINGS_URL + '#checkout-recovery',
 						},
 						createElement(
@@ -113,7 +113,7 @@ export function SetupScreen({
 					createElement(
 						SetupCard,
 						{
-							title: __('Recovery offer', 'moda-interact'),
+							title: __('Recovery offer', 'modainteract'),
 							href: RECOVERY_SETTINGS_URL + '#recovery-offer',
 						},
 						createElement(
@@ -122,19 +122,19 @@ export function SetupScreen({
 							createElement(
 								'li',
 								null,
-								__('Do not offer a discount', 'moda-interact')
+								__('Do not offer a discount', 'modainteract')
 							),
 							createElement(
 								'li',
 								null,
-								__('Specific discount', 'moda-interact')
+								__('Specific discount', 'modainteract')
 							),
 							createElement(
 								'li',
 								null,
 								__(
 									'AI-selected applicable discount',
-									'moda-interact'
+									'modainteract'
 								)
 							)
 						)
@@ -142,7 +142,7 @@ export function SetupScreen({
 					createElement(
 						SetupCard,
 						{
-							title: __('Recovery messages', 'moda-interact'),
+							title: __('Recovery messages', 'modainteract'),
 							href: RECOVERY_SETTINGS_URL + '#recovery-messages',
 						},
 						createElement(
@@ -151,17 +151,17 @@ export function SetupScreen({
 							createElement(
 								'li',
 								null,
-								__('Recovery start', 'moda-interact')
+								__('Recovery start', 'modainteract')
 							),
 							createElement(
 								'li',
 								null,
-								__('No-response follow-up', 'moda-interact')
+								__('No-response follow-up', 'modainteract')
 							),
 							createElement(
 								'li',
 								null,
-								__('Initial recovery notice', 'moda-interact')
+								__('Initial recovery notice', 'modainteract')
 							)
 						)
 					),
@@ -170,7 +170,7 @@ export function SetupScreen({
 						{
 							title: __(
 								'Store & assistant context',
-								'moda-interact'
+								'modainteract'
 							),
 							href:
 								RECOVERY_SETTINGS_URL +
@@ -186,7 +186,7 @@ export function SetupScreen({
 										RECOVERY_SETTINGS_URL +
 										'#conversation-settings',
 								},
-								__('Conversation features', 'moda-interact')
+								__('Conversation features', 'modainteract')
 							)
 						)
 					),
@@ -195,7 +195,7 @@ export function SetupScreen({
 						{
 							title: __(
 								'Test checkout recovery',
-								'moda-interact'
+								'modainteract'
 							),
 						},
 						createElement(
@@ -203,7 +203,7 @@ export function SetupScreen({
 							null,
 							__(
 								'Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation.',
-								'moda-interact'
+								'modainteract'
 							)
 						),
 						createElement(
@@ -212,7 +212,7 @@ export function SetupScreen({
 								className: 'button',
 								href: 'admin.php?page=moda-interact-recoveries',
 							},
-							__('Recoveries', 'moda-interact')
+							__('Recoveries', 'modainteract')
 						)
 					)
 				)

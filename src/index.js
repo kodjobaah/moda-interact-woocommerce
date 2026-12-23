@@ -15,7 +15,7 @@ addFilter('woocommerce_admin_pages_list', 'moda-interact', (pages) => {
 	pages.push({
 		container: ModaInteractPage,
 		path: '/moda-interact',
-		breadcrumbs: [__('Moda Interact', 'moda-interact')],
+		breadcrumbs: [__('Moda Interact', 'modainteract')],
 		navArgs: {
 			id: 'moda-interact',
 		},

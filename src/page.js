@@ -75,12 +75,12 @@ function ModaInteractPage() {
 					createElement(
 						'p',
 						{ className: 'moda-interact-page__eyebrow' },
-						__('WooCommerce', 'moda-interact')
+						__('WooCommerce', 'modainteract')
 					),
 					createElement(
 						'h1',
 						null,
-						__('Moda Interact', 'moda-interact')
+						__('Moda Interact', 'modainteract')
 					)
 				),
 		createElement(
@@ -95,7 +95,7 @@ function ModaInteractPage() {
 							className: 'button moda-interact-setup-link',
 							href: SETUP_URL,
 						},
-						__('Setup', 'moda-interact')
+						__('Setup', 'modainteract')
 					)
 				: null,
 			connectedBilling ||

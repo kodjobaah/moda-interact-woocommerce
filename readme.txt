@@ -32,11 +32,9 @@ The plugin does not initiate a Moda service request merely because it is install
 
 == Installation ==
 
-1. Upload the `moda-interact.zip` file through the WordPress Plugins screen or install it using your normal WordPress plugin deployment process.
+1. Install Moda Interact through the WordPress Plugins screen, or upload the plugin ZIP through that screen.
 2. Activate Moda Interact and WooCommerce.
 3. Open Moda Interact from the WooCommerce Admin navigation and connect the store as an administrator.
-
-The installed plugin directory and main file are `moda-interact/moda-interact.php`.
 
 == Frequently Asked Questions ==
 
@@ -58,6 +56,7 @@ No. Deactivation preserves the locally stored connection record.
 * Include the GPLv3 license and link to the plugin source and build instructions.
 * Improve compatibility with WordPress plugin checks for checkout, recovery, and API handling.
 * Accept the shared Italian label Email in localization checks.
+* Align the translation domain with the `modainteract` WordPress.org slug.
 
 = 0.1.1 =
 * See the [GitHub release notes](https://github.com/kodjobaah/moda-interact-woocommerce/releases/tag/v0.1.1).

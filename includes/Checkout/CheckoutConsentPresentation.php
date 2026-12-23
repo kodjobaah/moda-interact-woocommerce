@@ -52,7 +52,7 @@ final class CheckoutConsentPresentation {
 	private function optInRecord(): string {
 		if ( ! $this->isCheckoutEnabled() || ! CheckoutResumeController::hasRecordedRecoveryOptIn() ) return '';
 		return '<p><span aria-hidden="true">☑</span> ' .
-			esc_html__( 'WhatsApp opt-in was recorded when the recovery message was sent.', 'moda-interact' ) . '</p>';
+			esc_html__( 'WhatsApp opt-in was recorded when the recovery message was sent.', 'modainteract' ) . '</p>';
 	}
 
 	public function enqueue(): void {
@@ -90,13 +90,13 @@ final class CheckoutConsentPresentation {
 			? switch_to_locale( $locale ) : false;
 		try {
 			return array(
-				'granted' => __( 'WhatsApp permission already granted', 'moda-interact' ),
-				'recordedUnverified' => __( 'Your WhatsApp opt-in was recorded, but current permission could not be verified.', 'moda-interact' ),
-				'checkStatus' => __( 'Check status', 'moda-interact' ),
-				'withdraw' => __( 'Withdraw WhatsApp permission', 'moda-interact' ),
-				'confirm' => __( 'Withdraw your WhatsApp permission?', 'moda-interact' ),
-				'waitForPhone' => __( 'Enter a billing phone number to save WhatsApp permission.', 'moda-interact' ),
-				'changeFailed' => __( 'Could not update WhatsApp permission. Please try again.', 'moda-interact' ),
+				'granted' => __( 'WhatsApp permission already granted', 'modainteract' ),
+				'recordedUnverified' => __( 'Your WhatsApp opt-in was recorded, but current permission could not be verified.', 'modainteract' ),
+				'checkStatus' => __( 'Check status', 'modainteract' ),
+				'withdraw' => __( 'Withdraw WhatsApp permission', 'modainteract' ),
+				'confirm' => __( 'Withdraw your WhatsApp permission?', 'modainteract' ),
+				'waitForPhone' => __( 'Enter a billing phone number to save WhatsApp permission.', 'modainteract' ),
+				'changeFailed' => __( 'Could not update WhatsApp permission. Please try again.', 'modainteract' ),
 			);
 		} finally {
 			if ( $switched ) restore_previous_locale();

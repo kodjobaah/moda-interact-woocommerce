@@ -82,7 +82,7 @@ export function ConversationPanel({
 			createElement(
 				'h2',
 				{ id: 'moda-recovery-conversation-title' },
-				__('Conversation', 'moda-interact')
+				__('Conversation', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -92,15 +92,15 @@ export function ConversationPanel({
 					disabled: !onRefresh || busy,
 					onClick: onRefresh,
 				},
-				__('Refresh', 'moda-interact')
+				__('Refresh', 'modainteract')
 			)
 		),
 		createElement(
 			'p',
 			{ className: 'moda-recovery-detail__timezone' },
-			__('Time zone', 'moda-interact'),
+			__('Time zone', 'modainteract'),
 			': ',
-			timeZone || __('Not available', 'moda-interact')
+			timeZone || __('Not available', 'modainteract')
 		),
 		summary?.conversation && human
 			? createElement(HumanModeControls, { summary, human })
@@ -115,14 +115,14 @@ export function ConversationPanel({
 					state: state === 'READY' ? 'EMPTY' : state,
 					emptyMessage: __(
 						'No conversation recorded.',
-						'moda-interact'
+						'modainteract'
 					),
 				}),
 		createElement(
 			'nav',
 			{
 				className: 'moda-recovery-detail__paging',
-				'aria-label': __('Conversation', 'moda-interact'),
+				'aria-label': __('Conversation', 'modainteract'),
 			},
 			createElement(
 				'button',
@@ -132,7 +132,7 @@ export function ConversationPanel({
 					disabled: busy || !hasPrevious || !onPrevious,
 					onClick: onPrevious,
 				},
-				__('Previous', 'moda-interact')
+				__('Previous', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -142,7 +142,7 @@ export function ConversationPanel({
 					disabled: busy || !onJumpLatest,
 					onClick: onJumpLatest,
 				},
-				__('Jump to latest', 'moda-interact')
+				__('Jump to latest', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -152,7 +152,7 @@ export function ConversationPanel({
 					disabled: busy || !hasNext || !onNext,
 					onClick: onNext,
 				},
-				__('Next', 'moda-interact')
+				__('Next', 'modainteract')
 			)
 		),
 		summary?.conversation && human

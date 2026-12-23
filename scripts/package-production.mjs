@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import {
+	existsSync,
+	mkdtempSync,
+	readFileSync,
+	renameSync,
+	rmSync,
+} from 'node:fs';
 import { resolve } from 'node:path';
 import { verifyReleaseAssets } from './i18n/release-assets.mjs';
 
 const repository = resolve(import.meta.dirname, '..');
-const archivePath = resolve(repository, 'moda-interact.zip');
+const wordpressOrg = process.argv.includes('--wordpress-org');
+const archiveRoot = wordpressOrg ? 'modainteract' : 'moda-interact';
+const archiveName = `${archiveRoot}.zip`;
+const archivePath = resolve(repository, archiveName);
 const productionOrigin = 'https://api.modainteract.com';
 
 function capture(program, args) {
@@ -32,6 +41,30 @@ function run(program, args) {
 	}
 }
 
+function createArchive() {
+	if (!wordpressOrg) {
+		run('wp-scripts', ['plugin-zip']);
+		return;
+	}
+
+	// wp-scripts always writes the npm package's ZIP filename.
+	const npmArchive = resolve(repository, 'moda-interact.zip');
+	const staging = mkdtempSync(resolve(repository, '.wordpress-package-'));
+	const savedArchive = resolve(staging, 'moda-interact.zip');
+	try {
+		if (existsSync(npmArchive)) {
+			renameSync(npmArchive, savedArchive);
+		}
+		run('wp-scripts', ['plugin-zip', `--root-folder=${archiveRoot}`]);
+		renameSync(npmArchive, archivePath);
+	} finally {
+		if (existsSync(savedArchive)) {
+			renameSync(savedArchive, npmArchive);
+		}
+		rmSync(staging, { recursive: true });
+	}
+}
+
 function trackedSnapshot() {
 	return createHash('sha256')
 		.update(capture('git', ['diff', '--binary', 'HEAD', '--']))
@@ -39,7 +72,7 @@ function trackedSnapshot() {
 }
 
 function readArchiveFile(path) {
-	return capture('unzip', ['-p', archivePath, `moda-interact/${path}`]);
+	return capture('unzip', ['-p', archivePath, `${archiveRoot}/${path}`]);
 }
 
 function readArchiveBytes(path) {
@@ -63,6 +96,7 @@ function verifyPackage() {
 		resolve(repository, 'moda-interact.php'),
 		'utf8'
 	);
+	assert.match(plugin, /^ \* Text Domain: modainteract$/m);
 	const changelog = readFileSync(resolve(repository, 'CHANGELOG.md'), 'utf8');
 	const version = packageJson.version;
 	assert.equal(
@@ -89,27 +123,27 @@ function verifyPackage() {
 		.filter(Boolean);
 	assert.ok(entries.length > 0, 'production archive must not be empty');
 	assert.ok(
-		entries.every((entry) => entry.startsWith('moda-interact/')),
-		'archive must contain exactly the moda-interact/ root'
+		entries.every((entry) => entry.startsWith(`${archiveRoot}/`)),
+		`archive must contain exactly the ${archiveRoot}/ root`
 	);
-	assert.ok(entries.includes('moda-interact/moda-interact.php'));
+	assert.ok(entries.includes(`${archiveRoot}/moda-interact.php`));
 	for (const required of [
-		'moda-interact/LICENSE',
-		'moda-interact/composer.json',
-		'moda-interact/readme.txt',
-		'moda-interact/README.md',
-		'moda-interact/CHANGELOG.md',
-		'moda-interact/includes/Api/ModaApiConfiguration.php',
-		'moda-interact/assets/js/checkout-consent-classic.js',
-		'moda-interact/build/index.js',
-		'moda-interact/build/index.css',
-		'moda-interact/build/index.asset.php',
-		'moda-interact/build/checkout-outreach-choice.js',
-		'moda-interact/build/checkout-outreach-choice.asset.php',
-		'moda-interact/languages/moda-interact.pot',
-		'moda-interact/vendor/autoload.php',
-		'moda-interact/vendor/composer/autoload_psr4.php',
-		'moda-interact/vendor/composer/installed.json',
+		`${archiveRoot}/LICENSE`,
+		`${archiveRoot}/composer.json`,
+		`${archiveRoot}/readme.txt`,
+		`${archiveRoot}/README.md`,
+		`${archiveRoot}/CHANGELOG.md`,
+		`${archiveRoot}/includes/Api/ModaApiConfiguration.php`,
+		`${archiveRoot}/assets/js/checkout-consent-classic.js`,
+		`${archiveRoot}/build/index.js`,
+		`${archiveRoot}/build/index.css`,
+		`${archiveRoot}/build/index.asset.php`,
+		`${archiveRoot}/build/checkout-outreach-choice.js`,
+		`${archiveRoot}/build/checkout-outreach-choice.asset.php`,
+		`${archiveRoot}/languages/modainteract.pot`,
+		`${archiveRoot}/vendor/autoload.php`,
+		`${archiveRoot}/vendor/composer/autoload_psr4.php`,
+		`${archiveRoot}/vendor/composer/installed.json`,
 	]) {
 		assert.ok(
 			entries.includes(required),
@@ -125,10 +159,10 @@ function verifyPackage() {
 	// Keep the customer-facing checkout entrypoint small even though the
 	// merchant admin has a larger webpack performance budget.
 	const checkoutEntrypointBytes =
-		readArchiveBytes('moda-interact/build/checkout-outreach-choice.js')
+		readArchiveBytes(`${archiveRoot}/build/checkout-outreach-choice.js`)
 			.length +
 		readArchiveBytes(
-			'moda-interact/build/checkout-outreach-choice.asset.php'
+			`${archiveRoot}/build/checkout-outreach-choice.asset.php`
 		).length;
 	assert.ok(
 		checkoutEntrypointBytes <= 16 * 1024,
@@ -158,11 +192,12 @@ function verifyPackage() {
 		'Composer require-dev packages must not enter the archive'
 	);
 	assert.ok(
-		!entries.some((entry) => entry.startsWith('moda-interact/vendor/bin/')),
+		!entries.some((entry) => entry.startsWith(`${archiveRoot}/vendor/bin/`)),
 		'Composer vendor/bin must not enter the archive'
 	);
 
 	const release = verifyReleaseAssets({
+		archiveRoot,
 		entries,
 		readPackagedAsset: readArchiveBytes,
 		languagesDirectory: resolve(repository, 'languages'),
@@ -174,8 +209,8 @@ function verifyPackage() {
 		/['"]wp-i18n['"]/,
 		'bundled React asset must declare its WordPress i18n dependency'
 	);
-	const pot = readArchiveFile('languages/moda-interact.pot');
-	assert.match(pot, /X-Domain: moda-interact/);
+	const pot = readArchiveFile('languages/modainteract.pot');
+	assert.match(pot, /X-Domain: modainteract/);
 	assert.match(pot, /Moda Interact/);
 	assertNoPattern(
 		pot,
@@ -206,10 +241,11 @@ function verifyPackage() {
 
 	const runtimePaths = entries.filter(
 		(entry) =>
-			entry.startsWith('moda-interact/includes/') ||
-			entry.startsWith('moda-interact/assets/js/') ||
-			entry === 'moda-interact/moda-interact.php' ||
-			/^moda-interact\/build\/.*\.(?:js|css)$/.test(entry)
+			entry.startsWith(`${archiveRoot}/includes/`) ||
+			entry.startsWith(`${archiveRoot}/assets/js/`) ||
+			entry === `${archiveRoot}/moda-interact.php` ||
+			(entry.startsWith(`${archiveRoot}/build/`) &&
+				/\.(?:js|css)$/.test(entry))
 	);
 	const runtime = runtimePaths.map((path) => [
 		path,
@@ -223,8 +259,7 @@ function verifyPackage() {
 			.filter(([, contents]) => contents.includes(productionOrigin))
 			.map(([path]) => path)
 			.join(','),
-		'moda-interact/includes/Api/ModaApiConfiguration.php',
-		'moda-interact/assets/js/checkout-consent-classic.js',
+		`${archiveRoot}/includes/Api/ModaApiConfiguration.php`,
 		'production API origin must be owned by the PHP API configuration only'
 	);
 	assert.match(
@@ -269,7 +304,7 @@ run('composer', [
 	'--no-interaction',
 	'--classmap-authoritative',
 ]);
-run('wp-scripts', ['plugin-zip']);
+createArchive();
 const { entries, version, release } = verifyPackage();
 assert.equal(
 	trackedSnapshot(),
@@ -283,5 +318,5 @@ process.stdout.write(
 	`WOO-014 release manifest: ${release.messages} messages; ${release.languages}/20 languages; ${release.assets} compiled assets; ${release.manifest.map((entry) => `${entry.locale}:${entry.sourceMessages}`).join(' ')}.\n`
 );
 process.stdout.write(
-	`Production package verified: moda-interact.zip (${version}, ${entries.length} entries, SHA-256 ${digest}).\n`
+	`Production package verified: ${archiveName} (${version}, ${entries.length} entries, SHA-256 ${digest}).\n`
 );

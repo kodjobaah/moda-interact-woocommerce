@@ -6,13 +6,13 @@ export function RecoveryNavigation({ selected, onSelect }) {
 		'nav',
 		{
 			className: 'moda-interact-recovery-nav',
-			'aria-label': __('Moda Interact sections', 'moda-interact'),
+			'aria-label': __('Moda Interact sections', 'modainteract'),
 		},
 		[
-			{ key: 'overview', title: __('Overview', 'moda-interact') },
+			{ key: 'overview', title: __('Overview', 'modainteract') },
 			{
 				key: 'recovery',
-				title: __('Recovery Settings', 'moda-interact'),
+				title: __('Recovery Settings', 'modainteract'),
 			},
 		].map(({ key, title }) =>
 			createElement(

@@ -20,7 +20,7 @@ export function PurchaseHistoryScreen({ history, onBack, locale }) {
 		content = createElement(
 			'p',
 			{ role: 'status' },
-			__('Loading purchase history…', 'moda-interact')
+			__('Loading purchase history…', 'modainteract')
 		);
 	} else if (state.status === 'FAILED') {
 		content = createElement(
@@ -35,13 +35,13 @@ export function PurchaseHistoryScreen({ history, onBack, locale }) {
 				},
 				__(
 					'Purchase history could not be loaded. Please try again.',
-					'moda-interact'
+					'modainteract'
 				)
 			),
 			createElement(
 				'button',
 				{ type: 'button', onClick: refresh },
-				__('Retry', 'moda-interact')
+				__('Retry', 'modainteract')
 			)
 		);
 	} else {
@@ -58,7 +58,7 @@ export function PurchaseHistoryScreen({ history, onBack, locale }) {
 							className: 'moda-purchase-history__empty',
 							role: 'status',
 						},
-						__('No purchases match this view.', 'moda-interact')
+						__('No purchases match this view.', 'modainteract')
 					)
 				: createElement(
 						'div',
@@ -89,18 +89,18 @@ export function PurchaseHistoryScreen({ history, onBack, locale }) {
 			'nav',
 			{
 				className: 'moda-purchase-history__breadcrumb',
-				'aria-label': __('Billing', 'moda-interact'),
+				'aria-label': __('Billing', 'modainteract'),
 			},
 			createElement(
 				'button',
 				{ type: 'button', onClick: onBack },
-				__('Back to billing', 'moda-interact')
+				__('Back to billing', 'modainteract')
 			),
 			createElement('span', { 'aria-hidden': true }, ' / '),
 			createElement(
 				'span',
 				null,
-				__('Purchased credit history', 'moda-interact')
+				__('Purchased credit history', 'modainteract')
 			)
 		),
 		createElement(
@@ -118,19 +118,19 @@ export function PurchaseHistoryScreen({ history, onBack, locale }) {
 						className:
 							'moda-interact-purchased-credit-history__eyebrow',
 					},
-					__('Purchased recovery credits', 'moda-interact')
+					__('Purchased recovery credits', 'modainteract')
 				),
 				createElement(
 					'h2',
 					{ id: 'moda-purchase-history-title' },
-					__('Purchased credit history', 'moda-interact')
+					__('Purchased credit history', 'modainteract')
 				),
 				createElement(
 					'p',
 					null,
 					__(
 						'Review purchased credit lots and request refunds for unused credits.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			),

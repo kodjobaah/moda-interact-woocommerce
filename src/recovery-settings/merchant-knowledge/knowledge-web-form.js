@@ -37,7 +37,7 @@ export function KnowledgeWebForm({ data, catalogue, disabled, onAction }) {
 			},
 		},
 		field(
-			__('Source name', 'moda-interact'),
+			__('Source name', 'modainteract'),
 			createElement('input', {
 				name: 'name',
 				type: 'text',
@@ -47,7 +47,7 @@ export function KnowledgeWebForm({ data, catalogue, disabled, onAction }) {
 			})
 		),
 		field(
-			__('Purpose', 'moda-interact'),
+			__('Purpose', 'modainteract'),
 			createElement(
 				'select',
 				{ name: 'purpose', required: true, disabled },
@@ -55,7 +55,7 @@ export function KnowledgeWebForm({ data, catalogue, disabled, onAction }) {
 			)
 		),
 		field(
-			__('Data format', 'moda-interact'),
+			__('Data format', 'modainteract'),
 			createElement('input', {
 				className: 'moda-knowledge__readonly',
 				type: 'text',
@@ -66,7 +66,7 @@ export function KnowledgeWebForm({ data, catalogue, disabled, onAction }) {
 			})
 		),
 		field(
-			__('URL', 'moda-interact'),
+			__('URL', 'modainteract'),
 			createElement('input', {
 				name: 'url',
 				type: 'url',
@@ -76,7 +76,7 @@ export function KnowledgeWebForm({ data, catalogue, disabled, onAction }) {
 				disabled,
 			})
 		),
-		field(__('Language', 'moda-interact'), languageSelect(data, disabled)),
+		field(__('Language', 'modainteract'), languageSelect(data, disabled)),
 		createElement(
 			'button',
 			{
@@ -84,7 +84,7 @@ export function KnowledgeWebForm({ data, catalogue, disabled, onAction }) {
 				className: 'button button-primary moda-knowledge__submit',
 				disabled,
 			},
-			__('Add web page', 'moda-interact')
+			__('Add web page', 'modainteract')
 		)
 	);
 }

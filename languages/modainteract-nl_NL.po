@@ -5,18 +5,18 @@ msgstr ""
 "Project-Id-Version: Moda Interact 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"Language-Team: Czech\n"
-"Language: cs_CZ\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Domain: moda-interact\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: modainteract\n"
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
 msgid "%1$s per month"
-msgstr "%1$s měsíčně"
+msgstr "%1$s per maand"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -28,231 +28,236 @@ msgid ""
 "A billing change is already in progress. Refresh the billing summary before "
 "trying again."
 msgstr ""
-"Již probíhá jiná změna fakturace. Před dalším pokusem obnovte přehled "
-"fakturace."
+"Er wordt al een factureringswijziging verwerkt. Vernieuw het "
+"factureringsoverzicht voordat u het opnieuw probeert."
 
 #: src/recovery-settings/category-profile-summary.js:45
 msgid "A category change is pending publication."
-msgstr "Změna kategorie čeká na zveřejnění."
+msgstr "Een categoriewijziging wacht op publicatie."
 
 #: src/recovery-settings/recovery-effective-summary.js:11
 msgid "AI-selected applicable discount"
-msgstr "Sleva vybraná AI podle použitelnosti"
+msgstr "Door AI geselecteerde toepasselijke korting"
 
 #: src/overview-screen.js:59
 msgid "Account setup"
-msgstr "Nastavení účtu"
+msgstr "Account instellen"
 
 #: src/overview-screen.js:85
 #: src/recovery-settings/category-profile-summary.js:25
 msgid "Active category"
-msgstr "Aktivní kategorie"
+msgstr "Actieve categorie"
 
 #: src/recovery-settings/category-profile-summary.js:37
 msgid "Active mapping count"
-msgstr "Počet aktivních přiřazení"
+msgstr "Aantal actieve toewijzingen"
 
 #: src/read-access/read-access-panel.js:35
 msgid ""
 "Allow Moda Interact to read store data. WooCommerce will ask you to approve "
 "read-only access."
 msgstr ""
-"Povolte aplikaci Moda Interact číst data obchodu. WooCommerce vás požádá o "
-"schválení přístupu pouze pro čtení."
+"Sta Moda Interact toe om winkelgegevens te lezen. WooCommerce vraagt je om "
+"alleen-lezen toegang goed te keuren."
 
 #: src/read-access/read-access-panel.js:50
 msgid "Allow read access"
-msgstr "Povolit přístup pro čtení"
+msgstr "Leestoegang toestaan"
 
 #: src/recovery-settings/recovery-settings-screen.js:9
 msgid ""
 "Another administrator changed the store category. Refresh the categories, "
 "review the latest selection, then save again."
 msgstr ""
-"Jiný správce změnil kategorii obchodu. Obnovte seznam kategorií, "
-"zkontrolujte nejnovější výběr a znovu jej uložte."
+"Een andere beheerder heeft de winkelcategorie gewijzigd. Vernieuw de "
+"categorieën, controleer de nieuwste selectie en sla opnieuw op."
 
 #: src/read-access/read-access-panel.js:43
 msgid "Approval opens in a new tab. Return here to check the result."
 msgstr ""
-"Schválení se otevře na nové kartě. Vraťte se sem a zkontrolujte výsledek."
+"De goedkeuring wordt in een nieuw tabblad geopend. Kom hier terug om het "
+"resultaat te controleren."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Approval was not completed or has expired"
-msgstr "Schválení nebylo dokončeno nebo jeho platnost vypršela"
+msgstr "De goedkeuring is niet voltooid of is verlopen"
 
 #: src/read-access/read-access-panel.js:18
 msgid "Awaiting WooCommerce approval"
-msgstr "Čeká se na schválení WooCommerce"
+msgstr "Wachten op goedkeuring van WooCommerce"
 
 #: includes/Admin/NativeNavigation.php:42 src/billing/hero.js:14
 #: src/billing/hero.js:34 src/page/surface-navigation.js:6
 msgid "Billing"
-msgstr "Fakturace"
+msgstr "Facturering"
 
 #: src/billing/plan-catalogue.js:30
 msgid "Billing change in progress"
-msgstr "Probíhá změna fakturace"
+msgstr "Factureringswijziging wordt verwerkt"
 
 #: src/billing-screen.js:15
 msgid "Billing data could not be verified. Try again later."
-msgstr "Údaje o fakturaci se nepodařilo ověřit. Zkuste to později."
+msgstr ""
+"De factureringsgegevens konden niet worden geverifieerd. Probeer het later "
+"opnieuw."
 
 #: src/billing-screen.js:11
 msgid ""
 "Billing is temporarily unavailable. Your current billing state has not "
 "changed."
-msgstr "Fakturace je dočasně nedostupná. Aktuální stav fakturace se nezměnil."
+msgstr ""
+"Facturering is tijdelijk niet beschikbaar. Uw huidige factureringsstatus is "
+"niet gewijzigd."
 
 #: src/billing/notices.js:30
 msgid ""
 "Billing needs attention. Plan changes are unavailable while Moda verifies "
 "billing status."
 msgstr ""
-"Fakturace vyžaduje pozornost. Dokud Moda ověřuje stav plateb, nelze měnit "
-"tarif."
+"De facturering vereist aandacht. Abonnementswijzigingen zijn niet "
+"beschikbaar zolang Moda de factureringsstatus controleert."
 
 #: src/billing/summary.js:111
 msgid "Billing period"
-msgstr "Fakturační období"
+msgstr "Factureringsperiode"
 
 #: src/billing-screen.js:19
 msgid "Billing setup is not complete for this store."
-msgstr "Nastavení fakturace pro tento obchod není dokončeno."
+msgstr "De facturering is voor deze winkel nog niet volledig ingesteld."
 
 #: src/billing/top-up-section.js
 msgid "Buy %s credits"
-msgstr "Koupit %s kreditů"
+msgstr "%s tegoed kopen"
 
 #: src/billing/cancel-dialog.js:55
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:124
 msgid "Cancel upload"
-msgstr "Zrušit nahrávání"
+msgstr "Upload annuleren"
 
 msgid "Cancel recurring plan?"
-msgstr "Zrušit opakovaný tarif?"
+msgstr "Doorlopend abonnement annuleren?"
 
 #: src/billing/summary.js:179
 msgid "Cancel subscription"
-msgstr "Zrušit předplatné"
+msgstr "Abonnement annuleren"
 
 #: src/billing/notices.js:46
 msgid "Cancellation request accepted."
-msgstr "Žádost o zrušení byla přijata."
+msgstr "Annuleringsverzoek geaccepteerd."
 
 #: src/billing/notices.js:93
 msgid "Cancellation status unavailable"
-msgstr "Stav zrušení není dostupný"
+msgstr "Annuleringsstatus niet beschikbaar"
 
 #: src/overview-screen.js:33
 msgid "Category ID"
-msgstr "ID kategorie"
+msgstr "Categorie-ID"
 
 #: src/recovery-settings/recovery-settings-screen.js:21
 msgid "Category settings could not be loaded. Refresh categories to retry."
 msgstr ""
-"Nastavení kategorií se nepodařilo načíst. Obnovte kategorie a zkuste to "
-"znovu."
+"De categorie-instellingen konden niet worden geladen. Vernieuw de "
+"categorieën om het opnieuw te proberen."
 
 #: src/read-access/read-access-panel.js:54
 msgid "Check access"
-msgstr "Zkontrolovat přístup"
+msgstr "Toegang controleren"
 
 #: src/recovery-settings/recovery-settings-screen.js:117
 msgid "Checking saved category…"
-msgstr "Kontrola uložené kategorie…"
+msgstr "Opgeslagen categorie controleren…"
 
 #: src/page/connection-panel.js:18
 msgid "Checking the connection to Moda Interact…"
-msgstr "Kontrola připojení k Moda Interact…"
+msgstr "Verbinding met Moda Interact controleren…"
 
 #: src/page/connection-panel.js:108 src/page/connection-panel.js:164
 msgid "Checking…"
-msgstr "Kontrola…"
+msgstr "Controleren…"
 
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
-msgstr "Vybrat tarif"
+msgstr "Abonnement kiezen"
 
 #: src/recovery-settings/recovery-settings-screen.js:107
 msgid ""
 "Choose the type of store to personalize your CommerceAgent assistant. Your "
 "Free plan stays active."
 msgstr ""
-"Vyberte typ obchodu a přizpůsobte svého asistenta CommerceAgent. Váš tarif "
-"Free zůstane aktivní."
+"Kies het type winkel om uw CommerceAgent-assistent te personaliseren. Uw "
+"Free-abonnement blijft actief."
 
 #: src/billing/cancel-dialog.js:93
 msgid "Confirm cancellation"
-msgstr "Potvrdit zrušení"
+msgstr "Annulering bevestigen"
 
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
-msgstr "Zkontrolovat stav nákupu"
+msgstr "Aankoopstatus controleren"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
-msgstr "Připojit Moda Interact"
+msgstr "Verbinding maken met Moda Interact"
 
 #: src/page/connection-panel.js:78 src/page/connection-panel.js:199
 msgid "Connected"
-msgstr "Připojeno"
+msgstr "Verbonden"
 
 #: src/page/connection-panel.js:42
 msgid "Connecting…"
-msgstr "Připojování…"
+msgstr "Verbinden…"
 
 #: src/page/connection-panel.js:77 src/page/connection-panel.js:193
 msgid "Connection"
-msgstr "Připojení"
+msgstr "Verbinding"
 
 #: src/overview-screen.js:131
 msgid "Country code"
-msgstr "Kód země"
+msgstr "Landcode"
 
 #: src/billing/hero.js:23 src/billing/plan-catalogue.js:28
 #: src/billing/summary.js:146
 msgid "Current plan"
-msgstr "Aktuální tarif"
+msgstr "Huidig abonnement"
 
 #. translators: %s: effective offer setting.
 #: src/recovery-settings/recovery-effective-summary.js:55
 msgid "Currently active: %s"
-msgstr "Aktuálně aktivní: %s"
+msgstr "Momenteel actief: %s"
 
 #: src/recovery-settings/recovery-effective-summary.js:7
 msgid "Do not offer a discount"
-msgstr "Nenabízet slevu"
+msgstr "Geen korting aanbieden"
 
 #. translators: %d: minutes until automatic follow-up.
 #: src/recovery-settings/recovery-effective-summary.js:26
 msgid "Effective follow-up: %d minutes"
-msgstr "Platné následné připomenutí: %d min"
+msgstr "Effectieve opvolging: %d minuten"
 
 #: src/recovery-settings/recovery-effective-summary.js:22
 msgid "Effective follow-up: disabled"
-msgstr "Platné následné připomenutí: vypnuto"
+msgstr "Effectieve opvolging: uitgeschakeld"
 
 #: src/recovery-settings/recovery-effective-summary.js:94
 msgid "Effective recovery settings"
-msgstr "Platná nastavení obnovy"
+msgstr "Effectieve herstelinstellingen"
 
 #: src/recovery-settings/recovery-effective-summary.js:74
 msgid "Effective settings include an administrator override"
-msgstr "Platná nastavení obsahují přepsání správcem"
+msgstr "Effectieve instellingen bevatten een beheerdersaanpassing"
 
 #. translators: %d: number of minutes before recovery starts.
 #: src/recovery-settings/recovery-effective-summary.js:45
 msgid "Effective value: %d minutes"
-msgstr "Platná hodnota: %d min"
+msgstr "Effectieve waarde: %d minuten"
 
 #: src/billing/summary.js:112
 msgid "Monthly"
-msgstr "Měsíčně"
+msgstr "Maandelijks"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
-msgstr "Doporučené"
+msgstr "Uitgelicht"
 
 #: src/billing/plan-catalogue.js:61 src/billing/summary.js:97
 msgid "Free"
@@ -260,39 +265,39 @@ msgstr "Free"
 
 #: src/billing/cancel-dialog.js:76
 msgid "Keep current plan"
-msgstr "Ponechat aktuální tarif"
+msgstr "Huidig abonnement behouden"
 
 #: src/overview-screen.js:123
 msgid "Language tag"
-msgstr "Jazyková značka"
+msgstr "Taalcode"
 
 #: src/billing/capacity-summary.js:28
 msgid "Lifetime Free credits remaining"
-msgstr "Zbývající doživotní kredity Free"
+msgstr "Resterende levenslange Free-tegoeden"
 
 #: src/billing/plan-catalogue.js:78
 msgid "Lifetime recovery credits"
-msgstr "Doživotní kredity na obnovu"
+msgstr "Levenslange hersteltegoeden"
 
 #: src/billing/plan-catalogue.js:132
 msgid "Loading available plans…"
-msgstr "Načítání dostupných tarifů…"
+msgstr "Beschikbare abonnementen laden…"
 
 #: src/billing-screen.js:64
 msgid "Loading billing summary…"
-msgstr "Načítání přehledu fakturace…"
+msgstr "Factureringsoverzicht laden…"
 
 #: src/recovery-settings/recovery-settings-screen.js:121
 msgid "Loading store categories…"
-msgstr "Načítání kategorií obchodu…"
+msgstr "Winkelcategorieën laden…"
 
 #: src/overview-screen.js:152
 msgid "Loading store overview…"
-msgstr "Načítání přehledu obchodu…"
+msgstr "Winkeloverzicht laden…"
 
 #: src/recovery-settings/recovery-effective-summary.js:37
 msgid "Loading…"
-msgstr "Načítání…"
+msgstr "Laden…"
 
 #. Plugin Name of the plugin
 #: moda-interact.php includes/Admin/NativeNavigation.php:21
@@ -305,7 +310,9 @@ msgstr "Moda Interact"
 msgid ""
 "Moda Interact cannot be reached right now. The local connection has not been "
 "removed."
-msgstr "Moda Interact je nyní nedostupná. Místní připojení nebylo odebráno."
+msgstr ""
+"Moda Interact is momenteel niet bereikbaar. De lokale verbinding is niet "
+"verwijderd."
 
 #. translators: 1: minimum supported WooCommerce version, 2: detected WooCommerce version.
 #: includes/Runtime.php:93
@@ -313,95 +320,98 @@ msgstr "Moda Interact je nyní nedostupná. Místní připojení nebylo odebrán
 msgid ""
 "Moda Interact requires WooCommerce %1$s or later. Detected version: %2$s."
 msgstr ""
-"Moda Interact vyžaduje WooCommerce %1$s nebo novější. Zjištěná verze: %2$s."
+"Voor Moda Interact is WooCommerce %1$s of hoger vereist. Gedetecteerde "
+"versie: %2$s."
 
 #: includes/Runtime.php:86
 msgid ""
 "Moda Interact requires WooCommerce 11.0 or later to be installed and active."
 msgstr ""
-"Moda Interact vyžaduje nainstalovaný a aktivní WooCommerce ve verzi 11.0 "
-"nebo novější."
+"Voor Moda Interact moet WooCommerce 11.0 of hoger geïnstalleerd en actief "
+"zijn."
 
 #: src/recovery-settings/recovery-navigation.js:9
 msgid "Moda Interact sections"
-msgstr "Sekce Moda Interact"
+msgstr "Moda Interact-onderdelen"
 
 #: src/page/connection-panel.js:127
 msgid ""
 "Moda Interact service connectivity is not configured for this plugin "
 "installation. Contact your site administrator."
 msgstr ""
-"Pro tuto instalaci pluginu není nakonfigurováno spojení se službou Moda "
-"Interact. Kontaktujte správce webu."
+"De verbinding met de Moda Interact-service is niet ingesteld voor deze "
+"plugininstallatie. Neem contact op met uw sitebeheerder."
 
 #: src/overview-screen.js:32
 msgid "Name"
-msgstr "Název"
+msgstr "Naam"
 
 #: src/billing/summary.js:115
 msgid "Next included allowance reset"
-msgstr "Další obnovení zahrnutých kreditů"
+msgstr "Volgende vernieuwing van inbegrepen tegoeden"
 
 #: src/billing/summary.js:158
 msgid "No current plan details are available."
-msgstr "Podrobnosti o aktuálním tarifu nejsou dostupné."
+msgstr "Er zijn geen gegevens over het huidige abonnement beschikbaar."
 
 #: src/recovery-settings/category-mappings.js:14
 msgid "No optional taxonomy mappings are available for this category."
 msgstr ""
-"Pro tuto kategorii nejsou dostupná žádná volitelná přiřazení taxonomií."
+"Er zijn geen optionele taxonomietoewijzingen beschikbaar voor deze categorie."
 
 #: src/billing/notices.js:38
 msgid "No recurring billing contract is available for this store."
-msgstr "Pro tento obchod není k dispozici smlouva o opakovaných platbách."
+msgstr ""
+"Voor deze winkel is geen contract voor terugkerende facturering beschikbaar."
 
 #: src/billing/summary.js:103
 msgid "No recurring charge"
-msgstr "Bez opakovaného poplatku"
+msgstr "Geen terugkerende kosten"
 
 #: src/billing/top-up-section.js:262
 msgid "No top-ups are currently available for this subscription."
-msgstr "Pro toto předplatné momentálně nejsou k dispozici žádná dobití."
+msgstr "Er zijn momenteel geen top-ups beschikbaar voor dit abonnement."
 
 #: src/recovery-settings/recovery-effective-summary.js:61
 msgid "No-response follow-up"
-msgstr "Následné připomenutí bez odpovědi"
+msgstr "Opvolging bij uitblijven van antwoord"
 
 #: src/billing/presentation-formatters.js:42
 msgid "Not applicable"
-msgstr "Nelze použít"
+msgstr "Niet van toepassing"
 
 #: src/overview-screen.js:49
 msgid "Not available"
-msgstr "Není dostupné"
+msgstr "Niet beschikbaar"
 
 #: src/overview-screen.js:25
 #: src/recovery-settings/category-profile-summary.js:5
 msgid "Not selected"
-msgstr "Nevybráno"
+msgstr "Niet geselecteerd"
 
 #: src/read-access/read-access-panel.js:39
 msgid "Open WooCommerce approval"
-msgstr "Otevřít schválení WooCommerce"
+msgstr "WooCommerce-goedkeuring openen"
 
 #: src/recovery-settings/category-mappings.js:26
 msgid "Optional taxonomy mappings"
-msgstr "Volitelná přiřazení taxonomií"
+msgstr "Optionele taxonomietoewijzingen"
 
 #: includes/Admin/NativeNavigation.php:34
 #: includes/Admin/NativeNavigation.php:35 src/overview-screen.js:202
 #: src/page/surface-navigation.js:5
 #: src/recovery-settings/recovery-navigation.js:12
 msgid "Overview"
-msgstr "Přehled"
+msgstr "Overzicht"
 
 #: src/billing/cancel-dialog.js:60
 msgid ""
 "Paid access remains available until cancellation is verified and the prepaid "
 "term ends. This request does not immediately change your current plan."
 msgstr ""
-"Placený přístup zůstane dostupný, dokud nebude zrušení ověřeno a neuplyne "
-"předplacené období. Tato žádost váš aktuální tarif ihned nezmění."
+"Betaalde toegang blijft beschikbaar totdat de annulering is bevestigd en de "
+"vooruitbetaalde periode afloopt. Dit verzoek wijzigt uw huidige abonnement "
+"niet onmiddellijk."
 
 #: src/billing/notices.js:21
 msgid ""
@@ -409,521 +419,536 @@ msgid ""
 "remaining lifetime Free credits remain usable; promotional credits follow "
 "their existing eligibility."
 msgstr ""
-"Kredity zahrnuté v placeném tarifu jsou dočasně nedostupné. Zakoupené "
-"kredity a zbývající doživotní kredity tarifu Free lze nadále využívat; "
-"propagační kredity podléhají stávajícím podmínkám."
+"De inbegrepen tegoeden van het betaalde abonnement zijn tijdelijk niet "
+"beschikbaar. Gekochte tegoeden en resterende levenslange Free-tegoeden "
+"blijven bruikbaar; promotietegoeden blijven onderworpen aan hun bestaande "
+"voorwaarden."
 
 #: src/billing/capacity-summary.js:16
 msgid "Paid included credits remaining"
-msgstr "Zbývající kredity z placeného tarifu"
+msgstr "Resterende inbegrepen tegoeden van het betaalde abonnement"
 
 #: src/billing/summary.js:98
 msgid "Paid recurring"
-msgstr "Placený opakovaný tarif"
+msgstr "Betaald doorlopend abonnement"
 
 #: src/billing/summary.js:120
 msgid "Paid subscription ends"
-msgstr "Placené předplatné skončí"
+msgstr "Betaald abonnement eindigt"
 
 #: src/billing/top-up-section.js
 msgid "Payment confirmed. Credits are being activated."
-msgstr "Platba potvrzena. Kredity se aktivují."
+msgstr "Betaling bevestigd. De tegoeden worden geactiveerd."
 
 #: src/overview-screen.js:95
 #: src/recovery-settings/category-profile-summary.js:29
 msgid "Pending category"
-msgstr "Čekající kategorie"
+msgstr "Categorie in behandeling"
 
 #: src/recovery-settings/category-profile-summary.js:55
 msgid "Pending prompt template:"
-msgstr "Čekající šablona pokynů:"
+msgstr "Openstaande promptsjabloon:"
 
 #: src/overview-screen.js:107
 msgid "Pending selection date"
-msgstr "Datum čekajícího výběru"
+msgstr "Datum van openstaande selectie"
 
 #: src/billing/summary.js:91
 msgid "Plan"
-msgstr "Tarif"
+msgstr "Abonnement"
 
 #: src/billing/plan-catalogue.js:122
 msgid "Plan management is unavailable for the current billing state."
-msgstr "Správa tarifů není při aktuálním stavu fakturace dostupná."
+msgstr ""
+"Abonnementen kunnen bij de huidige factureringsstatus niet worden beheerd."
 
 #: src/billing/notices.js:68
 msgid "Plan status unavailable"
-msgstr "Stav tarifu není dostupný"
+msgstr "Abonnementsstatus niet beschikbaar"
 
 #: src/billing/summary.js:95
 msgid "Plan type"
-msgstr "Typ tarifu"
+msgstr "Type abonnement"
 
 #: src/billing/hero.js:50
 msgid "Add more conversations or change your plan."
-msgstr "Přidejte další konverzace nebo změňte tarif."
+msgstr "Voeg meer gesprekken toe of wijzig je abonnement."
 
 #: src/billing/hero.js:38
 msgid "Add top-up"
-msgstr "Přidat dobití"
+msgstr "Top-up toevoegen"
 
 #: src/billing/hero.js:39
 msgid "Change plan"
-msgstr "Změnit tarif"
+msgstr "Abonnement wijzigen"
 
 #: src/billing/plan-catalogue.js
 msgid "No other plans are currently available."
-msgstr "Žádné další tarify nyní nejsou k dispozici."
+msgstr "Er zijn momenteel geen andere abonnementen beschikbaar."
 
 #: src/billing/top-up-section.js
 msgid "Predefined credit bundles"
-msgstr "Předdefinované balíčky kreditů"
+msgstr "Vooraf bepaalde bundels met tegoed"
 
 #: src/billing/capacity-summary.js:33
 msgid "Promotional credits remaining"
-msgstr "Zbývající propagační kredity"
+msgstr "Resterende promotietegoeden"
 
 #: includes/Admin/NativeNavigation.php:43
 msgid "Promotions"
-msgstr "Propagační akce"
+msgstr "Promoties"
 
 #: src/billing/top-up-section.js
 msgid "Purchase pending"
-msgstr "Nákup čeká na zpracování"
+msgstr "Aankoop in behandeling"
 
 #: src/billing/capacity-summary.js:38
 msgid "Purchased credits available"
-msgstr "Dostupné zakoupené kredity"
+msgstr "Beschikbare gekochte tegoeden"
 
 #: src/read-access/read-access-panel.js:16
 msgid "Read access approved"
-msgstr "Přístup pro čtení schválen"
+msgstr "Leestoegang goedgekeurd"
 
 #: src/read-access/read-access-panel.js:14
 msgid "Read access could not be checked. Your Moda connection is unchanged."
-msgstr "Přístup pro čtení se nepodařilo ověřit. Připojení k Moda se nezměnilo."
+msgstr ""
+"De leestoegang kon niet worden gecontroleerd. Je Moda-verbinding is niet "
+"gewijzigd."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Read access needs approval again"
-msgstr "Přístup pro čtení je nutné znovu schválit"
+msgstr "Leestoegang moet opnieuw worden goedgekeurd"
 
 #: src/read-access/read-access-panel.js:22
 msgid "Read access not enabled"
-msgstr "Přístup pro čtení není povolen"
+msgstr "Leestoegang niet ingeschakeld"
 
 #: src/page/connection-panel.js:69
 msgid "Reconnect Moda Interact"
-msgstr "Znovu připojit Moda Interact"
+msgstr "Opnieuw verbinden met Moda Interact"
 
 #: src/page/connection-panel.js:68
 msgid "Reconnecting…"
-msgstr "Opětovné připojování…"
+msgstr "Opnieuw verbinden…"
 
 #: includes/Admin/NativeNavigation.php:41
 msgid "Recoveries"
-msgstr "Obnova košíků"
+msgstr "Herstelpogingen"
 
 #: src/page/surface-navigation.js:7
 #: src/recovery-settings/recovery-navigation.js:15
 #: src/recovery-settings/recovery-settings-header.js:21
 msgid "Recovery Settings"
-msgstr "Nastavení obnovy"
+msgstr "Herstelinstellingen"
 
 #: src/billing/capacity-summary.js:49
 msgid "Recovery capacity"
-msgstr "Kapacita obnovy"
+msgstr "Herstelcapaciteit"
 
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
-msgstr "Kredity na obnovu"
+msgstr "Hersteltegoeden"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"
-msgstr "Nabídka při obnově"
+msgstr "Herstelaanbod"
 
 #: includes/Admin/NativeNavigation.php:45
 #: src/recovery-settings/recovery-settings-header.js:16
 msgid "Recovery settings"
-msgstr "Nastavení obnovy"
+msgstr "Herstelinstellingen"
 
 #: src/recovery-settings/recovery-effective-summary.js:41
 msgid "Recovery start"
-msgstr "Zahájení obnovy"
+msgstr "Herstel starten"
 
 #: src/billing/summary.js:101
 msgid "Recurring amount"
-msgstr "Opakovaná částka"
+msgstr "Terugkerend bedrag"
 
 #: src/billing/notices.js:19
 msgid "Recurring billing recovery is required."
-msgstr "Je nutné obnovit opakované platby."
+msgstr "Herstel van terugkerende facturering is vereist."
 
 #: src/billing-screen.js:93 src/billing/hero.js:70
 msgid "Refresh billing"
-msgstr "Obnovit fakturaci"
+msgstr "Facturering vernieuwen"
 
 #: src/recovery-settings/recovery-settings-screen.js:164
 msgid "Refresh categories"
-msgstr "Obnovit kategorie"
+msgstr "Categorieën vernieuwen"
 
 #: src/overview-screen.js:229
 msgid "Refresh overview"
-msgstr "Obnovit přehled"
+msgstr "Overzicht vernieuwen"
 
 #: src/overview-screen.js:228
 msgid "Refreshing…"
-msgstr "Obnovování…"
+msgstr "Vernieuwen…"
 
 #: src/page/connection-panel.js:109 src/page/connection-panel.js:165
 msgid "Retry"
-msgstr "Zkusit znovu"
+msgstr "Opnieuw proberen"
 
 #: src/billing/plan-catalogue.js:147
 msgid "Retry plan catalogue"
-msgstr "Znovu načíst nabídku tarifů"
+msgstr "Abonnementencatalogus opnieuw laden"
 
 #: src/recovery-settings/recovery-effective-summary.js:86
 msgid "Retry recovery summary"
-msgstr "Znovu načíst souhrn obnovy"
+msgstr "Hersteloverzicht opnieuw laden"
 
 #: src/recovery-settings/recovery-settings-screen.js:176
 msgid "Save category"
-msgstr "Uložit kategorii"
+msgstr "Categorie opslaan"
 
 #: src/recovery-settings/recovery-settings-screen.js:175
 msgid "Saving…"
-msgstr "Ukládání…"
+msgstr "Opslaan…"
 
 #: src/billing/summary.js:131
 msgid "Scheduled to end"
-msgstr "Naplánováno ukončení"
+msgstr "Gepland om te eindigen"
 
 #: src/recovery-settings/category-selector.js:33
 msgid "Select a store category"
-msgstr "Vyberte kategorii obchodu"
+msgstr "Selecteer een winkelcategorie"
 
 #: src/overview-screen.js:103
 #: src/recovery-settings/category-profile-summary.js:33
 msgid "Selection generation"
-msgstr "Verze výběru"
+msgstr "Selectieversie"
 
 #: src/overview-screen.js:66
 msgid "Setup completed"
-msgstr "Nastavení dokončeno"
+msgstr "Installatie voltooid"
 
 #: src/overview-screen.js:67
 msgid "Setup not completed"
-msgstr "Nastavení není dokončeno"
+msgstr "Installatie niet voltooid"
 
 #: src/overview-screen.js:64
 msgid "Setup status"
-msgstr "Stav nastavení"
+msgstr "Installatiestatus"
 
 #: src/overview-screen.js:34
 msgid "Slug"
-msgstr "Identifikátor v URL"
+msgstr "URL-identificatie"
 
 #: src/recovery-settings/recovery-effective-summary.js:9
 msgid "Specific discount"
-msgstr "Konkrétní sleva"
+msgstr "Specifieke korting"
 
 #: src/billing/top-up-section.js
 msgid "Starting purchase"
-msgstr "Rozpoczynanie zakupu"
+msgstr "Aankoop wordt gestart"
 
 #: src/billing/notices.js:74
 msgid "Starting the cancellation request"
-msgstr "Zahajování žádosti o zrušení"
+msgstr "Annuleringsverzoek starten"
 
 #: src/billing/notices.js:52
 msgid "Starting the plan change"
-msgstr "Zahajování změny tarifu"
+msgstr "Abonnementswijziging starten"
 
 #: src/read-access/read-access-panel.js:25
 msgid "Stop Moda Interact from reading store data?"
-msgstr "Zabránit aplikaci Moda Interact ve čtení dat obchodu?"
+msgstr "Voorkomen dat Moda Interact winkelgegevens leest?"
 
 #: src/read-access/read-access-panel.js:52
 msgid "Stop read access"
-msgstr "Zastavit přístup pro čtení"
+msgstr "Leestoegang stoppen"
 
 #: src/overview-screen.js:69
 msgid "Store"
-msgstr "Obchod"
+msgstr "Winkel"
 
 #: src/recovery-settings/recovery-settings-screen.js:94
 msgid "Store & assistant context"
-msgstr "Kontext obchodu a asistenta"
+msgstr "Winkel- en assistentcontext"
 
 #: src/overview-screen.js:71
 msgid "Store added"
-msgstr "Obchod přidán"
+msgstr "Winkel toegevoegd"
 
 #: src/recovery-settings/category-selector.js:20
 #: src/recovery-settings/recovery-settings-screen.js:102
 msgid "Store category"
-msgstr "Kategorie obchodu"
+msgstr "Winkelcategorie"
 
 #: src/recovery-settings/recovery-settings-screen.js:33
 msgid "Store category and assistant prompt activated."
-msgstr "Kategorie obchodu a pokyny asistenta byly aktivovány."
+msgstr "Winkelcategorie en assistentprompt geactiveerd."
 
 #: src/recovery-settings/recovery-settings-screen.js:37
 msgid ""
 "Store category saved, but the updated settings could not be loaded. Refresh "
 "to confirm the active category."
 msgstr ""
-"Kategorie obchodu byla uložena, ale aktualizovaná nastavení se nepodařilo "
-"načíst. Obnovte je a ověřte aktivní kategorii."
+"Winkelcategorie opgeslagen, maar de bijgewerkte instellingen konden niet "
+"worden geladen. Vernieuw om de actieve categorie te bevestigen."
 
 #: src/overview-screen.js:114
 msgid "Store context"
-msgstr "Kontext obchodu"
+msgstr "Winkelcontext"
 
 #: src/overview-screen.js:119
 msgid "Store locale"
-msgstr "Jazykové nastavení obchodu"
+msgstr "Winkeltaal"
 
 #: src/overview-screen.js:78
 msgid "Store profile"
-msgstr "Profil obchodu"
+msgstr "Winkelprofiel"
 
 #: src/read-access/read-access-panel.js:32
 msgid "Store read access"
-msgstr "Přístup ke čtení dat obchodu"
+msgstr "Leestoegang tot winkelgegevens"
 
 #: src/overview-screen.js:241
 msgid ""
 "Store settings could not be synchronized. Your connection is unchanged. "
 "Please retry."
 msgstr ""
-"Nastavení obchodu se nepodařilo synchronizovat. Připojení se nezměnilo. "
-"Zkuste to znovu."
+"De winkelinstellingen konden niet worden gesynchroniseerd. Uw verbinding is "
+"ongewijzigd. Probeer het opnieuw."
 
 #: src/overview-screen.js:251
 msgid "Store settings synchronized."
-msgstr "Nastavení obchodu bylo synchronizováno."
+msgstr "Winkelinstellingen gesynchroniseerd."
 
 #: src/billing/summary.js:175
 msgid "Submitting cancellation…"
-msgstr "Odesílání žádosti o zrušení…"
+msgstr "Annulering verzenden…"
 
 #: src/billing/cancel-dialog.js:92 src/billing/plan-catalogue.js:32
 msgid "Submitting…"
-msgstr "Odesílání…"
+msgstr "Verzenden…"
 
 #: src/billing/summary.js:130
 msgid "Subscription status"
-msgstr "Stav předplatného"
+msgstr "Abonnementsstatus"
 
 #: src/billing/hero.js:37
 msgid "Summary"
-msgstr "Souhrn"
+msgstr "Samenvatting"
 
 #: includes/Admin/NativeNavigation.php:44
 msgid "Support"
-msgstr "Podpora"
+msgstr "Ondersteuning"
 
 #: src/billing/plan-catalogue.js:36
 msgid "Switch to plan"
-msgstr "Přejít na tarif"
+msgstr "Overstappen naar abonnement"
 
 #: src/overview-screen.js:217
 msgid "Sync store settings"
-msgstr "Synchronizovat nastavení obchodu"
+msgstr "Winkelinstellingen synchroniseren"
 
 #: src/overview-screen.js:216
 msgid "Syncing…"
-msgstr "Synchronizace…"
+msgstr "Synchroniseren…"
 
 #: src/billing/capacity-summary.js:18
 msgid "Temporarily unavailable"
-msgstr "Dočasně nedostupné"
+msgstr "Tijdelijk niet beschikbaar"
 
 #: src/billing-screen.js:76
 msgid ""
 "The Moda Interact connection needs attention before billing can be loaded."
 msgstr ""
-"Před načtením fakturace je nutné vyřešit problém s připojením k Moda "
-"Interact."
+"De verbinding met Moda Interact vereist aandacht voordat "
+"factureringsgegevens kunnen worden geladen."
 
 #: src/recovery-settings/recovery-settings-screen.js:17
 msgid ""
 "The Moda Interact connection needs attention before categories can be "
 "updated."
 msgstr ""
-"Před aktualizací kategorií je nutné vyřešit problém s připojením k Moda "
-"Interact."
+"De verbinding met Moda Interact vereist aandacht voordat categorieën kunnen "
+"worden bijgewerkt."
 
 #: src/overview-screen.js:162
 msgid ""
 "The Moda Interact connection needs attention before store data can be loaded."
 msgstr ""
-"Před načtením údajů obchodu je nutné vyřešit problém s připojením k Moda "
-"Interact."
+"De verbinding met Moda Interact vereist aandacht voordat winkelgegevens "
+"kunnen worden geladen."
 
 #: src/billing-screen.js:35
 msgid ""
 "The billing change could not be completed. Your current plan remains "
 "unchanged."
 msgstr ""
-"Změnu fakturace se nepodařilo dokončit. Váš aktuální tarif se nezměnil."
+"De factureringswijziging kon niet worden voltooid. Uw huidige abonnement "
+"blijft ongewijzigd."
 
 #: src/billing-screen.js:46
 msgid "The billing request failed. Try again."
-msgstr "Požadavek na fakturaci selhal. Zkuste to znovu."
+msgstr "Het factureringsverzoek is mislukt. Probeer het opnieuw."
 
 #: src/billing/notices.js:82
 msgid "The cancellation needs reconciliation. Do not retry it automatically."
-msgstr "Zrušení je nutné ověřit. Nepokoušejte se je automaticky zopakovat."
+msgstr ""
+"De annulering moet worden gecontroleerd. Probeer het niet automatisch "
+"opnieuw."
 
 #: src/page/connection-panel.js:211
 msgid ""
 "The connection could not be completed. Check your connection and try again."
 msgstr ""
-"Připojení se nepodařilo dokončit. Zkontrolujte připojení a zkuste to znovu."
+"De verbinding kon niet worden voltooid. Controleer uw verbinding en probeer "
+"het opnieuw."
 
 #: src/page/connection-panel.js:150
 msgid "The connection status could not be checked. Try again."
-msgstr "Stav připojení se nepodařilo zkontrolovat. Zkuste to znovu."
+msgstr ""
+"De verbindingsstatus kon niet worden gecontroleerd. Probeer het opnieuw."
 
 #: src/page/connection-panel.js:173
 msgid "The connection status is unavailable. Contact support for help."
-msgstr "Stav připojení není dostupný. Požádejte o pomoc podporu."
+msgstr ""
+"De verbindingsstatus is niet beschikbaar. Neem contact op met ondersteuning "
+"voor hulp."
 
 #: src/recovery-settings/recovery-settings-screen.js:25
 msgid ""
 "The latest store settings do not show your change. Review the selection and "
 "try saving again."
 msgstr ""
-"Nejnovější nastavení obchodu neobsahuje vaši změnu. Zkontrolujte výběr a "
-"zkuste jej znovu uložit."
+"De nieuwste winkelinstellingen tonen uw wijziging niet. Controleer de "
+"selectie en probeer opnieuw op te slaan."
 
 #: src/page/connection-panel.js:54
 msgid ""
 "The local connection needs to be re-established. Your Moda account and store "
 "data have not been removed."
 msgstr ""
-"Místní připojení je nutné znovu navázat. Váš účet Moda ani údaje obchodu "
-"nebyly odstraněny."
+"De lokale verbinding moet opnieuw tot stand worden gebracht. Uw Moda-account "
+"en winkelgegevens zijn niet verwijderd."
 
 #: src/billing/plan-catalogue.js:142
 msgid "The plan catalogue could not be loaded."
-msgstr "Nabídku tarifů se nepodařilo načíst."
+msgstr "De abonnementencatalogus kon niet worden geladen."
 
 #: src/billing/notices.js:57
 msgid "The plan change needs reconciliation. Do not retry it automatically."
 msgstr ""
-"Změnu tarifu je nutné ověřit. Nepokoušejte se ji automaticky zopakovat."
+"De abonnementswijziging moet worden gecontroleerd. Probeer het niet "
+"automatisch opnieuw."
 
 #: src/billing-screen.js:31
 msgid ""
 "The provider result is not yet known. Refresh the billing summary or contact "
 "support; do not retry automatically."
 msgstr ""
-"Výsledek u poskytovatele zatím není znám. Obnovte přehled fakturace nebo "
-"kontaktujte podporu; žádost automaticky neopakujte."
+"De uitkomst bij de aanbieder is nog onbekend. Vernieuw het "
+"factureringsoverzicht of neem contact op met ondersteuning; probeer het niet "
+"automatisch opnieuw."
 
 #: src/billing/top-up-section.js
 msgid "The purchase could not be started."
-msgstr "Nákup se nepodařilo zahájit."
+msgstr "De aankoop kon niet worden gestart."
 
 #: src/page/connection-panel.js:137
 msgid ""
 "The saved local connection could not be verified. Contact support for help "
 "restoring the connection."
 msgstr ""
-"Uložené místní připojení se nepodařilo ověřit. Požádejte podporu o pomoc s "
-"jeho obnovením."
+"De opgeslagen lokale verbinding kon niet worden geverifieerd. Neem contact "
+"op met ondersteuning om de verbinding te herstellen."
 
 #: src/recovery-settings/recovery-settings-screen.js:13
 msgid ""
 "The selected category or prompt is no longer available. Refresh the "
 "catalogue and choose an available category."
 msgstr ""
-"Vybraná kategorie nebo šablona pokynů již není dostupná. Obnovte katalog a "
-"vyberte dostupnou kategorii."
+"De geselecteerde categorie of prompt is niet meer beschikbaar. Vernieuw de "
+"catalogus en kies een beschikbare categorie."
 
 #: src/overview-screen.js:182
 msgid "The store overview could not be verified. Try again."
-msgstr "Přehled obchodu se nepodařilo ověřit. Zkuste to znovu."
+msgstr "Het winkeloverzicht kon niet worden geverifieerd. Probeer het opnieuw."
 
 #: src/overview-screen.js:172
 msgid ""
 "The store overview is temporarily unavailable. Your connection and store "
 "data have not been changed."
 msgstr ""
-"Přehled obchodu je dočasně nedostupný. Připojení ani údaje obchodu se "
-"nezměnily."
+"Het winkeloverzicht is tijdelijk niet beschikbaar. Uw verbinding en "
+"winkelgegevens zijn niet gewijzigd."
 
 #: src/recovery-settings/recovery-settings-screen.js:137
 msgid "There are currently no selectable store categories."
-msgstr "Momentálně nejsou dostupné žádné kategorie k výběru."
+msgstr "Er zijn momenteel geen selecteerbare winkelcategorieën."
 
 #: src/page/connection-panel.js:117
 msgid ""
 "This WordPress site address differs from the address used for the Moda "
 "Interact connection. Contact support before changing the connection."
 msgstr ""
-"Adresa tohoto webu WordPress se liší od adresy použité pro připojení k Moda "
-"Interact. Před změnou připojení kontaktujte podporu."
+"Het adres van deze WordPress-site wijkt af van het adres dat voor de "
+"verbinding met Moda Interact is gebruikt. Neem contact op met ondersteuning "
+"voordat u de verbinding wijzigt."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This bundle already has a pending purchase. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"Tento balíček již čeká na zpracování nákupu. Před dalším pokusem obnovte "
-"přehled fakturace."
+"Voor deze bundel is al een aankoop in behandeling. Vernieuw het "
+"factureringsoverzicht voordat u het opnieuw probeert."
 
 #: src/billing/top-up-section.js
 msgid "This bundle is no longer available."
-msgstr "Tento balíček již není dostupný."
+msgstr "Deze bundel is niet meer beschikbaar."
 
 #: src/billing-screen.js:39
 msgid "This plan is no longer available. Refresh the plan catalogue."
-msgstr "Tento tarif už není dostupný. Obnovte nabídku tarifů."
+msgstr ""
+"Dit abonnement is niet meer beschikbaar. Vernieuw de abonnementencatalogus."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This purchase attempt could not be verified. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"Tento pokus o nákup se nepodařilo ověřit. Před dalším pokusem obnovte "
-"přehled fakturace."
+"Deze aankooppoging kon niet worden geverifieerd. Vernieuw het "
+"factureringsoverzicht voordat u het opnieuw probeert."
 
 #: includes/Admin/NativeNavigation.php:85
 msgid "This section is not yet available for WooCommerce."
-msgstr "Tato část zatím není pro WooCommerce dostupná."
+msgstr "Dit onderdeel is nog niet beschikbaar voor WooCommerce."
 
 #: src/page/connection-panel.js:28
 msgid "This store is not connected to Moda Interact."
-msgstr "Tento obchod není připojen k Moda Interact."
+msgstr "Deze winkel is niet verbonden met Moda Interact."
 
 #: src/overview-screen.js:127
 msgid "Time zone"
-msgstr "Časové pásmo"
+msgstr "Tijdzone"
 
 #: src/read-access/read-access-panel.js:46
 msgid ""
 "To revoke the key at the store, open WooCommerce > Settings > Advanced > "
 "REST API."
 msgstr ""
-"Chcete-li v obchodě odvolat klíč, otevřete WooCommerce > Nastavení > "
-"Pokročilé > REST API."
+"Om de sleutel in de winkel in te trekken, ga naar WooCommerce > Instellingen "
+"> Geavanceerd > REST API."
 
 #: src/billing/plan-catalogue.js:26
 #: src/recovery-settings/recovery-effective-summary.js:13
 #: src/recovery-settings/recovery-effective-summary.js:38
 msgid "Unavailable"
-msgstr "Nedostupné"
+msgstr "Niet beschikbaar"
 
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
 msgstr ""
-"Nepodařilo se potvrdit, zda byla kategorie uložena. Před dalším pokusem "
-"obnovte kategorie."
+"We konden niet bevestigen of uw categorie is opgeslagen. Vernieuw de "
+"categorieën voordat u het opnieuw probeert."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -931,397 +956,397 @@ msgstr "WooCommerce"
 
 #: src/page/connection-panel.js:82
 msgid "WordPress site"
-msgstr "Web WordPress"
+msgstr "WordPress-site"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased recovery credits"
-msgstr "Zakoupené kredity na obnovu"
+msgstr "Gekochte herstelcredits"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased credit history"
-msgstr "Historie zakoupených kreditů"
+msgstr "Geschiedenis van gekochte credits"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Review purchased credit lots and request refunds for unused credits."
 msgstr ""
-"Prohlédněte si zakoupené balíčky kreditů a požádejte o vrácení peněz za "
-"nevyužité kredity."
+"Bekijk gekochte creditpakketten en vraag terugbetaling aan voor ongebruikte "
+"credits."
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Manage purchased credits"
-msgstr "Spravovat zakoupené kredity"
+msgstr "Gekochte credits beheren"
 
 #: src/billing/plan-catalogue.js
 msgid "Subscription plans"
-msgstr "Předplatné a tarify"
+msgstr "Abonnementen"
 
 #: src/billing/plan-catalogue.js
 msgid "Choose the plan that fits your recovery volume"
-msgstr "Vyberte tarif, který odpovídá vašemu objemu obnov"
+msgstr "Kies het abonnement dat past bij je herstelvolume"
 
 msgid "Awaiting confirmation"
-msgstr "Čeká se na potvrzení"
+msgstr "Wachten op bevestiging"
 
 msgid "Active"
-msgstr "Aktivní"
+msgstr "Actief"
 
 msgid "Refund pending"
-msgstr "Vrácení peněz čeká"
+msgstr "Terugbetaling in behandeling"
 
 msgid "Completed"
-msgstr "Dokončeno"
+msgstr "Voltooid"
 
 msgid "Refunded"
-msgstr "Vráceno"
+msgstr "Terugbetaald"
 
 msgid "Refund request being prepared"
-msgstr "Připravuje se žádost o vrácení peněz"
+msgstr "Terugbetalingsverzoek wordt voorbereid"
 
 msgid "Refund completed"
-msgstr "Vrácení peněz dokončeno"
+msgstr "Terugbetaling voltooid"
 
 msgid "Refund rejected"
-msgstr "Vrácení peněz zamítnuto"
+msgstr "Terugbetaling afgewezen"
 
 msgid "Refund cancelled"
-msgstr "Vrácení peněz zrušeno"
+msgstr "Terugbetaling geannuleerd"
 
 msgid "Refund needs review"
-msgstr "Vrácení peněz vyžaduje kontrolu"
+msgstr "Terugbetaling moet worden beoordeeld"
 
 msgid "Original credits"
-msgstr "Původní kredity"
+msgstr "Oorspronkelijke credits"
 
 msgid "Current credits"
-msgstr "Aktuální kredity"
+msgstr "Huidige credits"
 
 msgid "Reserved / in progress"
-msgstr "Rezervováno / probíhá"
+msgstr "Gereserveerd / in behandeling"
 
 msgid "Available now"
-msgstr "Nyní k dispozici"
+msgstr "Nu beschikbaar"
 
 msgid "Credits held for refund"
-msgstr "Kredity zadržené pro vrácení peněz"
+msgstr "Credits gereserveerd voor terugbetaling"
 
 msgid "Purchase date"
-msgstr "Datum nákupu"
+msgstr "Aankoopdatum"
 
 msgid "Original purchase amount"
-msgstr "Původní částka nákupu"
+msgstr "Oorspronkelijk aankoopbedrag"
 
 msgid "Purchase"
-msgstr "Nákup"
+msgstr "Aankoop"
 
 msgid "All"
-msgstr "Vše"
+msgstr "Alles"
 
 msgid "Purchase history filters"
-msgstr "Filtry historie nákupů"
+msgstr "Filters voor aankoopgeschiedenis"
 
 msgid "This purchase already has a refund request."
-msgstr "U tohoto nákupu již existuje žádost o vrácení peněz."
+msgstr "Voor deze aankoop is al een terugbetaling aangevraagd."
 
 msgid "This purchase is not eligible for a refund."
-msgstr "Na tento nákup se nevztahuje vrácení peněz."
+msgstr "Deze aankoop komt niet in aanmerking voor terugbetaling."
 
 msgid "Request refund on WooCommerce.com"
-msgstr "Požádat o vrácení peněz na WooCommerce.com"
+msgstr "Terugbetaling aanvragen op WooCommerce.com"
 
 msgid "Opens WooCommerce.com in a new tab"
-msgstr "Otevře WooCommerce.com na nové kartě"
+msgstr "Opent WooCommerce.com in een nieuw tabblad"
 
 msgid "Purchase history pages"
-msgstr "Stránky historie nákupů"
+msgstr "Pagina's van de aankoopgeschiedenis"
 
 msgid "%s per page"
-msgstr "%s na stránku"
+msgstr "%s per pagina"
 
 msgid "%1$s–%2$s of %3$s"
-msgstr "%1$s-%2$s z %3$s"
+msgstr "%1$s-%2$s van %3$s"
 
 msgid "Previous"
-msgstr "Předchozí"
+msgstr "Vorige"
 
 msgid "Page %1$s of %2$s"
-msgstr "Strana %1$s z %2$s"
+msgstr "Pagina %1$s van %2$s"
 
 msgid "Next"
-msgstr "Další"
+msgstr "Volgende"
 
 msgid "Loading purchase history…"
-msgstr "Načítání historie nákupů…"
+msgstr "Aankoopgeschiedenis laden…"
 
 msgid "Purchase history could not be loaded. Please try again."
-msgstr "Historii nákupů se nepodařilo načíst. Zkuste to znovu."
+msgstr "De aankoopgeschiedenis kon niet worden geladen. Probeer het opnieuw."
 
 msgid "No purchases match this view."
-msgstr "Tomuto zobrazení neodpovídají žádné nákupy."
+msgstr "Geen aankopen komen overeen met deze weergave."
 
 msgid "Back to billing"
-msgstr "Zpět na fakturaci"
+msgstr "Terug naar facturering"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
-msgstr "Všechny stavy"
+msgstr "Alle statussen"
 
 #: src/recoveries/filters/recovery-filter-form.js:91
 msgid "Apply filters"
-msgstr "Použít filtry"
+msgstr "Filters toepassen"
 
 #: src/recoveries/recoveries-header.js:12
 msgid "Browse recovery attempts and their latest outcomes."
-msgstr "Procházejte pokusy o obnovení a jejich nejnovější výsledky."
+msgstr "Bekijk herstelpogingen en hun laatste resultaten."
 
 #: src/recoveries/filters/recovery-filter-form.js:9
 #: src/recoveries/list/recovery-status-badge.js:10
 msgid "Cancelled"
-msgstr "Zrušeno"
+msgstr "Geannuleerd"
 
 #: src/recoveries/list/recovery-row.js:33
 msgid "Checkout value"
-msgstr "Hodnota pokladny"
+msgstr "Checkoutwaarde"
 
 #. translators: %s: checkout date.
 #: src/recoveries/list/recovery-row.js:25
 msgid "Checkout · %s"
-msgstr "Pokladna · %s"
+msgstr "Checkout · %s"
 
 #: src/recoveries/filters/recovery-filter-form.js:101
 msgid "Choose valid dates, up to 366 days, ending no later than today."
-msgstr "Vyberte platná data, nejvýše 366 dní, končící nejpozději dnes."
+msgstr "Kies geldige datums, maximaal 366 dagen, eindigend uiterlijk vandaag."
 
 #: src/recoveries/filters/recovery-filter-panel.js:37
 msgid "Clear filters"
-msgstr "Vymazat filtry"
+msgstr "Filters wissen"
 
 #: src/recoveries/filters/recovery-date-presets.js:8
 #: src/recoveries/filters/recovery-date-presets.js:40
 msgid "Custom dates"
-msgstr "Vlastní data"
+msgstr "Aangepaste datums"
 
 #: src/recoveries/list/recovery-status-badge.js:5
 msgid "Detected"
-msgstr "Zjištěno"
+msgstr "Gedetecteerd"
 
 #: src/recoveries/list/recovery-status-badge.js:7
 msgid "Engaged"
-msgstr "Zapojeno"
+msgstr "Betrokken"
 
 #: src/recoveries/filters/recovery-filter-form.js:8
 #: src/recoveries/list/recovery-status-badge.js:9
 msgid "Expired"
-msgstr "Vypršelo"
+msgstr "Verlopen"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "From"
-msgstr "Od"
+msgstr "Van"
 
 #: src/recoveries/list/recovery-row.js:22
 msgid "Guest"
-msgstr "Host"
+msgstr "Gast"
 
 #: src/recoveries/filters/recovery-date-presets.js:7
 msgid "Last 30 days"
-msgstr "Posledních 30 dní"
+msgstr "Afgelopen 30 dagen"
 
 #: src/recoveries/filters/recovery-date-presets.js:6
 msgid "Last 7 days"
-msgstr "Posledních 7 dní"
+msgstr "Afgelopen 7 dagen"
 
 #: src/recoveries/states/recovery-results-state.js:7
 msgid "Loading recoveries…"
-msgstr "Načítání obnovení…"
+msgstr "Herstelpogingen laden…"
 
 #: src/recoveries/list/recovery-status-badge.js:6
 msgid "Message sent"
-msgstr "Zpráva odeslána"
+msgstr "Bericht verzonden"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No matching recoveries"
-msgstr "Žádná odpovídající obnovení"
+msgstr "Geen passende herstelpogingen"
 
 #: src/recoveries/filters/recovery-filter-form.js:6
 msgid "Ongoing"
-msgstr "Probíhá"
+msgstr "Lopend"
 
 #: src/recoveries/states/recovery-results-state.js:9
 msgid "Recoveries could not be loaded."
-msgstr "Obnovení se nepodařilo načíst."
+msgstr "Herstelpogingen konden niet worden geladen."
 
 #: src/recoveries/states/recovery-results-state.js:6
 msgid "Recovery data is not connected."
-msgstr "Data obnovení zatím nejsou připojena."
+msgstr "Herstelgegevens zijn nog niet gekoppeld."
 
 #: src/recoveries/list/recovery-pagination.js:9
 msgid "Recovery pages"
-msgstr "Stránky obnovení"
+msgstr "Herstelpagina’s"
 
 #: src/recoveries/states/recovery-results-state.js:20
 msgid "Recovery records will appear after the read API is connected."
-msgstr "Záznamy obnovení se zobrazí po připojení rozhraní API pro čtení."
+msgstr "Herstelrecords verschijnen zodra de lees-API is gekoppeld."
 
 #: src/recoveries/recoveries-header.js:22
 msgid "Refresh"
-msgstr "Obnovit"
+msgstr "Vernieuwen"
 
 #: src/recoveries/filters/recovery-filter-form.js:54
 msgid "Search customer"
-msgstr "Hledat zákazníka"
+msgstr "Klant zoeken"
 
 #: src/recoveries/list/recovery-row.js:35
 msgid "Started"
-msgstr "Zahájeno"
+msgstr "Gestart"
 
 #: src/recoveries/filters/recovery-filter-form.js:70
 #: src/recoveries/list/recovery-row.js:31
 msgid "Status"
-msgstr "Stav"
+msgstr "Status"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "To"
-msgstr "Do"
+msgstr "Tot"
 
 #: src/recoveries/filters/recovery-date-presets.js:5
 msgid "Today"
-msgstr "Dnes"
+msgstr "Vandaag"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No recoveries yet"
-msgstr "Zatím žádná obnovení"
+msgstr "Nog geen herstelpogingen"
 
 #: src/recoveries/states/recovery-results-state.js:32
 msgid "Recovery records will appear here when recovery starts."
-msgstr "Záznamy se zde zobrazí po zahájení obnovení."
+msgstr "Gegevens verschijnen hier zodra een herstelpoging begint."
 
 #: src/recoveries/states/recovery-results-state.js:35
 msgid "Try another date range, customer or status."
-msgstr "Zkuste jiný rozsah dat, zákazníka nebo stav."
+msgstr "Probeer een ander datumbereik, een andere klant of status."
 
 #: includes/Checkout/CheckoutOutreachOfferChoicePresenter.php:61
 msgid "Try the offered coupons instead"
-msgstr "Zkusit místo toho nabídnuté kupóny"
+msgstr "Probeer in plaats daarvan de aangeboden coupons"
 
 #: src/recoveries/detail/conversation/conversation-message.js:36
 msgid "Automated message"
-msgstr "Automatická zpráva"
+msgstr "Automatisch bericht"
 
 #: src/recoveries/detail/recovery-detail-screen.js:16
 msgid "Back to recoveries"
-msgstr "Zpět na obnovení"
+msgstr "Terug naar herstelacties"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:18
 #: src/recoveries/detail/conversation/conversation-panel.js:26
 msgid "Conversation"
-msgstr "Konverzace"
+msgstr "Gesprek"
 
 #: src/recoveries/detail/conversation/conversation-message.js:35
 msgid "Customer"
-msgstr "Zákazník"
+msgstr "Klant"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:30
 msgid "Jump to latest"
-msgstr "Přejít na nejnovější"
+msgstr "Naar nieuwste berichten"
 
 #: src/recoveries/detail/conversation/conversation-message.js:34
 msgid "Moda assistant"
-msgstr "Asistent Moda"
+msgstr "Moda-assistent"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:39
 msgid "No conversation recorded."
-msgstr "Žádná zaznamenaná konverzace."
+msgstr "Geen gesprek vastgelegd."
 
 #: src/recoveries/detail/context/related-recoveries.js:32
 msgid "No related recoveries."
-msgstr "Žádná související obnovení."
+msgstr "Geen gerelateerde herstelacties."
 
 #: src/recoveries/detail/recovery-detail-header.js:14
 #: src/recoveries/detail/recovery-detail-header.js:17
 msgid "Recovery details"
-msgstr "Podrobnosti obnovení"
+msgstr "Details herstelactie"
 
 #: src/recoveries/detail/recovery-detail-screen.js:20
 msgid "Recovery unavailable."
-msgstr "Obnovení není dostupné."
+msgstr "Herstelactie niet beschikbaar."
 
 #: src/recoveries/detail/context/related-recoveries.js:15
 #: src/recoveries/detail/context/related-recoveries.js:35
 msgid "Related recoveries"
-msgstr "Související obnovení"
+msgstr "Gerelateerde herstelacties"
 
 #: src/recoveries/detail/conversation/conversation-message.js:37
 msgid "Team member"
-msgstr "Člen týmu"
+msgstr "Teamlid"
 
 #: src/recoveries/detail/states/detail-section-state.js:8
 msgid "This section could not be loaded."
-msgstr "Tuto sekci se nepodařilo načíst."
+msgstr "Dit onderdeel kon niet worden geladen."
 
 #: src/recoveries/detail/conversation/conversation-message.js:51
 msgid "Transcription unavailable"
-msgstr "Přepis není dostupný"
+msgstr "Transcriptie niet beschikbaar"
 
 #: src/recoveries/detail/conversation/conversation-message.js:38
 msgid "Unknown sender"
-msgstr "Neznámý odesílatel"
+msgstr "Onbekende afzender"
 
 #: src/recoveries/detail/conversation/conversation-message.js:54
 msgid "Unsupported message"
-msgstr "Nepodporovaná zpráva"
+msgstr "Niet-ondersteund bericht"
 
 #: src/recoveries/detail/conversation/conversation-message.js:48
 msgid "Voice message"
-msgstr "Hlasová zpráva"
+msgstr "Spraakbericht"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Pending"
-msgstr "Čeká"
+msgstr "In afwachting"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Sent"
-msgstr "Odesláno"
+msgstr "Verzonden"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Delivered"
-msgstr "Doručeno"
+msgstr "Afgeleverd"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Read"
-msgstr "Přečteno"
+msgstr "Gelezen"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Failed"
-msgstr "Selhalo"
+msgstr "Mislukt"
 
 #: src/recovery-settings/recovery-behaviour-panel.js:62
 msgid "Save recovery behaviour"
-msgstr "Uložit chování obnovy"
+msgstr "Herstelgedrag opslaan"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:56
 msgid "Review the recovery settings and try again."
-msgstr "Zkontrolujte nastavení obnovy a zkuste to znovu."
+msgstr "Controleer de instellingen en probeer het opnieuw."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:89
 msgid ""
 "Discount assistance follows the offer choice below, for both Free and Paid "
 "plans. Follow-ups remain separately chargeable."
 msgstr ""
-"Pomoc se slevami se řídí volbou níže u bezplatných i placených tarifů. "
-"Následné zprávy se účtují zvlášť."
+"Kortingshulp volgt de onderstaande keuze voor gratis en betaalde "
+"abonnementen. Vervolgberichten worden apart berekend."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:104
 #: src/recovery-settings/recovery-behaviour-fields.js:118
 msgid "Start recovery after (minutes) of checkout inactivity"
-msgstr "Spustit obnovu po (minutách) neaktivity pokladny"
+msgstr "Herstel starten na (minuten) inactiviteit bij het afrekenen"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:151
 #: src/recovery-settings/recovery-behaviour-fields.js:169
 msgid "Send one follow-up when the customer has not replied"
-msgstr "Odeslat jednu následnou zprávu, pokud zákazník neodpověděl"
+msgstr "Eén opvolging sturen als de klant niet heeft gereageerd"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:179
 msgid "After (minutes)"
-msgstr "Po (minutách)"
+msgstr "Na (minuten)"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:195
 msgid ""
@@ -1330,305 +1355,312 @@ msgid ""
 "up is a new proactive recovery attempt and uses another recovery credit. "
 "Follow-up timing is measured from the last proactive recovery message sent."
 msgstr ""
-"Odpověď zákazníka nepoužije další kredit obnovy. Naplánovaná následná zpráva "
-"je nový proaktivní pokus a použije další kredit obnovy. Čas se měří od "
-"poslední odeslané proaktivní zprávy."
+"Een antwoord van de klant gebruikt geen extra hersteltegoed. Een geplande "
+"opvolging is een nieuwe proactieve poging en gebruikt extra hersteltegoed. "
+"De tijd wordt gemeten vanaf het laatst verzonden proactieve bericht."
 
 #: src/recovery-settings/recovery-offer-choices.js:63
 msgid "WooCommerce coupon selection is not yet available."
-msgstr "Výběr kupónů WooCommerce zatím není dostupný."
+msgstr "Het selecteren van WooCommerce-kortingsbonnen is nog niet beschikbaar."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour saved."
-msgstr "Chování obnovy bylo uloženo."
+msgstr "Herstelgedrag opgeslagen."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid ""
 "Recovery settings changed elsewhere. Refresh to review the latest policy "
 "before saving again. Your edits are still visible."
 msgstr ""
-"Nastavení obnovy byla změněna jinde. Před dalším uložením je aktualizujte a "
-"zkontrolujte nejnovější pravidla. Vaše úpravy jsou stále viditelné."
+"De herstelinstellingen zijn elders gewijzigd. Vernieuw om het nieuwste "
+"beleid te bekijken voordat je opnieuw opslaat. Je wijzigingen blijven "
+"zichtbaar."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour could not be saved. Your edits are still visible."
-msgstr "Chování obnovy se nepodařilo uložit. Vaše úpravy jsou stále viditelné."
+msgstr ""
+"Het herstelgedrag kon niet worden opgeslagen. Je wijzigingen blijven "
+"zichtbaar."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery settings could not be loaded. Refresh to retry."
 msgstr ""
-"Nastavení obnovy se nepodařilo načíst. Aktualizujte je a zkuste to znovu."
+"De herstelinstellingen konden niet worden geladen. Vernieuw om opnieuw te "
+"proberen."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Refreshing will replace unsaved recovery changes."
-msgstr "Aktualizace nahradí neuložené změny obnovy."
+msgstr "Vernieuwen vervangt niet-opgeslagen herstelwijzigingen."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 0 and 10,080."
-msgstr "Zadejte celé číslo minut od 0 do 10 080."
+msgstr "Voer een geheel aantal minuten in tussen 0 en 10.080."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 60 and 10,080."
-msgstr "Zadejte celé číslo minut od 60 do 10 080."
+msgstr "Voer een geheel aantal minuten in tussen 60 en 10.080."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Browse coupons"
-msgstr "Procházet kupóny"
+msgstr "Coupons bekijken"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid ""
 "Preview only. Coupon choices are not saved or used in recovery messages."
 msgstr ""
-"Pouze náhled. Výběr kupónu se neukládá ani nepoužívá v zprávách o obnovení "
-"nákupu."
+"Alleen voorbeeld. Geselecteerde coupons worden niet opgeslagen of gebruikt "
+"in herstelberichten."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search coupons"
-msgstr "Hledat kupóny"
+msgstr "Coupons zoeken"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search"
-msgstr "Hledat"
+msgstr "Zoeken"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Coupons could not be loaded."
-msgstr "Kupóny se nepodařilo načíst."
+msgstr "Coupons konden niet worden geladen."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "No coupons found."
-msgstr "Nebyly nalezeny žádné kupóny."
+msgstr "Geen coupons gevonden."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Review required"
-msgstr "Vyžaduje ověření"
+msgstr "Controle vereist"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Select for preview: %s"
-msgstr "Vybrat pro náhled: %s"
+msgstr "Selecteren voor voorbeeld: %s"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "%s selected"
-msgstr "Vybráno: %s"
+msgstr "%s geselecteerd"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Select at least one coupon."
-msgstr "Vyberte alespoň jeden kupón."
+msgstr "Selecteer ten minste één kortingsbon."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Discard changes"
-msgstr "Zahodit změny"
+msgstr "Wijzigingen ongedaan maken"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "No discount will be offered."
-msgstr "Nebude nabídnuta žádná sleva."
+msgstr "Er wordt geen korting aangeboden."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "This saves your preference; it does not send or redeem a coupon."
-msgstr "Tím se pouze uloží vaše volba; kupón se neodešle ani neuplatní."
+msgstr ""
+"Hiermee wordt alleen je voorkeur opgeslagen; er wordt geen coupon verzonden "
+"of ingewisseld."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Coupon synchronisation is pending or unavailable."
-msgstr "Synchronizace kupónů čeká na dokončení nebo není dostupná."
+msgstr "Het synchroniseren van coupons is in behandeling of niet beschikbaar."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Retry coupons"
-msgstr "Zkusit znovu načíst kupóny"
+msgstr "Coupons opnieuw laden"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "WooCommerce determines whether a coupon can be redeemed."
-msgstr "WooCommerce určuje, zda lze kupón uplatnit."
+msgstr "WooCommerce bepaalt of een coupon kan worden ingewisseld."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Choose promotional recovery credits available to your store."
-msgstr "Vyberte propagační kredity na obnovení dostupné pro váš obchod."
+msgstr "Kies promotionele herstelcredits die beschikbaar zijn voor je winkel."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Current promotion"
-msgstr "Aktuální akce"
+msgstr "Huidige promotie"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Available promotions"
-msgstr "Dostupné akce"
+msgstr "Beschikbare promoties"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion history"
-msgstr "Historie akcí"
+msgstr "Promotiegeschiedenis"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion offers are not yet available for WooCommerce."
-msgstr "Propagační nabídky zatím nejsou pro WooCommerce dostupné."
+msgstr "Promotieaanbiedingen zijn nog niet beschikbaar voor WooCommerce."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Select promotion"
-msgstr "Vybrat akci"
+msgstr "Promotie selecteren"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotions available."
-msgstr "Žádné dostupné akce."
+msgstr "Geen promoties beschikbaar."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotion history."
-msgstr "Žádná historie akcí."
+msgstr "Geen promotiegeschiedenis."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "%s credits"
-msgstr "%s kreditů"
+msgstr "%s tegoedpunten"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Expires %s"
-msgstr "Platí do %s"
+msgstr "Verloopt op %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Remaining %s"
-msgstr "Zbývá: %s"
+msgstr "Resterend: %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Previously claimed"
-msgstr "Již využito"
+msgstr "Eerder geclaimd"
 
 #: src/promotions/presentation.js
 msgid "Exhausted"
-msgstr "Vyčerpáno"
+msgstr "Opgebruikt"
 
 #: src/promotions/presentation.js
 msgid "Granted %s"
-msgstr "Přiděleno: %s"
+msgstr "Toegekend: %s"
 
 #: src/promotions/presentation.js
 msgid "Used %s"
-msgstr "Využito: %s"
+msgstr "Gebruikt: %s"
 
 #: src/promotions/presentation.js
 msgid "Selected %s"
-msgstr "Vybráno %s"
+msgstr "Geselecteerd op %s"
 
 msgid "Contact Moda support and review your messages."
-msgstr "Kontaktujte podporu Moda a prohlédněte si své zprávy."
+msgstr "Neem contact op met Moda Support en bekijk uw berichten."
 
 msgid "Support messages are not yet available for WooCommerce."
-msgstr "Zprávy podpory zatím nejsou pro WooCommerce dostupné."
+msgstr "Supportberichten zijn nog niet beschikbaar voor WooCommerce."
 
 msgid "Support messages could not be loaded."
-msgstr "Zprávy podpory se nepodařilo načíst."
+msgstr "Supportberichten konden niet worden geladen."
 
 msgid "No messages yet."
-msgstr "Zatím žádné zprávy."
+msgstr "Nog geen berichten."
 
 msgid "Support thread"
-msgstr "Konverzace s podporou"
+msgstr "Supportgesprek"
 
 msgid "Support pages"
-msgstr "Stránky podpory"
+msgstr "Supportpagina’s"
 
 msgid "You"
-msgstr "Vy"
+msgstr "U"
 
 msgid "System"
-msgstr "Systém"
+msgstr "Systeem"
 
 msgid "Moda Support"
-msgstr "Podpora Moda"
+msgstr "Ondersteuning van Moda"
 
 msgid "Unread"
-msgstr "Nepřečtené"
+msgstr "Ongelezen"
 
 msgid "Translation unavailable"
-msgstr "Překlad není dostupný"
+msgstr "Vertaling niet beschikbaar"
 
 msgid "Translation pending"
-msgstr "Čeká na překlad"
+msgstr "Vertaling in behandeling"
 
 msgid "View translation"
-msgstr "Zobrazit překlad"
+msgstr "Vertaling bekijken"
 
 msgid "View original"
-msgstr "Zobrazit originál"
+msgstr "Origineel bekijken"
 
 msgid "View conversation"
-msgstr "Zobrazit konverzaci"
+msgstr "Gesprek bekijken"
 
 msgid "View billing"
-msgstr "Zobrazit fakturaci"
+msgstr "Facturering bekijken"
 
 msgid "Contact support"
-msgstr "Kontaktovat podporu"
+msgstr "Contact opnemen met support"
 
 msgid "Message"
-msgstr "Zpráva"
+msgstr "Bericht"
 
 msgid "Sending…"
-msgstr "Odesílání…"
+msgstr "Verzenden…"
 
 msgid "Send"
-msgstr "Odeslat"
+msgstr "Verzenden"
 
 msgid "Sending support messages is not yet available for WooCommerce."
-msgstr "Odesílání zpráv podpoře zatím není pro WooCommerce dostupné."
+msgstr ""
+"Het verzenden van supportberichten is nog niet beschikbaar voor WooCommerce."
 
 msgid "Enter 1 to 500 characters."
-msgstr "Zadejte 1 až 500 znaků."
+msgstr "Voer 1 tot 500 tekens in."
 
 msgid "The message could not be sent."
-msgstr "Zprávu se nepodařilo odeslat."
+msgstr "Het bericht kon niet worden verzonden."
 
 msgid "You do not have permission to view support messages."
-msgstr "Nemáte oprávnění prohlížet zprávy podpory."
+msgstr "U hebt geen toestemming om supportberichten te bekijken."
 
 #: src/recovery-settings/feature-preferences-panel.js:8
 msgid "Feature preferences are not yet available for this WooCommerce store. No feature settings have been changed."
-msgstr "Nastavení funkcí zatím není pro tento obchod WooCommerce dostupné. Žádná nastavení nebyla změněna."
+msgstr "Functievoorkeuren zijn nog niet beschikbaar voor deze WooCommerce-winkel. Er zijn geen instellingen gewijzigd."
 
 #: src/recovery-settings/feature-preferences-panel.js:13
 msgid "You do not have permission to view these feature settings."
-msgstr "Nemáte oprávnění zobrazit tato nastavení funkcí."
+msgstr "Je hebt geen toestemming om deze functie-instellingen te bekijken."
 
 #: src/recovery-settings/feature-preferences-panel.js:18
 msgid "Feature settings changed elsewhere. Refresh to review the latest settings."
-msgstr "Nastavení funkcí se změnilo jinde. Obnovte stránku a zkontrolujte aktuální nastavení."
+msgstr "Functie-instellingen zijn elders gewijzigd. Vernieuw om de laatste instellingen te zien."
 
 #: src/recovery-settings/feature-preferences-panel.js:23
 msgid "Feature settings could not be loaded or saved. Refresh to retry."
-msgstr "Nastavení funkcí nelze načíst ani uložit. Obnovte stránku a zkuste to znovu."
+msgstr "Functie-instellingen konden niet worden geladen of opgeslagen. Vernieuw en probeer opnieuw."
 
 #: src/recovery-settings/feature-preferences-panel.js:95
 msgid "Conversation features"
-msgstr "Funkce konverzací"
+msgstr "Gespreksfuncties"
 
 #: src/recovery-settings/feature-preferences-panel.js:97
 msgid "Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only."
-msgstr "Základní konverzační funkce jsou vždy zapnuté. Volitelné funkce můžete zapnout nebo vypnout; změny se použijí pouze na nové konverzace."
+msgstr "Kernfuncties voor gesprekken zijn altijd ingeschakeld. Je kunt optionele functies in- of uitschakelen; wijzigingen gelden alleen voor nieuwe gesprekken."
 
 #: src/recovery-settings/feature-preferences-panel.js:113
 msgid "No eligible features are available on your current plan."
-msgstr "Ve vašem aktuálním tarifu nejsou dostupné žádné vhodné funkce."
+msgstr "Geen geschikte functies beschikbaar in uw huidige abonnement."
 
 #: src/recovery-settings/feature-preferences-panel.js:141
 msgid "Optional"
-msgstr "Volitelné"
+msgstr "Optioneel"
 
 #: src/recovery-settings/feature-preferences-panel.js:41
 msgid "Always enabled"
-msgstr "Vždy zapnuto"
+msgstr "Altijd ingeschakeld"
 
 #: src/recovery-settings/feature-preferences-panel.js:44 src/recovery-settings/whatsapp-consent-guidance.js:51
 msgid "Currently enabled"
-msgstr "Nyní zapnuto"
+msgstr "Momenteel ingeschakeld"
 
 #: src/recovery-settings/feature-preferences-panel.js:45 src/recovery-settings/whatsapp-consent-guidance.js:52
 msgid "Currently disabled"
-msgstr "Nyní vypnuto"
+msgstr "Momenteel uitgeschakeld"
 
 #: src/recovery-settings/feature-preferences-panel.js:160
 msgid "Refresh features"
-msgstr "Obnovit funkce"
+msgstr "Functies vernieuwen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:28
 msgid "Source name"
-msgstr "Název zdroje"
+msgstr "Naam van de bron"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:30
 msgid "Purpose"
-msgstr "Účel"
+msgstr "Doel"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:36
 msgid "URL"
@@ -1636,1324 +1668,1324 @@ msgstr "URL (https)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:45
 msgid "Add web page"
-msgstr "Přidat webovou stránku"
+msgstr "Webpagina toevoegen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:46
 msgid "Upload file"
-msgstr "Nahrát soubor"
+msgstr "Bestand uploaden"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:16
 msgid "You do not have permission to manage knowledge sources."
-msgstr "Nemáte oprávnění spravovat zdroje znalostí."
+msgstr "Je hebt geen toestemming om kennisbronnen te beheren."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:17
 msgid "Knowledge sources changed elsewhere. Refresh to review them."
-msgstr "Zdroje znalostí byly změněny jinde. Obnovte stránku a zkontrolujte je."
+msgstr "Kennisbronnen zijn elders gewijzigd. Vernieuw om ze te bekijken."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:18
 msgid "Knowledge sources could not be loaded. Try again later."
-msgstr "Zdroje znalostí se nepodařilo načíst. Zkuste to později."
+msgstr "Kennisbronnen konden niet worden geladen. Probeer het later opnieuw."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:24
 msgid "Merchant Knowledge"
-msgstr "Znalosti obchodu"
+msgstr "Winkelkennis"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "Merchant Knowledge configuration is unavailable on the current plan."
-msgstr "Konfigurace znalostí obchodu není v aktuálním plánu dostupná."
+msgstr "De configuratie van winkelkennis is niet beschikbaar in het huidige abonnement."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:7
 msgid "Ready"
-msgstr "Připraveno"
+msgstr "Gereed"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:10
 msgid "Processing"
-msgstr "Zpracovává se"
+msgstr "Wordt verwerkt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:18
 msgid "No knowledge sources configured."
-msgstr "Nejsou nakonfigurovány žádné zdroje znalostí."
+msgstr "Geen kennisbronnen geconfigureerd."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:20
 msgid "Move source up"
-msgstr "Přesunout zdroj nahoru"
+msgstr "Bron omhoog verplaatsen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:21
 msgid "Move source down"
-msgstr "Přesunout zdroj dolů"
+msgstr "Bron omlaag verplaatsen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:23
 msgid "Edit"
-msgstr "Upravit"
+msgstr "Bewerken"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:24
 msgid "Replace file"
-msgstr "Nahradit soubor"
+msgstr "Bestand vervangen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:25
 msgid "Delete"
-msgstr "Smazat"
+msgstr "Verwijderen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:38
 msgid "Processing failed"
-msgstr "Zpracování se nezdařilo"
+msgstr "Verwerking mislukt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "%1$s of %2$s sources configured"
-msgstr "Nakonfigurováno %1$s z %2$s zdrojů"
+msgstr "%1$s van %2$s bronnen geconfigureerd"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:62
 msgid "%s active content units"
-msgstr "%s aktivních jednotek obsahu"
+msgstr "%s actieve inhoudseenheden"
 
 msgid "CSV spreadsheet"
-msgstr "Tabulka CSV"
+msgstr "CSV-spreadsheet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:37
 msgid "Company information"
-msgstr "Informace o společnosti"
+msgstr "Bedrijfsinformatie"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:87
 msgid "Configured — over current source limit"
-msgstr "Nakonfigurováno — překročen aktuální limit zdrojů"
+msgstr "Geconfigureerd — boven huidige bronlimiet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:72
 msgid "Configured — processing paused"
-msgstr "Nakonfigurováno — zpracování pozastaveno"
+msgstr "Geconfigureerd — verwerking gepauzeerd"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:82
 msgid "Configured — source type unavailable"
-msgstr "Nakonfigurováno — typ zdroje není dostupný"
+msgstr "Geconfigureerd — brontype niet beschikbaar"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:77
 msgid "Configured — unavailable on current plan"
-msgstr "Nakonfigurováno — v aktuálním plánu nedostupné"
+msgstr "Geconfigureerd — niet beschikbaar in huidig abonnement"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:39
 msgid "Customer support"
-msgstr "Zákaznická podpora"
+msgstr "Klantenservice"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:79
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:40
 msgid "Data format"
-msgstr "Formát dat"
+msgstr "Gegevensformaat"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:62
 msgid "Excel spreadsheet (.xlsx)"
-msgstr "Tabulka Excel (.xlsx)"
+msgstr "Excel-spreadsheet (.xlsx)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:3
 msgid "File"
-msgstr "Soubor"
+msgstr "Bestand"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:43
 msgid "Frequently asked questions"
-msgstr "Časté dotazy"
+msgstr "Veelgestelde vragen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
 msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
-msgstr "Zpracování a vyhledávání jsou vypnuté, dokud nejsou Znalosti obchodu povoleny. Nakonfigurované zdroje zůstávají zachovány."
+msgstr "Inname en ophalen zijn uitgeschakeld totdat Winkelkennis is ingeschakeld. Geconfigureerde bronnen blijven behouden."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:50
 msgid "Language"
-msgstr "Jazyk"
+msgstr "Taal"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:68
 msgid "Last processed %s"
-msgstr "Naposledy zpracováno: %s"
+msgstr "Laatst verwerkt: %s"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:108
 msgid "Maximum upload size: %s bytes"
-msgstr "Maximální velikost nahrávaného souboru: %s bajtů"
+msgstr "Maximale uploadgrootte: %s bytes"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:57
 msgid "No URL recorded"
-msgstr "Není zaznamenána žádná URL"
+msgstr "Geen URL vastgelegd"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:50
 msgid "No web page source types are available for this plan."
-msgstr "Pro tento plán nejsou dostupné žádné typy zdrojů webových stránek."
+msgstr "Er zijn voor dit abonnement geen bronsoorten voor webpagina’s beschikbaar."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:41
 msgid "Policies"
-msgstr "Zásady"
+msgstr "Beleid"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:49
 msgid "Pricing"
-msgstr "Ceny"
+msgstr "Prijzen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:45
 msgid "Product information"
-msgstr "Informace o produktech"
+msgstr "Productinformatie"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:119
 msgid "Reprocess"
-msgstr "Znovu zpracovat"
+msgstr "Opnieuw verwerken"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:38
 msgid "Save"
-msgstr "Uložit"
+msgstr "Opslaan"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:47
 msgid "Shipping and delivery"
-msgstr "Doprava a doručení"
+msgstr "Verzending en bezorging"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:99
 msgid "Superseded"
-msgstr "Nahrazeno"
+msgstr "Vervangen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:92
 msgid "This page updates automatically while the source is processing."
-msgstr "Tato stránka se automaticky aktualizuje během zpracování zdroje."
+msgstr "Deze pagina wordt automatisch bijgewerkt terwijl de bron wordt verwerkt."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:58
 msgid "Web page"
-msgstr "Webová stránka"
+msgstr "Webpagina"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "zkráceno"
+msgstr "afgekapt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "zkráceno"
+msgstr "afgekapt"
 #: src/usage-history/usage-history-toolbar.js
 msgid "All events"
-msgstr "Všechny události"
+msgstr "Alle gebeurtenissen"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Billing periods"
-msgstr "Fakturační období"
+msgstr "Factureringsperioden"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Current usage"
-msgstr "Aktuální využití"
+msgstr "Huidig gebruik"
 
 #: src/usage-history/usage-history-results.js
 msgid "Event type"
-msgstr "Typ události"
+msgstr "Gebeurtenistype"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime usage"
-msgstr "Celoživotní využití"
+msgstr "Levenslang gebruik"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Loading usage history…"
-msgstr "Načítání historie využití…"
+msgstr "Gebruiksgeschiedenis laden…"
 
 #: src/usage-history/usage-history-results.js
 msgid "No recorded usage for this period."
-msgstr "Pro toto období nebylo zaznamenáno žádné využití."
+msgstr "Geen gebruik geregistreerd voor deze periode."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Past paid usage"
-msgstr "Minulé placené využití"
+msgstr "Eerder betaald gebruik"
 
 #: src/billing-screen.js
 msgid "Quantity"
-msgstr "Množství"
+msgstr "Aantal"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded at"
-msgstr "Zaznamenáno"
+msgstr "Geregistreerd op"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded usage"
-msgstr "Zaznamenané využití"
+msgstr "Geregistreerd gebruik"
 
 #: src/recovery-summary-client.js
 msgid "Recovery"
-msgstr "Obnovení"
+msgstr "Herstel"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recovery conversation"
-msgstr "Konverzace pro obnovení"
+msgstr "Herstelgesprek"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Review your recorded recovery conversation usage."
-msgstr "Prohlédněte si zaznamenané využití konverzací při obnově nákupu."
+msgstr "Bekijk je geregistreerde gebruik van herstelgesprekken."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Rows per page"
-msgstr "Řádků na stránku"
+msgstr "Rijen per pagina"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Select a period"
-msgstr "Vybrat období"
+msgstr "Selecteer een periode"
 
 #: src/usage-history/usage-history-screen.js
 msgid "The selected billing period is unavailable."
-msgstr "Vybrané fakturační období není dostupné."
+msgstr "De geselecteerde factureringsperiode is niet beschikbaar."
 
 #: src/usage-history/usage-history-screen.js
 msgid "This usage history page is no longer valid. Clear the selection to start again."
-msgstr "Tato stránka historie již není platná. Vymažte výběr a začněte znovu."
+msgstr "Deze geschiedenispagina is niet meer geldig. Wis de selectie en begin opnieuw."
 
 #: src/usage-history/usage-history-results.js
 msgid "Unlinked"
-msgstr "Nepřiřazeno"
+msgstr "Niet gekoppeld"
 
 #: src/billing-screen.js
 msgid "Usage history"
-msgstr "Historie využití"
+msgstr "Gebruiksgeschiedenis"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history could not be loaded. Please try again."
-msgstr "Historii využití se nepodařilo načíst. Zkuste to znovu."
+msgstr "Gebruiksgeschiedenis kon niet worden geladen. Probeer opnieuw."
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history is currently unavailable for this store."
-msgstr "Historie využití není pro tento obchod momentálně k dispozici."
+msgstr "De gebruiksgeschiedenis is momenteel niet beschikbaar voor deze winkel."
 
 #: src/usage-history/usage-history-results.js
 msgid "Usage history pages"
-msgstr "Stránky historie využití"
+msgstr "Pagina’s met gebruiksgeschiedenis"
 
 #: src/usage-history/usage-history-results.js
 msgid "View recovery"
-msgstr "Zobrazit obnovení"
+msgstr "Herstel bekijken"
 
 #: src/usage-history/usage-history-screen.js
 msgid "You do not have permission to view usage history."
-msgstr "Nemáte oprávnění zobrazit historii využití."
+msgstr "Je hebt geen toestemming om de gebruiksgeschiedenis te bekijken."
 
 #: src/recovery-settings/store-assistant-context.js:23
 msgid "Store classification and reference material used by the assistant."
-msgstr "Klasifikace obchodu a referenční materiály používané asistentem."
+msgstr "Winkelclassificatie en referentiemateriaal dat de assistent gebruikt."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:21
 msgid "The changes were saved, but the knowledge sources could not be refreshed. Retry to load the latest list."
-msgstr "Změny byly uloženy, ale zdroje znalostí se nepodařilo obnovit. Zkuste znovu načíst nejnovější seznam."
+msgstr "De wijzigingen zijn opgeslagen, maar de kennisbronnen konden niet worden vernieuwd. Probeer opnieuw om de nieuwste lijst te laden."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:26
 msgid "We could not confirm whether your knowledge source changes were saved. Refresh the list before trying again."
-msgstr "Nepodařilo se potvrdit, zda byly změny zdrojů znalostí uloženy. Před dalším pokusem obnovte seznam."
+msgstr "We konden niet bevestigen of uw wijzigingen in de kennisbronnen zijn opgeslagen. Vernieuw de lijst voordat u het opnieuw probeert."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-form-fields.js:75 src/recovery-settings/merchant-knowledge/knowledge-forms.js:111
 msgid "Not included in your plan"
-msgstr "Váš tarif tuto možnost nezahrnuje"
+msgstr "Niet inbegrepen in je abonnement"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:289
 msgid "The selected file format is not included in your plan for this purpose."
-msgstr "Zvolený formát souboru není pro tento účel součástí vašeho tarifu."
+msgstr "Het geselecteerde bestandsformaat is voor dit doel niet inbegrepen in je abonnement."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:316
 msgid "Remaining slots for file uploads: %1$s (shared with web pages; %2$s sources total)."
-msgstr "Zbývající místa pro nahrání souborů: %1$s (sdílená s webovými stránkami; celkem %2$s zdrojů)."
+msgstr "Beschikbare plekken voor bestandsuploads: %1$s (gedeeld met webpagina’s; in totaal %2$s bronnen)."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:114
 msgid "Your plan's shared knowledge-source limit has been reached."
-msgstr "Byl dosažen sdílený limit zdrojů znalostí ve vašem tarifu."
+msgstr "De gedeelde limiet voor kennisbronnen van je abonnement is bereikt."
 
 #: src/promotions/history.js
 msgid "Selected"
-msgstr "Vybráno"
+msgstr "Geselecteerd"
 
 #: src/promotions/history.js
 msgid "Used"
-msgstr "Použito"
+msgstr "Gebruikt"
 
 #: src/promotions/history.js
 msgid "Closed"
-msgstr "Uzavřeno"
+msgstr "Gesloten"
 
 #: src/promotions/history.js
 msgid "No longer eligible"
-msgstr "Již nesplňuje podmínky"
+msgstr "Niet langer in aanmerking komend"
 
 #: src/promotions/history.js
 msgid "Reopened"
-msgstr "Znovu otevřeno"
+msgstr "Heropend"
 
 #: src/promotions/promotions-screen.js
 msgid "You do not have permission to view promotions."
-msgstr "Nemáte oprávnění zobrazit propagační akce."
+msgstr "Je hebt geen toestemming om promoties te bekijken."
 
 #: src/promotions/promotions-screen.js
 msgid "Reconnect Moda Interact to view promotions."
-msgstr "Pro zobrazení propagačních akcí znovu připojte Moda Interact."
+msgstr "Verbind Moda Interact opnieuw om promoties te bekijken."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. Refresh to see the latest offers."
-msgstr "Propagační akce se změnily. Obnovte stránku pro zobrazení nejnovějších nabídek."
+msgstr "De promoties zijn gewijzigd. Vernieuw om de nieuwste aanbiedingen te zien."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. The latest offers have been loaded."
-msgstr "Propagační akce se změnily. Nejnovější nabídky byly načteny."
+msgstr "De promoties zijn gewijzigd. De nieuwste aanbiedingen zijn geladen."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotion is no longer eligible. The latest offers have been loaded."
-msgstr "Propagační akce již nesplňuje podmínky. Nejnovější nabídky byly načteny."
+msgstr "De promotie komt niet meer in aanmerking. De nieuwste aanbiedingen zijn geladen."
 
 #: src/usage-history/usage-history-results.js
 msgid "Charged against"
-msgstr "Účtováno z"
+msgstr "Afgeschreven van"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime Free credits"
-msgstr "Doživotní kredity zdarma"
+msgstr "Levenslange gratis credits"
 
 #: src/usage-history/usage-history-results.js
 msgid "Included plan allowance"
-msgstr "Kredity zahrnuté v tarifu"
+msgstr "Inbegrepen abonnementstegoed"
 
 #: src/usage-history/usage-history-results.js
 msgid "Purchased top-up"
-msgstr "Zakoupené dobití kreditů"
+msgstr "Aangekocht extra tegoed"
 
 #: src/usage-history/usage-history-results.js
 msgid "Promotional credits"
-msgstr "Propagační kredity"
+msgstr "Promotiecredits"
 
 #: src/usage-history/usage-history-results.js
 msgid "Unattributed"
-msgstr "Bez přiřazeného zdroje"
+msgstr "Niet toegewezen"
 
 #: src/promotions/presentation.js
 msgid "Selection locked"
-msgstr "Výběr je uzamčen"
+msgstr "Selectie vergrendeld"
 
 #. translators: %s: current promotion expiry date.
 #: src/promotions/promotions-screen.js
 msgid "You cannot select another promotion until your current promotion expires (%s)."
-msgstr "Další akci můžete vybrat až po skončení aktuální akce (%s)."
+msgstr "Je kunt pas een andere promotie selecteren wanneer de huidige is verlopen (%s)."
 
 #: includes/Checkout/CheckoutConsentCheckbox.php:37
 msgid "Send me WhatsApp shopping updates, reminders and offers."
-msgstr "Zasílejte mi přes WhatsApp novinky o nákupu, připomenutí a nabídky."
+msgstr "Stuur mij via WhatsApp winkelupdates, herinneringen en aanbiedingen."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:32
 msgid "WhatsApp checkout-recovery permission"
-msgstr "Souhlas s připomenutím nedokončeného nákupu přes WhatsApp"
+msgstr "Toestemming voor WhatsApp-herinneringen bij onafgeronde bestellingen"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Show WhatsApp consent checkbox at checkout"
-msgstr "Zobrazit zaškrtávací políčko souhlasu s WhatsAppem u pokladny"
+msgstr "Selectievakje voor WhatsApp-toestemming weergeven bij het afrekenen"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
-msgstr "Zvolte, zda u pokladny zobrazit volitelné políčko pro souhlas se zprávami přes WhatsApp. U zákazníků, kteří dosud souhlas neudělili, je ve výchozím stavu nezaškrtnuté."
+msgstr "Kies of je bij het afrekenen een optioneel selectievakje voor WhatsApp-toestemming wilt weergeven. Het is uitgeschakeld voor klanten die nog geen toestemming hebben gegeven."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
-msgstr "Zapněte obnovu nedokončených nákupů přes WhatsApp pro zákazníky s ověřeným souhlasem."
+msgstr "Schakel herstel via WhatsApp in voor afgebroken aankopen met geverifieerde toestemming van de klant."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."
-msgstr "Checkout Recovery vyžaduje ověřenou volbu zákazníka, nikoli pouze telefonní číslo. Ponechání políčka nezaškrtnutého při pozdější návštěvě neruší dřívější souhlas; zákazníci mohou o jeho odvolání požádat obchod."
+msgstr "Checkout Recovery vereist een geverifieerde keuze van de klant, niet alleen een telefoonnummer. Het vakje later niet aanvinken trekt eerdere toestemming niet in; klanten kunnen daarvoor contact opnemen met de winkel."
 
 #: src/recoveries/customer-selection/selection-messages.js:6
 msgid "Check the phone format or ticket reference."
-msgstr "Zkontrolujte formát čísla nebo referenci tiketu."
+msgstr "Controleer het telefoonformaat of de ticketreferentie."
 
 #: src/recoveries/customer-selection/selection-messages.js:8
 msgid "No matching customer phone in this store."
-msgstr "V tomto obchodě nebylo nalezeno odpovídající telefonní číslo zákazníka."
+msgstr "Geen overeenkomend klantnummer in deze winkel."
 
 #: src/recoveries/customer-selection/selection-messages.js:10
 msgid "Multiple phone records match. Contact support."
-msgstr "Odpovídá více telefonních záznamů. Kontaktujte podporu."
+msgstr "Meerdere telefoonrecords komen overeen. Neem contact op met support."
 
 #: src/recoveries/customer-selection/selection-messages.js:12
 msgid "Re-enabling requires the customer to have opted in."
-msgstr "Opětovná aktivace vyžaduje souhlas zákazníka."
+msgstr "Opnieuw inschakelen vereist toestemming van de klant."
 
 #: src/recoveries/customer-selection/selection-messages.js:14
 msgid "Customer STOP cannot be cleared by the merchant."
-msgstr "Obchodník nemůže zrušit zákazníkovo STOP."
+msgstr "Een STOP van de klant kan niet door de verkoper worden opgeheven."
 
 #: src/recoveries/customer-selection/selection-messages.js:16
 msgid "Only store administrators can manage this selection."
-msgstr "Tento výběr mohou spravovat pouze správci obchodu."
+msgstr "Alleen winkelbeheerders mogen deze selectie beheren."
 
 #: src/recoveries/customer-selection/selection-messages.js:20
 msgid "Reconnect the store before changing recovery selection."
-msgstr "Před změnou výběru obnovy znovu připojte obchod."
+msgstr "Verbind de winkel opnieuw voordat u de herstelselectie wijzigt."
 
 #: src/recoveries/customer-selection/selection-messages.js:22
 msgid "Unable to verify the result. Look up the phone again."
-msgstr "Výsledek nelze ověřit. Vyhledejte číslo znovu."
+msgstr "Resultaat kon niet worden bevestigd. Zoek het nummer opnieuw op."
 
 #: src/recoveries/customer-selection/selection-panel.js:29
 msgid "Customer STOP blocks all WhatsApp contact."
-msgstr "Zákazníkovo STOP blokuje veškerý kontakt přes WhatsApp."
+msgstr "Een STOP van de klant blokkeert alle WhatsApp-contacten."
 
 #: src/recoveries/customer-selection/selection-panel.js:31
 msgid "Merchant recovery suppression is active."
-msgstr "Blokování obnovy obchodníkem je aktivní."
+msgstr "De herstelblokkering door de verkoper is actief."
 
 #: src/recoveries/customer-selection/selection-panel.js:33
 msgid "Customer phone is eligible for recovery selection."
-msgstr "Telefon zákazníka lze vybrat pro obnovu."
+msgstr "Het klantnummer kan voor herstel worden geselecteerd."
 
 #: src/recoveries/customer-selection/selection-panel.js:34
 msgid "Customer phone is not eligible for recovery."
-msgstr "Telefon zákazníka není pro obnovu způsobilý."
+msgstr "Het klantnummer komt niet in aanmerking voor herstel."
 
 #: src/recoveries/customer-selection/selection-panel.js:41
 msgid "Customer recovery selection"
-msgstr "Výběr zákazníků pro obnovu"
+msgstr "Klantselectie voor herstel"
 
 #: src/recoveries/customer-selection/selection-panel.js:42
 msgid "Select an existing customer phone by international digits without +. Merchant selection never grants WhatsApp consent."
-msgstr "Vyberte existující číslo zákazníka v mezinárodním formátu bez +. Výběr obchodníka nikdy neuděluje souhlas s WhatsApp."
+msgstr "Selecteer een bestaand klantnummer met internationale cijfers zonder +. Een selectie door de verkoper verleent nooit WhatsApp-toestemming."
 
 #: src/recoveries/customer-selection/selection-panel.js:44
 msgid "Customer phone"
-msgstr "Telefon zákazníka"
+msgstr "Telefoonnummer klant"
 
 #: src/recoveries/customer-selection/selection-panel.js:50
 msgid "Look up phone"
-msgstr "Vyhledat číslo"
+msgstr "Nummer opzoeken"
 
 #: src/recoveries/customer-selection/selection-panel.js:55
 msgid "WhatsApp consent: granted"
-msgstr "Souhlas WhatsApp: udělen"
+msgstr "WhatsApp-toestemming: verleend"
 
 #: src/recoveries/customer-selection/selection-panel.js:56
 msgid "WhatsApp consent: not granted"
-msgstr "Souhlas WhatsApp: neudělen"
+msgstr "WhatsApp-toestemming: niet verleend"
 
 #: src/recoveries/customer-selection/selection-panel.js:59
 msgid "Selection was already recorded."
-msgstr "Tento výběr již byl zaznamenán."
+msgstr "Deze selectie is al vastgelegd."
 
 #: src/recoveries/customer-selection/selection-panel.js:60
 msgid "Customer recovery selection updated."
-msgstr "Výběr zákazníka pro obnovu aktualizován."
+msgstr "Klantselectie voor herstel bijgewerkt."
 
 #: src/recoveries/customer-selection/selection-panel.js:64
 msgid "Suppress recovery"
-msgstr "Zakázat obnovu"
+msgstr "Herstel blokkeren"
 
 #: src/recoveries/customer-selection/selection-panel.js:67
 msgid "Re-enable recovery"
-msgstr "Znovu povolit obnovu"
+msgstr "Herstel opnieuw inschakelen"
 
 #: src/recoveries/customer-selection/selection-panel.js:69
 msgid "External support ticket reference"
-msgstr "Reference externího tiketu podpory"
+msgstr "Externe supportticketreferentie"
 
 #: src/recoveries/customer-selection/selection-panel.js:76
 msgid "I confirm the customer requested STOP outside WhatsApp."
-msgstr "Potvrzuji, že zákazník požádal o STOP mimo WhatsApp."
+msgstr "Ik bevestig dat de klant buiten WhatsApp om STOP heeft gevraagd."
 
 #: src/recoveries/customer-selection/selection-panel.js:80
 msgid "Record customer STOP"
-msgstr "Zaznamenat zákazníkovo STOP"
+msgstr "STOP van klant vastleggen"
 
 #: src/recoveries/customer-selection/selection-panel.js:70
 msgid "Keep the ticket in your own records; Moda does not store this reference."
-msgstr "Uchovejte tiket ve svých záznamech; Moda tuto referenci neukládá."
+msgstr "Bewaar het ticket in uw eigen administratie; Moda slaat deze referentie niet op."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Checking message…"
-msgstr "Kontrola zprávy…"
+msgstr "Bericht controleren…"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message blocked. Nothing was sent."
-msgstr "Zpráva nebyla odeslána — upravte ji."
+msgstr "Bericht niet verzonden — pas het aan."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message requires review."
-msgstr "Před odesláním musí být tato zpráva zkontrolována."
+msgstr "Dit bericht moet worden beoordeeld voordat het kan worden verzonden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message screening unavailable. Check status before retrying."
-msgstr "Kontrola obsahu je dočasně nedostupná. Zpráva nebyla odeslána."
+msgstr "Inhoudscontrole is tijdelijk niet beschikbaar. Het bericht is niet verzonden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Accepted / queued. Not yet sent."
-msgstr "Zařazení odpovědi do fronty neznamená potvrzené odeslání přes WhatsApp."
+msgstr "Een antwoord in de wachtrij is nog geen bevestigde WhatsApp-verzending."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Provider confirmed sent."
-msgstr "Odesláno"
+msgstr "Verzonden"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message failed."
-msgstr "Selhalo"
+msgstr "Mislukt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message cancelled."
-msgstr "Nebylo odesláno"
+msgstr "Niet verzonden"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Delivery outcome unknown. Check status."
-msgstr "Doručení nebylo potvrzeno"
+msgstr "Aflevering niet bevestigd"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Conversation changed. Refresh before retrying."
-msgstr "Režim konverzace se změnil. Před dalším pokusem stránku obnovte."
+msgstr "Het gespreksbeheer is gewijzigd. Vernieuw de pagina voordat je het opnieuw probeert."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human messaging is unavailable for this store."
-msgstr "Lidské odpovědi jsou pro tento obchod momentálně zakázány."
+msgstr "Menselijke antwoorden zijn momenteel uitgeschakeld voor deze winkel."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The customer service window is closed."
-msgstr "Okno pro odpověď je zavřené"
+msgstr "Antwoordvenster gesloten"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Recovery follow-up is not available."
-msgstr "Připomenutí není dostupné"
+msgstr "Geen opvolgbericht beschikbaar"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Approved follow-up template unavailable."
-msgstr "Není k dispozici žádná schválená šablona následné zprávy k obnově nákupu."
+msgstr "Er is geen goedgekeurde sjabloon voor een herstelopvolging beschikbaar."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Please revise the message."
-msgstr "Zpráva nebyla odeslána — upravte ji."
+msgstr "Bericht niet verzonden — pas het aan."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Unable to confirm the command. Check status before retrying."
-msgstr "Zpráva nebyla odeslána. Před opakováním zkontrolujte její stav."
+msgstr "Het bericht is niet verzonden. Controleer de status voordat je het opnieuw probeert."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human conversation controls"
-msgstr "Ovládání konverzace"
+msgstr "Gespreksbeheer"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over"
-msgstr "Převzít řízení"
+msgstr "Overnemen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Resume AI"
-msgstr "Obnovit AI"
+msgstr "AI hervatten"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer reply window open until"
-msgstr "Zákazník může odpovídat do"
+msgstr "De klant kan reageren tot"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer service window closed."
-msgstr "Okno pro odpověď je zavřené"
+msgstr "Antwoordvenster gesloten"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over to reply as the merchant."
-msgstr "Chcete-li odpovědět jako obchodník, převezměte konverzaci."
+msgstr "Neem het gesprek over om namens de winkel te antwoorden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The recovery follow-up was already used."
-msgstr "Připomenutí již bylo využito"
+msgstr "Opvolgbericht al gebruikt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "No server-approved recovery follow-up template is currently available."
-msgstr "Není k dispozici žádná schválená šablona následné zprávy k obnově nákupu."
+msgstr "Er is geen goedgekeurde sjabloon voor een herstelopvolging beschikbaar."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Retry same request"
-msgstr "Opakovat stejný požadavek"
+msgstr "Dezelfde aanvraag opnieuw proberen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Check status"
-msgstr "Obnovit stav"
+msgstr "Status vernieuwen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Done"
-msgstr "Hotovo"
+msgstr "Gereed"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message blocked by moderation."
-msgstr "Zpráva nebyla odeslána — upravte ji."
+msgstr "Bericht niet verzonden — pas het aan."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Moderation temporarily unavailable."
-msgstr "Kontrola obsahu je dočasně nedostupná. Zpráva nebyla odeslána."
+msgstr "Inhoudscontrole is tijdelijk niet beschikbaar. Het bericht is niet verzonden."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Checkout basket"
-msgstr "Košík"
+msgstr "Winkelwagen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved checkout items unavailable."
-msgstr "Uložený košík není k dispozici."
+msgstr "Het opgeslagen winkelmandje is niet beschikbaar."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Item unavailable"
-msgstr "Není k dispozici"
+msgstr "Niet beschikbaar"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Unit price"
-msgstr "Jednotková cena"
+msgstr "Stukprijs"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Line total"
-msgstr "Celkem za položku"
+msgstr "Regeltotaal"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved recovery total"
-msgstr "Uložený součet"
+msgstr "Opgeslagen totaal"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Some saved checkout details are unavailable."
-msgstr "Při ukládání obnovy nákupu nebyly některé údaje o košíku dostupné."
+msgstr "Sommige gegevens van het winkelmandje waren niet beschikbaar toen het herstel werd opgeslagen."
 
 #. Description of the plugin
 #: moda-interact.php
 msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Základ rozšíření administrace WooCommerce pro Moda Interact."
+msgstr "Een WooCommerce-beheerextensie als basis voor Moda Interact."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
-msgstr "Zařazení odpovědi do fronty neznamená potvrzené odeslání přes WhatsApp."
+msgstr "Een antwoord in de wachtrij is nog geen bevestigde WhatsApp-verzending."
 
 msgid "Basket saved when this recovery was detected. Prices are not live."
-msgstr "Košík byl uložen při zjištění tohoto nedokončeného nákupu. Ceny nejsou aktuální."
+msgstr "Het winkelmandje is opgeslagen toen dit herstel werd vastgesteld. De prijzen zijn niet actueel."
 
 msgid "Follow-up"
-msgstr "Připomenutí"
+msgstr "Opvolgbericht"
 
 msgid "Initial outreach"
-msgstr "První oslovení"
+msgstr "Eerste contact"
 
 msgid "Merchant in control"
-msgstr "Obchodník řídí"
+msgstr "Winkelier aan het woord"
 
 msgid "Queue reply"
-msgstr "Zařadit odpověď"
+msgstr "Antwoord in wachtrij"
 
 msgid "Recovery activity"
-msgstr "Průběh obnovy"
+msgstr "Herstelactiviteit"
 
 msgid "Reply to customer"
-msgstr "Odpovědět zákazníkovi"
+msgstr "Klant antwoorden"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "WhatsApp permission already granted"
-msgstr "Souhlas se zprávami WhatsApp již byl udělen"
+msgstr "Toestemming voor WhatsApp is al gegeven"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw WhatsApp permission"
-msgstr "Odvolat souhlas se zprávami WhatsApp"
+msgstr "WhatsApp-toestemming intrekken"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw your WhatsApp permission?"
-msgstr "Chcete odvolat svůj souhlas se zprávami WhatsApp?"
+msgstr "Wilt u uw WhatsApp-toestemming intrekken?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Enter a billing phone number to save WhatsApp permission."
-msgstr "Pro uložení souhlasu se zprávami WhatsApp zadejte fakturační telefonní číslo."
+msgstr "Voer een factuurtelefoonnummer in om WhatsApp-toestemming op te slaan."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Could not update WhatsApp permission. Please try again."
-msgstr "Nepodařilo se aktualizovat souhlas se zprávami WhatsApp. Zkuste to znovu."
+msgstr "De WhatsApp-toestemming kon niet worden bijgewerkt. Probeer het opnieuw."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "Váš souhlas se zasíláním zpráv přes WhatsApp byl zaznamenán, ale aktuální platnost oprávnění se nepodařilo ověřit."
+msgstr "Je toestemming voor WhatsApp-berichten is vastgelegd, maar de huidige toestemming kon niet worden bevestigd."
 
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "Váš souhlas se zasíláním zpráv přes WhatsApp byl zaznamenán, ale aktuální platnost oprávnění se nepodařilo ověřit."
+msgstr "Je toestemming voor WhatsApp-berichten is vastgelegd, maar de huidige toestemming kon niet worden bevestigd."
 msgid "Initial recovery notice"
-msgstr "Upozornění na zahájení obnovy"
+msgstr "Melding bij eerste herstelbericht"
 
 msgid "Choose whether to receive a notice when the first recovery outreach starts."
-msgstr "Zvolte, zda chcete dostat upozornění při zahájení první zprávy obnovy."
+msgstr "Kies of je een melding wilt ontvangen wanneer het eerste herstelbericht begint."
 
 msgid "Notify me when initial recovery outreach starts"
-msgstr "Upozornit při zahájení první zprávy obnovy"
+msgstr "Meld mij wanneer het eerste herstelbericht begint"
 
 msgid "This notice does not change customer messages or recovery credit use."
-msgstr "Toto upozornění nemění zprávy zákazníkům ani využití kreditů na obnovu."
+msgstr "Deze melding verandert niets aan klantberichten of het gebruik van herstelcredits."
 
 #: src/recovery-settings/ai-response-delay-panel.js:22
 msgid "AI response delay (minutes)"
-msgstr "Zpoždění odpovědi AI (minuty)"
+msgstr "Vertraging AI-reactie (minuten)"
 
 #: src/recovery-settings/ai-response-delay-panel.js:44
 msgid "Enter a whole number from 0 to 30."
-msgstr "Zadejte celé číslo od 0 do 30."
+msgstr "Voer een geheel getal van 0 tot 30 in."
 
 #: src/recovery-settings/ai-response-delay-panel.js:53
 msgid "Human replies are immediate."
-msgstr "Odpovědi od lidí jsou okamžité."
+msgstr "Reacties van medewerkers worden direct verzonden."
 
 #: src/recovery-settings/ai-response-delay-panel.js:181
 msgid "Save AI response delay"
-msgstr "Uložit zpoždění odpovědi AI"
+msgstr "Vertraging van AI-reactie opslaan"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync could not be completed. Refresh status or try again."
-msgstr "Synchronizaci značky se nepodařilo dokončit. Obnovte stav nebo to zkuste znovu."
+msgstr "De merksynchronisatie is niet voltooid. Vernieuw de status of probeer het opnieuw."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync failed. Review the connection, then try again."
-msgstr "Synchronizace značky se nezdařila. Zkontrolujte připojení a zkuste to znovu."
+msgstr "Merksynchronisatie mislukt. Controleer de verbinding en probeer het opnieuw."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync is queued. Moda has not accepted it yet."
-msgstr "Synchronizace značky je zařazena do fronty. Moda ji zatím nepřijala."
+msgstr "De merksynchronisatie staat in de wachtrij. Moda heeft deze nog niet geaccepteerd."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Edit your Site Name, Site Logo and Site Icon in WordPress Settings → General or Appearance → Editor. When you are ready, choose Sync branding to send the current details to Moda Interact."
-msgstr "Název webu, logo a ikonu upravíte v Nastavení → Obecné nebo Vzhled → Editor ve WordPressu. Až budete připraveni, zvolte Synchronizovat značku a odešlete aktuální údaje do Moda Interact."
+msgstr "Wijzig de sitenaam, het sitelogo en het sitepictogram via WordPress Instellingen → Algemeen of Weergave → Editor. Kies Synchroniseer huisstijl om de huidige gegevens naar Moda Interact te sturen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Last synchronised:"
-msgstr "Naposledy synchronizováno:"
+msgstr "Laatst gesynchroniseerd:"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Loading sync status…"
-msgstr "Načítá se stav synchronizace…"
+msgstr "Synchronisatiestatus laden…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda accepted these brand details. Background image processing may still be pending."
-msgstr "Moda tyto údaje o značce přijala. Zpracování obrázků na pozadí může ještě probíhat."
+msgstr "Moda heeft deze merkgegevens geaccepteerd. De beeldverwerking op de achtergrond kan nog bezig zijn."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda could not accept the branding yet. A retry is scheduled."
-msgstr "Moda zatím nemohla značku přijmout. Další pokus je naplánován."
+msgstr "Moda kan het merk nog niet accepteren. Er is een nieuwe poging gepland."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet"
-msgstr "Zatím nesynchronizováno"
+msgstr "Nog niet gesynchroniseerd"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet."
-msgstr "Zatím nesynchronizováno."
+msgstr "Nog niet gesynchroniseerd."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Reconnect Moda Interact before synchronising branding."
-msgstr "Před synchronizací značky znovu připojte Moda Interact."
+msgstr "Maak opnieuw verbinding met Moda Interact voordat je het merk synchroniseert."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Refresh status"
-msgstr "Obnovit stav"
+msgstr "Status vernieuwen"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Requesting a branding sync…"
-msgstr "Požaduje se synchronizace značky…"
+msgstr "Merksynchronisatie aanvragen…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Store branding"
-msgstr "Značka obchodu"
+msgstr "Huisstijl van de winkel"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync branding"
-msgstr "Synchronizovat značku"
+msgstr "Huisstijl synchroniseren"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync status could not be loaded. Refresh to retry."
-msgstr "Stav synchronizace se nepodařilo načíst. Obnovte stránku a zkuste to znovu."
+msgstr "De synchronisatiestatus kan niet worden geladen. Vernieuw om het opnieuw te proberen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The local connection settings are invalid. Reconnect Moda Interact."
-msgstr "Místní nastavení připojení jsou neplatná. Znovu připojte Moda Interact."
+msgstr "De lokale verbindingsinstellingen zijn ongeldig. Maak opnieuw verbinding met Moda Interact."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The site address changed. Reconnect Moda Interact to continue."
-msgstr "Adresa webu se změnila. Znovu připojte Moda Interact a pokračujte."
+msgstr "Het siteadres is gewijzigd. Maak opnieuw verbinding met Moda Interact om door te gaan."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The sync could not be queued. Check that Action Scheduler is available, then retry."
-msgstr "Synchronizaci se nepodařilo zařadit do fronty. Zkontrolujte dostupnost Action Scheduleru a zkuste to znovu."
+msgstr "De synchronisatie kan niet in de wachtrij worden geplaatst. Controleer of Action Scheduler beschikbaar is en probeer het opnieuw."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
-msgstr "Tento čas označuje přijetí údajů o značce službou Moda. Zpracování obrázků na pozadí může ještě probíhat."
+msgstr "Dit tijdstip geeft aan wanneer Moda de merkgegevens heeft geaccepteerd. De beeldverwerking op de achtergrond kan nog bezig zijn."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
-msgstr "Všechny zdroje kreditů"
+msgstr "Alle creditbronnen"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:6
 msgid "No submission recorded"
-msgstr "Odeslání nezaznamenáno"
+msgstr "Geen verzending vastgelegd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:8
 msgid "Delivery not confirmed"
-msgstr "Doručení nebylo potvrzeno"
+msgstr "Aflevering niet bevestigd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:10
 msgid "Accepted by WhatsApp — delivery not confirmed"
-msgstr "Přijato službou WhatsApp — doručení nepotvrzeno"
+msgstr "Geaccepteerd door WhatsApp — bezorging niet bevestigd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:25
 msgid "No retry pending"
-msgstr "Žádný čekající opakovaný pokus"
+msgstr "Geen nieuwe poging in behandeling"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:27
 msgid "No retry decision recorded"
-msgstr "Rozhodnutí o opakování nezaznamenáno"
+msgstr "Geen besluit over nieuwe poging vastgelegd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:31
 msgid "Retry prepared"
-msgstr "Opakovaný pokus připraven"
+msgstr "Nieuwe poging voorbereid"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:33
 msgid "Superseded by newer checkout activity"
-msgstr "Nahrazeno novější aktivitou u pokladny"
+msgstr "Vervangen door nieuwere checkoutactiviteit"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:35
 msgid "Retry cancelled"
-msgstr "Opakovaný pokus zrušen"
+msgstr "Nieuwe poging geannuleerd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:37
 msgid "Recovery closed"
-msgstr "Obnovení uzavřeno"
+msgstr "Herstel gesloten"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:39
 msgid "Customer responded"
-msgstr "Zákazník odpověděl"
+msgstr "Klant heeft geantwoord"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:41
 msgid "Customer contact restricted"
-msgstr "Kontakt se zákazníkem omezen"
+msgstr "Klantcontact beperkt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:45
 msgid "No automatic retry"
-msgstr "Bez automatického opakování"
+msgstr "Geen automatische nieuwe poging"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:47
 msgid "Retry limit reached"
-msgstr "Dosažen limit opakovaných pokusů"
+msgstr "Maximumaantal pogingen bereikt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:49
 msgid "Retry configuration unavailable"
-msgstr "Konfigurace opakování nedostupná"
+msgstr "Configuratie voor nieuwe pogingen niet beschikbaar"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:51
 msgid "Retries disabled"
-msgstr "Opakované pokusy vypnuty"
+msgstr "Nieuwe pogingen uitgeschakeld"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:53
 msgid "Service repair required"
-msgstr "Nutná oprava služby"
+msgstr "Servicereparatie vereist"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:55
 msgid "Delivery review required"
-msgstr "Nutná kontrola doručení"
+msgstr "Bezorging moet worden beoordeeld"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:57
 msgid "Waiting for cooldown"
-msgstr "Čeká se na uplynutí prodlevy"
+msgstr "Wachttijd loopt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:59
 msgid "Awaiting eligibility checks"
-msgstr "Čeká se na ověření způsobilosti"
+msgstr "Wacht op controle van geschiktheid"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "WhatsApp temporarily restricted marketing delivery."
-msgstr "WhatsApp dočasně omezil doručování marketingových zpráv."
+msgstr "WhatsApp heeft de bezorging van marketingberichten tijdelijk beperkt."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "The message could not be delivered to the recipient."
-msgstr "Zprávu se nepodařilo doručit příjemci."
+msgstr "Het bericht kon niet bij de ontvanger worden bezorgd."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:72
 msgid "The recipient opted out of marketing messages."
-msgstr "Příjemce odmítl marketingové zprávy."
+msgstr "De ontvanger heeft zich afgemeld voor marketingberichten."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:74
 msgid "A messaging service configuration issue requires attention."
-msgstr "Problém s konfigurací služby zasílání zpráv vyžaduje pozornost."
+msgstr "Een configuratieprobleem van de berichtendienst vereist aandacht."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:76
 msgid "Temporary messaging service failure."
-msgstr "Dočasná chyba služby zasílání zpráv."
+msgstr "Tijdelijke storing van de berichtendienst."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:78
 msgid "Messaging rate limit reached."
-msgstr "Dosažen limit četnosti zpráv."
+msgstr "Berichtenlimiet bereikt."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:80
 msgid "Permanent delivery failure."
-msgstr "Trvalá chyba doručení."
+msgstr "Permanente bezorgfout."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:82
 msgid "Other delivery failure."
-msgstr "Jiná chyba doručení."
+msgstr "Andere bezorgfout."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:91
 msgid "No attributable credit record"
-msgstr "Žádný přiřaditelný záznam kreditu"
+msgstr "Geen toewijsbare tegoedregistratie"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:93
 msgid "Credit outcome unavailable"
-msgstr "Stav kreditu nedostupný"
+msgstr "Tegoedstatus niet beschikbaar"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:95
 msgid "Credit reserved"
-msgstr "Kredit rezervován"
+msgstr "Tegoed gereserveerd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:97
 msgid "Credit outcome awaiting reconciliation"
-msgstr "Kredit čeká na odsouhlasení"
+msgstr "Tegoed wacht op afstemming"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:99
 msgid "Reservation released"
-msgstr "Rezervace uvolněna"
+msgstr "Reservering vrijgegeven"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:101
 msgid "Credit deduction recorded"
-msgstr "Odečet kreditu zaznamenán"
+msgstr "Tegoedafschrijving vastgelegd"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:103
 msgid "Credit restored to spendable capacity"
-msgstr "Kredit obnoven a k dispozici"
+msgstr "Tegoed hersteld en beschikbaar"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:105
 msgid "Credit held for refund"
-msgstr "Kredit zadržen pro vrácení peněz"
+msgstr "Tegoed gereserveerd voor terugbetaling"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:107
 msgid "Historical accounting correction only"
-msgstr "Pouze historická účetní oprava"
+msgstr "Alleen historische boekhoudcorrectie"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:26
 msgid "Submission time"
-msgstr "Čas předání"
+msgstr "Tijdstip van indiening"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:38
 msgid "Additional attempt"
-msgstr "Dodatečný pokus"
+msgstr "Extra poging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:39
 msgid "Original attempt"
-msgstr "Původní pokus"
+msgstr "Oorspronkelijke poging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:82
 msgid "Credit outcome"
-msgstr "Stav kreditu"
+msgstr "Tegoedstatus"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:52
 msgid "Compensation recorded at"
-msgstr "Kompenzace zaznamenána"
+msgstr "Compensatie vastgelegd op"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:69
 msgid "No delivery attempts recorded."
-msgstr "Nebyly zaznamenány žádné pokusy o doručení."
+msgstr "Geen bezorgpogingen vastgelegd."
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:83
 msgid "Retry status"
-msgstr "Stav opakovaného pokusu"
+msgstr "Status nieuwe poging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:84
 msgid "Recorded earliest reconsideration"
-msgstr "Nejdřívější zaznamenané přehodnocení"
+msgstr "Vroegste vastgelegde herbeoordeling"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:85
 msgid "Additional attempts recorded"
-msgstr "Zaznamenané dodatečné pokusy"
+msgstr "Vastgelegde extra pogingen"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:86
 msgid "Remaining retry budget"
-msgstr "Zbývající opakované pokusy"
+msgstr "Resterende nieuwe pogingen"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:92
 msgid "Delivery history"
-msgstr "Historie doručení"
+msgstr "Bezorggeschiedenis"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:119
 msgid "WhatsApp delivery"
-msgstr "Doručení přes WhatsApp"
+msgstr "WhatsApp-bezorging"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
-msgstr "Moda Interact spravuje způsobilé opakované pokusy automaticky. Zaznamenané termíny nezaručují odeslání."
+msgstr "Moda Interact beheert toegestane nieuwe pogingen automatisch. Vastgelegde tijdstippen garanderen geen verzending."
 
 msgid "Reply language"
-msgstr "Jazyk odpovědi"
+msgstr "Taal van antwoord"
 
 #. translators: %s is a language name.
 #, php-format
 msgid "Translate to %s"
-msgstr "Přeložit do jazyka %s"
+msgstr "Vertalen naar %s"
 
 msgid "Translating…"
-msgstr "Překládá se…"
+msgstr "Bezig met vertalen…"
 
 msgid "Use translation"
-msgstr "Použít překlad"
+msgstr "Vertaling gebruiken"
 
 msgid "Translation unavailable. The original text is still available."
-msgstr "Překlad není dostupný. Původní text zůstává k dispozici."
+msgstr "Vertaling niet beschikbaar. De oorspronkelijke tekst blijft beschikbaar."
 
 msgid "Replay checkout publication"
-msgstr "Znovu odeslat událost pokladny"
+msgstr "Afrekengebeurtenis opnieuw verzenden"
 
 msgid "Checkout replay queued."
-msgstr "Opakované odeslání bylo zařazeno do fronty."
+msgstr "De nieuwe verzending is in de wachtrij geplaatst."
 
 msgid "Checkout replay could not be queued."
-msgstr "Opakované odeslání se nepodařilo zařadit do fronty."
+msgstr "De nieuwe verzending kon niet in de wachtrij worden geplaatst."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "Checkout Recovery was switched off for this store."
-msgstr "Obnova pokladny byla pro tento obchod vypnuta."
+msgstr "Afrekenherstel was uitgeschakeld voor deze winkel."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
-msgstr "Obnova pokladny nebyla pro tento obchod dostupná, když se Moda pokusila připravit zprávu. Zkontrolujte, zda je zapnutá a zahrnutá ve vašem tarifu."
+msgstr "Afrekenherstel was niet beschikbaar voor deze winkel toen Moda het bericht probeerde voor te bereiden. Controleer of de functie is ingeschakeld en bij je abonnement is inbegrepen."
 
 #: src/recoveries/detail/conversation/conversation-message.js:80
 msgid "Image unavailable"
-msgstr "Obrázek není k dispozici"
+msgstr "Afbeelding niet beschikbaar"
 
 #: src/recoveries/detail/recovery-detail-presentation.js:89
 msgid "Not sent"
-msgstr "Neodesláno"
+msgstr "Niet verzonden"
 
 #: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
 msgid "Setup"
-msgstr "Nastavení"
+msgstr "Installatie"
 
 #: src/recovery-settings/recovery-settings-screen.js:76
 msgid "Activation"
-msgstr "Aktivace"
+msgstr "Activering"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
 msgid "Checkout Recovery"
-msgstr "Obnova pokladny"
+msgstr "Afrekenherstel"
 
 #: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
 msgid "Recovery messages"
-msgstr "Zprávy pro obnovu"
+msgstr "Herstelberichten"
 
 #: src/recovery-settings/ai-response-delay-panel.js:148
 msgid "AI response delay"
-msgstr "Zpoždění odpovědi AI"
+msgstr "Vertraging van AI-reacties"
 
 #: src/setup/setup-screen.js:59
 msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
-msgstr "Připojte obchod, nastavte obnovu přes WhatsApp a ověřte ji testovacím nákupem."
+msgstr "Verbind je winkel, stel WhatsApp-herstel in en controleer het met een testbestelling."
 
 #: src/setup/setup-screen.js:196
 msgid "Test checkout recovery"
-msgstr "Otestovat obnovu pokladny"
+msgstr "Afrekenherstel testen"
 
 #: src/setup/setup-screen.js:204
 msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
-msgstr "Při testovacím nákupu se přihlaste k odběru zpráv přes WhatsApp a nákup nedokončete. Ověřte, že se obnova zobrazí, a odpovězte na zprávu, abyste otestovali konverzaci."
+msgstr "Start een testbestelling, geef toestemming voor WhatsApp-berichten en rond de bestelling niet af. Controleer of het herstel verschijnt en beantwoord het bericht om het gesprek te testen."
 
 #: src/support/support-screen.js:56 src/support/support-thread.js:12
 msgid "System updates"
-msgstr "Systémová oznámení"
+msgstr "Systeemmeldingen"
 
 #: src/support/support-thread.js:33
 msgid "No active system updates."
-msgstr "Žádná aktivní systémová oznámení."
+msgstr "Geen actieve systeemmeldingen."
 
 #: src/support/support-thread.js:85
 msgid "Archive read updates"
-msgstr "Archivovat přečtená oznámení"
+msgstr "Gelezen meldingen archiveren"
 
 #: src/support/support-thread.js:10 src/support/support-thread.js:74
 msgid "Archived updates"
-msgstr "Archivovaná oznámení"
+msgstr "Gearchiveerde meldingen"
 
 #: src/support/support-thread.js:31
 msgid "No archived updates yet."
-msgstr "Zatím žádná archivovaná oznámení."
+msgstr "Er zijn nog geen gearchiveerde meldingen."
 
 #: src/support/support-thread.js:73
 msgid "Back to system updates"
-msgstr "Zpět na systémová oznámení"
+msgstr "Terug naar systeemmeldingen"
 
 #: src/support/support-thread.js:142
 msgid "Newer"
-msgstr "Novější"
+msgstr "Nieuwer"
 
 #: src/support/support-thread.js:162
 msgid "Older"
-msgstr "Starší"
+msgstr "Ouder"
 
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
-msgstr "Oznámení se nepodařilo archivovat. Zkuste to znovu."
+msgstr "De meldingen konden niet worden gearchiveerd. Probeer het opnieuw."
 
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
-msgstr "Nejsou k dispozici žádné kredity na obnovu"
+msgstr "Geen hersteltegoeden beschikbaar"
 
 #: includes/Checkout/CheckoutResumeController.php:187
 msgid "This recovery link can no longer restore your basket."
-msgstr "Pomocí tohoto odkazu už nelze obnovit váš košík."
+msgstr "Met deze herstellink kun je je winkelwagen niet meer herstellen."
 
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
-msgstr "Zavřít"
+msgstr "Sluiten"
 
 #: src/recoveries/list/recovery-status-badge.js:14
 msgid "Checkout resumed"
-msgstr "Nákup u pokladny obnoven"
+msgstr "Afrekenen hervat"
 
 #: src/recoveries/list/recovery-status-badge.js:15
 msgid "Order cancelled"
-msgstr "Objednávka zrušena"
+msgstr "Bestelling geannuleerd"
 
 #: src/recoveries/list/recovery-status-badge.js:16
 msgid "Checkout already completed"
-msgstr "Nákup u pokladny již dokončen"
+msgstr "Afrekenen al voltooid"
 
 #: src/recoveries/list/recovery-status-badge.js:17
 msgid "Checkout no longer found"
-msgstr "Nákup u pokladny již nebyl nalezen"
+msgstr "Afrekenproces niet meer gevonden"
 
 #: src/recoveries/list/recovery-status-badge.js:18
 msgid "Checkout could not be verified"
-msgstr "Nákup u pokladny se nepodařilo ověřit"
+msgstr "Afrekenproces kon niet worden geverifieerd"
 
 #: src/recoveries/list/recovery-status-badge.js:19
 msgid "Test recovery cancelled"
-msgstr "Testovací obnovení zrušeno"
+msgstr "Testherstel geannuleerd"
 
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
-msgstr "Zákazník se vrátil k pokladně, takže automatické připomínky byly zastaveny."
+msgstr "De klant is teruggekeerd naar de kassa. De automatische herinneringen zijn gestopt."
 
 #: src/recoveries/manual-approval-panel.js:55
 msgid "Awaiting approval"
-msgstr "Čeká na schválení"
+msgstr "Wacht op goedkeuring"
 
 #: src/recoveries/manual-approval-panel.js:74
 msgid "Send recovery"
-msgstr "Odeslat připomínku"
+msgstr "Herinnering sturen"
 
 #: src/recoveries/manual-approval-panel.js:78
 msgid "Send selected recoveries"
-msgstr "Odeslat vybrané připomínky"
+msgstr "Geselecteerde herinneringen sturen"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Require approval before sending"
-msgstr "Vyžadovat schválení před odesláním"
+msgstr "Goedkeuring vereisen vóór verzending"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Allow automatic outreach"
-msgstr "Povolit automatické připomínky"
+msgstr "Automatische herinneringen toestaan"
 
 #: src/recoveries/manual-approval-panel.js:63
 msgid "Choose which checkouts to contact. Each approval allows only the first message."
-msgstr "Vyberte košíky, které chcete připomenout. Každé schválení povoluje pouze první zprávu."
+msgstr "Kies welke winkelwagens je wilt opvolgen. Elke goedkeuring geldt alleen voor het eerste bericht."
 
 #: src/recoveries/manual-approval-panel.js:64
 msgid "No checkouts are awaiting approval."
-msgstr "Žádný košík nečeká na schválení."
+msgstr "Geen winkelwagens wachten op goedkeuring."
 
 #: src/recoveries/manual-approval-panel.js:57
 msgid "Saved."
-msgstr "Uloženo."
+msgstr "Opgeslagen."
 
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
-msgstr "Změnu se nepodařilo uložit. Obnovte stránku a zkuste to znovu."
+msgstr "De wijziging kon niet worden opgeslagen. Vernieuw de pagina en probeer het opnieuw."
 
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
-msgstr "Pokračovat k pokladně"
+msgstr "Doorgaan naar afrekenen"
 
 msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
-msgstr "Relaci nákupu se nepodařilo ověřit. Otevřete odkaz pro obnovení znovu v tomto prohlížeči."
+msgstr "Je afrekensessie kon niet worden bevestigd. Open de herstellink opnieuw in deze browser."
 
 msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
-msgstr "Tento obchod momentálně nemůže obnovit uložené košíky. Můžete pokračovat v nákupu nebo kontaktovat obchod."
+msgstr "De winkel kan opgeslagen winkelwagens op dit moment niet herstellen. Je kunt verder winkelen of contact opnemen met de winkel."
 
 msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
-msgstr "Obchodu se nepodařilo sestavit uložený košík. Ověřte dostupnost zboží nebo požádejte obchod o pomoc."
+msgstr "De winkel kon je opgeslagen winkelwagen niet opnieuw samenstellen. Controleer de beschikbaarheid van de producten of vraag de winkel om hulp."
 
 msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
-msgstr "Obchodu se nepodařilo dokončit obnovení košíku. Otevřete odkaz pro obnovení a zkuste to znovu."
+msgstr "De winkel kon het herstel van je winkelwagen niet voltooien. Open de herstellink en probeer het opnieuw."
 
 msgid "Restore your basket?"
-msgstr "Chcete obnovit svůj košík?"
+msgstr "Wil je je winkelwagen herstellen?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
-msgstr "Souhlas se zprávami přes WhatsApp byl zaznamenán při odeslání zprávy o obnovení košíku."
+msgstr "De toestemming voor WhatsApp-berichten was vastgelegd toen het herstelbericht werd verzonden."
 
 msgid "Email"
 msgstr "E-mail"
 
 msgid "Delivery failed"
-msgstr "Doručení se nezdařilo"
+msgstr "Bezorging mislukt"
 
 #: src/recoveries/list/recovery-row.js:122
 msgid "Next retry from"
-msgstr "Další pokus nejdříve"
+msgstr "Volgende poging vanaf"
 
 #: src/recoveries/list/recovery-row.js:128
 msgid "Attempts made"
-msgstr "Provedené pokusy"
+msgstr "Uitgevoerde pogingen"
 
 #: src/recoveries/list/recovery-row.js:161
 msgid "First send from"
-msgstr "První odeslání nejdříve"
+msgstr "Eerste verzending vanaf"
 
 #: src/recoveries/list/recovery-row.js:169
 msgid "Delay reason"
-msgstr "Důvod zpoždění"
+msgstr "Reden van vertraging"
 
 #: src/recoveries/recoveries-presentation.js:66
 msgid "WhatsApp marketing cooldown"
-msgstr "Čekací doba pro marketing na WhatsAppu"
+msgstr "Wachttijd voor marketing op WhatsApp"
 
 #: src/recoveries/recoveries-screen.js:39
 msgid "Waiting to send"
-msgstr "Čeká na odeslání"
+msgstr "Wacht op verzending"
 
 #: src/recoveries/recoveries-screen.js:40
 msgid "Checkout history"
-msgstr "Historie pokladen"
+msgstr "Afrekenhistorie"
 
 #. translators: %d: recovery cycle number for the same checkout.
 #: src/recoveries/cycles/checkout-cycle-card.js:11
 msgid "Recovery cycle %d"
-msgstr "Cyklus obnovy %d"
+msgstr "Herstelcyclus %d"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:36
 msgid "Earlier cycles"
-msgstr "Předchozí cykly"
+msgstr "Eerdere cycli"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:13
 msgid "No earlier recovery cycles."
-msgstr "Žádné předchozí cykly obnovy."
+msgstr "Geen eerdere herstelcycli."
 
 #. translators: %s: plan name.
 #: src/billing/plan-catalogue.js
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
-msgstr "Přejít na tarif %s? Poskytovatel plateb vám dnes může naúčtovat poměrnou část ceny."
+msgstr "Overstappen naar %s? Je betalingsprovider kan vandaag een bedrag naar rato in rekening brengen."

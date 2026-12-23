@@ -29,14 +29,14 @@ const locales = [
 ];
 
 test('short consent label is a translated, merchant-name-free source key in all 19 locale catalogues', () => {
-	const template = poFromFile(join(root, 'languages/moda-interact.pot'));
+	const template = poFromFile(join(root, 'languages/modainteract.pot'));
 	assert.ok(
 		template.some((entry) => entry.id === label),
 		'POT must include the customer-visible label'
 	);
 	for (const locale of locales) {
 		const entries = poFromFile(
-			join(root, `languages/moda-interact-${locale}.po`)
+			join(root, `languages/modainteract-${locale}.po`)
 		);
 		const entry = entries.find((candidate) => candidate.id === label);
 		assert.ok(entry, `${locale}: missing consent label`);

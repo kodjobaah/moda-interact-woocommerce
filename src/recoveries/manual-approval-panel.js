@@ -17,7 +17,7 @@ export function sendRecoveryApproval(recoveryIds) {
 
 function checkoutAmount(item) {
 	if (item.amount === null || !item.currency) {
-		return __('Unavailable', 'moda-interact');
+		return __('Unavailable', 'modainteract');
 	}
 	try {
 		return new Intl.NumberFormat(undefined, {
@@ -25,7 +25,7 @@ function checkoutAmount(item) {
 			currency: item.currency,
 		}).format(item.amount);
 	} catch {
-		return __('Unavailable', 'moda-interact');
+		return __('Unavailable', 'modainteract');
 	}
 }
 
@@ -36,7 +36,7 @@ export function ApprovalCustomer({ customer }) {
 		createElement(
 			'strong',
 			{ className: 'moda-recoveries__approval-customer', dir: 'auto' },
-			customer?.displayName || __('Guest', 'moda-interact')
+			customer?.displayName || __('Guest', 'modainteract')
 		),
 		customer?.email &&
 			createElement(
@@ -132,14 +132,14 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 				createElement(
 					'h2',
 					{ id: 'moda-recoveries-approvals-heading' },
-					__('Awaiting approval', 'moda-interact')
+					__('Awaiting approval', 'modainteract')
 				),
 				createElement(
 					'p',
 					null,
 					__(
 						'Choose which checkouts to contact. Each approval allows only the first message.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			),
@@ -160,8 +160,8 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 							),
 					},
 					result.enabled
-						? __('Allow automatic outreach', 'moda-interact')
-						: __('Require approval before sending', 'moda-interact')
+						? __('Allow automatic outreach', 'modainteract')
+						: __('Require approval before sending', 'modainteract')
 				)
 		),
 		notice !== null &&
@@ -172,10 +172,10 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 					role: notice ? 'status' : 'alert',
 				},
 				notice
-					? __('Saved.', 'moda-interact')
+					? __('Saved.', 'modainteract')
 					: __(
 							'The change could not be saved. Refresh and try again.',
-							'moda-interact'
+							'modainteract'
 						)
 			),
 		loadFailed &&
@@ -185,7 +185,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 				createElement(
 					'p',
 					{ role: 'alert' },
-					__('Recoveries could not be loaded.', 'moda-interact')
+					__('Recoveries could not be loaded.', 'modainteract')
 				),
 				createElement(
 					'button',
@@ -194,7 +194,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 						className: 'button',
 						onClick: refresh,
 					},
-					__('Retry', 'moda-interact')
+					__('Retry', 'modainteract')
 				)
 			),
 		loading &&
@@ -210,7 +210,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 				createElement(
 					'p',
 					null,
-					__('No checkouts are awaiting approval.', 'moda-interact')
+					__('No checkouts are awaiting approval.', 'modainteract')
 				)
 			),
 		result?.items.length > 0 &&
@@ -281,7 +281,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 								onClick: () =>
 									save(() => sendRecoveryApproval([item.id])),
 							},
-							__('Send recovery', 'moda-interact')
+							__('Send recovery', 'modainteract')
 						),
 						Number.isSafeInteger(item.cycle) && item.cycle > 1 &&
 							createElement(CheckoutCycleHistory, { id: item.id, timeZone })
@@ -306,7 +306,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 							onClick: () =>
 								save(() => sendRecoveryApproval(selected)),
 						},
-						__('Send selected recoveries', 'moda-interact')
+						__('Send selected recoveries', 'modainteract')
 					),
 				(page > 1 || result.hasNext) &&
 					createElement(
@@ -320,7 +320,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 								disabled: busy || page === 1,
 								onClick: () => changePage(page - 1),
 							},
-							__('Previous', 'moda-interact')
+							__('Previous', 'modainteract')
 						),
 						createElement(
 							'button',
@@ -330,7 +330,7 @@ export function ManualApprovalPanel({ refreshVersion = 0, timeZone = null } = {}
 								disabled: busy || !result.hasNext,
 								onClick: () => changePage(page + 1),
 							},
-							__('Next', 'moda-interact')
+							__('Next', 'modainteract')
 						)
 					)
 			)

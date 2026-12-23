@@ -8,7 +8,7 @@
  * Requires Plugins: woocommerce
  * WC requires at least: 11.0
  * WC tested up to: 11.1
- * Text Domain: moda-interact
+ * Text Domain: modainteract
  * Domain Path: /languages
  *
  * License: GNU General Public License v3.0

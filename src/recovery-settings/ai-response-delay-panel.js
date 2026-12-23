@@ -19,7 +19,7 @@ export function AiResponseDelayFields({ value, disabled, onChange }) {
 			createElement(
 				'label',
 				{ htmlFor: 'woo-ai-response-delay-minutes' },
-				__('AI response delay (minutes)', 'moda-interact')
+				__('AI response delay (minutes)', 'modainteract')
 			),
 			createElement('input', {
 				id: 'woo-ai-response-delay-minutes',
@@ -42,7 +42,7 @@ export function AiResponseDelayFields({ value, disabled, onChange }) {
 						{ id: 'woo-ai-response-delay-error', role: 'alert' },
 						__(
 							'Enter a whole number from 0 to 30.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null
@@ -50,34 +50,34 @@ export function AiResponseDelayFields({ value, disabled, onChange }) {
 		createElement(
 			'p',
 			{ className: 'moda-ai-response-delay__human-guidance' },
-			__('Human replies are immediate.', 'moda-interact')
+			__('Human replies are immediate.', 'modainteract')
 		)
 	);
 }
 
 function DelayNotice({ status }) {
 	const messages = {
-		SAVED: __('Recovery behaviour saved.', 'moda-interact'),
-		SAVING: __('Saving…', 'moda-interact'),
+		SAVED: __('Recovery behaviour saved.', 'modainteract'),
+		SAVING: __('Saving…', 'modainteract'),
 		CONFLICT: __(
 			'Recovery settings changed elsewhere. Refresh to review the latest policy before saving again. Your edits are still visible.',
-			'moda-interact'
+			'modainteract'
 		),
 		SAVE_FAILED: __(
 			'Recovery behaviour could not be saved. Your edits are still visible.',
-			'moda-interact'
+			'modainteract'
 		),
 		ERROR: __(
 			'Recovery settings could not be loaded. Refresh to retry.',
-			'moda-interact'
+			'modainteract'
 		),
 		RECONNECT_REQUIRED: __(
 			'Recovery settings could not be loaded. Refresh to retry.',
-			'moda-interact'
+			'modainteract'
 		),
 		INVALID_REQUEST: __(
 			'Review the recovery settings and try again.',
-			'moda-interact'
+			'modainteract'
 		),
 	};
 	const message = messages[status];
@@ -145,7 +145,7 @@ export function AiResponseDelayPanel({ state, onRefresh, onSave }) {
 			createElement(
 				'h2',
 				{ id: 'woo-ai-response-delay-title' },
-				__('AI response delay', 'moda-interact')
+				__('AI response delay', 'modainteract')
 			),
 			createElement(DelayNotice, { status }),
 			createElement(AiResponseDelayFields, {
@@ -164,7 +164,7 @@ export function AiResponseDelayPanel({ state, onRefresh, onSave }) {
 								className: 'button',
 								onClick: onRefresh,
 							},
-							__('Refresh', 'moda-interact')
+							__('Refresh', 'modainteract')
 						)
 					: null,
 				createElement(
@@ -177,8 +177,8 @@ export function AiResponseDelayPanel({ state, onRefresh, onSave }) {
 							onSave({ aiResponseDelayMinutes: draft }),
 					},
 					saving
-						? __('Saving…', 'moda-interact')
-						: __('Save AI response delay', 'moda-interact')
+						? __('Saving…', 'modainteract')
+						: __('Save AI response delay', 'modainteract')
 				)
 			)
 		)

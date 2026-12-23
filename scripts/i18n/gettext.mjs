@@ -143,7 +143,7 @@ export function makeScriptJson(entries, locale) {
 	}
 	const messages = {
 		'': {
-			domain: 'moda-interact',
+			domain: 'modainteract',
 			lang: locale,
 			'plural-forms': pluralForm,
 		},

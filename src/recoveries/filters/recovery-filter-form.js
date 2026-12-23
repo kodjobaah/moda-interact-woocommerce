@@ -2,11 +2,11 @@ import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 const statuses = [
-	['all', () => __('All statuses', 'moda-interact')],
-	['ongoing', () => __('Ongoing', 'moda-interact')],
-	['COMPLETED', () => __('Completed', 'moda-interact')],
-	['EXPIRED', () => __('Expired', 'moda-interact')],
-	['CANCELLED', () => __('Cancelled', 'moda-interact')],
+	['all', () => __('All statuses', 'modainteract')],
+	['ongoing', () => __('Ongoing', 'modainteract')],
+	['COMPLETED', () => __('Completed', 'modainteract')],
+	['EXPIRED', () => __('Expired', 'modainteract')],
+	['CANCELLED', () => __('Cancelled', 'modainteract')],
 ];
 
 function Field({ id, label, children, className = '' }) {
@@ -41,8 +41,8 @@ export function RecoveryFilterForm({
 					id: `moda-recoveries-${field}`,
 					label:
 						field === 'from'
-							? __('From', 'moda-interact')
-							: __('To', 'moda-interact'),
+							? __('From', 'modainteract')
+							: __('To', 'modainteract'),
 				},
 				createElement('input', {
 					id: `moda-recoveries-${field}`,
@@ -63,7 +63,7 @@ export function RecoveryFilterForm({
 			Field,
 			{
 				id: 'moda-recoveries-search',
-				label: __('Search customer', 'moda-interact'),
+				label: __('Search customer', 'modainteract'),
 				className: 'moda-recoveries__field--search',
 			},
 			createElement('input', {
@@ -79,7 +79,7 @@ export function RecoveryFilterForm({
 			Field,
 			{
 				id: 'moda-recoveries-status',
-				label: __('Status', 'moda-interact'),
+				label: __('Status', 'modainteract'),
 			},
 			createElement(
 				'select',
@@ -101,7 +101,7 @@ export function RecoveryFilterForm({
 				className: 'button button-primary moda-recoveries__apply',
 				disabled: busy,
 			},
-			__('Apply filters', 'moda-interact')
+			__('Apply filters', 'modainteract')
 		),
 		error
 			? createElement(
@@ -113,7 +113,7 @@ export function RecoveryFilterForm({
 					},
 					__(
 						'Choose valid dates, up to 366 days, ending no later than today.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null

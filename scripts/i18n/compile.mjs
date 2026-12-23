@@ -17,7 +17,7 @@ import {
 } from './gettext.mjs';
 
 const projectRoot = resolve(fileURLToPath(new URL('../../', import.meta.url)));
-const TEXT_DOMAIN = 'moda-interact';
+const TEXT_DOMAIN = 'modainteract';
 const SCRIPT_HANDLE = 'moda-interact';
 
 function translationPlaceholders(value) {
@@ -152,7 +152,7 @@ export function compileCatalogues({
 	// Do not leave a stale translation asset in place if its PO was removed.
 	mkdirSync(outputDirectory, { recursive: true });
 	for (const filename of readdirSync(outputDirectory)) {
-		if (/^moda-interact-[\w-]+\.(mo|json)$/.test(filename)) {
+		if (/^(?:modainteract|moda-interact)-[\w-]+\.(mo|json)$/.test(filename)) {
 			rmSync(join(outputDirectory, filename));
 		}
 	}

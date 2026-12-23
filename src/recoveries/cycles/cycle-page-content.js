@@ -19,7 +19,7 @@ export function CyclePageContent({ page, emptyMessage, children }) {
 						className: 'button',
 						onClick: page.retry,
 					},
-					__('Retry', 'moda-interact')
+					__('Retry', 'modainteract')
 				)
 		);
 	}
@@ -39,7 +39,7 @@ export function CyclePageContent({ page, emptyMessage, children }) {
 						disabled: !page.data.previousCursor,
 						onClick: () => page.go(page.data.previousCursor),
 					},
-					__('Previous', 'moda-interact')
+					__('Previous', 'modainteract')
 				),
 				createElement(
 					'button',
@@ -49,7 +49,7 @@ export function CyclePageContent({ page, emptyMessage, children }) {
 						disabled: !page.data.nextCursor,
 						onClick: () => page.go(page.data.nextCursor),
 					},
-					__('Next', 'moda-interact')
+					__('Next', 'modainteract')
 				)
 			)
 	);

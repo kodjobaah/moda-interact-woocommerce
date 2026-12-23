@@ -2,9 +2,9 @@ import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 const surfaces = [
-	['OVERVIEW', __('Overview', 'moda-interact')],
-	['BILLING', __('Billing', 'moda-interact')],
-	['RECOVERY', __('Recovery Settings', 'moda-interact')],
+	['OVERVIEW', __('Overview', 'modainteract')],
+	['BILLING', __('Billing', 'modainteract')],
+	['RECOVERY', __('Recovery Settings', 'modainteract')],
 ];
 
 // Connected merchant views share a single tab navigation.

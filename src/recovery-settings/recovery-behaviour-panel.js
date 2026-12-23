@@ -11,39 +11,39 @@ import {
 function PolicyNotice({ status, dirty, overrideActive }) {
 	let content = null;
 	if (status === 'SAVED' && !dirty) {
-		content = __('Recovery behaviour saved.', 'moda-interact');
+		content = __('Recovery behaviour saved.', 'modainteract');
 	} else if (status === 'SAVING') {
-		content = __('Saving…', 'moda-interact');
+		content = __('Saving…', 'modainteract');
 	} else if (status === 'CONFLICT') {
 		content = __(
 			'Recovery settings changed elsewhere. Refresh to review the latest policy before saving again. Your edits are still visible.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (status === 'SAVE_FAILED') {
 		content = __(
 			'Recovery behaviour could not be saved. Your edits are still visible.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (status === 'ERROR' || status === 'RECONNECT_REQUIRED') {
 		content = __(
 			'Recovery settings could not be loaded. Refresh to retry.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (status === 'OFFER_UNSUPPORTED') {
 		// A legacy recovery-policy save failure is not a coupon catalogue status.
 		content = __(
 			'Recovery behaviour could not be saved. Your edits are still visible.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (status === 'INVALID_REQUEST') {
 		content = __(
 			'Review the recovery settings and try again.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (overrideActive) {
 		content = __(
 			'Effective settings include an administrator override',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	if (!content) {
@@ -120,7 +120,7 @@ export function RecoveryBehaviourPanel({
 		'section',
 		{
 			className: 'moda-recovery-behaviour moda-interact-recovery__panel',
-			'aria-label': __('Recovery Settings', 'moda-interact'),
+			'aria-label': __('Recovery Settings', 'modainteract'),
 			'aria-busy': ['LOADING', 'SAVING'].includes(status),
 		},
 		createElement(PolicyNotice, {
@@ -146,7 +146,7 @@ export function RecoveryBehaviourPanel({
 						{ className: 'moda-recovery-behaviour__refresh' },
 						__(
 							'Refreshing will replace unsaved recovery changes.',
-							'moda-interact'
+							'modainteract'
 						)
 					)
 				: null,
@@ -158,7 +158,7 @@ export function RecoveryBehaviourPanel({
 							className: 'button',
 							onClick: onRefreshPolicy,
 						},
-						__('Refresh', 'moda-interact')
+						__('Refresh', 'modainteract')
 					)
 				: null,
 			createElement(
@@ -170,8 +170,8 @@ export function RecoveryBehaviourPanel({
 					onClick: () => onSavePolicy(draft),
 				},
 				saving
-					? __('Saving…', 'moda-interact')
-					: __('Save recovery behaviour', 'moda-interact')
+					? __('Saving…', 'modainteract')
+					: __('Save recovery behaviour', 'modainteract')
 			)
 		)
 	);

@@ -38,7 +38,7 @@ final class CheckoutActivityReplay {
 			'<button class="button button-small" type="submit" form="%1$s" name="checkout_action_id" value="%2$d">%3$s</button>',
 			esc_attr( self::ACTION ),
 			$id,
-			esc_html__( 'Replay checkout publication', 'moda-interact' )
+			esc_html__( 'Replay checkout publication', 'modainteract' )
 		);
 	}
 
@@ -77,8 +77,8 @@ final class CheckoutActivityReplay {
 			'<div class="notice %1$s is-dismissible"><p>%2$s</p></div>',
 			$queued ? 'notice-success' : 'notice-error',
 			$queued
-				? esc_html__( 'Checkout replay queued.', 'moda-interact' )
-				: esc_html__( 'Checkout replay could not be queued.', 'moda-interact' )
+				? esc_html__( 'Checkout replay queued.', 'modainteract' )
+				: esc_html__( 'Checkout replay could not be queued.', 'modainteract' )
 		);
 	}
 

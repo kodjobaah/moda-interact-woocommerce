@@ -31,7 +31,7 @@ export function SupportComposer({ sendStatus, canSend, readStatus, onSend }) {
 		createElement(
 			'h2',
 			{ id: 'moda-support-contact' },
-			__('Contact support', 'moda-interact')
+			__('Contact support', 'modainteract')
 		),
 		createElement(
 			'form',
@@ -39,7 +39,7 @@ export function SupportComposer({ sendStatus, canSend, readStatus, onSend }) {
 			createElement(
 				'label',
 				{ htmlFor: 'moda-support-body' },
-				__('Message', 'moda-interact')
+				__('Message', 'modainteract')
 			),
 			createElement('textarea', {
 				id: 'moda-support-body',
@@ -70,8 +70,8 @@ export function SupportComposer({ sendStatus, canSend, readStatus, onSend }) {
 							!canSend || busy || count > 500 || count === 0,
 					},
 					busy
-						? __('Sending…', 'moda-interact')
-						: __('Send', 'moda-interact')
+						? __('Sending…', 'modainteract')
+						: __('Send', 'modainteract')
 				)
 			)
 		),
@@ -81,7 +81,7 @@ export function SupportComposer({ sendStatus, canSend, readStatus, onSend }) {
 					{ id: 'moda-support-error', role: 'status' },
 					__(
 						'Sending support messages is not yet available for WooCommerce.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -89,14 +89,14 @@ export function SupportComposer({ sendStatus, canSend, readStatus, onSend }) {
 			? createElement(
 					'p',
 					{ id: 'moda-support-error', role: 'alert' },
-					__('Enter 1 to 500 characters.', 'moda-interact')
+					__('Enter 1 to 500 characters.', 'modainteract')
 				)
 			: null,
 		sendStatus === 'ERROR'
 			? createElement(
 					'p',
 					{ id: 'moda-support-error', role: 'alert' },
-					__('The message could not be sent.', 'moda-interact')
+					__('The message could not be sent.', 'modainteract')
 				)
 			: null,
 		sendStatus === 'SENT'
@@ -107,7 +107,7 @@ export function SupportComposer({ sendStatus, canSend, readStatus, onSend }) {
 						className: 'moda-support__sr-only',
 						role: 'status',
 					},
-					__('Message sent', 'moda-interact')
+					__('Message sent', 'modainteract')
 				)
 			: null
 	);

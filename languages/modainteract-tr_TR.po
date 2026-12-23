@@ -5,19 +5,18 @@ msgstr ""
 "Project-Id-Version: Moda Interact 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"Language-Team: Polish\n"
-"Language: pl_PL\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n%10>=2 && n%10<=4 && "
-"(n%100<12 || n%100>14)) ? 1 : 2;\n"
-"X-Domain: moda-interact\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: modainteract\n"
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
 msgid "%1$s per month"
-msgstr "%1$s miesięcznie"
+msgstr "Aylık %1$s"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -29,235 +28,231 @@ msgid ""
 "A billing change is already in progress. Refresh the billing summary before "
 "trying again."
 msgstr ""
-"Inna zmiana rozliczenia już trwa. Odśwież podsumowanie rozliczeń przed "
-"ponowną próbą."
+"Başka bir faturalandırma değişikliği zaten sürüyor. Yeniden denemeden önce "
+"faturalandırma özetini yenileyin."
 
 #: src/recovery-settings/category-profile-summary.js:45
 msgid "A category change is pending publication."
-msgstr "Zmiana kategorii oczekuje na publikację."
+msgstr "Kategori değişikliği yayımlanmayı bekliyor."
 
 #: src/recovery-settings/recovery-effective-summary.js:11
 msgid "AI-selected applicable discount"
-msgstr "Odpowiedni rabat wybrany przez AI"
+msgstr "Yapay zekânın seçtiği uygun indirim"
 
 #: src/overview-screen.js:59
 msgid "Account setup"
-msgstr "Konfiguracja konta"
+msgstr "Hesap kurulumu"
 
 #: src/overview-screen.js:85
 #: src/recovery-settings/category-profile-summary.js:25
 msgid "Active category"
-msgstr "Aktywna kategoria"
+msgstr "Etkin kategori"
 
 #: src/recovery-settings/category-profile-summary.js:37
 msgid "Active mapping count"
-msgstr "Liczba aktywnych mapowań"
+msgstr "Etkin eşleştirme sayısı"
 
 #: src/read-access/read-access-panel.js:35
 msgid ""
 "Allow Moda Interact to read store data. WooCommerce will ask you to approve "
 "read-only access."
 msgstr ""
-"Zezwól Moda Interact na odczyt danych sklepu. WooCommerce poprosi o "
-"zatwierdzenie dostępu tylko do odczytu."
+"Moda Interact'ın mağaza verilerini okumasına izin verin. WooCommerce "
+"yalnızca okuma erişimini onaylamanızı isteyecek."
 
 #: src/read-access/read-access-panel.js:50
 msgid "Allow read access"
-msgstr "Zezwól na odczyt"
+msgstr "Okuma erişimine izin ver"
 
 #: src/recovery-settings/recovery-settings-screen.js:9
 msgid ""
 "Another administrator changed the store category. Refresh the categories, "
 "review the latest selection, then save again."
 msgstr ""
-"Inny administrator zmienił kategorię sklepu. Odśwież kategorie, sprawdź "
-"najnowszy wybór i zapisz ponownie."
+"Başka bir yönetici mağaza kategorisini değiştirdi. Kategorileri yenileyin, "
+"en son seçimi inceleyin ve yeniden kaydedin."
 
 #: src/read-access/read-access-panel.js:43
 msgid "Approval opens in a new tab. Return here to check the result."
-msgstr ""
-"Zatwierdzanie otworzy się w nowej karcie. Wróć tutaj, aby sprawdzić wynik."
+msgstr "Onay yeni bir sekmede açılır. Sonucu kontrol etmek için buraya dönün."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Approval was not completed or has expired"
-msgstr "Zatwierdzanie nie zostało zakończone lub wygasło"
+msgstr "Onay tamamlanmadı veya süresi doldu"
 
 #: src/read-access/read-access-panel.js:18
 msgid "Awaiting WooCommerce approval"
-msgstr "Oczekiwanie na zatwierdzenie przez WooCommerce"
+msgstr "WooCommerce onayı bekleniyor"
 
 #: includes/Admin/NativeNavigation.php:42 src/billing/hero.js:14
 #: src/billing/hero.js:34 src/page/surface-navigation.js:6
 msgid "Billing"
-msgstr "Rozliczenia"
+msgstr "Faturalandırma"
 
 #: src/billing/plan-catalogue.js:30
 msgid "Billing change in progress"
-msgstr "Trwa zmiana rozliczenia"
+msgstr "Faturalandırma değişikliği sürüyor"
 
 #: src/billing-screen.js:15
 msgid "Billing data could not be verified. Try again later."
-msgstr ""
-"Nie udało się zweryfikować danych rozliczeniowych. Spróbuj ponownie później."
+msgstr "Faturalandırma verileri doğrulanamadı. Daha sonra tekrar deneyin."
 
 #: src/billing-screen.js:11
 msgid ""
 "Billing is temporarily unavailable. Your current billing state has not "
 "changed."
 msgstr ""
-"Rozliczenia są tymczasowo niedostępne. Bieżący stan rozliczeń nie uległ "
-"zmianie."
+"Faturalandırma geçici olarak kullanılamıyor. Mevcut faturalandırma durumunuz "
+"değişmedi."
 
 #: src/billing/notices.js:30
 msgid ""
 "Billing needs attention. Plan changes are unavailable while Moda verifies "
 "billing status."
 msgstr ""
-"Rozliczenia wymagają uwagi. Zmiana planu jest niedostępna, dopóki Moda "
-"weryfikuje stan rozliczeń."
+"Faturalandırma durumunun incelenmesi gerekiyor. Moda faturalandırma durumunu "
+"doğrularken plan değişiklikleri kullanılamaz."
 
 #: src/billing/summary.js:111
 msgid "Billing period"
-msgstr "Okres rozliczeniowy"
+msgstr "Faturalandırma dönemi"
 
 #: src/billing-screen.js:19
 msgid "Billing setup is not complete for this store."
-msgstr "Konfiguracja rozliczeń dla tego sklepu nie została ukończona."
+msgstr "Bu mağazanın faturalandırma kurulumu tamamlanmadı."
 
 #: src/billing/top-up-section.js
 msgid "Buy %s credits"
-msgstr "Kup %s kredytów"
+msgstr "%s kredi satın al"
 
 #: src/billing/cancel-dialog.js:55
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:124
 msgid "Cancel upload"
-msgstr "Anuluj przesyłanie"
+msgstr "Yüklemeyi iptal et"
 
 msgid "Cancel recurring plan?"
-msgstr "Anulować plan cykliczny?"
+msgstr "Yinelenen plan iptal edilsin mi?"
 
 #: src/billing/summary.js:179
 msgid "Cancel subscription"
-msgstr "Anuluj subskrypcję"
+msgstr "Aboneliği iptal et"
 
 #: src/billing/notices.js:46
 msgid "Cancellation request accepted."
-msgstr "Żądanie anulowania zostało przyjęte."
+msgstr "İptal isteği kabul edildi."
 
 #: src/billing/notices.js:93
 msgid "Cancellation status unavailable"
-msgstr "Stan anulowania jest niedostępny"
+msgstr "İptal durumu kullanılamıyor"
 
 #: src/overview-screen.js:33
 msgid "Category ID"
-msgstr "Identyfikator kategorii"
+msgstr "Kategori kimliği"
 
 #: src/recovery-settings/recovery-settings-screen.js:21
 msgid "Category settings could not be loaded. Refresh categories to retry."
 msgstr ""
-"Nie udało się wczytać ustawień kategorii. Odśwież kategorie, aby spróbować "
-"ponownie."
+"Kategori ayarları yüklenemedi. Yeniden denemek için kategorileri yenileyin."
 
 #: src/read-access/read-access-panel.js:54
 msgid "Check access"
-msgstr "Sprawdź dostęp"
+msgstr "Erişimi kontrol et"
 
 #: src/recovery-settings/recovery-settings-screen.js:117
 msgid "Checking saved category…"
-msgstr "Sprawdzanie zapisanej kategorii…"
+msgstr "Kaydedilmiş kategori kontrol ediliyor…"
 
 #: src/page/connection-panel.js:18
 msgid "Checking the connection to Moda Interact…"
-msgstr "Sprawdzanie połączenia z Moda Interact…"
+msgstr "Moda Interact bağlantısı kontrol ediliyor…"
 
 #: src/page/connection-panel.js:108 src/page/connection-panel.js:164
 msgid "Checking…"
-msgstr "Sprawdzanie…"
+msgstr "Kontrol ediliyor…"
 
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
-msgstr "Wybierz plan"
+msgstr "Plan seç"
 
 #: src/recovery-settings/recovery-settings-screen.js:107
 msgid ""
 "Choose the type of store to personalize your CommerceAgent assistant. Your "
 "Free plan stays active."
 msgstr ""
-"Wybierz rodzaj sklepu, aby dostosować asystenta CommerceAgent. Twój plan "
-"Free pozostanie aktywny."
+"CommerceAgent asistanınızı kişiselleştirmek için mağaza türünü seçin. Free "
+"planınız etkin kalır."
 
 #: src/billing/cancel-dialog.js:93
 msgid "Confirm cancellation"
-msgstr "Potwierdź anulowanie"
+msgstr "İptali onayla"
 
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
-msgstr "Sprawdź stan zakupu"
+msgstr "Satın alma durumunu kontrol et"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
-msgstr "Połącz z Moda Interact"
+msgstr "Moda Interact'e bağlan"
 
 #: src/page/connection-panel.js:78 src/page/connection-panel.js:199
 msgid "Connected"
-msgstr "Połączono"
+msgstr "Bağlandı"
 
 #: src/page/connection-panel.js:42
 msgid "Connecting…"
-msgstr "Łączenie…"
+msgstr "Bağlanılıyor…"
 
 #: src/page/connection-panel.js:77 src/page/connection-panel.js:193
 msgid "Connection"
-msgstr "Połączenie"
+msgstr "Bağlantı"
 
 #: src/overview-screen.js:131
 msgid "Country code"
-msgstr "Kod kraju"
+msgstr "Ülke kodu"
 
 #: src/billing/hero.js:23 src/billing/plan-catalogue.js:28
 #: src/billing/summary.js:146
 msgid "Current plan"
-msgstr "Bieżący plan"
+msgstr "Mevcut plan"
 
 #. translators: %s: effective offer setting.
 #: src/recovery-settings/recovery-effective-summary.js:55
 msgid "Currently active: %s"
-msgstr "Obecnie aktywne: %s"
+msgstr "Şu anda etkin: %s"
 
 #: src/recovery-settings/recovery-effective-summary.js:7
 msgid "Do not offer a discount"
-msgstr "Nie oferuj rabatu"
+msgstr "İndirim sunma"
 
 #. translators: %d: minutes until automatic follow-up.
 #: src/recovery-settings/recovery-effective-summary.js:26
 msgid "Effective follow-up: %d minutes"
-msgstr "Obowiązujące przypomnienie: %d min"
+msgstr "Geçerli takip mesajı: %d dakika"
 
 #: src/recovery-settings/recovery-effective-summary.js:22
 msgid "Effective follow-up: disabled"
-msgstr "Obowiązujące przypomnienie: wyłączone"
+msgstr "Geçerli takip mesajı: devre dışı"
 
 #: src/recovery-settings/recovery-effective-summary.js:94
 msgid "Effective recovery settings"
-msgstr "Obowiązujące ustawienia odzyskiwania"
+msgstr "Geçerli kurtarma ayarları"
 
 #: src/recovery-settings/recovery-effective-summary.js:74
 msgid "Effective settings include an administrator override"
-msgstr ""
-"Obowiązujące ustawienia uwzględniają zmianę wprowadzoną przez administratora"
+msgstr "Geçerli ayarlarda yönetici tarafından yapılan geçersiz kılma bulunuyor"
 
 #. translators: %d: number of minutes before recovery starts.
 #: src/recovery-settings/recovery-effective-summary.js:45
 msgid "Effective value: %d minutes"
-msgstr "Obowiązująca wartość: %d min"
+msgstr "Geçerli değer: %d dakika"
 
 #: src/billing/summary.js:112
 msgid "Monthly"
-msgstr "Miesięcznie"
+msgstr "Aylık"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
-msgstr "Wyróżniony"
+msgstr "Öne çıkan"
 
 #: src/billing/plan-catalogue.js:61 src/billing/summary.js:97
 msgid "Free"
@@ -265,39 +260,39 @@ msgstr "Free"
 
 #: src/billing/cancel-dialog.js:76
 msgid "Keep current plan"
-msgstr "Zachowaj bieżący plan"
+msgstr "Mevcut planı koru"
 
 #: src/overview-screen.js:123
 msgid "Language tag"
-msgstr "Tag języka"
+msgstr "Dil etiketi"
 
 #: src/billing/capacity-summary.js:28
 msgid "Lifetime Free credits remaining"
-msgstr "Pozostałe dożywotnie kredyty Free"
+msgstr "Kalan ömür boyu Free kredileri"
 
 #: src/billing/plan-catalogue.js:78
 msgid "Lifetime recovery credits"
-msgstr "Dożywotnie kredyty odzyskiwania"
+msgstr "Ömür boyu kurtarma kredileri"
 
 #: src/billing/plan-catalogue.js:132
 msgid "Loading available plans…"
-msgstr "Wczytywanie dostępnych planów…"
+msgstr "Kullanılabilir planlar yükleniyor…"
 
 #: src/billing-screen.js:64
 msgid "Loading billing summary…"
-msgstr "Wczytywanie podsumowania rozliczeń…"
+msgstr "Faturalandırma özeti yükleniyor…"
 
 #: src/recovery-settings/recovery-settings-screen.js:121
 msgid "Loading store categories…"
-msgstr "Wczytywanie kategorii sklepów…"
+msgstr "Mağaza kategorileri yükleniyor…"
 
 #: src/overview-screen.js:152
 msgid "Loading store overview…"
-msgstr "Wczytywanie przeglądu sklepu…"
+msgstr "Mağaza genel bakışı yükleniyor…"
 
 #: src/recovery-settings/recovery-effective-summary.js:37
 msgid "Loading…"
-msgstr "Wczytywanie…"
+msgstr "Yükleniyor…"
 
 #. Plugin Name of the plugin
 #: moda-interact.php includes/Admin/NativeNavigation.php:21
@@ -310,9 +305,7 @@ msgstr "Moda Interact"
 msgid ""
 "Moda Interact cannot be reached right now. The local connection has not been "
 "removed."
-msgstr ""
-"Moda Interact jest teraz nieosiągalna. Połączenie lokalne nie zostało "
-"usunięte."
+msgstr "Şu anda Moda Interact'e ulaşılamıyor. Yerel bağlantı kaldırılmadı."
 
 #. translators: 1: minimum supported WooCommerce version, 2: detected WooCommerce version.
 #: includes/Runtime.php:93
@@ -320,96 +313,95 @@ msgstr ""
 msgid ""
 "Moda Interact requires WooCommerce %1$s or later. Detected version: %2$s."
 msgstr ""
-"Moda Interact wymaga WooCommerce w wersji %1$s lub nowszej. Wykryta wersja: "
-"%2$s."
+"Moda Interact, WooCommerce %1$s veya daha yeni bir sürüm gerektirir. "
+"Algılanan sürüm: %2$s."
 
 #: includes/Runtime.php:86
 msgid ""
 "Moda Interact requires WooCommerce 11.0 or later to be installed and active."
 msgstr ""
-"Moda Interact wymaga zainstalowanego i aktywnego WooCommerce w wersji 11.0 "
-"lub nowszej."
+"Moda Interact, WooCommerce 11.0 veya daha yeni bir sürümün kurulu ve etkin "
+"olmasını gerektirir."
 
 #: src/recovery-settings/recovery-navigation.js:9
 msgid "Moda Interact sections"
-msgstr "Sekcje Moda Interact"
+msgstr "Moda Interact bölümleri"
 
 #: src/page/connection-panel.js:127
 msgid ""
 "Moda Interact service connectivity is not configured for this plugin "
 "installation. Contact your site administrator."
 msgstr ""
-"Łączność z usługą Moda Interact nie jest skonfigurowana w tej instalacji "
-"wtyczki. Skontaktuj się z administratorem witryny."
+"Bu eklenti kurulumunda Moda Interact hizmet bağlantısı yapılandırılmamış. "
+"Site yöneticinizle iletişime geçin."
 
 #: src/overview-screen.js:32
 msgid "Name"
-msgstr "Nazwa"
+msgstr "Ad"
 
 #: src/billing/summary.js:115
 msgid "Next included allowance reset"
-msgstr "Następne odnowienie przydziału kredytów"
+msgstr "Dahil edilen kredilerin sonraki yenilenme zamanı"
 
 #: src/billing/summary.js:158
 msgid "No current plan details are available."
-msgstr "Szczegóły bieżącego planu są niedostępne."
+msgstr "Mevcut plan ayrıntıları kullanılamıyor."
 
 #: src/recovery-settings/category-mappings.js:14
 msgid "No optional taxonomy mappings are available for this category."
-msgstr "Brak opcjonalnych mapowań taksonomii dla tej kategorii."
+msgstr "Bu kategori için isteğe bağlı taksonomi eşleştirmesi bulunmuyor."
 
 #: src/billing/notices.js:38
 msgid "No recurring billing contract is available for this store."
-msgstr "Dla tego sklepu nie ma umowy na rozliczenia cykliczne."
+msgstr "Bu mağaza için yinelenen faturalandırma sözleşmesi bulunmuyor."
 
 #: src/billing/summary.js:103
 msgid "No recurring charge"
-msgstr "Brak opłaty cyklicznej"
+msgstr "Yinelenen ücret yok"
 
 #: src/billing/top-up-section.js:262
 msgid "No top-ups are currently available for this subscription."
-msgstr "Obecnie dla tej subskrypcji nie są dostępne żadne doładowania."
+msgstr "Bu abonelik için şu anda ek kredi paketi bulunmuyor."
 
 #: src/recovery-settings/recovery-effective-summary.js:61
 msgid "No-response follow-up"
-msgstr "Przypomnienie w razie braku odpowiedzi"
+msgstr "Yanıt gelmediğinde takip mesajı"
 
 #: src/billing/presentation-formatters.js:42
 msgid "Not applicable"
-msgstr "Nie dotyczy"
+msgstr "Uygulanamaz"
 
 #: src/overview-screen.js:49
 msgid "Not available"
-msgstr "Niedostępne"
+msgstr "Kullanılamıyor"
 
 #: src/overview-screen.js:25
 #: src/recovery-settings/category-profile-summary.js:5
 msgid "Not selected"
-msgstr "Nie wybrano"
+msgstr "Seçilmedi"
 
 #: src/read-access/read-access-panel.js:39
 msgid "Open WooCommerce approval"
-msgstr "Otwórz zatwierdzanie WooCommerce"
+msgstr "WooCommerce onayını aç"
 
 #: src/recovery-settings/category-mappings.js:26
 msgid "Optional taxonomy mappings"
-msgstr "Opcjonalne mapowania taksonomii"
+msgstr "İsteğe bağlı taksonomi eşleştirmeleri"
 
 #: includes/Admin/NativeNavigation.php:34
 #: includes/Admin/NativeNavigation.php:35 src/overview-screen.js:202
 #: src/page/surface-navigation.js:5
 #: src/recovery-settings/recovery-navigation.js:12
 msgid "Overview"
-msgstr "Przegląd"
+msgstr "Genel bakış"
 
 #: src/billing/cancel-dialog.js:60
 msgid ""
 "Paid access remains available until cancellation is verified and the prepaid "
 "term ends. This request does not immediately change your current plan."
 msgstr ""
-"Płatny dostęp pozostaje aktywny do czasu zweryfikowania anulowania i "
-"zakończenia opłaconego okresu. To żądanie nie zmienia od razu bieżącego "
-"planu."
+"Ücretli erişim, iptal doğrulanana ve ön ödemeli dönem sona erene kadar devam "
+"eder. Bu istek mevcut planınızı hemen değiştirmez."
 
 #: src/billing/notices.js:21
 msgid ""
@@ -417,38 +409,38 @@ msgid ""
 "remaining lifetime Free credits remain usable; promotional credits follow "
 "their existing eligibility."
 msgstr ""
-"Kredyty uwzględnione w płatnym planie są tymczasowo niedostępne. Zakupione "
-"kredyty i pozostałe dożywotnie kredyty planu Free nadal są dostępne; kredyty "
-"promocyjne podlegają dotychczasowym warunkom."
+"Ücretli plana dahil krediler geçici olarak kullanılamıyor. Satın alınan "
+"krediler ve Free planından kalan ömür boyu krediler kullanılmaya devam "
+"edilebilir; promosyon kredileri mevcut uygunluk koşullarına tabidir."
 
 #: src/billing/capacity-summary.js:16
 msgid "Paid included credits remaining"
-msgstr "Pozostałe kredyty z płatnego planu"
+msgstr "Ücretli plana dahil kalan krediler"
 
 #: src/billing/summary.js:98
 msgid "Paid recurring"
-msgstr "Płatny plan cykliczny"
+msgstr "Yinelenen ücretli plan"
 
 #: src/billing/summary.js:120
 msgid "Paid subscription ends"
-msgstr "Płatna subskrypcja kończy się"
+msgstr "Ücretli abonelik sona eriyor"
 
 #: src/billing/top-up-section.js
 msgid "Payment confirmed. Credits are being activated."
-msgstr "Płatność potwierdzona. Trwa aktywowanie kredytów."
+msgstr "Ödeme onaylandı. Krediler etkinleştiriliyor."
 
 #: src/overview-screen.js:95
 #: src/recovery-settings/category-profile-summary.js:29
 msgid "Pending category"
-msgstr "Oczekująca kategoria"
+msgstr "Bekleyen kategori"
 
 #: src/recovery-settings/category-profile-summary.js:55
 msgid "Pending prompt template:"
-msgstr "Oczekujący szablon instrukcji:"
+msgstr "Bekleyen istem şablonu:"
 
 #: src/overview-screen.js:107
 msgid "Pending selection date"
-msgstr "Data oczekującego wyboru"
+msgstr "Bekleyen seçimin tarihi"
 
 #: src/billing/summary.js:91
 msgid "Plan"
@@ -456,484 +448,481 @@ msgstr "Plan"
 
 #: src/billing/plan-catalogue.js:122
 msgid "Plan management is unavailable for the current billing state."
-msgstr "Zarządzanie planami jest niedostępne przy obecnym stanie rozliczeń."
+msgstr "Mevcut faturalandırma durumunda plan yönetimi kullanılamaz."
 
 #: src/billing/notices.js:68
 msgid "Plan status unavailable"
-msgstr "Stan planu jest niedostępny"
+msgstr "Plan durumu kullanılamıyor"
 
 #: src/billing/summary.js:95
 msgid "Plan type"
-msgstr "Rodzaj planu"
+msgstr "Plan türü"
 
 #: src/billing/hero.js:50
 msgid "Add more conversations or change your plan."
-msgstr "Dodaj więcej rozmów lub zmień plan."
+msgstr "Daha fazla görüşme ekleyin veya planınızı değiştirin."
 
 #: src/billing/hero.js:38
 msgid "Add top-up"
-msgstr "Dodaj doładowanie"
+msgstr "Ek paket ekle"
 
 #: src/billing/hero.js:39
 msgid "Change plan"
-msgstr "Zmień plan"
+msgstr "Planı değiştir"
 
 #: src/billing/plan-catalogue.js
 msgid "No other plans are currently available."
-msgstr "Obecnie nie ma innych dostępnych planów."
+msgstr "Şu anda başka bir plan mevcut değil."
 
 #: src/billing/top-up-section.js
 msgid "Predefined credit bundles"
-msgstr "Predefiniowane pakiety kredytów"
+msgstr "Önceden belirlenmiş kredi paketleri"
 
 #: src/billing/capacity-summary.js:33
 msgid "Promotional credits remaining"
-msgstr "Pozostałe kredyty promocyjne"
+msgstr "Kalan promosyon kredileri"
 
 #: includes/Admin/NativeNavigation.php:43
 msgid "Promotions"
-msgstr "Promocje"
+msgstr "Promosyonlar"
 
 #: src/billing/top-up-section.js
 msgid "Purchase pending"
-msgstr "Zakup oczekuje"
+msgstr "Satın alma beklemede"
 
 #: src/billing/capacity-summary.js:38
 msgid "Purchased credits available"
-msgstr "Dostępne zakupione kredyty"
+msgstr "Kullanılabilir satın alınmış krediler"
 
 #: src/read-access/read-access-panel.js:16
 msgid "Read access approved"
-msgstr "Dostęp do odczytu zatwierdzony"
+msgstr "Okuma erişimi onaylandı"
 
 #: src/read-access/read-access-panel.js:14
 msgid "Read access could not be checked. Your Moda connection is unchanged."
-msgstr ""
-"Nie udało się sprawdzić dostępu do odczytu. Połączenie z Moda pozostaje bez "
-"zmian."
+msgstr "Okuma erişimi denetlenemedi. Moda bağlantınız değişmedi."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Read access needs approval again"
-msgstr "Dostęp do odczytu wymaga ponownej zgody"
+msgstr "Okuma erişimi yeniden onaylanmalı"
 
 #: src/read-access/read-access-panel.js:22
 msgid "Read access not enabled"
-msgstr "Dostęp do odczytu nie jest włączony"
+msgstr "Okuma erişimi etkin değil"
 
 #: src/page/connection-panel.js:69
 msgid "Reconnect Moda Interact"
-msgstr "Połącz ponownie z Moda Interact"
+msgstr "Moda Interact'e yeniden bağlan"
 
 #: src/page/connection-panel.js:68
 msgid "Reconnecting…"
-msgstr "Ponowne łączenie…"
+msgstr "Yeniden bağlanılıyor…"
 
 #: includes/Admin/NativeNavigation.php:41
 msgid "Recoveries"
-msgstr "Odzyskiwanie koszyków"
+msgstr "Sepet kurtarma işlemleri"
 
 #: src/page/surface-navigation.js:7
 #: src/recovery-settings/recovery-navigation.js:15
 #: src/recovery-settings/recovery-settings-header.js:21
 msgid "Recovery Settings"
-msgstr "Ustawienia odzyskiwania"
+msgstr "Kurtarma Ayarları"
 
 #: src/billing/capacity-summary.js:49
 msgid "Recovery capacity"
-msgstr "Limit odzyskiwania"
+msgstr "Kurtarma kapasitesi"
 
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
-msgstr "Kredyty odzyskiwania"
+msgstr "Kurtarma kredileri"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"
-msgstr "Oferta odzyskiwania"
+msgstr "Kurtarma teklifi"
 
 #: includes/Admin/NativeNavigation.php:45
 #: src/recovery-settings/recovery-settings-header.js:16
 msgid "Recovery settings"
-msgstr "Ustawienia odzyskiwania"
+msgstr "Kurtarma ayarları"
 
 #: src/recovery-settings/recovery-effective-summary.js:41
 msgid "Recovery start"
-msgstr "Rozpoczęcie odzyskiwania"
+msgstr "Kurtarmanın başlaması"
 
 #: src/billing/summary.js:101
 msgid "Recurring amount"
-msgstr "Kwota cykliczna"
+msgstr "Yinelenen tutar"
 
 #: src/billing/notices.js:19
 msgid "Recurring billing recovery is required."
-msgstr "Konieczne jest przywrócenie płatności cyklicznych."
+msgstr "Yinelenen faturalandırmanın düzeltilmesi gerekiyor."
 
 #: src/billing-screen.js:93 src/billing/hero.js:70
 msgid "Refresh billing"
-msgstr "Odśwież rozliczenia"
+msgstr "Faturalandırmayı yenile"
 
 #: src/recovery-settings/recovery-settings-screen.js:164
 msgid "Refresh categories"
-msgstr "Odśwież kategorie"
+msgstr "Kategorileri yenile"
 
 #: src/overview-screen.js:229
 msgid "Refresh overview"
-msgstr "Odśwież przegląd"
+msgstr "Genel bakışı yenile"
 
 #: src/overview-screen.js:228
 msgid "Refreshing…"
-msgstr "Odświeżanie…"
+msgstr "Yenileniyor…"
 
 #: src/page/connection-panel.js:109 src/page/connection-panel.js:165
 msgid "Retry"
-msgstr "Spróbuj ponownie"
+msgstr "Tekrar dene"
 
 #: src/billing/plan-catalogue.js:147
 msgid "Retry plan catalogue"
-msgstr "Ponów wczytywanie katalogu planów"
+msgstr "Plan kataloğunu yeniden dene"
 
 #: src/recovery-settings/recovery-effective-summary.js:86
 msgid "Retry recovery summary"
-msgstr "Ponów wczytywanie podsumowania odzyskiwania"
+msgstr "Kurtarma özetini yeniden yükle"
 
 #: src/recovery-settings/recovery-settings-screen.js:176
 msgid "Save category"
-msgstr "Zapisz kategorię"
+msgstr "Kategoriyi kaydet"
 
 #: src/recovery-settings/recovery-settings-screen.js:175
 msgid "Saving…"
-msgstr "Zapisywanie…"
+msgstr "Kaydediliyor…"
 
 #: src/billing/summary.js:131
 msgid "Scheduled to end"
-msgstr "Zaplanowane zakończenie"
+msgstr "Sona ermesi planlandı"
 
 #: src/recovery-settings/category-selector.js:33
 msgid "Select a store category"
-msgstr "Wybierz kategorię sklepu"
+msgstr "Bir mağaza kategorisi seçin"
 
 #: src/overview-screen.js:103
 #: src/recovery-settings/category-profile-summary.js:33
 msgid "Selection generation"
-msgstr "Wersja wyboru"
+msgstr "Seçim sürümü"
 
 #: src/overview-screen.js:66
 msgid "Setup completed"
-msgstr "Konfiguracja ukończona"
+msgstr "Kurulum tamamlandı"
 
 #: src/overview-screen.js:67
 msgid "Setup not completed"
-msgstr "Konfiguracja nieukończona"
+msgstr "Kurulum tamamlanmadı"
 
 #: src/overview-screen.js:64
 msgid "Setup status"
-msgstr "Stan konfiguracji"
+msgstr "Kurulum durumu"
 
 #: src/overview-screen.js:34
 msgid "Slug"
-msgstr "Uproszczona nazwa"
+msgstr "URL kısa adı"
 
 #: src/recovery-settings/recovery-effective-summary.js:9
 msgid "Specific discount"
-msgstr "Określony rabat"
+msgstr "Belirli bir indirim"
 
 #: src/billing/top-up-section.js
 msgid "Starting purchase"
-msgstr "Rozpoczynanie zakupu"
+msgstr "Satın alma başlatılıyor"
 
 #: src/billing/notices.js:74
 msgid "Starting the cancellation request"
-msgstr "Rozpoczynanie żądania anulowania"
+msgstr "İptal isteği başlatılıyor"
 
 #: src/billing/notices.js:52
 msgid "Starting the plan change"
-msgstr "Rozpoczynanie zmiany planu"
+msgstr "Plan değişikliği başlatılıyor"
 
 #: src/read-access/read-access-panel.js:25
 msgid "Stop Moda Interact from reading store data?"
-msgstr "Zablokować Moda Interact możliwość odczytu danych sklepu?"
+msgstr "Moda Interact mağaza verilerini okumayı durdursun mu?"
 
 #: src/read-access/read-access-panel.js:52
 msgid "Stop read access"
-msgstr "Zatrzymaj dostęp do odczytu"
+msgstr "Okuma erişimini durdur"
 
 #: src/overview-screen.js:69
 msgid "Store"
-msgstr "Sklep"
+msgstr "Mağaza"
 
 #: src/recovery-settings/recovery-settings-screen.js:94
 msgid "Store & assistant context"
-msgstr "Kontekst sklepu i asystenta"
+msgstr "Mağaza ve asistan bağlamı"
 
 #: src/overview-screen.js:71
 msgid "Store added"
-msgstr "Sklep dodany"
+msgstr "Mağaza eklendi"
 
 #: src/recovery-settings/category-selector.js:20
 #: src/recovery-settings/recovery-settings-screen.js:102
 msgid "Store category"
-msgstr "Kategoria sklepu"
+msgstr "Mağaza kategorisi"
 
 #: src/recovery-settings/recovery-settings-screen.js:33
 msgid "Store category and assistant prompt activated."
-msgstr "Kategoria sklepu i instrukcja asystenta zostały aktywowane."
+msgstr "Mağaza kategorisi ve asistan istemi etkinleştirildi."
 
 #: src/recovery-settings/recovery-settings-screen.js:37
 msgid ""
 "Store category saved, but the updated settings could not be loaded. Refresh "
 "to confirm the active category."
 msgstr ""
-"Kategoria sklepu została zapisana, ale nie udało się wczytać "
-"zaktualizowanych ustawień. Odśwież je, aby potwierdzić aktywną kategorię."
+"Mağaza kategorisi kaydedildi ancak güncellenen ayarlar yüklenemedi. Etkin "
+"kategoriyi doğrulamak için yenileyin."
 
 #: src/overview-screen.js:114
 msgid "Store context"
-msgstr "Kontekst sklepu"
+msgstr "Mağaza bağlamı"
 
 #: src/overview-screen.js:119
 msgid "Store locale"
-msgstr "Ustawienia językowe sklepu"
+msgstr "Mağaza yerel ayarı"
 
 #: src/overview-screen.js:78
 msgid "Store profile"
-msgstr "Profil sklepu"
+msgstr "Mağaza profili"
 
 #: src/read-access/read-access-panel.js:32
 msgid "Store read access"
-msgstr "Dostęp do odczytu danych sklepu"
+msgstr "Mağaza okuma erişimi"
 
 #: src/overview-screen.js:241
 msgid ""
 "Store settings could not be synchronized. Your connection is unchanged. "
 "Please retry."
 msgstr ""
-"Nie udało się zsynchronizować ustawień sklepu. Połączenie pozostało bez "
-"zmian. Spróbuj ponownie."
+"Mağaza ayarları eşitlenemedi. Bağlantınız değişmedi. Lütfen tekrar deneyin."
 
 #: src/overview-screen.js:251
 msgid "Store settings synchronized."
-msgstr "Ustawienia sklepu zostały zsynchronizowane."
+msgstr "Mağaza ayarları eşitlendi."
 
 #: src/billing/summary.js:175
 msgid "Submitting cancellation…"
-msgstr "Wysyłanie żądania anulowania…"
+msgstr "İptal isteği gönderiliyor…"
 
 #: src/billing/cancel-dialog.js:92 src/billing/plan-catalogue.js:32
 msgid "Submitting…"
-msgstr "Wysyłanie…"
+msgstr "Gönderiliyor…"
 
 #: src/billing/summary.js:130
 msgid "Subscription status"
-msgstr "Status subskrypcji"
+msgstr "Abonelik durumu"
 
 #: src/billing/hero.js:37
 msgid "Summary"
-msgstr "Podsumowanie"
+msgstr "Özet"
 
 #: includes/Admin/NativeNavigation.php:44
 msgid "Support"
-msgstr "Pomoc"
+msgstr "Destek"
 
 #: src/billing/plan-catalogue.js:36
 msgid "Switch to plan"
-msgstr "Przejdź na plan"
+msgstr "Plana geç"
 
 #: src/overview-screen.js:217
 msgid "Sync store settings"
-msgstr "Synchronizuj ustawienia sklepu"
+msgstr "Mağaza ayarlarını eşitle"
 
 #: src/overview-screen.js:216
 msgid "Syncing…"
-msgstr "Synchronizowanie…"
+msgstr "Eşitleniyor…"
 
 #: src/billing/capacity-summary.js:18
 msgid "Temporarily unavailable"
-msgstr "Tymczasowo niedostępne"
+msgstr "Geçici olarak kullanılamıyor"
 
 #: src/billing-screen.js:76
 msgid ""
 "The Moda Interact connection needs attention before billing can be loaded."
 msgstr ""
-"Przed wczytaniem rozliczeń należy rozwiązać problem z połączeniem z Moda "
-"Interact."
+"Faturalandırma yüklenmeden önce Moda Interact bağlantısıyla ilgili sorun "
+"çözülmelidir."
 
 #: src/recovery-settings/recovery-settings-screen.js:17
 msgid ""
 "The Moda Interact connection needs attention before categories can be "
 "updated."
 msgstr ""
-"Przed aktualizacją kategorii należy rozwiązać problem z połączeniem z Moda "
-"Interact."
+"Kategoriler güncellenmeden önce Moda Interact bağlantısıyla ilgili sorun "
+"çözülmelidir."
 
 #: src/overview-screen.js:162
 msgid ""
 "The Moda Interact connection needs attention before store data can be loaded."
 msgstr ""
-"Przed wczytaniem danych sklepu należy rozwiązać problem z połączeniem z Moda "
-"Interact."
+"Mağaza verileri yüklenmeden önce Moda Interact bağlantısıyla ilgili sorun "
+"çözülmelidir."
 
 #: src/billing-screen.js:35
 msgid ""
 "The billing change could not be completed. Your current plan remains "
 "unchanged."
-msgstr ""
-"Nie udało się zakończyć zmiany rozliczenia. Bieżący plan pozostał bez zmian."
+msgstr "Faturalandırma değişikliği tamamlanamadı. Mevcut planınız değişmedi."
 
 #: src/billing-screen.js:46
 msgid "The billing request failed. Try again."
-msgstr "Żądanie dotyczące rozliczenia nie powiodło się. Spróbuj ponownie."
+msgstr "Faturalandırma isteği başarısız oldu. Tekrar deneyin."
 
 #: src/billing/notices.js:82
 msgid "The cancellation needs reconciliation. Do not retry it automatically."
-msgstr "Anulowanie wymaga weryfikacji. Nie ponawiaj go automatycznie."
+msgstr ""
+"İptalin durumu doğrulanmalıdır. İşlemi otomatik olarak yeniden denemeyin."
 
 #: src/page/connection-panel.js:211
 msgid ""
 "The connection could not be completed. Check your connection and try again."
-msgstr ""
-"Nie udało się nawiązać połączenia. Sprawdź ustawienia sieci i spróbuj "
-"ponownie."
+msgstr "Bağlantı tamamlanamadı. Bağlantınızı kontrol edip yeniden deneyin."
 
 #: src/page/connection-panel.js:150
 msgid "The connection status could not be checked. Try again."
-msgstr "Nie udało się sprawdzić stanu połączenia. Spróbuj ponownie."
+msgstr "Bağlantı durumu kontrol edilemedi. Tekrar deneyin."
 
 #: src/page/connection-panel.js:173
 msgid "The connection status is unavailable. Contact support for help."
-msgstr "Stan połączenia jest niedostępny. Skontaktuj się z pomocą."
+msgstr "Bağlantı durumu kullanılamıyor. Yardım için destekle iletişime geçin."
 
 #: src/recovery-settings/recovery-settings-screen.js:25
 msgid ""
 "The latest store settings do not show your change. Review the selection and "
 "try saving again."
 msgstr ""
-"Najnowsze ustawienia sklepu nie zawierają Twojej zmiany. Sprawdź wybór i "
-"spróbuj zapisać ponownie."
+"En son mağaza ayarlarında değişikliğiniz görünmüyor. Seçimi gözden geçirip "
+"yeniden kaydedin."
 
 #: src/page/connection-panel.js:54
 msgid ""
 "The local connection needs to be re-established. Your Moda account and store "
 "data have not been removed."
 msgstr ""
-"Należy ponownie nawiązać połączenie lokalne. Twoje konto Moda ani dane "
-"sklepu nie zostały usunięte."
+"Yerel bağlantının yeniden kurulması gerekiyor. Moda hesabınız ve mağaza "
+"verileriniz silinmedi."
 
 #: src/billing/plan-catalogue.js:142
 msgid "The plan catalogue could not be loaded."
-msgstr "Nie udało się wczytać katalogu planów."
+msgstr "Plan kataloğu yüklenemedi."
 
 #: src/billing/notices.js:57
 msgid "The plan change needs reconciliation. Do not retry it automatically."
-msgstr "Zmiana planu wymaga weryfikacji. Nie ponawiaj jej automatycznie."
+msgstr ""
+"Plan değişikliğinin durumu doğrulanmalıdır. İşlemi otomatik olarak yeniden "
+"denemeyin."
 
 #: src/billing-screen.js:31
 msgid ""
 "The provider result is not yet known. Refresh the billing summary or contact "
 "support; do not retry automatically."
 msgstr ""
-"Wynik po stronie dostawcy nie jest jeszcze znany. Odśwież podsumowanie "
-"rozliczeń lub skontaktuj się z pomocą; nie ponawiaj automatycznie."
+"Sağlayıcıdan gelen sonuç henüz bilinmiyor. Faturalandırma özetini yenileyin "
+"veya destekle iletişime geçin; işlemi otomatik olarak yeniden denemeyin."
 
 #: src/billing/top-up-section.js
 msgid "The purchase could not be started."
-msgstr "Nie udało się rozpocząć zakupu."
+msgstr "Satın alma başlatılamadı."
 
 #: src/page/connection-panel.js:137
 msgid ""
 "The saved local connection could not be verified. Contact support for help "
 "restoring the connection."
 msgstr ""
-"Nie udało się zweryfikować zapisanego połączenia lokalnego. Skontaktuj się z "
-"pomocą, aby je przywrócić."
+"Kaydedilen yerel bağlantı doğrulanamadı. Bağlantıyı geri yüklemek için "
+"destekten yardım isteyin."
 
 #: src/recovery-settings/recovery-settings-screen.js:13
 msgid ""
 "The selected category or prompt is no longer available. Refresh the "
 "catalogue and choose an available category."
 msgstr ""
-"Wybrana kategoria lub szablon instrukcji nie są już dostępne. Odśwież "
-"katalog i wybierz dostępną kategorię."
+"Seçilen kategori veya istem artık kullanılamıyor. Kataloğu yenileyin ve "
+"kullanılabilir bir kategori seçin."
 
 #: src/overview-screen.js:182
 msgid "The store overview could not be verified. Try again."
-msgstr "Nie udało się zweryfikować przeglądu sklepu. Spróbuj ponownie."
+msgstr "Mağaza genel bakışı doğrulanamadı. Tekrar deneyin."
 
 #: src/overview-screen.js:172
 msgid ""
 "The store overview is temporarily unavailable. Your connection and store "
 "data have not been changed."
 msgstr ""
-"Przegląd sklepu jest tymczasowo niedostępny. Połączenie i dane sklepu nie "
-"uległy zmianie."
+"Mağaza genel bakışı geçici olarak kullanılamıyor. Bağlantınız ve mağaza "
+"verileriniz değişmedi."
 
 #: src/recovery-settings/recovery-settings-screen.js:137
 msgid "There are currently no selectable store categories."
-msgstr "Obecnie brak kategorii sklepu do wyboru."
+msgstr "Şu anda seçilebilecek mağaza kategorisi bulunmuyor."
 
 #: src/page/connection-panel.js:117
 msgid ""
 "This WordPress site address differs from the address used for the Moda "
 "Interact connection. Contact support before changing the connection."
 msgstr ""
-"Adres tej witryny WordPress różni się od adresu użytego przy łączeniu z Moda "
-"Interact. Przed zmianą połączenia skontaktuj się z pomocą."
+"Bu WordPress sitesinin adresi, Moda Interact bağlantısı için kullanılan "
+"adresten farklı. Bağlantıyı değiştirmeden önce destekle iletişime geçin."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This bundle already has a pending purchase. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"Zakup tego pakietu już oczekuje na realizację. Odśwież podsumowanie "
-"rozliczeń przed ponowną próbą."
+"Bu paket için bekleyen bir satın alma zaten var. Yeniden denemeden önce "
+"faturalandırma özetini yenileyin."
 
 #: src/billing/top-up-section.js
 msgid "This bundle is no longer available."
-msgstr "Ten pakiet nie jest już dostępny."
+msgstr "Bu paket artık kullanılamıyor."
 
 #: src/billing-screen.js:39
 msgid "This plan is no longer available. Refresh the plan catalogue."
-msgstr "Ten plan nie jest już dostępny. Odśwież katalog planów."
+msgstr "Bu plan artık kullanılamıyor. Plan kataloğunu yenileyin."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This purchase attempt could not be verified. Refresh the billing summary "
 "before trying again."
 msgstr ""
-"Nie udało się zweryfikować tej próby zakupu. Odśwież podsumowanie rozliczeń "
-"przed ponowną próbą."
+"Bu satın alma girişimi doğrulanamadı. Yeniden denemeden önce faturalandırma "
+"özetini yenileyin."
 
 #: includes/Admin/NativeNavigation.php:85
 msgid "This section is not yet available for WooCommerce."
-msgstr "Ta sekcja nie jest jeszcze dostępna w WooCommerce."
+msgstr "Bu bölüm henüz WooCommerce için kullanılamıyor."
 
 #: src/page/connection-panel.js:28
 msgid "This store is not connected to Moda Interact."
-msgstr "Ten sklep nie jest połączony z Moda Interact."
+msgstr "Bu mağaza Moda Interact'e bağlı değil."
 
 #: src/overview-screen.js:127
 msgid "Time zone"
-msgstr "Strefa czasowa"
+msgstr "Saat dilimi"
 
 #: src/read-access/read-access-panel.js:46
 msgid ""
 "To revoke the key at the store, open WooCommerce > Settings > Advanced > "
 "REST API."
 msgstr ""
-"Aby cofnąć klucz w sklepie, otwórz WooCommerce > Ustawienia > Zaawansowane > "
-"REST API."
+"Mağazadaki anahtarı iptal etmek için WooCommerce > Ayarlar > Gelişmiş > REST "
+"API bölümünü açın."
 
 #: src/billing/plan-catalogue.js:26
 #: src/recovery-settings/recovery-effective-summary.js:13
 #: src/recovery-settings/recovery-effective-summary.js:38
 msgid "Unavailable"
-msgstr "Niedostępne"
+msgstr "Kullanılamıyor"
 
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
 msgstr ""
-"Nie udało się potwierdzić, czy kategoria została zapisana. Odśwież kategorie "
-"przed ponowną próbą."
+"Kategorinizin kaydedilip kaydedilmediği doğrulanamadı. Yeniden denemeden "
+"önce kategorileri yenileyin."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -941,397 +930,397 @@ msgstr "WooCommerce"
 
 #: src/page/connection-panel.js:82
 msgid "WordPress site"
-msgstr "Witryna WordPress"
+msgstr "WordPress sitesi"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased recovery credits"
-msgstr "Zakupione kredyty odzyskiwania"
+msgstr "Satın alınan kurtarma kredileri"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased credit history"
-msgstr "Historia zakupionych kredytów"
+msgstr "Satın alınan kredi geçmişi"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Review purchased credit lots and request refunds for unused credits."
 msgstr ""
-"Przeglądaj zakupione pakiety kredytów i wnioskuj o zwrot za niewykorzystane "
-"kredyty."
+"Satın alınan kredi paketlerini görüntüleyin ve kullanılmayan krediler için "
+"iade talep edin."
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Manage purchased credits"
-msgstr "Zarządzaj zakupionymi kredytami"
+msgstr "Satın alınan kredileri yönet"
 
 #: src/billing/plan-catalogue.js
 msgid "Subscription plans"
-msgstr "Plany subskrypcji"
+msgstr "Abonelik planları"
 
 #: src/billing/plan-catalogue.js
 msgid "Choose the plan that fits your recovery volume"
-msgstr "Wybierz plan dopasowany do liczby odzyskiwanych koszyków"
+msgstr "Kurtarma hacminize uygun planı seçin"
 
 msgid "Awaiting confirmation"
-msgstr "Oczekiwanie na potwierdzenie"
+msgstr "Onay bekleniyor"
 
 msgid "Active"
-msgstr "Aktywne"
+msgstr "Etkin"
 
 msgid "Refund pending"
-msgstr "Zwrot oczekuje"
+msgstr "Geri ödeme bekliyor"
 
 msgid "Completed"
-msgstr "Zakończone"
+msgstr "Tamamlandı"
 
 msgid "Refunded"
-msgstr "Zwrócone"
+msgstr "Geri ödendi"
 
 msgid "Refund request being prepared"
-msgstr "Przygotowywanie wniosku o zwrot"
+msgstr "İade talebi hazırlanıyor"
 
 msgid "Refund completed"
-msgstr "Zwrot zakończony"
+msgstr "İade tamamlandı"
 
 msgid "Refund rejected"
-msgstr "Zwrot odrzucony"
+msgstr "İade reddedildi"
 
 msgid "Refund cancelled"
-msgstr "Zwrot anulowany"
+msgstr "İade iptal edildi"
 
 msgid "Refund needs review"
-msgstr "Zwrot wymaga sprawdzenia"
+msgstr "İadenin incelenmesi gerekiyor"
 
 msgid "Original credits"
-msgstr "Pierwotne kredyty"
+msgstr "İlk krediler"
 
 msgid "Current credits"
-msgstr "Bieżące kredyty"
+msgstr "Mevcut krediler"
 
 msgid "Reserved / in progress"
-msgstr "Zarezerwowane / w toku"
+msgstr "Ayrılmış / devam ediyor"
 
 msgid "Available now"
-msgstr "Dostępne teraz"
+msgstr "Şu anda kullanılabilir"
 
 msgid "Credits held for refund"
-msgstr "Kredyty wstrzymane do zwrotu"
+msgstr "İade için ayrılan krediler"
 
 msgid "Purchase date"
-msgstr "Data zakupu"
+msgstr "Satın alma tarihi"
 
 msgid "Original purchase amount"
-msgstr "Pierwotna kwota zakupu"
+msgstr "İlk satın alma tutarı"
 
 msgid "Purchase"
-msgstr "Zakup"
+msgstr "Satın alma"
 
 msgid "All"
-msgstr "Wszystkie"
+msgstr "Tümü"
 
 msgid "Purchase history filters"
-msgstr "Filtry historii zakupów"
+msgstr "Satın alma geçmişi filtreleri"
 
 msgid "This purchase already has a refund request."
-msgstr "Dla tego zakupu złożono już wniosek o zwrot."
+msgstr "Bu satın alma için zaten bir iade talebi var."
 
 msgid "This purchase is not eligible for a refund."
-msgstr "Ten zakup nie kwalifikuje się do zwrotu."
+msgstr "Bu satın alma iade için uygun değil."
 
 msgid "Request refund on WooCommerce.com"
-msgstr "Poproś o zwrot w WooCommerce.com"
+msgstr "WooCommerce.com üzerinden iade talep et"
 
 msgid "Opens WooCommerce.com in a new tab"
-msgstr "Otwiera WooCommerce.com w nowej karcie"
+msgstr "WooCommerce.com yeni bir sekmede açılır"
 
 msgid "Purchase history pages"
-msgstr "Strony historii zakupów"
+msgstr "Satın alma geçmişi sayfaları"
 
 msgid "%s per page"
-msgstr "%s na stronę"
+msgstr "Sayfa başına %s"
 
 msgid "%1$s–%2$s of %3$s"
-msgstr "%1$s-%2$s z %3$s"
+msgstr "%1$s-%2$s / %3$s"
 
 msgid "Previous"
-msgstr "Poprzednia"
+msgstr "Önceki"
 
 msgid "Page %1$s of %2$s"
-msgstr "Strona %1$s z %2$s"
+msgstr "Sayfa %1$s / %2$s"
 
 msgid "Next"
-msgstr "Następna"
+msgstr "Sonraki"
 
 msgid "Loading purchase history…"
-msgstr "Ładowanie historii zakupów…"
+msgstr "Satın alma geçmişi yükleniyor…"
 
 msgid "Purchase history could not be loaded. Please try again."
-msgstr "Nie udało się załadować historii zakupów. Spróbuj ponownie."
+msgstr "Satın alma geçmişi yüklenemedi. Lütfen yeniden deneyin."
 
 msgid "No purchases match this view."
-msgstr "Brak zakupów pasujących do tego widoku."
+msgstr "Bu görünüme uyan satın alma yok."
 
 msgid "Back to billing"
-msgstr "Wróć do rozliczeń"
+msgstr "Faturalandırmaya dön"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
-msgstr "Wszystkie statusy"
+msgstr "Tüm durumlar"
 
 #: src/recoveries/filters/recovery-filter-form.js:91
 msgid "Apply filters"
-msgstr "Zastosuj filtry"
+msgstr "Filtreleri uygula"
 
 #: src/recoveries/recoveries-header.js:12
 msgid "Browse recovery attempts and their latest outcomes."
-msgstr "Przeglądaj próby odzyskiwania i ich najnowsze wyniki."
+msgstr "Kurtarma girişimlerini ve en son sonuçlarını inceleyin."
 
 #: src/recoveries/filters/recovery-filter-form.js:9
 #: src/recoveries/list/recovery-status-badge.js:10
 msgid "Cancelled"
-msgstr "Anulowano"
+msgstr "İptal edildi"
 
 #: src/recoveries/list/recovery-row.js:33
 msgid "Checkout value"
-msgstr "Wartość koszyka"
+msgstr "Ödeme değeri"
 
 #. translators: %s: checkout date.
 #: src/recoveries/list/recovery-row.js:25
 msgid "Checkout · %s"
-msgstr "Kasa · %s"
+msgstr "Ödeme · %s"
 
 #: src/recoveries/filters/recovery-filter-form.js:101
 msgid "Choose valid dates, up to 366 days, ending no later than today."
-msgstr "Wybierz poprawne daty, do 366 dni, kończące się najpóźniej dzisiaj."
+msgstr "En fazla 366 günlük ve en geç bugün biten geçerli tarihler seçin."
 
 #: src/recoveries/filters/recovery-filter-panel.js:37
 msgid "Clear filters"
-msgstr "Wyczyść filtry"
+msgstr "Filtreleri temizle"
 
 #: src/recoveries/filters/recovery-date-presets.js:8
 #: src/recoveries/filters/recovery-date-presets.js:40
 msgid "Custom dates"
-msgstr "Własne daty"
+msgstr "Özel tarihler"
 
 #: src/recoveries/list/recovery-status-badge.js:5
 msgid "Detected"
-msgstr "Wykryto"
+msgstr "Algılandı"
 
 #: src/recoveries/list/recovery-status-badge.js:7
 msgid "Engaged"
-msgstr "Zaangażowany"
+msgstr "Etkileşime girdi"
 
 #: src/recoveries/filters/recovery-filter-form.js:8
 #: src/recoveries/list/recovery-status-badge.js:9
 msgid "Expired"
-msgstr "Wygasło"
+msgstr "Süresi doldu"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "From"
-msgstr "Od"
+msgstr "Başlangıç"
 
 #: src/recoveries/list/recovery-row.js:22
 msgid "Guest"
-msgstr "Gość"
+msgstr "Misafir"
 
 #: src/recoveries/filters/recovery-date-presets.js:7
 msgid "Last 30 days"
-msgstr "Ostatnie 30 dni"
+msgstr "Son 30 gün"
 
 #: src/recoveries/filters/recovery-date-presets.js:6
 msgid "Last 7 days"
-msgstr "Ostatnie 7 dni"
+msgstr "Son 7 gün"
 
 #: src/recoveries/states/recovery-results-state.js:7
 msgid "Loading recoveries…"
-msgstr "Ładowanie odzyskiwania…"
+msgstr "Kurtarmalar yükleniyor…"
 
 #: src/recoveries/list/recovery-status-badge.js:6
 msgid "Message sent"
-msgstr "Wiadomość wysłana"
+msgstr "Mesaj gönderildi"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No matching recoveries"
-msgstr "Brak pasujących prób odzyskiwania"
+msgstr "Eşleşen kurtarma yok"
 
 #: src/recoveries/filters/recovery-filter-form.js:6
 msgid "Ongoing"
-msgstr "W toku"
+msgstr "Devam ediyor"
 
 #: src/recoveries/states/recovery-results-state.js:9
 msgid "Recoveries could not be loaded."
-msgstr "Nie udało się załadować danych odzyskiwania."
+msgstr "Kurtarmalar yüklenemedi."
 
 #: src/recoveries/states/recovery-results-state.js:6
 msgid "Recovery data is not connected."
-msgstr "Dane odzyskiwania nie są jeszcze połączone."
+msgstr "Kurtarma verileri henüz bağlanmadı."
 
 #: src/recoveries/list/recovery-pagination.js:9
 msgid "Recovery pages"
-msgstr "Strony odzyskiwania"
+msgstr "Kurtarma sayfaları"
 
 #: src/recoveries/states/recovery-results-state.js:20
 msgid "Recovery records will appear after the read API is connected."
-msgstr "Rekordy odzyskiwania pojawią się po połączeniu interfejsu API odczytu."
+msgstr "Okuma API’si bağlandığında kurtarma kayıtları burada görüntülenecek."
 
 #: src/recoveries/recoveries-header.js:22
 msgid "Refresh"
-msgstr "Odśwież"
+msgstr "Yenile"
 
 #: src/recoveries/filters/recovery-filter-form.js:54
 msgid "Search customer"
-msgstr "Szukaj klienta"
+msgstr "Müşteri ara"
 
 #: src/recoveries/list/recovery-row.js:35
 msgid "Started"
-msgstr "Rozpoczęto"
+msgstr "Başlangıç"
 
 #: src/recoveries/filters/recovery-filter-form.js:70
 #: src/recoveries/list/recovery-row.js:31
 msgid "Status"
-msgstr "Status"
+msgstr "Durum"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "To"
-msgstr "Do"
+msgstr "Bitiş"
 
 #: src/recoveries/filters/recovery-date-presets.js:5
 msgid "Today"
-msgstr "Dzisiaj"
+msgstr "Bugün"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No recoveries yet"
-msgstr "Brak prób odzyskiwania"
+msgstr "Henüz kurtarma yok"
 
 #: src/recoveries/states/recovery-results-state.js:32
 msgid "Recovery records will appear here when recovery starts."
-msgstr "Wpisy pojawią się tutaj po rozpoczęciu odzyskiwania."
+msgstr "Kurtarma başladığında kayıtlar burada görünecek."
 
 #: src/recoveries/states/recovery-results-state.js:35
 msgid "Try another date range, customer or status."
-msgstr "Spróbuj innego zakresu dat, klienta lub statusu."
+msgstr "Başka bir tarih aralığı, müşteri veya durum deneyin."
 
 #: includes/Checkout/CheckoutOutreachOfferChoicePresenter.php:61
 msgid "Try the offered coupons instead"
-msgstr "Wypróbuj zamiast tego oferowane kupony"
+msgstr "Bunun yerine sunulan kuponları deneyin"
 
 #: src/recoveries/detail/conversation/conversation-message.js:36
 msgid "Automated message"
-msgstr "Wiadomość automatyczna"
+msgstr "Otomatik mesaj"
 
 #: src/recoveries/detail/recovery-detail-screen.js:16
 msgid "Back to recoveries"
-msgstr "Powrót do odzyskiwania"
+msgstr "Kurtarmalara dön"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:18
 #: src/recoveries/detail/conversation/conversation-panel.js:26
 msgid "Conversation"
-msgstr "Rozmowa"
+msgstr "Konuşma"
 
 #: src/recoveries/detail/conversation/conversation-message.js:35
 msgid "Customer"
-msgstr "Klient"
+msgstr "Müşteri"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:30
 msgid "Jump to latest"
-msgstr "Przejdź do najnowszych"
+msgstr "En yeni mesajlara git"
 
 #: src/recoveries/detail/conversation/conversation-message.js:34
 msgid "Moda assistant"
-msgstr "Asystent Moda"
+msgstr "Moda asistanı"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:39
 msgid "No conversation recorded."
-msgstr "Brak zapisanej rozmowy."
+msgstr "Kaydedilmiş konuşma yok."
 
 #: src/recoveries/detail/context/related-recoveries.js:32
 msgid "No related recoveries."
-msgstr "Brak powiązanych odzyskiwań."
+msgstr "İlgili kurtarma yok."
 
 #: src/recoveries/detail/recovery-detail-header.js:14
 #: src/recoveries/detail/recovery-detail-header.js:17
 msgid "Recovery details"
-msgstr "Szczegóły odzyskiwania"
+msgstr "Kurtarma ayrıntıları"
 
 #: src/recoveries/detail/recovery-detail-screen.js:20
 msgid "Recovery unavailable."
-msgstr "Odzyskiwanie niedostępne."
+msgstr "Kurtarma kullanılamıyor."
 
 #: src/recoveries/detail/context/related-recoveries.js:15
 #: src/recoveries/detail/context/related-recoveries.js:35
 msgid "Related recoveries"
-msgstr "Powiązane odzyskiwania"
+msgstr "İlgili kurtarmalar"
 
 #: src/recoveries/detail/conversation/conversation-message.js:37
 msgid "Team member"
-msgstr "Członek zespołu"
+msgstr "Ekip üyesi"
 
 #: src/recoveries/detail/states/detail-section-state.js:8
 msgid "This section could not be loaded."
-msgstr "Nie udało się wczytać tej sekcji."
+msgstr "Bu bölüm yüklenemedi."
 
 #: src/recoveries/detail/conversation/conversation-message.js:51
 msgid "Transcription unavailable"
-msgstr "Transkrypcja niedostępna"
+msgstr "Yazıya dökme kullanılamıyor"
 
 #: src/recoveries/detail/conversation/conversation-message.js:38
 msgid "Unknown sender"
-msgstr "Nieznany nadawca"
+msgstr "Bilinmeyen gönderen"
 
 #: src/recoveries/detail/conversation/conversation-message.js:54
 msgid "Unsupported message"
-msgstr "Nieobsługiwana wiadomość"
+msgstr "Desteklenmeyen mesaj"
 
 #: src/recoveries/detail/conversation/conversation-message.js:48
 msgid "Voice message"
-msgstr "Wiadomość głosowa"
+msgstr "Sesli mesaj"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Pending"
-msgstr "Oczekuje"
+msgstr "Bekliyor"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Sent"
-msgstr "Wysłano"
+msgstr "Gönderildi"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Delivered"
-msgstr "Dostarczono"
+msgstr "Teslim edildi"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Read"
-msgstr "Przeczytano"
+msgstr "Okundu"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Failed"
-msgstr "Niepowodzenie"
+msgstr "Başarısız"
 
 #: src/recovery-settings/recovery-behaviour-panel.js:62
 msgid "Save recovery behaviour"
-msgstr "Zapisz zachowanie odzyskiwania"
+msgstr "Kurtarma davranışını kaydet"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:56
 msgid "Review the recovery settings and try again."
-msgstr "Sprawdź ustawienia i spróbuj ponownie."
+msgstr "Ayarları gözden geçirip tekrar deneyin."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:89
 msgid ""
 "Discount assistance follows the offer choice below, for both Free and Paid "
 "plans. Follow-ups remain separately chargeable."
 msgstr ""
-"Pomoc z rabatami zależy od wyboru poniżej w planach bezpłatnych i płatnych. "
-"Kolejne wiadomości są rozliczane osobno."
+"İndirim yardımı ücretsiz ve ücretli planlarda aşağıdaki seçime bağlıdır. "
+"Takip mesajları ayrıca ücretlendirilir."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:104
 #: src/recovery-settings/recovery-behaviour-fields.js:118
 msgid "Start recovery after (minutes) of checkout inactivity"
-msgstr "Rozpocznij odzyskiwanie po (minutach) braku aktywności przy kasie"
+msgstr "Ödeme etkinliği olmadıktan (dakika) sonra kurtarmayı başlat"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:151
 #: src/recovery-settings/recovery-behaviour-fields.js:169
 msgid "Send one follow-up when the customer has not replied"
-msgstr "Wyślij jedno ponowienie, gdy klient nie odpowie"
+msgstr "Müşteri yanıt vermediğinde bir takip mesajı gönder"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:179
 msgid "After (minutes)"
-msgstr "Po (minutach)"
+msgstr "Sonra (dakika)"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:195
 msgid ""
@@ -1340,309 +1329,305 @@ msgid ""
 "up is a new proactive recovery attempt and uses another recovery credit. "
 "Follow-up timing is measured from the last proactive recovery message sent."
 msgstr ""
-"Odpowiedź klienta nie zużywa kolejnego kredytu odzyskiwania. Zaplanowane "
-"ponowienie to nowa proaktywna próba i zużywa kolejny kredyt. Czas liczony "
-"jest od ostatniej wysłanej wiadomości proaktywnej."
+"Müşteri yanıt verirse konuşmaya devam etmek başka kurtarma kredisi "
+"kullanmaz. Zamanlanmış takip yeni bir proaktif kurtarma girişimidir ve başka "
+"kredi kullanır. Süre, gönderilen son proaktif mesajdan ölçülür."
 
 #: src/recovery-settings/recovery-offer-choices.js:63
 msgid "WooCommerce coupon selection is not yet available."
-msgstr "Wybór kuponów WooCommerce nie jest jeszcze dostępny."
+msgstr "WooCommerce kupon seçimi henüz kullanılamıyor."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour saved."
-msgstr "Zapisano zachowanie odzyskiwania."
+msgstr "Kurtarma davranışı kaydedildi."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid ""
 "Recovery settings changed elsewhere. Refresh to review the latest policy "
 "before saving again. Your edits are still visible."
 msgstr ""
-"Ustawienia odzyskiwania zmieniono w innym miejscu. Odśwież, aby sprawdzić "
-"najnowsze zasady przed ponownym zapisaniem. Twoje zmiany pozostają widoczne."
+"Kurtarma ayarları başka bir yerde değiştirildi. Yeniden kaydetmeden önce en "
+"son ilkeyi incelemek için yenileyin. Düzenlemeleriniz görünür durumda."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour could not be saved. Your edits are still visible."
-msgstr ""
-"Nie udało się zapisać zachowania odzyskiwania. Twoje zmiany pozostają "
-"widoczne."
+msgstr "Kurtarma davranışı kaydedilemedi. Düzenlemeleriniz görünür durumda."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery settings could not be loaded. Refresh to retry."
-msgstr ""
-"Nie udało się wczytać ustawień odzyskiwania. Odśwież, aby spróbować ponownie."
+msgstr "Kurtarma ayarları yüklenemedi. Yenileyip tekrar deneyin."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Refreshing will replace unsaved recovery changes."
-msgstr "Odświeżenie zastąpi niezapisane zmiany odzyskiwania."
+msgstr "Yenileme, kaydedilmemiş kurtarma değişikliklerinin üzerine yazacaktır."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 0 and 10,080."
-msgstr "Wpisz całkowitą liczbę minut od 0 do 10 080."
+msgstr "0 ile 10.080 arasında tam sayı dakika girin."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 60 and 10,080."
-msgstr "Wpisz całkowitą liczbę minut od 60 do 10 080."
+msgstr "60 ile 10.080 arasında tam sayı dakika girin."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Browse coupons"
-msgstr "Przeglądaj kupony"
+msgstr "Kuponlara göz at"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid ""
 "Preview only. Coupon choices are not saved or used in recovery messages."
 msgstr ""
-"Tylko podgląd. Wybrane kupony nie są zapisywane ani używane w wiadomościach "
-"odzyskiwania."
+"Yalnızca önizleme. Seçilen kuponlar kaydedilmez veya kurtarma mesajlarında "
+"kullanılmaz."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search coupons"
-msgstr "Szukaj kuponów"
+msgstr "Kupon ara"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search"
-msgstr "Szukaj"
+msgstr "Ara"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Coupons could not be loaded."
-msgstr "Nie udało się wczytać kuponów."
+msgstr "Kuponlar yüklenemedi."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "No coupons found."
-msgstr "Nie znaleziono kuponów."
+msgstr "Kupon bulunamadı."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Review required"
-msgstr "Wymaga weryfikacji"
+msgstr "Doğrulama gerekli"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Select for preview: %s"
-msgstr "Wybierz do podglądu: %s"
+msgstr "Önizleme için seç: %s"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "%s selected"
-msgstr "Wybrano %s"
+msgstr "%s seçildi"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Select at least one coupon."
-msgstr "Wybierz co najmniej jeden kupon."
+msgstr "En az bir kupon seçin."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Discard changes"
-msgstr "Odrzuć zmiany"
+msgstr "Değişiklikleri iptal et"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "No discount will be offered."
-msgstr "Nie zostanie zaoferowany żaden rabat."
+msgstr "Herhangi bir indirim sunulmayacak."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "This saves your preference; it does not send or redeem a coupon."
 msgstr ""
-"Zapisuje to tylko Twoje preferencje; kupon nie jest wysyłany ani realizowany."
+"Bu işlem yalnızca tercihinizi kaydeder; kupon göndermez veya kullanmaz."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Coupon synchronisation is pending or unavailable."
-msgstr "Synchronizacja kuponów oczekuje lub jest niedostępna."
+msgstr "Kupon eşitlemesi beklemede veya kullanılamıyor."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Retry coupons"
-msgstr "Ponów wczytywanie kuponów"
+msgstr "Kuponları yeniden yükle"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "WooCommerce determines whether a coupon can be redeemed."
-msgstr "WooCommerce decyduje, czy kupon można zrealizować."
+msgstr "Bir kuponun kullanılıp kullanılamayacağını WooCommerce belirler."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Choose promotional recovery credits available to your store."
-msgstr "Wybierz promocyjne kredyty odzyskiwania dostępne dla Twojego sklepu."
+msgstr "Mağazanız için mevcut promosyon kurtarma kredilerini seçin."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Current promotion"
-msgstr "Bieżąca promocja"
+msgstr "Mevcut promosyon"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Available promotions"
-msgstr "Dostępne promocje"
+msgstr "Mevcut promosyonlar"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion history"
-msgstr "Historia promocji"
+msgstr "Promosyon geçmişi"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion offers are not yet available for WooCommerce."
-msgstr "Oferty promocyjne nie są jeszcze dostępne dla WooCommerce."
+msgstr "Promosyon teklifleri henüz WooCommerce için kullanılamıyor."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Select promotion"
-msgstr "Wybierz promocję"
+msgstr "Promosyon seç"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotions available."
-msgstr "Brak dostępnych promocji."
+msgstr "Kullanılabilir promosyon yok."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotion history."
-msgstr "Brak historii promocji."
+msgstr "Promosyon geçmişi yok."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "%s credits"
-msgstr "%s kredytów"
+msgstr "%s kredi"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Expires %s"
-msgstr "Wygasa %s"
+msgstr "Bitiş: %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Remaining %s"
-msgstr "Pozostało: %s"
+msgstr "Kalan: %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Previously claimed"
-msgstr "Wcześniej wykorzystana"
+msgstr "Daha önce kullanıldı"
 
 #: src/promotions/presentation.js
 msgid "Exhausted"
-msgstr "Wyczerpana"
+msgstr "Tükendi"
 
 #: src/promotions/presentation.js
 msgid "Granted %s"
-msgstr "Przyznano: %s"
+msgstr "Verilen: %s"
 
 #: src/promotions/presentation.js
 msgid "Used %s"
-msgstr "Wykorzystano: %s"
+msgstr "Kullanılan: %s"
 
 #: src/promotions/presentation.js
 msgid "Selected %s"
-msgstr "Wybrano %s"
+msgstr "Seçildi: %s"
 
 msgid "Contact Moda support and review your messages."
-msgstr "Skontaktuj się z pomocą Moda i przejrzyj swoje wiadomości."
+msgstr "Moda desteğiyle iletişime geçin ve mesajlarınızı görüntüleyin."
 
 msgid "Support messages are not yet available for WooCommerce."
-msgstr "Wiadomości pomocy technicznej nie są jeszcze dostępne w WooCommerce."
+msgstr "Destek mesajları WooCommerce için henüz kullanılamıyor."
 
 msgid "Support messages could not be loaded."
-msgstr "Nie udało się wczytać wiadomości pomocy technicznej."
+msgstr "Destek mesajları yüklenemedi."
 
 msgid "No messages yet."
-msgstr "Brak wiadomości."
+msgstr "Henüz mesaj yok."
 
 msgid "Support thread"
-msgstr "Wątek pomocy"
+msgstr "Destek konuşması"
 
 msgid "Support pages"
-msgstr "Strony pomocy"
+msgstr "Destek sayfaları"
 
 msgid "You"
-msgstr "Ty"
+msgstr "Siz"
 
 msgid "System"
-msgstr "Komunikat systemowy"
+msgstr "Sistem"
 
 msgid "Moda Support"
-msgstr "Pomoc Moda"
+msgstr "Moda Destek"
 
 msgid "Unread"
-msgstr "Nieprzeczytane"
+msgstr "Okunmadı"
 
 msgid "Translation unavailable"
-msgstr "Tłumaczenie niedostępne"
+msgstr "Çeviri kullanılamıyor"
 
 msgid "Translation pending"
-msgstr "Oczekiwanie na tłumaczenie"
+msgstr "Çeviri bekleniyor"
 
 msgid "View translation"
-msgstr "Pokaż tłumaczenie"
+msgstr "Çeviriyi görüntüle"
 
 msgid "View original"
-msgstr "Pokaż oryginał"
+msgstr "Orijinali görüntüle"
 
 msgid "View conversation"
-msgstr "Zobacz rozmowę"
+msgstr "Konuşmayı görüntüle"
 
 msgid "View billing"
-msgstr "Zobacz rozliczenia"
+msgstr "Faturalandırmayı görüntüle"
 
 msgid "Contact support"
-msgstr "Skontaktuj się z pomocą"
+msgstr "Destekle iletişime geç"
 
 msgid "Message"
-msgstr "Wiadomość"
+msgstr "Mesaj"
 
 msgid "Sending…"
-msgstr "Wysyłanie…"
+msgstr "Gönderiliyor…"
 
 msgid "Send"
-msgstr "Wyślij"
+msgstr "Gönder"
 
 msgid "Sending support messages is not yet available for WooCommerce."
-msgstr ""
-"Wysyłanie wiadomości do pomocy nie jest jeszcze dostępne w WooCommerce."
+msgstr "Destek mesajı gönderme WooCommerce için henüz kullanılamıyor."
 
 msgid "Enter 1 to 500 characters."
-msgstr "Wpisz od 1 do 500 znaków."
+msgstr "1 ila 500 karakter girin."
 
 msgid "The message could not be sent."
-msgstr "Nie udało się wysłać wiadomości."
+msgstr "Mesaj gönderilemedi."
 
 msgid "You do not have permission to view support messages."
-msgstr "Nie masz uprawnień do przeglądania wiadomości pomocy."
+msgstr "Destek mesajlarını görüntüleme izniniz yok."
 
 #: src/recovery-settings/feature-preferences-panel.js:8
 msgid "Feature preferences are not yet available for this WooCommerce store. No feature settings have been changed."
-msgstr "Ustawienia funkcji nie są jeszcze dostępne dla tego sklepu WooCommerce. Nie zmieniono żadnych ustawień."
+msgstr "Özellik tercihleri bu WooCommerce mağazasında henüz kullanılamıyor. Hiçbir ayar değiştirilmedi."
 
 #: src/recovery-settings/feature-preferences-panel.js:13
 msgid "You do not have permission to view these feature settings."
-msgstr "Nie masz uprawnień do przeglądania tych ustawień funkcji."
+msgstr "Bu özellik ayarlarını görüntüleme izniniz yok."
 
 #: src/recovery-settings/feature-preferences-panel.js:18
 msgid "Feature settings changed elsewhere. Refresh to review the latest settings."
-msgstr "Ustawienia funkcji zostały zmienione gdzie indziej. Odśwież, aby sprawdzić nowe ustawienia."
+msgstr "Özellik ayarları başka bir yerde değiştirildi. Güncel ayarları görmek için yenileyin."
 
 #: src/recovery-settings/feature-preferences-panel.js:23
 msgid "Feature settings could not be loaded or saved. Refresh to retry."
-msgstr "Nie można wczytać ani zapisać ustawień funkcji. Odśwież i spróbuj ponownie."
+msgstr "Özellik ayarları yüklenemedi veya kaydedilemedi. Yenileyip tekrar deneyin."
 
 #: src/recovery-settings/feature-preferences-panel.js:95
 msgid "Conversation features"
-msgstr "Funkcje rozmowy"
+msgstr "Sohbet özellikleri"
 
 #: src/recovery-settings/feature-preferences-panel.js:97
 msgid "Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only."
-msgstr "Podstawowe funkcje rozmów są zawsze włączone. Funkcje opcjonalne możesz włączać i wyłączać; zmiany dotyczą tylko nowych rozmów."
+msgstr "Temel konuşma özellikleri her zaman etkindir. İsteğe bağlı özellikleri açıp kapatabilirsiniz; değişiklikler yalnızca yeni konuşmalara uygulanır."
 
 #: src/recovery-settings/feature-preferences-panel.js:113
 msgid "No eligible features are available on your current plan."
-msgstr "Brak dostępnych funkcji w bieżącym planie."
+msgstr "Mevcut planınızda uygun özellik yok."
 
 #: src/recovery-settings/feature-preferences-panel.js:141
 msgid "Optional"
-msgstr "Opcjonalne"
+msgstr "İsteğe bağlı"
 
 #: src/recovery-settings/feature-preferences-panel.js:41
 msgid "Always enabled"
-msgstr "Zawsze włączone"
+msgstr "Her zaman etkin"
 
 #: src/recovery-settings/feature-preferences-panel.js:44 src/recovery-settings/whatsapp-consent-guidance.js:51
 msgid "Currently enabled"
-msgstr "Obecnie włączona"
+msgstr "Şu anda etkin"
 
 #: src/recovery-settings/feature-preferences-panel.js:45 src/recovery-settings/whatsapp-consent-guidance.js:52
 msgid "Currently disabled"
-msgstr "Obecnie wyłączona"
+msgstr "Şu anda devre dışı"
 
 #: src/recovery-settings/feature-preferences-panel.js:160
 msgid "Refresh features"
-msgstr "Odśwież funkcje"
+msgstr "Özellikleri yenile"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:28
 msgid "Source name"
-msgstr "Nazwa źródła"
+msgstr "Kaynak adı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:30
 msgid "Purpose"
-msgstr "Cel"
+msgstr "Amaç"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:36
 msgid "URL"
@@ -1650,1325 +1635,1325 @@ msgstr "URL (https)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:45
 msgid "Add web page"
-msgstr "Dodaj stronę internetową"
+msgstr "Web sayfası ekle"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:46
 msgid "Upload file"
-msgstr "Prześlij plik"
+msgstr "Dosya yükle"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:16
 msgid "You do not have permission to manage knowledge sources."
-msgstr "Nie masz uprawnień do zarządzania źródłami wiedzy."
+msgstr "Bilgi kaynaklarını yönetme izniniz yok."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:17
 msgid "Knowledge sources changed elsewhere. Refresh to review them."
-msgstr "Źródła wiedzy zostały zmienione w innym miejscu. Odśwież, aby je sprawdzić."
+msgstr "Bilgi kaynakları başka bir yerde değiştirildi. İncelemek için yenileyin."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:18
 msgid "Knowledge sources could not be loaded. Try again later."
-msgstr "Nie udało się wczytać źródeł wiedzy. Spróbuj ponownie później."
+msgstr "Bilgi kaynakları yüklenemedi. Daha sonra tekrar deneyin."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:24
 msgid "Merchant Knowledge"
-msgstr "Wiedza o sklepie"
+msgstr "Mağaza bilgisi"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "Merchant Knowledge configuration is unavailable on the current plan."
-msgstr "Konfiguracja wiedzy o sklepie nie jest dostępna w bieżącym planie."
+msgstr "Mağaza bilgisi yapılandırması mevcut planda kullanılamıyor."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:7
 msgid "Ready"
-msgstr "Gotowe"
+msgstr "Hazır"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:10
 msgid "Processing"
-msgstr "Przetwarzanie"
+msgstr "İşleniyor"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:18
 msgid "No knowledge sources configured."
-msgstr "Nie skonfigurowano źródeł wiedzy."
+msgstr "Yapılandırılmış bilgi kaynağı yok."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:20
 msgid "Move source up"
-msgstr "Przenieś źródło wyżej"
+msgstr "Kaynağı yukarı taşı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:21
 msgid "Move source down"
-msgstr "Przenieś źródło niżej"
+msgstr "Kaynağı aşağı taşı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:23
 msgid "Edit"
-msgstr "Edytuj"
+msgstr "Düzenle"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:24
 msgid "Replace file"
-msgstr "Zastąp plik"
+msgstr "Dosyayı değiştir"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:25
 msgid "Delete"
-msgstr "Usuń"
+msgstr "Sil"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:38
 msgid "Processing failed"
-msgstr "Przetwarzanie nie powiodło się"
+msgstr "İşleme başarısız oldu"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "%1$s of %2$s sources configured"
-msgstr "Skonfigurowano %1$s z %2$s źródeł"
+msgstr "%2$s kaynaktan %1$s tanesi yapılandırıldı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:62
 msgid "%s active content units"
-msgstr "%s aktywnych jednostek treści"
+msgstr "%s etkin içerik birimi"
 
 msgid "CSV spreadsheet"
-msgstr "Arkusz CSV"
+msgstr "CSV tablosu"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:37
 msgid "Company information"
-msgstr "Informacje o firmie"
+msgstr "Şirket bilgileri"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:87
 msgid "Configured — over current source limit"
-msgstr "Skonfigurowano — przekroczono bieżący limit źródeł"
+msgstr "Yapılandırıldı — mevcut kaynak sınırı aşıldı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:72
 msgid "Configured — processing paused"
-msgstr "Skonfigurowano — przetwarzanie wstrzymane"
+msgstr "Yapılandırıldı — işleme duraklatıldı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:82
 msgid "Configured — source type unavailable"
-msgstr "Skonfigurowano — typ źródła niedostępny"
+msgstr "Yapılandırıldı — kaynak türü kullanılamıyor"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:77
 msgid "Configured — unavailable on current plan"
-msgstr "Skonfigurowano — niedostępne w bieżącym planie"
+msgstr "Yapılandırıldı — mevcut planda kullanılamıyor"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:39
 msgid "Customer support"
-msgstr "Obsługa klienta"
+msgstr "Müşteri desteği"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:79
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:40
 msgid "Data format"
-msgstr "Format danych"
+msgstr "Veri biçimi"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:62
 msgid "Excel spreadsheet (.xlsx)"
-msgstr "Arkusz Excel (.xlsx)"
+msgstr "Excel tablosu (.xlsx)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:3
 msgid "File"
-msgstr "Plik"
+msgstr "Dosya"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:43
 msgid "Frequently asked questions"
-msgstr "Często zadawane pytania"
+msgstr "Sık sorulan sorular"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
 msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
-msgstr "Pobieranie i wyszukiwanie są wyłączone do czasu włączenia Wiedzy o sklepie. Skonfigurowane źródła zostaną zachowane."
+msgstr "Mağaza bilgisi etkinleştirilene kadar alma ve erişim devre dışıdır. Yapılandırılmış kaynaklar korunur."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:50
 msgid "Language"
-msgstr "Język"
+msgstr "Dil"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:68
 msgid "Last processed %s"
-msgstr "Ostatnio przetworzono: %s"
+msgstr "Son işlenme: %s"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:108
 msgid "Maximum upload size: %s bytes"
-msgstr "Maksymalny rozmiar przesyłanego pliku: %s bajtów"
+msgstr "Maksimum yükleme boyutu: %s bayt"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:57
 msgid "No URL recorded"
-msgstr "Nie zapisano adresu URL"
+msgstr "URL kaydedilmemiş"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:50
 msgid "No web page source types are available for this plan."
-msgstr "W tym planie nie są dostępne typy źródeł stron internetowych."
+msgstr "Bu plan için kullanılabilir web sayfası kaynak türü yok."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:41
 msgid "Policies"
-msgstr "Zasady"
+msgstr "Politikalar"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:49
 msgid "Pricing"
-msgstr "Cennik"
+msgstr "Fiyatlandırma"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:45
 msgid "Product information"
-msgstr "Informacje o produktach"
+msgstr "Ürün bilgileri"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:119
 msgid "Reprocess"
-msgstr "Przetwórz ponownie"
+msgstr "Yeniden işle"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:38
 msgid "Save"
-msgstr "Zapisz"
+msgstr "Kaydet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:47
 msgid "Shipping and delivery"
-msgstr "Wysyłka i dostawa"
+msgstr "Kargo ve teslimat"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:99
 msgid "Superseded"
-msgstr "Zastąpione"
+msgstr "Yerine yenisi geçti"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:92
 msgid "This page updates automatically while the source is processing."
-msgstr "Ta strona aktualizuje się automatycznie podczas przetwarzania źródła."
+msgstr "Kaynak işlenirken bu sayfa otomatik olarak güncellenir."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:58
 msgid "Web page"
-msgstr "Strona internetowa"
+msgstr "Web sayfası"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "skrócono"
+msgstr "kısaltıldı"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "skrócono"
+msgstr "kısaltıldı"
 #: src/usage-history/usage-history-toolbar.js
 msgid "All events"
-msgstr "Wszystkie zdarzenia"
+msgstr "Tüm etkinlikler"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Billing periods"
-msgstr "Okresy rozliczeniowe"
+msgstr "Faturalama dönemleri"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Current usage"
-msgstr "Bieżące użycie"
+msgstr "Geçerli kullanım"
 
 #: src/usage-history/usage-history-results.js
 msgid "Event type"
-msgstr "Typ zdarzenia"
+msgstr "Etkinlik türü"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime usage"
-msgstr "Wykorzystanie bezterminowe"
+msgstr "Ömür boyu kullanım"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Loading usage history…"
-msgstr "Ładowanie historii użycia…"
+msgstr "Kullanım geçmişi yükleniyor…"
 
 #: src/usage-history/usage-history-results.js
 msgid "No recorded usage for this period."
-msgstr "Brak zarejestrowanego użycia w tym okresie."
+msgstr "Bu dönem için kaydedilmiş kullanım yok."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Past paid usage"
-msgstr "Poprzednie płatne użycie"
+msgstr "Geçmiş ücretli kullanım"
 
 #: src/billing-screen.js
 msgid "Quantity"
-msgstr "Ilość"
+msgstr "Miktar"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded at"
-msgstr "Zarejestrowano"
+msgstr "Kaydedilme zamanı"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded usage"
-msgstr "Zarejestrowane użycie"
+msgstr "Kaydedilen kullanım"
 
 #: src/recovery-summary-client.js
 msgid "Recovery"
-msgstr "Odzyskiwanie"
+msgstr "Kurtarma"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recovery conversation"
-msgstr "Rozmowa odzyskiwania"
+msgstr "Kurtarma görüşmesi"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Review your recorded recovery conversation usage."
-msgstr "Przejrzyj zarejestrowane wykorzystanie rozmów odzyskiwania."
+msgstr "Kaydedilen kurtarma görüşmesi kullanımınızı görüntüleyin."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Rows per page"
-msgstr "Wiersze na stronę"
+msgstr "Sayfa başına satır"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Select a period"
-msgstr "Wybierz okres"
+msgstr "Dönem seçin"
 
 #: src/usage-history/usage-history-screen.js
 msgid "The selected billing period is unavailable."
-msgstr "Wybrany okres rozliczeniowy jest niedostępny."
+msgstr "Seçilen faturalama dönemi kullanılamıyor."
 
 #: src/usage-history/usage-history-screen.js
 msgid "This usage history page is no longer valid. Clear the selection to start again."
-msgstr "Ta strona historii jest już nieaktualna. Wyczyść wybór i zacznij od nowa."
+msgstr "Bu geçmiş sayfası artık geçerli değil. Yeniden başlamak için seçimi temizleyin."
 
 #: src/usage-history/usage-history-results.js
 msgid "Unlinked"
-msgstr "Niepowiązane"
+msgstr "Bağlantısız"
 
 #: src/billing-screen.js
 msgid "Usage history"
-msgstr "Historia użycia"
+msgstr "Kullanım geçmişi"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history could not be loaded. Please try again."
-msgstr "Nie udało się wczytać historii użycia. Spróbuj ponownie."
+msgstr "Kullanım geçmişi yüklenemedi. Tekrar deneyin."
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history is currently unavailable for this store."
-msgstr "Historia wykorzystania jest obecnie niedostępna dla tego sklepu."
+msgstr "Kullanım geçmişi şu anda bu mağaza için kullanılamıyor."
 
 #: src/usage-history/usage-history-results.js
 msgid "Usage history pages"
-msgstr "Strony historii użycia"
+msgstr "Kullanım geçmişi sayfaları"
 
 #: src/usage-history/usage-history-results.js
 msgid "View recovery"
-msgstr "Zobacz odzyskiwanie"
+msgstr "Kurtarmayı görüntüle"
 
 #: src/usage-history/usage-history-screen.js
 msgid "You do not have permission to view usage history."
-msgstr "Nie masz uprawnień do przeglądania historii użycia."
+msgstr "Kullanım geçmişini görüntüleme izniniz yok."
 
 #: src/recovery-settings/store-assistant-context.js:23
 msgid "Store classification and reference material used by the assistant."
-msgstr "Klasyfikacja sklepu i materiały referencyjne wykorzystywane przez asystenta."
+msgstr "Asistanın kullandığı mağaza sınıflandırması ve başvuru materyalleri."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:21
 msgid "The changes were saved, but the knowledge sources could not be refreshed. Retry to load the latest list."
-msgstr "Zmiany zostały zapisane, ale nie udało się odświeżyć źródeł wiedzy. Spróbuj ponownie, aby wczytać najnowszą listę."
+msgstr "Değişiklikler kaydedildi ancak bilgi kaynakları yenilenemedi. En güncel listeyi yüklemek için yeniden deneyin."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:26
 msgid "We could not confirm whether your knowledge source changes were saved. Refresh the list before trying again."
-msgstr "Nie udało się potwierdzić, czy zmiany w źródłach wiedzy zostały zapisane. Odśwież listę przed ponowną próbą."
+msgstr "Bilgi kaynaklarındaki değişikliklerinizin kaydedildiğini doğrulayamadık. Yeniden denemeden önce listeyi yenileyin."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-form-fields.js:75 src/recovery-settings/merchant-knowledge/knowledge-forms.js:111
 msgid "Not included in your plan"
-msgstr "Niedostępne w Twoim planie"
+msgstr "Planınıza dahil değil"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:289
 msgid "The selected file format is not included in your plan for this purpose."
-msgstr "Wybrany format pliku nie jest dostępny w Twoim planie dla tego celu."
+msgstr "Seçilen dosya biçimi bu amaç için planınıza dahil değil."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:316
 msgid "Remaining slots for file uploads: %1$s (shared with web pages; %2$s sources total)."
-msgstr "Pozostałe miejsca na przesyłanie plików: %1$s (wspólne ze stronami WWW; łącznie %2$s źródeł)."
+msgstr "Dosya yüklemeleri için kalan yer: %1$s (web sayfalarıyla ortak; toplam %2$s kaynak)."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:114
 msgid "Your plan's shared knowledge-source limit has been reached."
-msgstr "Osiągnięto wspólny limit źródeł wiedzy w Twoim planie."
+msgstr "Planınızın ortak bilgi kaynağı sınırına ulaşıldı."
 
 #: src/promotions/history.js
 msgid "Selected"
-msgstr "Wybrano"
+msgstr "Seçildi"
 
 #: src/promotions/history.js
 msgid "Used"
-msgstr "Wykorzystano"
+msgstr "Kullanıldı"
 
 #: src/promotions/history.js
 msgid "Closed"
-msgstr "Zamknięto"
+msgstr "Kapatıldı"
 
 #: src/promotions/history.js
 msgid "No longer eligible"
-msgstr "Nie spełnia już warunków"
+msgstr "Artık uygun değil"
 
 #: src/promotions/history.js
 msgid "Reopened"
-msgstr "Ponownie otwarto"
+msgstr "Yeniden açıldı"
 
 #: src/promotions/promotions-screen.js
 msgid "You do not have permission to view promotions."
-msgstr "Nie masz uprawnień do przeglądania promocji."
+msgstr "Promosyonları görüntüleme izniniz yok."
 
 #: src/promotions/promotions-screen.js
 msgid "Reconnect Moda Interact to view promotions."
-msgstr "Połącz ponownie Moda Interact, aby zobaczyć promocje."
+msgstr "Promosyonları görmek için Moda Interact bağlantısını yeniden kurun."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. Refresh to see the latest offers."
-msgstr "Promocje uległy zmianie. Odśwież, aby zobaczyć najnowsze oferty."
+msgstr "Promosyonlar değişti. En son teklifleri görmek için yenileyin."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. The latest offers have been loaded."
-msgstr "Promocje uległy zmianie. Wczytano najnowsze oferty."
+msgstr "Promosyonlar değişti. En son teklifler yüklendi."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotion is no longer eligible. The latest offers have been loaded."
-msgstr "Promocja nie spełnia już warunków. Wczytano najnowsze oferty."
+msgstr "Promosyon artık uygun değil. En son teklifler yüklendi."
 
 #: src/usage-history/usage-history-results.js
 msgid "Charged against"
-msgstr "Pobrano z"
+msgstr "Şuradan düşüldü"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime Free credits"
-msgstr "Darmowe kredyty bezterminowe"
+msgstr "Ömür boyu ücretsiz krediler"
 
 #: src/usage-history/usage-history-results.js
 msgid "Included plan allowance"
-msgstr "Limit wliczony w plan"
+msgstr "Plana dahil kullanım hakkı"
 
 #: src/usage-history/usage-history-results.js
 msgid "Purchased top-up"
-msgstr "Zakupione dodatkowe kredyty"
+msgstr "Satın alınan ek kredi"
 
 #: src/usage-history/usage-history-results.js
 msgid "Promotional credits"
-msgstr "Kredyty promocyjne"
+msgstr "Promosyon kredileri"
 
 #: src/usage-history/usage-history-results.js
 msgid "Unattributed"
-msgstr "Nieprzypisane"
+msgstr "Kaynağı belirsiz"
 
 #: src/promotions/presentation.js
 msgid "Selection locked"
-msgstr "Wybór zablokowany"
+msgstr "Seçim kilitli"
 
 #. translators: %s: current promotion expiry date.
 #: src/promotions/promotions-screen.js
 msgid "You cannot select another promotion until your current promotion expires (%s)."
-msgstr "Nie możesz wybrać innej promocji, dopóki bieżąca nie wygaśnie (%s)."
+msgstr "Mevcut promosyonun süresi dolana kadar (%s) başka bir promosyon seçemezsiniz."
 
 #: includes/Checkout/CheckoutConsentCheckbox.php:37
 msgid "Send me WhatsApp shopping updates, reminders and offers."
-msgstr "Wysyłaj mi przez WhatsApp informacje o zakupach, przypomnienia i oferty."
+msgstr "Bana WhatsApp üzerinden alışveriş güncellemeleri, hatırlatmalar ve teklifler gönderin."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:32
 msgid "WhatsApp checkout-recovery permission"
-msgstr "Zgoda na przypomnienia WhatsApp o niedokończonych zakupach"
+msgstr "WhatsApp yarım kalan ödeme hatırlatmaları için izin"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Show WhatsApp consent checkbox at checkout"
-msgstr "Pokaż pole zgody na wiadomości WhatsApp podczas finalizacji zakupu"
+msgstr "Ödeme sırasında WhatsApp onay kutusunu göster"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
-msgstr "Wybierz, czy podczas finalizacji zakupu ma się pojawiać opcjonalne pole zgody na wiadomości WhatsApp. U klientów, którzy jeszcze nie wyrazili zgody, pole jest domyślnie odznaczone."
+msgstr "Ödeme sırasında isteğe bağlı WhatsApp onay kutusunun gösterilip gösterilmeyeceğini seçin. Henüz onay vermemiş müşteriler için kutu başlangıçta işaretli değildir."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
-msgstr "Włącz odzyskiwanie porzuconych zakupów przez WhatsApp dla klientów ze zweryfikowaną zgodą."
+msgstr "Onayı doğrulanmış müşterilerin yarım kalan alışverişleri için WhatsApp üzerinden kurtarmayı etkinleştirin."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."
-msgstr "Checkout Recovery wymaga zweryfikowanej decyzji klienta, a nie tylko numeru telefonu. Pozostawienie pola niezaznaczonego podczas późniejszej wizyty nie cofa wcześniejszej zgody; klienci mogą skontaktować się ze sklepem, aby ją wycofać."
+msgstr "Checkout Recovery yalnızca telefon numarası değil, müşterinin doğrulanmış bir seçimini gerektirir. Kutunun daha sonra boş bırakılması önceki izni geri almaz; müşteriler izni geri çekmek için mağazayla iletişime geçebilir."
 
 #: src/recoveries/customer-selection/selection-messages.js:6
 msgid "Check the phone format or ticket reference."
-msgstr "Sprawdź format numeru lub identyfikator zgłoszenia."
+msgstr "Telefon biçimini veya destek kaydı referansını kontrol edin."
 
 #: src/recoveries/customer-selection/selection-messages.js:8
 msgid "No matching customer phone in this store."
-msgstr "W tym sklepie nie znaleziono pasującego numeru klienta."
+msgstr "Bu mağazada eşleşen müşteri telefonu bulunamadı."
 
 #: src/recoveries/customer-selection/selection-messages.js:10
 msgid "Multiple phone records match. Contact support."
-msgstr "Pasuje kilka rekordów numeru. Skontaktuj się ze wsparciem."
+msgstr "Birden fazla telefon kaydı eşleşiyor. Destekle iletişime geçin."
 
 #: src/recoveries/customer-selection/selection-messages.js:12
 msgid "Re-enabling requires the customer to have opted in."
-msgstr "Ponowne włączenie wymaga zgody klienta."
+msgstr "Yeniden etkinleştirme için müşterinin onayı gerekir."
 
 #: src/recoveries/customer-selection/selection-messages.js:14
 msgid "Customer STOP cannot be cleared by the merchant."
-msgstr "Sprzedawca nie może cofnąć polecenia STOP klienta."
+msgstr "Müşterinin STOP talebi satıcı tarafından kaldırılamaz."
 
 #: src/recoveries/customer-selection/selection-messages.js:16
 msgid "Only store administrators can manage this selection."
-msgstr "Tylko administratorzy sklepu mogą zarządzać tym wyborem."
+msgstr "Bu seçimi yalnızca mağaza yöneticileri yönetebilir."
 
 #: src/recoveries/customer-selection/selection-messages.js:20
 msgid "Reconnect the store before changing recovery selection."
-msgstr "Połącz sklep ponownie przed zmianą wyboru odzyskiwania."
+msgstr "Kurtarma seçimini değiştirmeden önce mağazayı yeniden bağlayın."
 
 #: src/recoveries/customer-selection/selection-messages.js:22
 msgid "Unable to verify the result. Look up the phone again."
-msgstr "Nie udało się potwierdzić wyniku. Wyszukaj numer ponownie."
+msgstr "Sonuç doğrulanamadı. Numarayı yeniden arayın."
 
 #: src/recoveries/customer-selection/selection-panel.js:29
 msgid "Customer STOP blocks all WhatsApp contact."
-msgstr "Polecenie STOP klienta blokuje cały kontakt przez WhatsApp."
+msgstr "Müşterinin STOP talebi tüm WhatsApp iletişimini engeller."
 
 #: src/recoveries/customer-selection/selection-panel.js:31
 msgid "Merchant recovery suppression is active."
-msgstr "Blokada odzyskiwania ustawiona przez sprzedawcę jest aktywna."
+msgstr "Satıcının kurtarma engeli etkindir."
 
 #: src/recoveries/customer-selection/selection-panel.js:33
 msgid "Customer phone is eligible for recovery selection."
-msgstr "Numer klienta można wybrać do odzyskiwania."
+msgstr "Müşteri numarası kurtarma için seçilebilir."
 
 #: src/recoveries/customer-selection/selection-panel.js:34
 msgid "Customer phone is not eligible for recovery."
-msgstr "Numer klienta nie kwalifikuje się do odzyskiwania."
+msgstr "Müşteri numarası kurtarma için uygun değildir."
 
 #: src/recoveries/customer-selection/selection-panel.js:41
 msgid "Customer recovery selection"
-msgstr "Wybór klienta do odzyskiwania"
+msgstr "Müşteri kurtarma seçimi"
 
 #: src/recoveries/customer-selection/selection-panel.js:42
 msgid "Select an existing customer phone by international digits without +. Merchant selection never grants WhatsApp consent."
-msgstr "Wybierz istniejący numer klienta w formacie międzynarodowym bez +. Wybór sprzedawcy nigdy nie oznacza zgody na WhatsApp."
+msgstr "Mevcut bir müşteri numarasını + olmadan uluslararası rakamlarla seçin. Satıcı seçimi WhatsApp onayı vermez."
 
 #: src/recoveries/customer-selection/selection-panel.js:44
 msgid "Customer phone"
-msgstr "Telefon klienta"
+msgstr "Müşteri telefonu"
 
 #: src/recoveries/customer-selection/selection-panel.js:50
 msgid "Look up phone"
-msgstr "Wyszukaj numer"
+msgstr "Numara ara"
 
 #: src/recoveries/customer-selection/selection-panel.js:55
 msgid "WhatsApp consent: granted"
-msgstr "Zgoda na WhatsApp: udzielona"
+msgstr "WhatsApp onayı: verildi"
 
 #: src/recoveries/customer-selection/selection-panel.js:56
 msgid "WhatsApp consent: not granted"
-msgstr "Zgoda na WhatsApp: nieudzielona"
+msgstr "WhatsApp onayı: verilmedi"
 
 #: src/recoveries/customer-selection/selection-panel.js:59
 msgid "Selection was already recorded."
-msgstr "Ten wybór został już zapisany."
+msgstr "Bu seçim zaten kaydedilmiş."
 
 #: src/recoveries/customer-selection/selection-panel.js:60
 msgid "Customer recovery selection updated."
-msgstr "Zaktualizowano wybór klienta do odzyskiwania."
+msgstr "Müşteri kurtarma seçimi güncellendi."
 
 #: src/recoveries/customer-selection/selection-panel.js:64
 msgid "Suppress recovery"
-msgstr "Zablokuj odzyskiwanie"
+msgstr "Kurtarmayı engelle"
 
 #: src/recoveries/customer-selection/selection-panel.js:67
 msgid "Re-enable recovery"
-msgstr "Ponownie włącz odzyskiwanie"
+msgstr "Kurtarmayı yeniden etkinleştir"
 
 #: src/recoveries/customer-selection/selection-panel.js:69
 msgid "External support ticket reference"
-msgstr "Identyfikator zewnętrznego zgłoszenia"
+msgstr "Harici destek kaydı referansı"
 
 #: src/recoveries/customer-selection/selection-panel.js:76
 msgid "I confirm the customer requested STOP outside WhatsApp."
-msgstr "Potwierdzam, że klient zażądał STOP poza WhatsApp."
+msgstr "Müşterinin WhatsApp dışında STOP istediğini onaylıyorum."
 
 #: src/recoveries/customer-selection/selection-panel.js:80
 msgid "Record customer STOP"
-msgstr "Zapisz STOP klienta"
+msgstr "Müşteri STOP kaydet"
 
 #: src/recoveries/customer-selection/selection-panel.js:70
 msgid "Keep the ticket in your own records; Moda does not store this reference."
-msgstr "Zachowaj zgłoszenie we własnych rejestrach; Moda nie zapisuje tego identyfikatora."
+msgstr "Destek kaydını kendi kayıtlarınızda saklayın; Moda bu referansı kaydetmez."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Checking message…"
-msgstr "Sprawdzanie wiadomości…"
+msgstr "Mesaj kontrol ediliyor…"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message blocked. Nothing was sent."
-msgstr "Wiadomość nie została wysłana — popraw ją."
+msgstr "Mesaj gönderilmedi — lütfen düzenleyin."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message requires review."
-msgstr "Ta wiadomość wymaga sprawdzenia przed wysłaniem."
+msgstr "Bu mesaj gönderilmeden önce incelenmelidir."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message screening unavailable. Check status before retrying."
-msgstr "Sprawdzanie treści jest tymczasowo niedostępne. Wiadomość nie została wysłana."
+msgstr "İçerik denetimi geçici olarak kullanılamıyor. Mesaj gönderilmedi."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Accepted / queued. Not yet sent."
-msgstr "Wiadomość w kolejce nie oznacza potwierdzonej wysyłki przez WhatsApp."
+msgstr "Kuyruğa alınan yanıt, WhatsApp üzerinden gönderimin onaylandığı anlamına gelmez."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Provider confirmed sent."
-msgstr "Wysłano"
+msgstr "Gönderildi"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message failed."
-msgstr "Niepowodzenie"
+msgstr "Başarısız"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message cancelled."
-msgstr "Nie wysłano"
+msgstr "Gönderilmedi"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Delivery outcome unknown. Check status."
-msgstr "Dostarczenie niepotwierdzone"
+msgstr "Teslimat doğrulanmadı"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Conversation changed. Refresh before retrying."
-msgstr "Sterowanie konwersacją uległo zmianie. Odśwież stronę przed ponowną próbą."
+msgstr "Konuşma kontrolü değişti. Yeniden denemeden önce sayfayı yenileyin."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human messaging is unavailable for this store."
-msgstr "Odpowiedzi obsługiwane przez człowieka są obecnie wyłączone w tym sklepie."
+msgstr "Bu mağaza için insan tarafından verilen yanıtlar şu anda devre dışı."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The customer service window is closed."
-msgstr "Okno odpowiedzi zamknięte"
+msgstr "Yanıt penceresi kapalı"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Recovery follow-up is not available."
-msgstr "Brak dostępnej wiadomości ponaglającej"
+msgstr "Kullanılabilir takip mesajı yok"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Approved follow-up template unavailable."
-msgstr "Brak zatwierdzonego szablonu wiadomości przypominającej o odzyskaniu zakupu."
+msgstr "Onaylı bir kurtarma takip mesajı şablonu bulunmuyor."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Please revise the message."
-msgstr "Wiadomość nie została wysłana — popraw ją."
+msgstr "Mesaj gönderilmedi — lütfen düzenleyin."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Unable to confirm the command. Check status before retrying."
-msgstr "Wiadomość nie została wysłana. Sprawdź stan przed ponowną próbą."
+msgstr "Mesaj gönderilmedi. Yeniden denemeden önce durumu kontrol edin."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human conversation controls"
-msgstr "Sterowanie konwersacją"
+msgstr "Konuşma kontrolleri"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over"
-msgstr "Przejmij kontrolę"
+msgstr "Devral"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Resume AI"
-msgstr "Wznów AI"
+msgstr "Yapay zekâya dön"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer reply window open until"
-msgstr "Klient może odpowiedzieć do"
+msgstr "Müşteri şu tarihe kadar yanıt verebilir:"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer service window closed."
-msgstr "Okno odpowiedzi zamknięte"
+msgstr "Yanıt penceresi kapalı"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over to reply as the merchant."
-msgstr "Przejmij rozmowę, aby odpowiedzieć jako sprzedawca."
+msgstr "Mağaza adına yanıt vermek için konuşmanın kontrolünü devralın."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The recovery follow-up was already used."
-msgstr "Wiadomość ponaglająca została już wykorzystana"
+msgstr "Takip mesajı zaten kullanıldı"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "No server-approved recovery follow-up template is currently available."
-msgstr "Brak zatwierdzonego szablonu wiadomości przypominającej o odzyskaniu zakupu."
+msgstr "Onaylı bir kurtarma takip mesajı şablonu bulunmuyor."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Retry same request"
-msgstr "Ponów to samo żądanie"
+msgstr "Aynı isteği yeniden dene"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Check status"
-msgstr "Odśwież status"
+msgstr "Durumu yenile"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Done"
-msgstr "Gotowe"
+msgstr "Bitti"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message blocked by moderation."
-msgstr "Wiadomość nie została wysłana — popraw ją."
+msgstr "Mesaj gönderilmedi — lütfen düzenleyin."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Moderation temporarily unavailable."
-msgstr "Sprawdzanie treści jest tymczasowo niedostępne. Wiadomość nie została wysłana."
+msgstr "İçerik denetimi geçici olarak kullanılamıyor. Mesaj gönderilmedi."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Checkout basket"
-msgstr "Koszyk"
+msgstr "Sepet"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved checkout items unavailable."
-msgstr "Zapisany koszyk jest niedostępny."
+msgstr "Kaydedilen sepet kullanılamıyor."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Item unavailable"
-msgstr "Niedostępne"
+msgstr "Kullanılamıyor"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Unit price"
-msgstr "Cena jednostkowa"
+msgstr "Birim fiyat"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Line total"
-msgstr "Suma pozycji"
+msgstr "Satır toplamı"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved recovery total"
-msgstr "Zapisana suma"
+msgstr "Kaydedilen toplam"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Some saved checkout details are unavailable."
-msgstr "Część danych koszyka była niedostępna podczas zapisywania przypadku odzyskiwania zakupu."
+msgstr "Kurtarma kaydedilirken sepet bilgilerinin bir kısmına ulaşılamadı."
 
 #. Description of the plugin
 #: moda-interact.php
 msgid "A WooCommerce Admin extension foundation for Moda Interact."
 msgstr ""
-"Podstawa rozszerzenia panelu administracyjnego WooCommerce dla Moda Interact."
+"Moda Interact için WooCommerce yönetim paneli eklentisinin temel yapısı."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
-msgstr "Wiadomość w kolejce nie oznacza potwierdzonej wysyłki przez WhatsApp."
+msgstr "Kuyruğa alınan yanıt, WhatsApp üzerinden gönderimin onaylandığı anlamına gelmez."
 
 msgid "Basket saved when this recovery was detected. Prices are not live."
-msgstr "Koszyk został zapisany po wykryciu tego przypadku odzyskiwania zakupu. Ceny nie są aktualne."
+msgstr "Sepet, bu kurtarma işlemi algılandığında kaydedildi. Fiyatlar güncel değildir."
 
 msgid "Follow-up"
-msgstr "Wiadomość ponaglająca"
+msgstr "Takip mesajı"
 
 msgid "Initial outreach"
-msgstr "Pierwszy kontakt"
+msgstr "İlk iletişim"
 
 msgid "Merchant in control"
-msgstr "Sprzedawca prowadzi"
+msgstr "Satıcı kontrolünde"
 
 msgid "Queue reply"
-msgstr "Dodaj odpowiedź do kolejki"
+msgstr "Yanıtı sıraya al"
 
 msgid "Recovery activity"
-msgstr "Aktywność odzyskiwania"
+msgstr "Kurtarma etkinliği"
 
 msgid "Reply to customer"
-msgstr "Odpowiedz klientowi"
+msgstr "Müşteriye yanıt ver"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "WhatsApp permission already granted"
-msgstr "Zgoda na WhatsApp została już udzielona"
+msgstr "WhatsApp izni zaten verildi"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw WhatsApp permission"
-msgstr "Wycofaj zgodę na WhatsApp"
+msgstr "WhatsApp iznini geri çek"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw your WhatsApp permission?"
-msgstr "Czy chcesz wycofać zgodę na WhatsApp?"
+msgstr "WhatsApp izninizi geri çekmek istiyor musunuz?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Enter a billing phone number to save WhatsApp permission."
-msgstr "Podaj numer telefonu do faktury, aby zapisać zgodę na WhatsApp."
+msgstr "WhatsApp iznini kaydetmek için fatura telefon numarası girin."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Could not update WhatsApp permission. Please try again."
-msgstr "Nie udało się zaktualizować zgody na WhatsApp. Spróbuj ponownie."
+msgstr "WhatsApp izni güncellenemedi. Lütfen tekrar deneyin."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "Zapisano Twoją zgodę na wiadomości WhatsApp, ale nie udało się potwierdzić aktualnego uprawnienia."
+msgstr "WhatsApp mesajları için verdiğiniz onay kaydedildi ancak mevcut izin durumu doğrulanamadı."
 
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "Zapisano Twoją zgodę na wiadomości WhatsApp, ale nie udało się potwierdzić aktualnego uprawnienia."
+msgstr "WhatsApp mesajları için verdiğiniz onay kaydedildi ancak mevcut izin durumu doğrulanamadı."
 msgid "Initial recovery notice"
-msgstr "Powiadomienie o rozpoczęciu odzyskiwania"
+msgstr "İlk kurtarma bildirimi"
 
 msgid "Choose whether to receive a notice when the first recovery outreach starts."
-msgstr "Wybierz, czy chcesz otrzymać powiadomienie o rozpoczęciu pierwszej wiadomości odzyskiwania."
+msgstr "İlk kurtarma mesajı başladığında bildirim alıp almak istemediğinizi seçin."
 
 msgid "Notify me when initial recovery outreach starts"
-msgstr "Powiadom mnie o rozpoczęciu pierwszej wiadomości odzyskiwania"
+msgstr "İlk kurtarma mesajı başladığında bana bildir"
 
 msgid "This notice does not change customer messages or recovery credit use."
-msgstr "To powiadomienie nie zmienia wiadomości do klientów ani wykorzystania kredytów odzyskiwania."
+msgstr "Bu bildirim müşteri mesajlarını veya kurtarma kredisi kullanımını değiştirmez."
 
 #: src/recovery-settings/ai-response-delay-panel.js:22
 msgid "AI response delay (minutes)"
-msgstr "Opóźnienie odpowiedzi AI (minuty)"
+msgstr "Yapay zekâ yanıt gecikmesi (dakika)"
 
 #: src/recovery-settings/ai-response-delay-panel.js:44
 msgid "Enter a whole number from 0 to 30."
-msgstr "Wpisz liczbę całkowitą od 0 do 30."
+msgstr "0 ile 30 arasında bir tam sayı girin."
 
 #: src/recovery-settings/ai-response-delay-panel.js:53
 msgid "Human replies are immediate."
-msgstr "Odpowiedzi człowieka są natychmiastowe."
+msgstr "İnsan yanıtları hemen gönderilir."
 
 #: src/recovery-settings/ai-response-delay-panel.js:181
 msgid "Save AI response delay"
-msgstr "Zapisz opóźnienie odpowiedzi AI"
+msgstr "Yapay zekâ yanıt gecikmesini kaydet"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync could not be completed. Refresh status or try again."
-msgstr "Nie udało się ukończyć synchronizacji marki. Odśwież status lub spróbuj ponownie."
+msgstr "Marka eşitlemesi tamamlanamadı. Durumu yenileyin veya yeniden deneyin."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync failed. Review the connection, then try again."
-msgstr "Synchronizacja marki nie powiodła się. Sprawdź połączenie i spróbuj ponownie."
+msgstr "Marka eşitlemesi başarısız oldu. Bağlantıyı kontrol edip yeniden deneyin."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync is queued. Moda has not accepted it yet."
-msgstr "Synchronizacja marki jest w kolejce. Moda jeszcze jej nie zaakceptowała."
+msgstr "Marka eşitlemesi sıraya alındı. Moda henüz kabul etmedi."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Edit your Site Name, Site Logo and Site Icon in WordPress Settings → General or Appearance → Editor. When you are ready, choose Sync branding to send the current details to Moda Interact."
-msgstr "Edytuj nazwę witryny, logo i ikonę w WordPressie w Ustawienia → Ogólne lub Wygląd → Edytor. Gdy wszystko będzie gotowe, wybierz Synchronizuj markę, aby wysłać aktualne dane do Moda Interact."
+msgstr "Site adını, logosunu ve simgesini WordPress Ayarlar → Genel veya Görünüm → Düzenleyici bölümünden düzenleyin. Hazır olduğunuzda güncel bilgileri Moda Interact'e göndermek için Markayı eşitle'yi seçin."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Last synchronised:"
-msgstr "Ostatnia synchronizacja:"
+msgstr "Son eşitleme:"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Loading sync status…"
-msgstr "Ładowanie statusu synchronizacji…"
+msgstr "Eşitleme durumu yükleniyor…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda accepted these brand details. Background image processing may still be pending."
-msgstr "Moda zaakceptowała te dane marki. Przetwarzanie obrazów w tle może być jeszcze w toku."
+msgstr "Moda bu marka bilgilerini kabul etti. Arka planda görsel işleme devam ediyor olabilir."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda could not accept the branding yet. A retry is scheduled."
-msgstr "Moda nie mogła jeszcze zaakceptować marki. Zaplanowano ponowną próbę."
+msgstr "Moda markayı henüz kabul edemedi. Yeniden deneme planlandı."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet"
-msgstr "Jeszcze nie zsynchronizowano"
+msgstr "Henüz eşitlenmedi"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet."
-msgstr "Jeszcze nie zsynchronizowano."
+msgstr "Henüz eşitlenmedi."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Reconnect Moda Interact before synchronising branding."
-msgstr "Połącz ponownie Moda Interact przed synchronizacją marki."
+msgstr "Markayı eşitlemeden önce Moda Interact'i yeniden bağlayın."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Refresh status"
-msgstr "Odśwież status"
+msgstr "Durumu yenile"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Requesting a branding sync…"
-msgstr "Żądanie synchronizacji marki…"
+msgstr "Marka eşitlemesi isteniyor…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Store branding"
-msgstr "Marka sklepu"
+msgstr "Mağaza markası"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync branding"
-msgstr "Synchronizuj markę"
+msgstr "Markayı eşitle"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync status could not be loaded. Refresh to retry."
-msgstr "Nie udało się wczytać statusu synchronizacji. Odśwież, aby spróbować ponownie."
+msgstr "Eşitleme durumu yüklenemedi. Yeniden denemek için yenileyin."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The local connection settings are invalid. Reconnect Moda Interact."
-msgstr "Lokalne ustawienia połączenia są nieprawidłowe. Połącz ponownie Moda Interact."
+msgstr "Yerel bağlantı ayarları geçersiz. Moda Interact'i yeniden bağlayın."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The site address changed. Reconnect Moda Interact to continue."
-msgstr "Adres witryny uległ zmianie. Połącz ponownie Moda Interact, aby kontynuować."
+msgstr "Site adresi değişti. Devam etmek için Moda Interact'i yeniden bağlayın."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The sync could not be queued. Check that Action Scheduler is available, then retry."
-msgstr "Nie udało się dodać synchronizacji do kolejki. Sprawdź, czy Action Scheduler jest dostępny, i spróbuj ponownie."
+msgstr "Eşitleme sıraya alınamadı. Action Scheduler'ın kullanılabilir olduğunu kontrol edip yeniden deneyin."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
-msgstr "Ten czas wskazuje, kiedy Moda zaakceptowała dane marki. Przetwarzanie obrazów w tle może być jeszcze w toku."
+msgstr "Bu zaman, Moda'nın marka bilgilerini kabul ettiği anı gösterir. Arka planda görsel işleme devam ediyor olabilir."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
-msgstr "Wszystkie źródła kredytów"
+msgstr "Tüm kredi kaynakları"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:6
 msgid "No submission recorded"
-msgstr "Nie zapisano wysłania do dostawcy"
+msgstr "Gönderim kaydı yok"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:8
 msgid "Delivery not confirmed"
-msgstr "Dostarczenie niepotwierdzone"
+msgstr "Teslimat doğrulanmadı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:10
 msgid "Accepted by WhatsApp — delivery not confirmed"
-msgstr "Przyjęto przez WhatsApp — dostarczenie niepotwierdzone"
+msgstr "WhatsApp tarafından kabul edildi — teslimat doğrulanmadı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:25
 msgid "No retry pending"
-msgstr "Brak oczekujących ponowień"
+msgstr "Bekleyen yeniden deneme yok"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:27
 msgid "No retry decision recorded"
-msgstr "Nie zapisano decyzji o ponowieniu"
+msgstr "Yeniden deneme kararı kaydedilmedi"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:31
 msgid "Retry prepared"
-msgstr "Ponowienie przygotowane"
+msgstr "Yeniden deneme hazırlandı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:33
 msgid "Superseded by newer checkout activity"
-msgstr "Zastąpiono nowszą aktywnością przy kasie"
+msgstr "Daha yeni ödeme etkinliğiyle değiştirildi"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:35
 msgid "Retry cancelled"
-msgstr "Ponowienie anulowane"
+msgstr "Yeniden deneme iptal edildi"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:37
 msgid "Recovery closed"
-msgstr "Odzyskiwanie zamknięte"
+msgstr "Kurtarma kapatıldı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:39
 msgid "Customer responded"
-msgstr "Klient odpowiedział"
+msgstr "Müşteri yanıt verdi"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:41
 msgid "Customer contact restricted"
-msgstr "Kontakt z klientem ograniczony"
+msgstr "Müşteriyle iletişim kısıtlı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:45
 msgid "No automatic retry"
-msgstr "Brak automatycznego ponowienia"
+msgstr "Otomatik yeniden deneme yok"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:47
 msgid "Retry limit reached"
-msgstr "Osiągnięto limit ponowień"
+msgstr "Yeniden deneme sınırına ulaşıldı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:49
 msgid "Retry configuration unavailable"
-msgstr "Konfiguracja ponowień niedostępna"
+msgstr "Yeniden deneme yapılandırması kullanılamıyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:51
 msgid "Retries disabled"
-msgstr "Ponowienia wyłączone"
+msgstr "Yeniden denemeler devre dışı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:53
 msgid "Service repair required"
-msgstr "Wymagana naprawa usługi"
+msgstr "Hizmetin onarılması gerekiyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:55
 msgid "Delivery review required"
-msgstr "Wymagana weryfikacja dostarczenia"
+msgstr "Teslimatın incelenmesi gerekiyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:57
 msgid "Waiting for cooldown"
-msgstr "Oczekiwanie na upływ przerwy"
+msgstr "Bekleme süresinin bitmesi bekleniyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:59
 msgid "Awaiting eligibility checks"
-msgstr "Oczekiwanie na weryfikację uprawnień"
+msgstr "Uygunluk kontrolleri bekleniyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "WhatsApp temporarily restricted marketing delivery."
-msgstr "WhatsApp tymczasowo ograniczył dostarczanie wiadomości marketingowych."
+msgstr "WhatsApp pazarlama mesajlarının teslimatını geçici olarak kısıtladı."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "The message could not be delivered to the recipient."
-msgstr "Nie udało się dostarczyć wiadomości do odbiorcy."
+msgstr "Mesaj alıcıya teslim edilemedi."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:72
 msgid "The recipient opted out of marketing messages."
-msgstr "Odbiorca zrezygnował z wiadomości marketingowych."
+msgstr "Alıcı pazarlama mesajlarından çıkmayı seçti."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:74
 msgid "A messaging service configuration issue requires attention."
-msgstr "Problem z konfiguracją usługi wiadomości wymaga uwagi."
+msgstr "Mesajlaşma hizmetinin yapılandırma sorunu ilgilenilmesini gerektiriyor."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:76
 msgid "Temporary messaging service failure."
-msgstr "Tymczasowy błąd usługi wiadomości."
+msgstr "Geçici mesajlaşma hizmeti hatası."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:78
 msgid "Messaging rate limit reached."
-msgstr "Osiągnięto limit częstotliwości wiadomości."
+msgstr "Mesaj gönderim sıklığı sınırına ulaşıldı."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:80
 msgid "Permanent delivery failure."
-msgstr "Trwały błąd dostarczenia."
+msgstr "Kalıcı teslimat hatası."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:82
 msgid "Other delivery failure."
-msgstr "Inny błąd dostarczenia."
+msgstr "Diğer teslimat hatası."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:91
 msgid "No attributable credit record"
-msgstr "Brak przypisanego zapisu kredytu"
+msgstr "İlişkilendirilebilir kredi kaydı yok"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:93
 msgid "Credit outcome unavailable"
-msgstr "Stan kredytu niedostępny"
+msgstr "Kredi durumu kullanılamıyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:95
 msgid "Credit reserved"
-msgstr "Kredyt zarezerwowany"
+msgstr "Kredi rezerve edildi"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:97
 msgid "Credit outcome awaiting reconciliation"
-msgstr "Kredyt oczekuje na uzgodnienie"
+msgstr "Kredi mutabakatı bekleniyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:99
 msgid "Reservation released"
-msgstr "Rezerwacja zwolniona"
+msgstr "Rezervasyon serbest bırakıldı"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:101
 msgid "Credit deduction recorded"
-msgstr "Odjęcie kredytu zapisane"
+msgstr "Kredi kesintisi kaydedildi"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:103
 msgid "Credit restored to spendable capacity"
-msgstr "Kredyt przywrócony do wykorzystania"
+msgstr "Kredi geri yüklendi ve kullanılabilir"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:105
 msgid "Credit held for refund"
-msgstr "Kredyt wstrzymany do zwrotu"
+msgstr "Kredi iade için tutuluyor"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:107
 msgid "Historical accounting correction only"
-msgstr "Wyłącznie historyczna korekta księgowa"
+msgstr "Yalnızca geçmiş muhasebe düzeltmesi"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:26
 msgid "Submission time"
-msgstr "Czas przekazania"
+msgstr "Gönderim zamanı"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:38
 msgid "Additional attempt"
-msgstr "Dodatkowa próba"
+msgstr "Ek deneme"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:39
 msgid "Original attempt"
-msgstr "Pierwotna próba"
+msgstr "İlk deneme"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:82
 msgid "Credit outcome"
-msgstr "Stan kredytu"
+msgstr "Kredi durumu"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:52
 msgid "Compensation recorded at"
-msgstr "Kompensacja zapisana"
+msgstr "Telafi kayıt zamanı"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:69
 msgid "No delivery attempts recorded."
-msgstr "Nie zapisano prób dostarczenia."
+msgstr "Kayıtlı teslimat denemesi yok."
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:83
 msgid "Retry status"
-msgstr "Stan ponowienia"
+msgstr "Yeniden deneme durumu"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:84
 msgid "Recorded earliest reconsideration"
-msgstr "Najwcześniejszy zapisany termin ponownej oceny"
+msgstr "Kayıtlı en erken yeniden değerlendirme"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:85
 msgid "Additional attempts recorded"
-msgstr "Zapisane dodatkowe próby"
+msgstr "Kayıtlı ek denemeler"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:86
 msgid "Remaining retry budget"
-msgstr "Pozostałe próby"
+msgstr "Kalan yeniden deneme hakkı"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:92
 msgid "Delivery history"
-msgstr "Historia dostarczenia"
+msgstr "Teslimat geçmişi"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:119
 msgid "WhatsApp delivery"
-msgstr "Dostarczenie przez WhatsApp"
+msgstr "WhatsApp teslimatı"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
-msgstr "Moda Interact automatycznie zarządza kwalifikującymi się ponowieniami. Zapisane terminy nie gwarantują wysyłki."
+msgstr "Moda Interact uygun yeniden denemeleri otomatik olarak yönetir. Kayıtlı tarihler gönderimi garanti etmez."
 
 msgid "Reply language"
-msgstr "Język odpowiedzi"
+msgstr "Yanıt dili"
 
 #. translators: %s is a language name.
 #, php-format
 msgid "Translate to %s"
-msgstr "Przetłumacz na język %s"
+msgstr "%s diline çevir"
 
 msgid "Translating…"
-msgstr "Tłumaczenie…"
+msgstr "Çevriliyor…"
 
 msgid "Use translation"
-msgstr "Użyj tłumaczenia"
+msgstr "Çeviriyi kullan"
 
 msgid "Translation unavailable. The original text is still available."
-msgstr "Tłumaczenie jest niedostępne. Oryginalny tekst jest nadal dostępny."
+msgstr "Çeviri kullanılamıyor. Orijinal metin hâlâ kullanılabilir."
 
 msgid "Replay checkout publication"
-msgstr "Wyślij ponownie zdarzenie realizacji zamówienia"
+msgstr "Ödeme olayını yeniden gönder"
 
 msgid "Checkout replay queued."
-msgstr "Ponowną wysyłkę zdarzenia dodano do kolejki."
+msgstr "Ödeme olayı yeniden gönderilmek üzere sıraya alındı."
 
 msgid "Checkout replay could not be queued."
-msgstr "Nie udało się dodać ponownej wysyłki zdarzenia do kolejki."
+msgstr "Ödeme olayı yeniden gönderilmek üzere sıraya alınamadı."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "Checkout Recovery was switched off for this store."
-msgstr "Odzyskiwanie zamówień było wyłączone w tym sklepie."
+msgstr "Bu mağazada ödeme kurtarma kapatılmıştı."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
-msgstr "Odzyskiwanie zamówień było niedostępne w tym sklepie, gdy Moda próbowała przygotować wiadomość. Sprawdź, czy funkcja jest włączona i objęta Twoim planem."
+msgstr "Moda mesajı hazırlamaya çalıştığında bu mağazada ödeme kurtarma kullanılamıyordu. Özelliğin etkinleştirildiğini ve planınıza dahil olduğunu kontrol edin."
 
 #: src/recoveries/detail/conversation/conversation-message.js:80
 msgid "Image unavailable"
-msgstr "Obraz niedostępny"
+msgstr "Görsel kullanılamıyor"
 
 #: src/recoveries/detail/recovery-detail-presentation.js:89
 msgid "Not sent"
-msgstr "Nie wysłano"
+msgstr "Gönderilmedi"
 
 #: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
 msgid "Setup"
-msgstr "Konfiguracja"
+msgstr "Kurulum"
 
 #: src/recovery-settings/recovery-settings-screen.js:76
 msgid "Activation"
-msgstr "Aktywacja"
+msgstr "Etkinleştirme"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
 msgid "Checkout Recovery"
-msgstr "Odzyskiwanie zamówień"
+msgstr "Ödeme kurtarma"
 
 #: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
 msgid "Recovery messages"
-msgstr "Wiadomości odzyskiwania"
+msgstr "Kurtarma mesajları"
 
 #: src/recovery-settings/ai-response-delay-panel.js:148
 msgid "AI response delay"
-msgstr "Opóźnienie odpowiedzi AI"
+msgstr "Yapay zekâ yanıt gecikmesi"
 
 #: src/setup/setup-screen.js:59
 msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
-msgstr "Połącz sklep, skonfiguruj odzyskiwanie przez WhatsApp i sprawdź je przy użyciu zamówienia testowego."
+msgstr "Mağazanızı bağlayın, WhatsApp kurtarmayı yapılandırın ve bir test ödemesiyle doğrulayın."
 
 #: src/setup/setup-screen.js:196
 msgid "Test checkout recovery"
-msgstr "Test odzyskiwania zamówień"
+msgstr "Ödeme kurtarmayı test edin"
 
 #: src/setup/setup-screen.js:204
 msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
-msgstr "Rozpocznij zamówienie testowe, wyraź zgodę na wiadomości WhatsApp i nie kończ zamówienia. Sprawdź, czy odzyskiwanie jest widoczne, i odpowiedz na wiadomość, aby przetestować rozmowę."
+msgstr "Bir test ödemesi başlatın, WhatsApp mesajları için onay verin ve ödemeyi tamamlamayın. Kurtarmanın göründüğünü doğrulayın ve görüşmeyi test etmek için mesajı yanıtlayın."
 
 #: src/support/support-screen.js:56 src/support/support-thread.js:12
 msgid "System updates"
-msgstr "Powiadomienia systemowe"
+msgstr "Sistem bildirimleri"
 
 #: src/support/support-thread.js:33
 msgid "No active system updates."
-msgstr "Brak aktywnych powiadomień systemowych."
+msgstr "Etkin sistem bildirimi yok."
 
 #: src/support/support-thread.js:85
 msgid "Archive read updates"
-msgstr "Archiwizuj przeczytane powiadomienia"
+msgstr "Okunan bildirimleri arşivle"
 
 #: src/support/support-thread.js:10 src/support/support-thread.js:74
 msgid "Archived updates"
-msgstr "Zarchiwizowane powiadomienia"
+msgstr "Arşivlenen bildirimler"
 
 #: src/support/support-thread.js:31
 msgid "No archived updates yet."
-msgstr "Nie ma jeszcze zarchiwizowanych powiadomień."
+msgstr "Henüz arşivlenen bildirim yok."
 
 #: src/support/support-thread.js:73
 msgid "Back to system updates"
-msgstr "Wróć do powiadomień systemowych"
+msgstr "Sistem bildirimlerine dön"
 
 #: src/support/support-thread.js:142
 msgid "Newer"
-msgstr "Nowsze"
+msgstr "Daha yeni"
 
 #: src/support/support-thread.js:162
 msgid "Older"
-msgstr "Starsze"
+msgstr "Daha eski"
 
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
-msgstr "Nie udało się zarchiwizować powiadomień. Spróbuj ponownie."
+msgstr "Bildirimler arşivlenemedi. Lütfen tekrar deneyin."
 
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
-msgstr "Brak dostępnych kredytów na odzyskiwanie"
+msgstr "Kullanılabilir kurtarma kredisi yok"
 
 #: includes/Checkout/CheckoutResumeController.php:187
 msgid "This recovery link can no longer restore your basket."
-msgstr "Za pomocą tego linku nie można już przywrócić koszyka."
+msgstr "Bu kurtarma bağlantısıyla sepetiniz artık geri yüklenemiyor."
 
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
-msgstr "Zamknij"
+msgstr "Kapat"
 
 #: src/recoveries/list/recovery-status-badge.js:14
 msgid "Checkout resumed"
-msgstr "Wznowiono zakupy w kasie"
+msgstr "Ödeme işlemine devam edildi"
 
 #: src/recoveries/list/recovery-status-badge.js:15
 msgid "Order cancelled"
-msgstr "Anulowano zamówienie"
+msgstr "Sipariş iptal edildi"
 
 #: src/recoveries/list/recovery-status-badge.js:16
 msgid "Checkout already completed"
-msgstr "Zakupy w kasie zostały już zakończone"
+msgstr "Ödeme işlemi zaten tamamlandı"
 
 #: src/recoveries/list/recovery-status-badge.js:17
 msgid "Checkout no longer found"
-msgstr "Nie znaleziono rozpoczętych zakupów w kasie"
+msgstr "Ödeme işlemi artık bulunamıyor"
 
 #: src/recoveries/list/recovery-status-badge.js:18
 msgid "Checkout could not be verified"
-msgstr "Nie udało się zweryfikować zakupów w kasie"
+msgstr "Ödeme işlemi doğrulanamadı"
 
 #: src/recoveries/list/recovery-status-badge.js:19
 msgid "Test recovery cancelled"
-msgstr "Anulowano odzyskiwanie testowe"
+msgstr "Test kurtarma işlemi iptal edildi"
 
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
-msgstr "Klient wrócił do kasy, więc automatyczne przypomnienia zostały wstrzymane."
+msgstr "Müşteri ödeme adımına döndüğü için otomatik hatırlatmalar durduruldu."
 
 #: src/recoveries/manual-approval-panel.js:55
 msgid "Awaiting approval"
-msgstr "Oczekuje na zatwierdzenie"
+msgstr "Onay bekliyor"
 
 #: src/recoveries/manual-approval-panel.js:74
 msgid "Send recovery"
-msgstr "Wyślij przypomnienie"
+msgstr "Hatırlatma gönder"
 
 #: src/recoveries/manual-approval-panel.js:78
 msgid "Send selected recoveries"
-msgstr "Wyślij wybrane przypomnienia"
+msgstr "Seçili hatırlatmaları gönder"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Require approval before sending"
-msgstr "Wymagaj zatwierdzenia przed wysłaniem"
+msgstr "Göndermeden önce onay iste"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Allow automatic outreach"
-msgstr "Zezwalaj na automatyczne przypomnienia"
+msgstr "Otomatik hatırlatmalara izin ver"
 
 #: src/recoveries/manual-approval-panel.js:63
 msgid "Choose which checkouts to contact. Each approval allows only the first message."
-msgstr "Wybierz koszyki, o których chcesz przypomnieć. Każde zatwierdzenie dotyczy tylko pierwszej wiadomości."
+msgstr "Hangi sepetler için iletişime geçeceğinizi seçin. Her onay yalnızca ilk mesaja izin verir."
 
 #: src/recoveries/manual-approval-panel.js:64
 msgid "No checkouts are awaiting approval."
-msgstr "Żaden koszyk nie oczekuje na zatwierdzenie."
+msgstr "Onay bekleyen sepet yok."
 
 #: src/recoveries/manual-approval-panel.js:57
 msgid "Saved."
-msgstr "Zapisano."
+msgstr "Kaydedildi."
 
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
-msgstr "Nie udało się zapisać zmiany. Odśwież stronę i spróbuj ponownie."
+msgstr "Değişiklik kaydedilemedi. Sayfayı yenileyip tekrar deneyin."
 
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
-msgstr "Przejdź do kasy"
+msgstr "Ödeme sayfasına devam et"
 
 msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
-msgstr "Nie udało się potwierdzić sesji zakupowej. Otwórz ponownie link do przywrócenia koszyka w tej przeglądarce."
+msgstr "Ödeme oturumunuz doğrulanamadı. Kurtarma bağlantısını bu tarayıcıda yeniden açın."
 
 msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
-msgstr "Sklep nie może teraz przywrócić zapisanych koszyków. Możesz kontynuować zakupy lub skontaktować się ze sklepem."
+msgstr "Mağaza şu anda kayıtlı sepetleri geri yükleyemiyor. Alışverişe devam edebilir veya mağazayla iletişime geçebilirsiniz."
 
 msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
-msgstr "Sklep nie zdołał odtworzyć zapisanego koszyka. Sprawdź dostępność produktów lub poproś sklep o pomoc."
+msgstr "Mağaza kayıtlı sepetinizi yeniden oluşturamadı. Ürünlerin stok durumunu kontrol edin veya yardım için mağazayla iletişime geçin."
 
 msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
-msgstr "Sklep nie zdołał dokończyć przywracania koszyka. Otwórz link do przywrócenia i spróbuj ponownie."
+msgstr "Mağaza sepetinizi geri yüklemeyi tamamlayamadı. Kurtarma bağlantısını açıp tekrar deneyin."
 
 msgid "Restore your basket?"
-msgstr "Czy chcesz przywrócić swój koszyk?"
+msgstr "Sepetinizi geri yüklemek ister misiniz?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
-msgstr "Zgoda na wiadomości WhatsApp była zapisana w chwili wysłania wiadomości o przywróceniu koszyka."
+msgstr "Sepet kurtarma mesajı gönderildiğinde WhatsApp mesajları için onay kayıtlıydı."
 
 msgid "Email"
-msgstr "Adres e-mail"
+msgstr "E-posta"
 
 msgid "Delivery failed"
-msgstr "Nieudane dostarczenie"
+msgstr "Teslim edilemedi"
 
 #: src/recoveries/list/recovery-row.js:122
 msgid "Next retry from"
-msgstr "Następna próba możliwa od"
+msgstr "Sonraki deneme en erken"
 
 #: src/recoveries/list/recovery-row.js:128
 msgid "Attempts made"
-msgstr "Liczba wykonanych prób"
+msgstr "Yapılan deneme sayısı"
 
 #: src/recoveries/list/recovery-row.js:161
 msgid "First send from"
-msgstr "Pierwsza wysyłka możliwa od"
+msgstr "İlk gönderim en erken"
 
 #: src/recoveries/list/recovery-row.js:169
 msgid "Delay reason"
-msgstr "Powód opóźnienia"
+msgstr "Gecikme nedeni"
 
 #: src/recoveries/recoveries-presentation.js:66
 msgid "WhatsApp marketing cooldown"
-msgstr "Okres oczekiwania na wysyłkę marketingową w WhatsAppie"
+msgstr "WhatsApp pazarlama bekleme süresi"
 
 #: src/recoveries/recoveries-screen.js:39
 msgid "Waiting to send"
-msgstr "Oczekuje na wysłanie"
+msgstr "Gönderilmeyi bekliyor"
 
 #: src/recoveries/recoveries-screen.js:40
 msgid "Checkout history"
-msgstr "Historia realizacji zakupów"
+msgstr "Ödeme adımı geçmişi"
 
 #. translators: %d: recovery cycle number for the same checkout.
 #: src/recoveries/cycles/checkout-cycle-card.js:11
 msgid "Recovery cycle %d"
-msgstr "Cykl odzyskiwania %d"
+msgstr "Kurtarma döngüsü %d"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:36
 msgid "Earlier cycles"
-msgstr "Poprzednie cykle"
+msgstr "Önceki döngüler"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:13
 msgid "No earlier recovery cycles."
-msgstr "Brak poprzednich cykli odzyskiwania."
+msgstr "Daha önce kurtarma döngüsü yok."
 
 #. translators: %s: plan name.
 #: src/billing/plan-catalogue.js
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
-msgstr "Przejść na plan %s? Twój dostawca płatności może dziś naliczyć opłatę proporcjonalną do pozostałej części okresu rozliczeniowego."
+msgstr "%s planına geçmek istiyor musunuz? Ödeme sağlayıcınız bugün kalan faturalandırma süresine göre bir ücret tahsil edebilir."

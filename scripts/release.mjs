@@ -99,7 +99,7 @@ function replaceHeader(file, contents, pattern, version) {
 
 function prepareVersionFiles(current, version, notes) {
 	const translations = readdirSync(resolve(root, 'languages'))
-		.filter((file) => /^moda-interact(?:-[\w-]+)?\.pot?$/.test(file))
+		.filter((file) => /^modainteract(?:-[\w-]+)?\.pot?$/.test(file))
 		.map((file) => `languages/${file}`);
 	const paths = [
 		'package.json',

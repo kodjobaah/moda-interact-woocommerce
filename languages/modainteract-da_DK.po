@@ -5,18 +5,18 @@ msgstr ""
 "Project-Id-Version: Moda Interact 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"Language-Team: Simplified Chinese\n"
-"Language: zh_CN\n"
+"Language-Team: Danish\n"
+"Language: da_DK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Domain: moda-interact\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: modainteract\n"
 
 #. translators: 1: recurring plan price.
 #: src/billing/plan-catalogue.js:63
 msgid "%1$s per month"
-msgstr "每月 %1$s"
+msgstr "%1$s pr. måned"
 
 #. translators: 1: plan name, 2: pending plan operation state.
 #: src/billing/notices.js:65
@@ -27,220 +27,235 @@ msgstr "%1$s: %2$s"
 msgid ""
 "A billing change is already in progress. Refresh the billing summary before "
 "trying again."
-msgstr "已有账单变更正在处理。再次尝试前请刷新账单摘要。"
+msgstr ""
+"En faktureringsændring er allerede i gang. Opdater faktureringsoversigten, "
+"før du prøver igen."
 
 #: src/recovery-settings/category-profile-summary.js:45
 msgid "A category change is pending publication."
-msgstr "类别变更正在等待发布。"
+msgstr "En kategoriændring afventer offentliggørelse."
 
 #: src/recovery-settings/recovery-effective-summary.js:11
 msgid "AI-selected applicable discount"
-msgstr "AI 选出的适用折扣"
+msgstr "AI-valgt rabat, der kan anvendes"
 
 #: src/overview-screen.js:59
 msgid "Account setup"
-msgstr "账户设置"
+msgstr "Kontoopsætning"
 
 #: src/overview-screen.js:85
 #: src/recovery-settings/category-profile-summary.js:25
 msgid "Active category"
-msgstr "当前生效的类别"
+msgstr "Aktiv kategori"
 
 #: src/recovery-settings/category-profile-summary.js:37
 msgid "Active mapping count"
-msgstr "生效的映射数量"
+msgstr "Antal aktive tilknytninger"
 
 #: src/read-access/read-access-panel.js:35
 msgid ""
 "Allow Moda Interact to read store data. WooCommerce will ask you to approve "
 "read-only access."
-msgstr "允许 Moda Interact 读取商店数据。WooCommerce 将要求您批准只读权限。"
+msgstr ""
+"Giv Moda Interact adgang til at læse butiksdata. WooCommerce beder dig "
+"godkende skrivebeskyttet adgang."
 
 #: src/read-access/read-access-panel.js:50
 msgid "Allow read access"
-msgstr "允许读取权限"
+msgstr "Tillad læseadgang"
 
 #: src/recovery-settings/recovery-settings-screen.js:9
 msgid ""
 "Another administrator changed the store category. Refresh the categories, "
 "review the latest selection, then save again."
-msgstr "另一位管理员更改了店铺类别。请刷新类别、检查最新选择，然后重新保存。"
+msgstr ""
+"En anden administrator har ændret butikskategorien. Opdater kategorierne, "
+"gennemgå det seneste valg, og gem derefter igen."
 
 #: src/read-access/read-access-panel.js:43
 msgid "Approval opens in a new tab. Return here to check the result."
-msgstr "授权页面将在新标签页中打开。请返回此处查看结果。"
+msgstr ""
+"Godkendelsen åbnes i en ny fane. Vend tilbage hertil for at kontrollere "
+"resultatet."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Approval was not completed or has expired"
-msgstr "授权未完成或已过期"
+msgstr "Godkendelsen blev ikke gennemført eller er udløbet"
 
 #: src/read-access/read-access-panel.js:18
 msgid "Awaiting WooCommerce approval"
-msgstr "正在等待 WooCommerce 批准"
+msgstr "Afventer godkendelse fra WooCommerce"
 
 #: includes/Admin/NativeNavigation.php:42 src/billing/hero.js:14
 #: src/billing/hero.js:34 src/page/surface-navigation.js:6
 msgid "Billing"
-msgstr "账单"
+msgstr "Fakturering"
 
 #: src/billing/plan-catalogue.js:30
 msgid "Billing change in progress"
-msgstr "正在更改账单"
+msgstr "Faktureringsændring er i gang"
 
 #: src/billing-screen.js:15
 msgid "Billing data could not be verified. Try again later."
-msgstr "无法核实账单数据。请稍后重试。"
+msgstr "Faktureringsoplysningerne kunne ikke bekræftes. Prøv igen senere."
 
 #: src/billing-screen.js:11
 msgid ""
 "Billing is temporarily unavailable. Your current billing state has not "
 "changed."
-msgstr "账单服务暂时不可用。您当前的账单状态未发生变化。"
+msgstr ""
+"Fakturering er midlertidigt utilgængelig. Din aktuelle faktureringsstatus er "
+"ikke ændret."
 
 #: src/billing/notices.js:30
 msgid ""
 "Billing needs attention. Plan changes are unavailable while Moda verifies "
 "billing status."
-msgstr "账单状态需要处理。Moda 核实账单状态期间无法更改套餐。"
+msgstr ""
+"Faktureringen kræver opmærksomhed. Abonnementsændringer er ikke "
+"tilgængelige, mens Moda bekræfter faktureringsstatus."
 
 #: src/billing/summary.js:111
 msgid "Billing period"
-msgstr "账单周期"
+msgstr "Faktureringsperiode"
 
 #: src/billing-screen.js:19
 msgid "Billing setup is not complete for this store."
-msgstr "此店铺尚未完成账单设置。"
+msgstr "Fakturering er ikke fuldt konfigureret for denne butik."
 
 #: src/billing/top-up-section.js
 msgid "Buy %s credits"
-msgstr "购买 %s 个额度"
+msgstr "Køb %s kreditter"
 
 #: src/billing/cancel-dialog.js:55
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:124
 msgid "Cancel upload"
-msgstr "取消上传"
+msgstr "Annuller upload"
 
 msgid "Cancel recurring plan?"
-msgstr "取消定期付费套餐？"
+msgstr "Opsig løbende abonnement?"
 
 #: src/billing/summary.js:179
 msgid "Cancel subscription"
-msgstr "取消订阅"
+msgstr "Opsig abonnement"
 
 #: src/billing/notices.js:46
 msgid "Cancellation request accepted."
-msgstr "已接受取消请求。"
+msgstr "Anmodningen om opsigelse er accepteret."
 
 #: src/billing/notices.js:93
 msgid "Cancellation status unavailable"
-msgstr "无法获取取消状态"
+msgstr "Opsigelsesstatus er ikke tilgængelig"
 
 #: src/overview-screen.js:33
 msgid "Category ID"
-msgstr "类别 ID"
+msgstr "Kategori-id"
 
 #: src/recovery-settings/recovery-settings-screen.js:21
 msgid "Category settings could not be loaded. Refresh categories to retry."
-msgstr "无法加载类别设置。请刷新类别后重试。"
+msgstr ""
+"Kategoriindstillingerne kunne ikke indlæses. Opdater kategorierne for at "
+"prøve igen."
 
 #: src/read-access/read-access-panel.js:54
 msgid "Check access"
-msgstr "检查权限"
+msgstr "Kontrollér adgang"
 
 #: src/recovery-settings/recovery-settings-screen.js:117
 msgid "Checking saved category…"
-msgstr "正在检查已保存的类别…"
+msgstr "Kontrollerer gemt kategori…"
 
 #: src/page/connection-panel.js:18
 msgid "Checking the connection to Moda Interact…"
-msgstr "正在检查与 Moda Interact 的连接…"
+msgstr "Kontrollerer forbindelsen til Moda Interact…"
 
 #: src/page/connection-panel.js:108 src/page/connection-panel.js:164
 msgid "Checking…"
-msgstr "正在检查…"
+msgstr "Kontrollerer…"
 
 #: src/billing/plan-catalogue.js:34
 msgid "Choose plan"
-msgstr "选择套餐"
+msgstr "Vælg abonnement"
 
 #: src/recovery-settings/recovery-settings-screen.js:107
 msgid ""
 "Choose the type of store to personalize your CommerceAgent assistant. Your "
 "Free plan stays active."
 msgstr ""
-"选择店铺类型，以定制您的 CommerceAgent 助手。您的 Free 套餐将保持有效。"
+"Vælg butikstypen for at tilpasse din CommerceAgent-assistent. Dit Free-"
+"abonnement forbliver aktivt."
 
 #: src/billing/cancel-dialog.js:93
 msgid "Confirm cancellation"
-msgstr "确认取消"
+msgstr "Bekræft opsigelse"
 
 #: src/billing/top-up-section.js:247
 msgid "Check purchase status"
-msgstr "查看购买状态"
+msgstr "Tjek købsstatus"
 
 #: src/page/connection-panel.js:43
 msgid "Connect Moda Interact"
-msgstr "连接 Moda Interact"
+msgstr "Forbind til Moda Interact"
 
 #: src/page/connection-panel.js:78 src/page/connection-panel.js:199
 msgid "Connected"
-msgstr "已连接"
+msgstr "Forbundet"
 
 #: src/page/connection-panel.js:42
 msgid "Connecting…"
-msgstr "正在连接…"
+msgstr "Opretter forbindelse…"
 
 #: src/page/connection-panel.js:77 src/page/connection-panel.js:193
 msgid "Connection"
-msgstr "连接"
+msgstr "Forbindelse"
 
 #: src/overview-screen.js:131
 msgid "Country code"
-msgstr "国家代码"
+msgstr "Landekode"
 
 #: src/billing/hero.js:23 src/billing/plan-catalogue.js:28
 #: src/billing/summary.js:146
 msgid "Current plan"
-msgstr "当前套餐"
+msgstr "Nuværende abonnement"
 
 #. translators: %s: effective offer setting.
 #: src/recovery-settings/recovery-effective-summary.js:55
 msgid "Currently active: %s"
-msgstr "当前生效：%s"
+msgstr "Aktuelt aktiv: %s"
 
 #: src/recovery-settings/recovery-effective-summary.js:7
 msgid "Do not offer a discount"
-msgstr "不提供折扣"
+msgstr "Tilbyd ikke rabat"
 
 #. translators: %d: minutes until automatic follow-up.
 #: src/recovery-settings/recovery-effective-summary.js:26
 msgid "Effective follow-up: %d minutes"
-msgstr "实际生效的后续跟进：%d 分钟"
+msgstr "Aktuel opfølgning: %d minutter"
 
 #: src/recovery-settings/recovery-effective-summary.js:22
 msgid "Effective follow-up: disabled"
-msgstr "实际生效的后续跟进：已禁用"
+msgstr "Aktuel opfølgning: deaktiveret"
 
 #: src/recovery-settings/recovery-effective-summary.js:94
 msgid "Effective recovery settings"
-msgstr "实际生效的挽回设置"
+msgstr "Gældende indstillinger for gendannelse"
 
 #: src/recovery-settings/recovery-effective-summary.js:74
 msgid "Effective settings include an administrator override"
-msgstr "实际生效的设置包含管理员覆盖值"
+msgstr "De gældende indstillinger indeholder en administratortilsidesættelse"
 
 #. translators: %d: number of minutes before recovery starts.
 #: src/recovery-settings/recovery-effective-summary.js:45
 msgid "Effective value: %d minutes"
-msgstr "实际生效值：%d 分钟"
+msgstr "Aktuel værdi: %d minutter"
 
 #: src/billing/summary.js:112
 msgid "Monthly"
-msgstr "每月"
+msgstr "Månedligt"
 
 #: src/billing/plan-catalogue.js:48
 msgid "Featured"
-msgstr "精选"
+msgstr "Fremhævet"
 
 #: src/billing/plan-catalogue.js:61 src/billing/summary.js:97
 msgid "Free"
@@ -248,39 +263,39 @@ msgstr "Free"
 
 #: src/billing/cancel-dialog.js:76
 msgid "Keep current plan"
-msgstr "保留当前套餐"
+msgstr "Behold nuværende abonnement"
 
 #: src/overview-screen.js:123
 msgid "Language tag"
-msgstr "语言标签"
+msgstr "Sprogkode"
 
 #: src/billing/capacity-summary.js:28
 msgid "Lifetime Free credits remaining"
-msgstr "剩余终身 Free 额度"
+msgstr "Resterende livsvarige Free-kreditter"
 
 #: src/billing/plan-catalogue.js:78
 msgid "Lifetime recovery credits"
-msgstr "终身挽回额度"
+msgstr "Livsvarige gendannelseskreditter"
 
 #: src/billing/plan-catalogue.js:132
 msgid "Loading available plans…"
-msgstr "正在加载可选套餐…"
+msgstr "Indlæser tilgængelige abonnementer…"
 
 #: src/billing-screen.js:64
 msgid "Loading billing summary…"
-msgstr "正在加载账单摘要…"
+msgstr "Indlæser faktureringsoversigt…"
 
 #: src/recovery-settings/recovery-settings-screen.js:121
 msgid "Loading store categories…"
-msgstr "正在加载店铺类别…"
+msgstr "Indlæser butikskategorier…"
 
 #: src/overview-screen.js:152
 msgid "Loading store overview…"
-msgstr "正在加载店铺概览…"
+msgstr "Indlæser butiksoversigt…"
 
 #: src/recovery-settings/recovery-effective-summary.js:37
 msgid "Loading…"
-msgstr "正在加载…"
+msgstr "Indlæser…"
 
 #. Plugin Name of the plugin
 #: moda-interact.php includes/Admin/NativeNavigation.php:21
@@ -293,7 +308,9 @@ msgstr "Moda Interact"
 msgid ""
 "Moda Interact cannot be reached right now. The local connection has not been "
 "removed."
-msgstr "目前无法连接到 Moda Interact。本地连接未被删除。"
+msgstr ""
+"Moda Interact kan ikke kontaktes lige nu. Den lokale forbindelse er ikke "
+"blevet fjernet."
 
 #. translators: 1: minimum supported WooCommerce version, 2: detected WooCommerce version.
 #: includes/Runtime.php:93
@@ -301,90 +318,97 @@ msgstr "目前无法连接到 Moda Interact。本地连接未被删除。"
 msgid ""
 "Moda Interact requires WooCommerce %1$s or later. Detected version: %2$s."
 msgstr ""
-"Moda Interact 要求使用 WooCommerce %1$s 或更高版本。检测到的版本：%2$s。"
+"Moda Interact kræver WooCommerce %1$s eller nyere. Registreret version: %2$s."
 
 #: includes/Runtime.php:86
 msgid ""
 "Moda Interact requires WooCommerce 11.0 or later to be installed and active."
-msgstr "Moda Interact 要求安装并启用 WooCommerce 11.0 或更高版本。"
+msgstr ""
+"Moda Interact kræver, at WooCommerce 11.0 eller nyere er installeret og "
+"aktiveret."
 
 #: src/recovery-settings/recovery-navigation.js:9
 msgid "Moda Interact sections"
-msgstr "Moda Interact 版块"
+msgstr "Moda Interact-sektioner"
 
 #: src/page/connection-panel.js:127
 msgid ""
 "Moda Interact service connectivity is not configured for this plugin "
 "installation. Contact your site administrator."
-msgstr "此插件安装尚未配置 Moda Interact 服务连接。请联系站点管理员。"
+msgstr ""
+"Forbindelsen til Moda Interact-tjenesten er ikke konfigureret til denne "
+"plugininstallation. Kontakt webstedsadministratoren."
 
 #: src/overview-screen.js:32
 msgid "Name"
-msgstr "名称"
+msgstr "Navn"
 
 #: src/billing/summary.js:115
 msgid "Next included allowance reset"
-msgstr "下次重置套餐内额度"
+msgstr "Næste nulstilling af inkluderet kvote"
 
 #: src/billing/summary.js:158
 msgid "No current plan details are available."
-msgstr "无法获取当前套餐详情。"
+msgstr "Der er ingen oplysninger om det nuværende abonnement."
 
 #: src/recovery-settings/category-mappings.js:14
 msgid "No optional taxonomy mappings are available for this category."
-msgstr "此类别没有可选的分类法映射。"
+msgstr "Der findes ingen valgfrie taksonomitilknytninger til denne kategori."
 
 #: src/billing/notices.js:38
 msgid "No recurring billing contract is available for this store."
-msgstr "此店铺没有有效的定期扣费合约。"
+msgstr ""
+"Der findes ingen aftale om tilbagevendende fakturering for denne butik."
 
 #: src/billing/summary.js:103
 msgid "No recurring charge"
-msgstr "无定期费用"
+msgstr "Ingen tilbagevendende opkrævning"
 
 #: src/billing/top-up-section.js:262
 msgid "No top-ups are currently available for this subscription."
-msgstr "此订阅目前没有可购买的充值套餐。"
+msgstr ""
+"Der er i øjeblikket ingen optankninger tilgængelige for dette abonnement."
 
 #: src/recovery-settings/recovery-effective-summary.js:61
 msgid "No-response follow-up"
-msgstr "未回复时的后续跟进"
+msgstr "Opfølgning uden svar"
 
 #: src/billing/presentation-formatters.js:42
 msgid "Not applicable"
-msgstr "不适用"
+msgstr "Ikke relevant"
 
 #: src/overview-screen.js:49
 msgid "Not available"
-msgstr "不可用"
+msgstr "Ikke tilgængelig"
 
 #: src/overview-screen.js:25
 #: src/recovery-settings/category-profile-summary.js:5
 msgid "Not selected"
-msgstr "未选择"
+msgstr "Ikke valgt"
 
 #: src/read-access/read-access-panel.js:39
 msgid "Open WooCommerce approval"
-msgstr "打开 WooCommerce 授权页面"
+msgstr "Åbn WooCommerce-godkendelse"
 
 #: src/recovery-settings/category-mappings.js:26
 msgid "Optional taxonomy mappings"
-msgstr "可选分类法映射"
+msgstr "Valgfrie taksonomitilknytninger"
 
 #: includes/Admin/NativeNavigation.php:34
 #: includes/Admin/NativeNavigation.php:35 src/overview-screen.js:202
 #: src/page/surface-navigation.js:5
 #: src/recovery-settings/recovery-navigation.js:12
 msgid "Overview"
-msgstr "概览"
+msgstr "Oversigt"
 
 #: src/billing/cancel-dialog.js:60
 msgid ""
 "Paid access remains available until cancellation is verified and the prepaid "
 "term ends. This request does not immediately change your current plan."
 msgstr ""
-"取消操作经核实且预付期限结束前，您仍可使用付费服务。此请求不会立即更改您当前"
-"的套餐。"
+"Betalt adgang forbliver tilgængelig, indtil opsigelsen er bekræftet, og den "
+"forudbetalte periode slutter. Denne anmodning ændrer ikke straks dit "
+"nuværende abonnement."
 
 #: src/billing/notices.js:21
 msgid ""
@@ -392,488 +416,525 @@ msgid ""
 "remaining lifetime Free credits remain usable; promotional credits follow "
 "their existing eligibility."
 msgstr ""
-"付费套餐包含的额度暂时不可用。已购买的额度和剩余的终身 Free 额度仍可使用；促"
-"销额度仍遵循现有使用资格条件。"
+"Inkluderede kreditter på det betalte abonnement er midlertidigt "
+"utilgængelige. Købte kreditter og resterende livsvarige Free-kreditter kan "
+"stadig bruges; kampagnekreditter følger deres eksisterende betingelser."
 
 #: src/billing/capacity-summary.js:16
 msgid "Paid included credits remaining"
-msgstr "剩余付费套餐内额度"
+msgstr "Resterende inkluderede kreditter på betalt abonnement"
 
 #: src/billing/summary.js:98
 msgid "Paid recurring"
-msgstr "定期付费套餐"
+msgstr "Betalt løbende abonnement"
 
 #: src/billing/summary.js:120
 msgid "Paid subscription ends"
-msgstr "付费订阅结束时间"
+msgstr "Det betalte abonnement udløber"
 
 #: src/billing/top-up-section.js
 msgid "Payment confirmed. Credits are being activated."
-msgstr "付款已确认。正在激活额度。"
+msgstr "Betaling bekræftet. Kreditterne aktiveres."
 
 #: src/overview-screen.js:95
 #: src/recovery-settings/category-profile-summary.js:29
 msgid "Pending category"
-msgstr "待生效的类别"
+msgstr "Afventende kategori"
 
 #: src/recovery-settings/category-profile-summary.js:55
 msgid "Pending prompt template:"
-msgstr "待发布的提示词模板："
+msgstr "Afventende promptskabelon:"
 
 #: src/overview-screen.js:107
 msgid "Pending selection date"
-msgstr "待处理选择日期"
+msgstr "Dato for afventende valg"
 
 #: src/billing/summary.js:91
 msgid "Plan"
-msgstr "套餐"
+msgstr "Abonnement"
 
 #: src/billing/plan-catalogue.js:122
 msgid "Plan management is unavailable for the current billing state."
-msgstr "当前账单状态下无法管理套餐。"
+msgstr ""
+"Abonnementer kan ikke administreres med den aktuelle faktureringsstatus."
 
 #: src/billing/notices.js:68
 msgid "Plan status unavailable"
-msgstr "无法获取套餐状态"
+msgstr "Abonnementsstatus er ikke tilgængelig"
 
 #: src/billing/summary.js:95
 msgid "Plan type"
-msgstr "套餐类型"
+msgstr "Abonnementstype"
 
 #: src/billing/hero.js:50
 msgid "Add more conversations or change your plan."
-msgstr "添加更多对话或更改套餐。"
+msgstr "Tilføj flere samtaler, eller skift abonnement."
 
 #: src/billing/hero.js:38
 msgid "Add top-up"
-msgstr "添加充值"
+msgstr "Tilføj optankning"
 
 #: src/billing/hero.js:39
 msgid "Change plan"
-msgstr "更改套餐"
+msgstr "Skift abonnement"
 
 #: src/billing/plan-catalogue.js
 msgid "No other plans are currently available."
-msgstr "目前没有其他可用套餐。"
+msgstr "Der er ingen andre abonnementer tilgængelige i øjeblikket."
 
 #: src/billing/top-up-section.js
 msgid "Predefined credit bundles"
-msgstr "预定义额度套餐"
+msgstr "Foruddefinerede kreditpakker"
 
 #: src/billing/capacity-summary.js:33
 msgid "Promotional credits remaining"
-msgstr "剩余促销额度"
+msgstr "Resterende kampagnekreditter"
 
 #: includes/Admin/NativeNavigation.php:43
 msgid "Promotions"
-msgstr "促销"
+msgstr "Kampagner"
 
 #: src/billing/top-up-section.js
 msgid "Purchase pending"
-msgstr "购买待处理"
+msgstr "Afventende køb"
 
 #: src/billing/capacity-summary.js:38
 msgid "Purchased credits available"
-msgstr "可用的已购额度"
+msgstr "Tilgængelige købte kreditter"
 
 #: src/read-access/read-access-panel.js:16
 msgid "Read access approved"
-msgstr "读取权限已获批准"
+msgstr "Læseadgang godkendt"
 
 #: src/read-access/read-access-panel.js:14
 msgid "Read access could not be checked. Your Moda connection is unchanged."
-msgstr "无法检查读取权限。您的 Moda 连接未发生变化。"
+msgstr "Læseadgangen kunne ikke kontrolleres. Din Moda-forbindelse er uændret."
 
 #: src/read-access/read-access-panel.js:20
 msgid "Read access needs approval again"
-msgstr "读取权限需要重新批准"
+msgstr "Læseadgang kræver ny godkendelse"
 
 #: src/read-access/read-access-panel.js:22
 msgid "Read access not enabled"
-msgstr "读取权限尚未启用"
+msgstr "Læseadgang er ikke aktiveret"
 
 #: src/page/connection-panel.js:69
 msgid "Reconnect Moda Interact"
-msgstr "重新连接 Moda Interact"
+msgstr "Opret forbindelse til Moda Interact igen"
 
 #: src/page/connection-panel.js:68
 msgid "Reconnecting…"
-msgstr "正在重新连接…"
+msgstr "Genopretter forbindelse…"
 
 #: includes/Admin/NativeNavigation.php:41
 msgid "Recoveries"
-msgstr "购物车挽回"
+msgstr "Genopretninger"
 
 #: src/page/surface-navigation.js:7
 #: src/recovery-settings/recovery-navigation.js:15
 #: src/recovery-settings/recovery-settings-header.js:21
 msgid "Recovery Settings"
-msgstr "挽回设置"
+msgstr "Indstillinger for gendannelse"
 
 #: src/billing/capacity-summary.js:49
 msgid "Recovery capacity"
-msgstr "挽回额度"
+msgstr "Gendannelseskapacitet"
 
 #: src/billing/top-up-section.js:193
 msgid "Recovery credits"
-msgstr "挽回额度"
+msgstr "Gendannelseskreditter"
 
 #: src/recovery-settings/recovery-effective-summary.js:51
 msgid "Recovery offer"
-msgstr "挽回优惠"
+msgstr "Gendannelsestilbud"
 
 #: includes/Admin/NativeNavigation.php:45
 #: src/recovery-settings/recovery-settings-header.js:16
 msgid "Recovery settings"
-msgstr "挽回设置"
+msgstr "Indstillinger for gendannelse"
 
 #: src/recovery-settings/recovery-effective-summary.js:41
 msgid "Recovery start"
-msgstr "开始挽回"
+msgstr "Start af gendannelse"
 
 #: src/billing/summary.js:101
 msgid "Recurring amount"
-msgstr "定期扣费金额"
+msgstr "Tilbagevendende beløb"
 
 #: src/billing/notices.js:19
 msgid "Recurring billing recovery is required."
-msgstr "需要恢复定期扣费。"
+msgstr "Genopretning af tilbagevendende fakturering er påkrævet."
 
 #: src/billing-screen.js:93 src/billing/hero.js:70
 msgid "Refresh billing"
-msgstr "刷新账单"
+msgstr "Opdater fakturering"
 
 #: src/recovery-settings/recovery-settings-screen.js:164
 msgid "Refresh categories"
-msgstr "刷新类别"
+msgstr "Opdater kategorier"
 
 #: src/overview-screen.js:229
 msgid "Refresh overview"
-msgstr "刷新概览"
+msgstr "Opdater oversigt"
 
 #: src/overview-screen.js:228
 msgid "Refreshing…"
-msgstr "正在刷新…"
+msgstr "Opdaterer…"
 
 #: src/page/connection-panel.js:109 src/page/connection-panel.js:165
 msgid "Retry"
-msgstr "重试"
+msgstr "Prøv igen"
 
 #: src/billing/plan-catalogue.js:147
 msgid "Retry plan catalogue"
-msgstr "刷新套餐目录"
+msgstr "Prøv at indlæse abonnementskataloget igen"
 
 #: src/recovery-settings/recovery-effective-summary.js:86
 msgid "Retry recovery summary"
-msgstr "重试加载挽回摘要"
+msgstr "Indlæs gendannelsesoversigt igen"
 
 #: src/recovery-settings/recovery-settings-screen.js:176
 msgid "Save category"
-msgstr "保存类别"
+msgstr "Gem kategori"
 
 #: src/recovery-settings/recovery-settings-screen.js:175
 msgid "Saving…"
-msgstr "正在保存…"
+msgstr "Gemmer…"
 
 #: src/billing/summary.js:131
 msgid "Scheduled to end"
-msgstr "已安排结束"
+msgstr "Planlagt til ophør"
 
 #: src/recovery-settings/category-selector.js:33
 msgid "Select a store category"
-msgstr "选择店铺类别"
+msgstr "Vælg en butikskategori"
 
 #: src/overview-screen.js:103
 #: src/recovery-settings/category-profile-summary.js:33
 msgid "Selection generation"
-msgstr "选择版本号"
+msgstr "Valgversion"
 
 #: src/overview-screen.js:66
 msgid "Setup completed"
-msgstr "设置已完成"
+msgstr "Opsætning fuldført"
 
 #: src/overview-screen.js:67
 msgid "Setup not completed"
-msgstr "设置未完成"
+msgstr "Opsætning ikke fuldført"
 
 #: src/overview-screen.js:64
 msgid "Setup status"
-msgstr "设置状态"
+msgstr "Opsætningsstatus"
 
 #: src/overview-screen.js:34
 msgid "Slug"
-msgstr "别名"
+msgstr "Kortnavn"
 
 #: src/recovery-settings/recovery-effective-summary.js:9
 msgid "Specific discount"
-msgstr "指定折扣"
+msgstr "Bestemt rabat"
 
 #: src/billing/top-up-section.js
 msgid "Starting purchase"
-msgstr "正在开始购买"
+msgstr "Starter køb"
 
 #: src/billing/notices.js:74
 msgid "Starting the cancellation request"
-msgstr "正在发起取消请求"
+msgstr "Starter anmodning om opsigelse"
 
 #: src/billing/notices.js:52
 msgid "Starting the plan change"
-msgstr "正在发起套餐变更"
+msgstr "Starter ændring af abonnement"
 
 #: src/read-access/read-access-panel.js:25
 msgid "Stop Moda Interact from reading store data?"
-msgstr "要阻止 Moda Interact 读取商店数据吗？"
+msgstr "Skal Moda Interact stoppes fra at læse butiksdata?"
 
 #: src/read-access/read-access-panel.js:52
 msgid "Stop read access"
-msgstr "停止读取权限"
+msgstr "Stop læseadgang"
 
 #: src/overview-screen.js:69
 msgid "Store"
-msgstr "店铺"
+msgstr "Butik"
 
 #: src/recovery-settings/recovery-settings-screen.js:94
 msgid "Store & assistant context"
-msgstr "店铺与助手上下文"
+msgstr "Butiks- og assistentkontekst"
 
 #: src/overview-screen.js:71
 msgid "Store added"
-msgstr "店铺添加时间"
+msgstr "Butik tilføjet"
 
 #: src/recovery-settings/category-selector.js:20
 #: src/recovery-settings/recovery-settings-screen.js:102
 msgid "Store category"
-msgstr "店铺类别"
+msgstr "Butikskategori"
 
 #: src/recovery-settings/recovery-settings-screen.js:33
 msgid "Store category and assistant prompt activated."
-msgstr "店铺类别和助手提示词已启用。"
+msgstr "Butikskategori og assistentprompt aktiveret."
 
 #: src/recovery-settings/recovery-settings-screen.js:37
 msgid ""
 "Store category saved, but the updated settings could not be loaded. Refresh "
 "to confirm the active category."
-msgstr "店铺类别已保存，但无法加载更新后的设置。请刷新以确认生效的类别。"
+msgstr ""
+"Butikskategorien blev gemt, men de opdaterede indstillinger kunne ikke "
+"indlæses. Opdater for at bekræfte den aktive kategori."
 
 #: src/overview-screen.js:114
 msgid "Store context"
-msgstr "店铺上下文"
+msgstr "Butikskontekst"
 
 #: src/overview-screen.js:119
 msgid "Store locale"
-msgstr "店铺区域设置"
+msgstr "Butikssprog"
 
 #: src/overview-screen.js:78
 msgid "Store profile"
-msgstr "店铺资料"
+msgstr "Butiksprofil"
 
 #: src/read-access/read-access-panel.js:32
 msgid "Store read access"
-msgstr "商店读取权限"
+msgstr "Læseadgang til butik"
 
 #: src/overview-screen.js:241
 msgid ""
 "Store settings could not be synchronized. Your connection is unchanged. "
 "Please retry."
-msgstr "无法同步店铺设置。您的连接未发生变化。请重试。"
+msgstr ""
+"Butiksindstillingerne kunne ikke synkroniseres. Din forbindelse er uændret. "
+"Prøv igen."
 
 #: src/overview-screen.js:251
 msgid "Store settings synchronized."
-msgstr "店铺设置已同步。"
+msgstr "Butiksindstillinger synkroniseret."
 
 #: src/billing/summary.js:175
 msgid "Submitting cancellation…"
-msgstr "正在提交取消请求…"
+msgstr "Sender opsigelse…"
 
 #: src/billing/cancel-dialog.js:92 src/billing/plan-catalogue.js:32
 msgid "Submitting…"
-msgstr "正在提交…"
+msgstr "Sender…"
 
 #: src/billing/summary.js:130
 msgid "Subscription status"
-msgstr "订阅状态"
+msgstr "Abonnementsstatus"
 
 #: src/billing/hero.js:37
 msgid "Summary"
-msgstr "摘要"
+msgstr "Sammenfatning"
 
 #: includes/Admin/NativeNavigation.php:44
 msgid "Support"
-msgstr "支持"
+msgstr "Hjælp"
 
 #: src/billing/plan-catalogue.js:36
 msgid "Switch to plan"
-msgstr "切换至套餐"
+msgstr "Skift til abonnement"
 
 #: src/overview-screen.js:217
 msgid "Sync store settings"
-msgstr "同步店铺设置"
+msgstr "Synkroniser butiksindstillinger"
 
 #: src/overview-screen.js:216
 msgid "Syncing…"
-msgstr "正在同步…"
+msgstr "Synkroniserer…"
 
 #: src/billing/capacity-summary.js:18
 msgid "Temporarily unavailable"
-msgstr "暂时不可用"
+msgstr "Midlertidigt ikke tilgængelig"
 
 #: src/billing-screen.js:76
 msgid ""
 "The Moda Interact connection needs attention before billing can be loaded."
-msgstr "加载账单前，需要先检查 Moda Interact 连接。"
+msgstr ""
+"Forbindelsen til Moda Interact kræver opmærksomhed, før fakturering kan "
+"indlæses."
 
 #: src/recovery-settings/recovery-settings-screen.js:17
 msgid ""
 "The Moda Interact connection needs attention before categories can be "
 "updated."
-msgstr "更新类别前，需要先检查 Moda Interact 连接。"
+msgstr ""
+"Forbindelsen til Moda Interact kræver opmærksomhed, før kategorier kan "
+"opdateres."
 
 #: src/overview-screen.js:162
 msgid ""
 "The Moda Interact connection needs attention before store data can be loaded."
-msgstr "加载店铺数据前，需要先检查 Moda Interact 连接。"
+msgstr ""
+"Forbindelsen til Moda Interact kræver opmærksomhed, før butiksdata kan "
+"indlæses."
 
 #: src/billing-screen.js:35
 msgid ""
 "The billing change could not be completed. Your current plan remains "
 "unchanged."
-msgstr "无法完成账单变更。您当前的套餐保持不变。"
+msgstr ""
+"Faktureringsændringen kunne ikke gennemføres. Dit nuværende abonnement er "
+"uændret."
 
 #: src/billing-screen.js:46
 msgid "The billing request failed. Try again."
-msgstr "账单请求失败。请重试。"
+msgstr "Faktureringsanmodningen mislykkedes. Prøv igen."
 
 #: src/billing/notices.js:82
 msgid "The cancellation needs reconciliation. Do not retry it automatically."
-msgstr "取消操作需要核对状态。请勿自动重试。"
+msgstr "Opsigelsen skal afstemmes. Forsøg ikke automatisk igen."
 
 #: src/page/connection-panel.js:211
 msgid ""
 "The connection could not be completed. Check your connection and try again."
-msgstr "无法完成连接。请检查网络连接后重试。"
+msgstr ""
+"Forbindelsen kunne ikke oprettes. Kontroller din forbindelse, og prøv igen."
 
 #: src/page/connection-panel.js:150
 msgid "The connection status could not be checked. Try again."
-msgstr "无法检查连接状态。请重试。"
+msgstr "Forbindelsesstatus kunne ikke kontrolleres. Prøv igen."
 
 #: src/page/connection-panel.js:173
 msgid "The connection status is unavailable. Contact support for help."
-msgstr "无法获取连接状态。请联系支持团队寻求帮助。"
+msgstr ""
+"Forbindelsesstatus er ikke tilgængelig. Kontakt support for at få hjælp."
 
 #: src/recovery-settings/recovery-settings-screen.js:25
 msgid ""
 "The latest store settings do not show your change. Review the selection and "
 "try saving again."
-msgstr "最新店铺设置中未显示您的更改。请检查所选内容并重新保存。"
+msgstr ""
+"De seneste butiksindstillinger viser ikke din ændring. Gennemgå valget, og "
+"prøv at gemme igen."
 
 #: src/page/connection-panel.js:54
 msgid ""
 "The local connection needs to be re-established. Your Moda account and store "
 "data have not been removed."
-msgstr "需要重新建立本地连接。您的 Moda 账户和店铺数据未被删除。"
+msgstr ""
+"Den lokale forbindelse skal genoprettes. Din Moda-konto og dine butiksdata "
+"er ikke blevet fjernet."
 
 #: src/billing/plan-catalogue.js:142
 msgid "The plan catalogue could not be loaded."
-msgstr "无法加载套餐目录。"
+msgstr "Abonnementskataloget kunne ikke indlæses."
 
 #: src/billing/notices.js:57
 msgid "The plan change needs reconciliation. Do not retry it automatically."
-msgstr "套餐变更需要核对状态。请勿自动重试。"
+msgstr "Abonnementsændringen skal afstemmes. Forsøg ikke automatisk igen."
 
 #: src/billing-screen.js:31
 msgid ""
 "The provider result is not yet known. Refresh the billing summary or contact "
 "support; do not retry automatically."
 msgstr ""
-"服务提供方的处理结果尚不明确。请刷新账单摘要或联系支持团队；请勿自动重试。"
+"Resultatet hos udbyderen kendes endnu ikke. Opdater faktureringsoversigten, "
+"eller kontakt support; forsøg ikke automatisk igen."
 
 #: src/billing/top-up-section.js
 msgid "The purchase could not be started."
-msgstr "无法开始购买。"
+msgstr "Købet kunne ikke startes."
 
 #: src/page/connection-panel.js:137
 msgid ""
 "The saved local connection could not be verified. Contact support for help "
 "restoring the connection."
-msgstr "无法核实已保存的本地连接。请联系支持团队协助恢复连接。"
+msgstr ""
+"Den gemte lokale forbindelse kunne ikke bekræftes. Kontakt support for at få "
+"hjælp til at genoprette forbindelsen."
 
 #: src/recovery-settings/recovery-settings-screen.js:13
 msgid ""
 "The selected category or prompt is no longer available. Refresh the "
 "catalogue and choose an available category."
-msgstr "所选类别或提示词已不可用。请刷新目录并选择可用类别。"
+msgstr ""
+"Den valgte kategori eller prompt er ikke længere tilgængelig. Opdater "
+"kataloget, og vælg en tilgængelig kategori."
 
 #: src/overview-screen.js:182
 msgid "The store overview could not be verified. Try again."
-msgstr "无法核实店铺概览。请重试。"
+msgstr "Butiksoversigten kunne ikke bekræftes. Prøv igen."
 
 #: src/overview-screen.js:172
 msgid ""
 "The store overview is temporarily unavailable. Your connection and store "
 "data have not been changed."
-msgstr "店铺概览暂时不可用。您的连接和店铺数据均未更改。"
+msgstr ""
+"Butiksoversigten er midlertidigt utilgængelig. Din forbindelse og dine "
+"butiksdata er ikke ændret."
 
 #: src/recovery-settings/recovery-settings-screen.js:137
 msgid "There are currently no selectable store categories."
-msgstr "目前没有可选择的店铺类别。"
+msgstr "Der er i øjeblikket ingen butikskategorier, der kan vælges."
 
 #: src/page/connection-panel.js:117
 msgid ""
 "This WordPress site address differs from the address used for the Moda "
 "Interact connection. Contact support before changing the connection."
 msgstr ""
-"此 WordPress 站点地址与连接 Moda Interact 时使用的地址不同。更改连接前，请联"
-"系支持团队。"
+"Adressen til dette WordPress-websted er forskellig fra den adresse, der blev "
+"brugt til at forbinde til Moda Interact. Kontakt support, før du ændrer "
+"forbindelsen."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This bundle already has a pending purchase. Refresh the billing summary "
 "before trying again."
-msgstr "此套餐已有待处理的购买。再次尝试前请刷新账单摘要。"
+msgstr ""
+"Denne pakke har allerede et afventende køb. Opdater faktureringsoversigten, "
+"før du prøver igen."
 
 #: src/billing/top-up-section.js
 msgid "This bundle is no longer available."
-msgstr "此套餐已不再提供。"
+msgstr "Denne pakke er ikke længere tilgængelig."
 
 #: src/billing-screen.js:39
 msgid "This plan is no longer available. Refresh the plan catalogue."
-msgstr "此套餐已不可用。请刷新套餐目录。"
+msgstr ""
+"Dette abonnement er ikke længere tilgængeligt. Opdater abonnementskataloget."
 
 #: src/billing/top-up-section.js
 msgid ""
 "This purchase attempt could not be verified. Refresh the billing summary "
 "before trying again."
-msgstr "无法验证此次购买尝试。再次尝试前请刷新账单摘要。"
+msgstr ""
+"Købsforsøget kunne ikke bekræftes. Opdater faktureringsoversigten, før du "
+"prøver igen."
 
 #: includes/Admin/NativeNavigation.php:85
 msgid "This section is not yet available for WooCommerce."
-msgstr "此版块暂不支持 WooCommerce。"
+msgstr "Dette afsnit er endnu ikke tilgængeligt for WooCommerce."
 
 #: src/page/connection-panel.js:28
 msgid "This store is not connected to Moda Interact."
-msgstr "此店铺尚未连接 Moda Interact。"
+msgstr "Denne butik er ikke forbundet til Moda Interact."
 
 #: src/overview-screen.js:127
 msgid "Time zone"
-msgstr "时区"
+msgstr "Tidszone"
 
 #: src/read-access/read-access-panel.js:46
 msgid ""
 "To revoke the key at the store, open WooCommerce > Settings > Advanced > "
 "REST API."
-msgstr "要在商店中撤销密钥，请打开 WooCommerce > 设置 > 高级 > REST API。"
+msgstr ""
+"For at tilbagekalde nøglen i butikken skal du åbne WooCommerce > "
+"Indstillinger > Avanceret > REST API."
 
 #: src/billing/plan-catalogue.js:26
 #: src/recovery-settings/recovery-effective-summary.js:13
 #: src/recovery-settings/recovery-effective-summary.js:38
 msgid "Unavailable"
-msgstr "不可用"
+msgstr "Ikke tilgængelig"
 
 #: src/recovery-settings/recovery-settings-screen.js:29
 msgid ""
 "We could not confirm whether your category was saved. Refresh categories "
 "before trying again."
-msgstr "无法确认您的类别是否已保存。再次尝试前请先刷新类别。"
+msgstr ""
+"Vi kunne ikke bekræfte, om din kategori blev gemt. Opdater kategorierne, før "
+"du prøver igen."
 
 #: src/page.js:21
 msgid "WooCommerce"
@@ -881,393 +942,396 @@ msgstr "WooCommerce"
 
 #: src/page/connection-panel.js:82
 msgid "WordPress site"
-msgstr "WordPress 站点"
+msgstr "WordPress-websted"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased recovery credits"
-msgstr "已购挽回额度"
+msgstr "Købte gendannelseskreditter"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Purchased credit history"
-msgstr "已购额度记录"
+msgstr "Historik over købte kreditter"
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Review purchased credit lots and request refunds for unused credits."
-msgstr "查看已购买的额度批次，并申请退还未使用的额度。"
+msgstr ""
+"Gennemse købte kreditpakker, og anmod om refusion for ubrugte kreditter."
 
 #: src/billing/purchased-credit-history-card.js
 msgid "Manage purchased credits"
-msgstr "管理已购额度"
+msgstr "Administrer købte kreditter"
 
 #: src/billing/plan-catalogue.js
 msgid "Subscription plans"
-msgstr "订阅套餐"
+msgstr "Abonnementer"
 
 #: src/billing/plan-catalogue.js
 msgid "Choose the plan that fits your recovery volume"
-msgstr "选择适合您挽回量的套餐"
+msgstr "Vælg den plan, der passer til dit behov for gendannelser"
 
 msgid "Awaiting confirmation"
-msgstr "等待确认"
+msgstr "Afventer bekræftelse"
 
 msgid "Active"
-msgstr "有效"
+msgstr "Aktiv"
 
 msgid "Refund pending"
-msgstr "退款待处理"
+msgstr "Refusion afventer"
 
 msgid "Completed"
-msgstr "已完成"
+msgstr "Fuldført"
 
 msgid "Refunded"
-msgstr "已退款"
+msgstr "Refunderet"
 
 msgid "Refund request being prepared"
-msgstr "正在准备退款申请"
+msgstr "Refusionsanmodning forberedes"
 
 msgid "Refund completed"
-msgstr "退款已完成"
+msgstr "Refusion gennemført"
 
 msgid "Refund rejected"
-msgstr "退款已拒绝"
+msgstr "Refusion afvist"
 
 msgid "Refund cancelled"
-msgstr "退款已取消"
+msgstr "Refusion annulleret"
 
 msgid "Refund needs review"
-msgstr "退款需要审核"
+msgstr "Refusion kræver gennemgang"
 
 msgid "Original credits"
-msgstr "原始额度"
+msgstr "Oprindelige kreditter"
 
 msgid "Current credits"
-msgstr "当前额度"
+msgstr "Aktuelle kreditter"
 
 msgid "Reserved / in progress"
-msgstr "已预留 / 进行中"
+msgstr "Reserveret / i gang"
 
 msgid "Available now"
-msgstr "当前可用"
+msgstr "Tilgængelig nu"
 
 msgid "Credits held for refund"
-msgstr "为退款暂时保留的额度"
+msgstr "Kreditter reserveret til refusion"
 
 msgid "Purchase date"
-msgstr "购买日期"
+msgstr "Købsdato"
 
 msgid "Original purchase amount"
-msgstr "原始购买金额"
+msgstr "Oprindeligt købsbeløb"
 
 msgid "Purchase"
-msgstr "购买"
+msgstr "Køb"
 
 msgid "All"
-msgstr "全部"
+msgstr "Alle"
 
 msgid "Purchase history filters"
-msgstr "购买历史筛选"
+msgstr "Filtre til købshistorik"
 
 msgid "This purchase already has a refund request."
-msgstr "此购买已存在退款申请。"
+msgstr "Der er allerede anmodet om refusion for dette køb."
 
 msgid "This purchase is not eligible for a refund."
-msgstr "此购买不符合退款条件。"
+msgstr "Dette køb er ikke berettiget til refusion."
 
 msgid "Request refund on WooCommerce.com"
-msgstr "在 WooCommerce.com 申请退款"
+msgstr "Anmod om refusion på WooCommerce.com"
 
 msgid "Opens WooCommerce.com in a new tab"
-msgstr "将在新标签页打开 WooCommerce.com"
+msgstr "Åbner WooCommerce.com i en ny fane"
 
 msgid "Purchase history pages"
-msgstr "购买历史页面"
+msgstr "Sider i købshistorik"
 
 msgid "%s per page"
-msgstr "每页 %s 条"
+msgstr "%s pr. side"
 
 msgid "%1$s–%2$s of %3$s"
-msgstr "%1$s-%2$s，共 %3$s 条"
+msgstr "%1$s-%2$s af %3$s"
 
 msgid "Previous"
-msgstr "上一页"
+msgstr "Forrige"
 
 msgid "Page %1$s of %2$s"
-msgstr "第 %1$s 页，共 %2$s 页"
+msgstr "Side %1$s af %2$s"
 
 msgid "Next"
-msgstr "下一页"
+msgstr "Næste"
 
 msgid "Loading purchase history…"
-msgstr "正在加载购买历史记录…"
+msgstr "Indlæser købshistorik…"
 
 msgid "Purchase history could not be loaded. Please try again."
-msgstr "无法加载购买历史记录。请重试。"
+msgstr "Købshistorikken kunne ikke indlæses. Prøv igen."
 
 msgid "No purchases match this view."
-msgstr "没有与此视图匹配的购买。"
+msgstr "Ingen køb matcher denne visning."
 
 msgid "Back to billing"
-msgstr "返回账单"
+msgstr "Tilbage til fakturering"
 
 #: src/recoveries/filters/recovery-filter-form.js:5
 msgid "All statuses"
-msgstr "所有状态"
+msgstr "Alle statusser"
 
 #: src/recoveries/filters/recovery-filter-form.js:91
 msgid "Apply filters"
-msgstr "应用筛选"
+msgstr "Anvend filtre"
 
 #: src/recoveries/recoveries-header.js:12
 msgid "Browse recovery attempts and their latest outcomes."
-msgstr "查看挽回尝试及其最新结果。"
+msgstr "Se genopretningsforsøg og deres seneste resultater."
 
 #: src/recoveries/filters/recovery-filter-form.js:9
 #: src/recoveries/list/recovery-status-badge.js:10
 msgid "Cancelled"
-msgstr "已取消"
+msgstr "Annulleret"
 
 #: src/recoveries/list/recovery-row.js:33
 msgid "Checkout value"
-msgstr "结账金额"
+msgstr "Checkoutværdi"
 
 #. translators: %s: checkout date.
 #: src/recoveries/list/recovery-row.js:25
 msgid "Checkout · %s"
-msgstr "结账 · %s"
+msgstr "Checkout · %s"
 
 #: src/recoveries/filters/recovery-filter-form.js:101
 msgid "Choose valid dates, up to 366 days, ending no later than today."
-msgstr "请选择不超过366天且结束日期不晚于今天的有效日期范围。"
+msgstr "Vælg gyldige datoer, højst 366 dage, der slutter senest i dag."
 
 #: src/recoveries/filters/recovery-filter-panel.js:37
 msgid "Clear filters"
-msgstr "清除筛选"
+msgstr "Ryd filtre"
 
 #: src/recoveries/filters/recovery-date-presets.js:8
 #: src/recoveries/filters/recovery-date-presets.js:40
 msgid "Custom dates"
-msgstr "自定义日期"
+msgstr "Egne datoer"
 
 #: src/recoveries/list/recovery-status-badge.js:5
 msgid "Detected"
-msgstr "已检测"
+msgstr "Registreret"
 
 #: src/recoveries/list/recovery-status-badge.js:7
 msgid "Engaged"
-msgstr "已互动"
+msgstr "Engageret"
 
 #: src/recoveries/filters/recovery-filter-form.js:8
 #: src/recoveries/list/recovery-status-badge.js:9
 msgid "Expired"
-msgstr "已过期"
+msgstr "Udløbet"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "From"
-msgstr "开始日期"
+msgstr "Fra"
 
 #: src/recoveries/list/recovery-row.js:22
 msgid "Guest"
-msgstr "访客"
+msgstr "Gæst"
 
 #: src/recoveries/filters/recovery-date-presets.js:7
 msgid "Last 30 days"
-msgstr "过去30天"
+msgstr "Seneste 30 dage"
 
 #: src/recoveries/filters/recovery-date-presets.js:6
 msgid "Last 7 days"
-msgstr "过去7天"
+msgstr "Seneste 7 dage"
 
 #: src/recoveries/states/recovery-results-state.js:7
 msgid "Loading recoveries…"
-msgstr "正在加载挽回记录…"
+msgstr "Indlæser genopretninger…"
 
 #: src/recoveries/list/recovery-status-badge.js:6
 msgid "Message sent"
-msgstr "消息已发送"
+msgstr "Besked sendt"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No matching recoveries"
-msgstr "没有匹配的挽回记录"
+msgstr "Ingen matchende genopretninger"
 
 #: src/recoveries/filters/recovery-filter-form.js:6
 msgid "Ongoing"
-msgstr "进行中"
+msgstr "I gang"
 
 #: src/recoveries/states/recovery-results-state.js:9
 msgid "Recoveries could not be loaded."
-msgstr "无法加载挽回记录。"
+msgstr "Genopretninger kunne ikke indlæses."
 
 #: src/recoveries/states/recovery-results-state.js:6
 msgid "Recovery data is not connected."
-msgstr "恢复数据尚未连接。"
+msgstr "Gendannelsesdata er endnu ikke tilsluttet."
 
 #: src/recoveries/list/recovery-pagination.js:9
 msgid "Recovery pages"
-msgstr "挽回记录分页"
+msgstr "Genopretningssider"
 
 #: src/recoveries/states/recovery-results-state.js:20
 msgid "Recovery records will appear after the read API is connected."
-msgstr "连接读取 API 后，恢复记录将显示在此处。"
+msgstr "Gendannelsesposter vises, når læse-API’et er tilsluttet."
 
 #: src/recoveries/recoveries-header.js:22
 msgid "Refresh"
-msgstr "刷新"
+msgstr "Opdater"
 
 #: src/recoveries/filters/recovery-filter-form.js:54
 msgid "Search customer"
-msgstr "搜索客户"
+msgstr "Søg efter kunde"
 
 #: src/recoveries/list/recovery-row.js:35
 msgid "Started"
-msgstr "开始时间"
+msgstr "Startet"
 
 #: src/recoveries/filters/recovery-filter-form.js:70
 #: src/recoveries/list/recovery-row.js:31
 msgid "Status"
-msgstr "状态"
+msgstr "Status"
 
 #: src/recoveries/filters/recovery-filter-form.js:35
 msgid "To"
-msgstr "结束日期"
+msgstr "Til"
 
 #: src/recoveries/filters/recovery-date-presets.js:5
 msgid "Today"
-msgstr "今天"
+msgstr "I dag"
 
 #: src/recoveries/states/recovery-results-state.js:8
 msgid "No recoveries yet"
-msgstr "暂无挽回记录"
+msgstr "Ingen genopretninger endnu"
 
 #: src/recoveries/states/recovery-results-state.js:32
 msgid "Recovery records will appear here when recovery starts."
-msgstr "开始挽回后，记录将显示在这里。"
+msgstr "Poster vises her, når en genopretning starter."
 
 #: src/recoveries/states/recovery-results-state.js:35
 msgid "Try another date range, customer or status."
-msgstr "请尝试其他日期范围、客户或状态。"
+msgstr "Prøv et andet datointerval, en anden kunde eller status."
 
 #: includes/Checkout/CheckoutOutreachOfferChoicePresenter.php:61
 msgid "Try the offered coupons instead"
-msgstr "改用提供的优惠券"
+msgstr "Prøv de tilbudte kuponer i stedet"
 
 #: src/recoveries/detail/conversation/conversation-message.js:36
 msgid "Automated message"
-msgstr "自动消息"
+msgstr "Automatisk besked"
 
 #: src/recoveries/detail/recovery-detail-screen.js:16
 msgid "Back to recoveries"
-msgstr "返回挽回列表"
+msgstr "Tilbage til gendannelser"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:18
 #: src/recoveries/detail/conversation/conversation-panel.js:26
 msgid "Conversation"
-msgstr "对话"
+msgstr "Samtale"
 
 #: src/recoveries/detail/conversation/conversation-message.js:35
 msgid "Customer"
-msgstr "客户"
+msgstr "Kunde"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:30
 msgid "Jump to latest"
-msgstr "跳至最新消息"
+msgstr "Gå til de nyeste"
 
 #: src/recoveries/detail/conversation/conversation-message.js:34
 msgid "Moda assistant"
-msgstr "Moda 助手"
+msgstr "Moda-assistent"
 
 #: src/recoveries/detail/conversation/conversation-panel.js:39
 msgid "No conversation recorded."
-msgstr "没有已记录的对话。"
+msgstr "Ingen samtale registreret."
 
 #: src/recoveries/detail/context/related-recoveries.js:32
 msgid "No related recoveries."
-msgstr "没有相关挽回。"
+msgstr "Ingen relaterede gendannelser."
 
 #: src/recoveries/detail/recovery-detail-header.js:14
 #: src/recoveries/detail/recovery-detail-header.js:17
 msgid "Recovery details"
-msgstr "挽回详情"
+msgstr "Gendannelsesdetaljer"
 
 #: src/recoveries/detail/recovery-detail-screen.js:20
 msgid "Recovery unavailable."
-msgstr "挽回不可用。"
+msgstr "Gendannelse utilgængelig."
 
 #: src/recoveries/detail/context/related-recoveries.js:15
 #: src/recoveries/detail/context/related-recoveries.js:35
 msgid "Related recoveries"
-msgstr "相关挽回"
+msgstr "Relaterede gendannelser"
 
 #: src/recoveries/detail/conversation/conversation-message.js:37
 msgid "Team member"
-msgstr "团队成员"
+msgstr "Teammedlem"
 
 #: src/recoveries/detail/states/detail-section-state.js:8
 msgid "This section could not be loaded."
-msgstr "无法加载此部分。"
+msgstr "Dette afsnit kunne ikke indlæses."
 
 #: src/recoveries/detail/conversation/conversation-message.js:51
 msgid "Transcription unavailable"
-msgstr "转录不可用"
+msgstr "Transskription utilgængelig"
 
 #: src/recoveries/detail/conversation/conversation-message.js:38
 msgid "Unknown sender"
-msgstr "未知发送者"
+msgstr "Ukendt afsender"
 
 #: src/recoveries/detail/conversation/conversation-message.js:54
 msgid "Unsupported message"
-msgstr "不支持的消息"
+msgstr "Besked understøttes ikke"
 
 #: src/recoveries/detail/conversation/conversation-message.js:48
 msgid "Voice message"
-msgstr "语音消息"
+msgstr "Talebesked"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Pending"
-msgstr "待处理"
+msgstr "Afventer"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Sent"
-msgstr "已发送"
+msgstr "Sendt"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Delivered"
-msgstr "已送达"
+msgstr "Leveret"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Read"
-msgstr "已读"
+msgstr "Læst"
 
 #: src/recoveries/detail/recovery-detail-presentation.js
 msgid "Failed"
-msgstr "失败"
+msgstr "Mislykket"
 
 #: src/recovery-settings/recovery-behaviour-panel.js:62
 msgid "Save recovery behaviour"
-msgstr "保存恢复行为"
+msgstr "Gem gendannelsesadfærd"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:56
 msgid "Review the recovery settings and try again."
-msgstr "请检查恢复设置后重试。"
+msgstr "Kontrollér indstillingerne, og prøv igen."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:89
 msgid ""
 "Discount assistance follows the offer choice below, for both Free and Paid "
 "plans. Follow-ups remain separately chargeable."
-msgstr "免费和付费套餐的折扣辅助均遵循下方选择。后续提醒单独收费。"
+msgstr ""
+"Rabathjælp følger valget nedenfor på både gratis og betalte abonnementer. "
+"Opfølgninger afregnes separat."
 
 #: src/recovery-settings/recovery-behaviour-fields.js:104
 #: src/recovery-settings/recovery-behaviour-fields.js:118
 msgid "Start recovery after (minutes) of checkout inactivity"
-msgstr "结账不活跃（分钟）后开始恢复"
+msgstr "Start gendannelse efter (minutter) uden aktivitet ved kassen"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:151
 #: src/recovery-settings/recovery-behaviour-fields.js:169
 msgid "Send one follow-up when the customer has not replied"
-msgstr "客户未回复时发送一次跟进消息"
+msgstr "Send én opfølgning, når kunden ikke har svaret"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:179
 msgid "After (minutes)"
-msgstr "经过（分钟）"
+msgstr "Efter (minutter)"
 
 #: src/recovery-settings/recovery-behaviour-fields.js:195
 msgid ""
@@ -1276,301 +1340,310 @@ msgid ""
 "up is a new proactive recovery attempt and uses another recovery credit. "
 "Follow-up timing is measured from the last proactive recovery message sent."
 msgstr ""
-"如果客户回复，继续恢复对话不会使用额外恢复积分。如果 Moda 发送计划中的跟进消"
-"息，该跟进是新的主动恢复尝试，会使用额外恢复积分。时间从上次发送主动恢复消息"
-"开始计算。"
+"Et kundesvar bruger ikke en ekstra gendannelseskredit. En planlagt "
+"opfølgning er et nyt proaktivt gendannelsesforsøg og bruger en ekstra "
+"kredit. Tiden måles fra den senest sendte proaktive besked."
 
 #: src/recovery-settings/recovery-offer-choices.js:63
 msgid "WooCommerce coupon selection is not yet available."
-msgstr "目前尚无法选择 WooCommerce 优惠券。"
+msgstr "Valg af WooCommerce-rabatkuponer er endnu ikke tilgængeligt."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour saved."
-msgstr "恢复行为已保存。"
+msgstr "Gendannelsesadfærd gemt."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid ""
 "Recovery settings changed elsewhere. Refresh to review the latest policy "
 "before saving again. Your edits are still visible."
 msgstr ""
-"恢复设置已在其他位置更改。请刷新并查看最新策略后再保存。您的修改仍会显示。"
+"Gendannelsesindstillingerne er ændret et andet sted. Opdater for at gennemgå "
+"de seneste indstillinger, før du gemmer igen. Dine ændringer er stadig "
+"synlige."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery behaviour could not be saved. Your edits are still visible."
-msgstr "无法保存恢复行为。您的修改仍会显示。"
+msgstr ""
+"Gendannelsesadfærden kunne ikke gemmes. Dine ændringer er stadig synlige."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Recovery settings could not be loaded. Refresh to retry."
-msgstr "无法加载恢复设置。请刷新后重试。"
+msgstr ""
+"Gendannelsesindstillingerne kunne ikke indlæses. Opdater for at prøve igen."
 
 #: src/recovery-settings/recovery-behaviour-panel.js
 msgid "Refreshing will replace unsaved recovery changes."
-msgstr "刷新将替换尚未保存的恢复设置修改。"
+msgstr "Opdatering erstatter ikke-gemte ændringer i gendannelse."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 0 and 10,080."
-msgstr "请输入介于 0 到 10,080 之间的整数分钟数。"
+msgstr "Angiv et helt antal minutter mellem 0 og 10.080."
 
 #: src/recovery-settings/recovery-behaviour-fields.js
 msgid "Enter a whole number of minutes between 60 and 10,080."
-msgstr "请输入介于 60 到 10,080 之间的整数分钟数。"
+msgstr "Angiv et helt antal minutter mellem 60 og 10.080."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Browse coupons"
-msgstr "浏览优惠券"
+msgstr "Gennemse kuponer"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid ""
 "Preview only. Coupon choices are not saved or used in recovery messages."
-msgstr "仅供预览。所选优惠券不会保存，也不会用于挽回消息。"
+msgstr ""
+"Kun forhåndsvisning. Valgte kuponer gemmes ikke og bruges ikke i "
+"gendannelsesbeskeder."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search coupons"
-msgstr "搜索优惠券"
+msgstr "Søg efter kuponer"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Search"
-msgstr "搜索"
+msgstr "Søg"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Coupons could not be loaded."
-msgstr "无法加载优惠券。"
+msgstr "Kuponerne kunne ikke indlæses."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "No coupons found."
-msgstr "未找到优惠券。"
+msgstr "Ingen kuponer fundet."
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Review required"
-msgstr "需要核验"
+msgstr "Kræver kontrol"
 
 #: src/recovery-settings/woo-coupons/coupon-preview.js
 msgid "Select for preview: %s"
-msgstr "选择预览：%s"
+msgstr "Vælg til forhåndsvisning: %s"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "%s selected"
-msgstr "已选择 %s 项"
+msgstr "%s valgt"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Select at least one coupon."
-msgstr "请至少选择一张优惠券。"
+msgstr "Vælg mindst én kupon."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-panel.js
 msgid "Discard changes"
-msgstr "放弃更改"
+msgstr "Kassér ændringer"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "No discount will be offered."
-msgstr "不会提供折扣。"
+msgstr "Der tilbydes ingen rabat."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "This saves your preference; it does not send or redeem a coupon."
-msgstr "这只会保存您的偏好，不会发送或兑换优惠券。"
+msgstr ""
+"Dette gemmer kun din præference; der sendes eller indløses ingen kupon."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Coupon synchronisation is pending or unavailable."
-msgstr "优惠券同步尚未完成或暂时不可用。"
+msgstr "Synkronisering af kuponer afventer eller er utilgængelig."
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "Retry coupons"
-msgstr "重试加载优惠券"
+msgstr "Prøv at indlæse kuponer igen"
 
 #: src/recovery-settings/woo-coupons/merchant-offers-view.js
 msgid "WooCommerce determines whether a coupon can be redeemed."
-msgstr "优惠券能否兑换由 WooCommerce 决定。"
+msgstr "WooCommerce afgør, om en kupon kan indløses."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Choose promotional recovery credits available to your store."
-msgstr "选择适用于您商店的促销恢复额度。"
+msgstr ""
+"Vælg kampagnekreditter til gendannelse, der er tilgængelige for din butik."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Current promotion"
-msgstr "当前促销活动"
+msgstr "Aktuel kampagne"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Available promotions"
-msgstr "可用促销活动"
+msgstr "Tilgængelige kampagner"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion history"
-msgstr "促销活动历史记录"
+msgstr "Kampagnehistorik"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Promotion offers are not yet available for WooCommerce."
-msgstr "WooCommerce 尚不支持促销优惠。"
+msgstr "Kampagnetilbud er endnu ikke tilgængelige for WooCommerce."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Select promotion"
-msgstr "选择促销活动"
+msgstr "Vælg kampagne"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotions available."
-msgstr "暂无可用促销活动。"
+msgstr "Ingen kampagner tilgængelige."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "No promotion history."
-msgstr "暂无促销历史记录。"
+msgstr "Ingen kampagnehistorik."
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "%s credits"
-msgstr "%s 个额度"
+msgstr "%s kreditter"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Expires %s"
-msgstr "到期时间 %s"
+msgstr "Udløber %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Remaining %s"
-msgstr "剩余 %s"
+msgstr "Tilbage: %s"
 
 #: src/promotions/presentation.js src/promotions/promotions-screen.js
 msgid "Previously claimed"
-msgstr "之前已领取"
+msgstr "Tidligere indløst"
 
 #: src/promotions/presentation.js
 msgid "Exhausted"
-msgstr "已用尽"
+msgstr "Opbrugt"
 
 #: src/promotions/presentation.js
 msgid "Granted %s"
-msgstr "已发放：%s"
+msgstr "Tildelt: %s"
 
 #: src/promotions/presentation.js
 msgid "Used %s"
-msgstr "已使用：%s"
+msgstr "Brugt: %s"
 
 #: src/promotions/presentation.js
 msgid "Selected %s"
-msgstr "选择时间 %s"
+msgstr "Valgt den %s"
 
 msgid "Contact Moda support and review your messages."
-msgstr "联系 Moda 支持并查看您的消息。"
+msgstr "Kontakt Moda-support, og se dine beskeder."
 
 msgid "Support messages are not yet available for WooCommerce."
-msgstr "WooCommerce 暂不支持查看支持消息。"
+msgstr "Supportbeskeder er endnu ikke tilgængelige for WooCommerce."
 
 msgid "Support messages could not be loaded."
-msgstr "无法加载支持消息。"
+msgstr "Supportbeskeder kunne ikke indlæses."
 
 msgid "No messages yet."
-msgstr "暂无消息。"
+msgstr "Ingen beskeder endnu."
 
 msgid "Support thread"
-msgstr "支持会话"
+msgstr "Supporttråd"
 
 msgid "Support pages"
-msgstr "支持页面"
+msgstr "Supportsider"
 
 msgid "You"
-msgstr "您"
+msgstr "Dig"
 
 msgid "System"
-msgstr "系统"
+msgstr "Systembesked"
 
 msgid "Moda Support"
-msgstr "Moda 支持"
+msgstr "Moda-support"
 
 msgid "Unread"
-msgstr "未读"
+msgstr "Ulæst"
 
 msgid "Translation unavailable"
-msgstr "翻译不可用"
+msgstr "Oversættelse ikke tilgængelig"
 
 msgid "Translation pending"
-msgstr "等待翻译"
+msgstr "Oversættelse afventer"
 
 msgid "View translation"
-msgstr "查看译文"
+msgstr "Vis oversættelse"
 
 msgid "View original"
-msgstr "查看原文"
+msgstr "Vis original"
 
 msgid "View conversation"
-msgstr "查看对话"
+msgstr "Vis samtale"
 
 msgid "View billing"
-msgstr "查看账单"
+msgstr "Vis fakturering"
 
 msgid "Contact support"
-msgstr "联系支持"
+msgstr "Kontakt support"
 
 msgid "Message"
-msgstr "消息"
+msgstr "Besked"
 
 msgid "Sending…"
-msgstr "发送中…"
+msgstr "Sender…"
 
 msgid "Send"
-msgstr "发送"
+msgstr "Send besked"
 
 msgid "Sending support messages is not yet available for WooCommerce."
-msgstr "WooCommerce 暂不支持发送支持消息。"
+msgstr ""
+"Afsendelse af supportbeskeder er endnu ikke tilgængelig for WooCommerce."
 
 msgid "Enter 1 to 500 characters."
-msgstr "请输入 1 至 500 个字符。"
+msgstr "Indtast 1 til 500 tegn."
 
 msgid "The message could not be sent."
-msgstr "无法发送消息。"
+msgstr "Beskeden kunne ikke sendes."
 
 msgid "You do not have permission to view support messages."
-msgstr "您没有权限查看支持消息。"
+msgstr "Du har ikke tilladelse til at se supportbeskeder."
 
 #: src/recovery-settings/feature-preferences-panel.js:8
 msgid "Feature preferences are not yet available for this WooCommerce store. No feature settings have been changed."
-msgstr "此 WooCommerce 商店暂不支持功能偏好设置。未更改任何设置。"
+msgstr "Funktionsindstillinger er endnu ikke tilgængelige for denne WooCommerce-butik. Ingen indstillinger er ændret."
 
 #: src/recovery-settings/feature-preferences-panel.js:13
 msgid "You do not have permission to view these feature settings."
-msgstr "您无权查看这些功能设置。"
+msgstr "Du har ikke tilladelse til at se disse funktionsindstillinger."
 
 #: src/recovery-settings/feature-preferences-panel.js:18
 msgid "Feature settings changed elsewhere. Refresh to review the latest settings."
-msgstr "功能设置已在其他位置更改。请刷新以查看最新设置。"
+msgstr "Funktionsindstillinger er ændret andetsteds. Opdater for at se de seneste indstillinger."
 
 #: src/recovery-settings/feature-preferences-panel.js:23
 msgid "Feature settings could not be loaded or saved. Refresh to retry."
-msgstr "无法加载或保存功能设置。请刷新后重试。"
+msgstr "Funktionsindstillinger kunne ikke indlæses eller gemmes. Opdater og prøv igen."
 
 #: src/recovery-settings/feature-preferences-panel.js:95
 msgid "Conversation features"
-msgstr "会话功能"
+msgstr "Samtalefunktioner"
 
 #: src/recovery-settings/feature-preferences-panel.js:97
 msgid "Core conversation features are always enabled. You can switch optional features on or off; changes apply to new conversations only."
-msgstr "核心对话功能始终启用。您可以开启或关闭可选功能；更改仅适用于新的对话。"
+msgstr "Grundlæggende samtalefunktioner er altid aktiveret. Du kan slå valgfrie funktioner til eller fra; ændringer gælder kun for nye samtaler."
 
 #: src/recovery-settings/feature-preferences-panel.js:113
 msgid "No eligible features are available on your current plan."
-msgstr "当前套餐没有可用功能。"
+msgstr "Ingen tilgængelige funktioner i dit nuværende abonnement."
 
 #: src/recovery-settings/feature-preferences-panel.js:141
 msgid "Optional"
-msgstr "可选"
+msgstr "Valgfri"
 
 #: src/recovery-settings/feature-preferences-panel.js:41
 msgid "Always enabled"
-msgstr "始终启用"
+msgstr "Altid aktiveret"
 
 #: src/recovery-settings/feature-preferences-panel.js:44 src/recovery-settings/whatsapp-consent-guidance.js:51
 msgid "Currently enabled"
-msgstr "当前已启用"
+msgstr "Aktiveret nu"
 
 #: src/recovery-settings/feature-preferences-panel.js:45 src/recovery-settings/whatsapp-consent-guidance.js:52
 msgid "Currently disabled"
-msgstr "当前已停用"
+msgstr "Deaktiveret nu"
 
 #: src/recovery-settings/feature-preferences-panel.js:160
 msgid "Refresh features"
-msgstr "刷新功能"
+msgstr "Opdater funktioner"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:28
 msgid "Source name"
-msgstr "来源名称"
+msgstr "Kildenavn"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:30
 msgid "Purpose"
-msgstr "用途"
+msgstr "Formål"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:36
 msgid "URL"
@@ -1578,1324 +1651,1325 @@ msgstr "URL (https)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:45
 msgid "Add web page"
-msgstr "添加网页"
+msgstr "Tilføj webside"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:42 src/recovery-settings/merchant-knowledge/knowledge-forms.js:46
 msgid "Upload file"
-msgstr "上传文件"
+msgstr "Upload fil"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:16
 msgid "You do not have permission to manage knowledge sources."
-msgstr "您无权管理知识来源。"
+msgstr "Du har ikke tilladelse til at administrere videnskilder."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:17
 msgid "Knowledge sources changed elsewhere. Refresh to review them."
-msgstr "知识来源已在其他位置更改。请刷新以查看。"
+msgstr "Videnskilderne er ændret et andet sted. Opdater for at gennemgå dem."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:18
 msgid "Knowledge sources could not be loaded. Try again later."
-msgstr "无法加载知识来源。请稍后重试。"
+msgstr "Videnskilderne kunne ikke indlæses. Prøv igen senere."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:24
 msgid "Merchant Knowledge"
-msgstr "店铺知识"
+msgstr "Butiksviden"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "Merchant Knowledge configuration is unavailable on the current plan."
-msgstr "当前套餐不支持配置店铺知识。"
+msgstr "Konfiguration af butiksviden er ikke tilgængelig på den aktuelle plan."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:7
 msgid "Ready"
-msgstr "就绪"
+msgstr "Klar"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:10
 msgid "Processing"
-msgstr "处理中"
+msgstr "Behandler"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:18
 msgid "No knowledge sources configured."
-msgstr "未配置知识来源。"
+msgstr "Ingen videnskilder konfigureret."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:20
 msgid "Move source up"
-msgstr "上移来源"
+msgstr "Flyt kilde op"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:21
 msgid "Move source down"
-msgstr "下移来源"
+msgstr "Flyt kilde ned"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:23
 msgid "Edit"
-msgstr "编辑"
+msgstr "Rediger"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:24
 msgid "Replace file"
-msgstr "替换文件"
+msgstr "Erstat fil"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:25
 msgid "Delete"
-msgstr "删除"
+msgstr "Slet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-list.js:38
 msgid "Processing failed"
-msgstr "处理失败"
+msgstr "Behandling mislykkedes"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:32
 msgid "%1$s of %2$s sources configured"
-msgstr "已配置 %1$s/%2$s 个来源"
+msgstr "%1$s af %2$s kilder konfigureret"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:62
 msgid "%s active content units"
-msgstr "%s 个有效内容单元"
+msgstr "%s aktive indholdsenheder"
 
 msgid "CSV spreadsheet"
-msgstr "CSV 表格"
+msgstr "CSV-regneark"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:37
 msgid "Company information"
-msgstr "公司信息"
+msgstr "Virksomhedsoplysninger"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:87
 msgid "Configured — over current source limit"
-msgstr "已配置 — 超出当前来源上限"
+msgstr "Konfigureret — over den aktuelle kildegrænse"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:72
 msgid "Configured — processing paused"
-msgstr "已配置 — 处理已暂停"
+msgstr "Konfigureret — behandling sat på pause"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:82
 msgid "Configured — source type unavailable"
-msgstr "已配置 — 来源类型不可用"
+msgstr "Konfigureret — kildetype ikke tilgængelig"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:77
 msgid "Configured — unavailable on current plan"
-msgstr "已配置 — 当前套餐不可用"
+msgstr "Konfigureret — ikke tilgængelig på den aktuelle plan"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:39
 msgid "Customer support"
-msgstr "客户支持"
+msgstr "Kundesupport"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:79
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:40
 msgid "Data format"
-msgstr "数据格式"
+msgstr "Dataformat"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:62
 msgid "Excel spreadsheet (.xlsx)"
-msgstr "Excel 表格（.xlsx）"
+msgstr "Excel-regneark (.xlsx)"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:3
 msgid "File"
-msgstr "文件"
+msgstr "Fil"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:43
 msgid "Frequently asked questions"
-msgstr "常见问题"
+msgstr "Ofte stillede spørgsmål"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:56
 msgid "Ingestion and retrieval are disabled until Merchant Knowledge is enabled. Configured sources are retained."
-msgstr "启用店铺知识之前，内容摄取和检索将保持停用。已配置的来源会保留。"
+msgstr "Indlæsning og opslag er deaktiveret, indtil Butiksviden aktiveres. Konfigurerede kilder bevares."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:37
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:27
 #: src/recovery-settings/merchant-knowledge/knowledge-web-form.js:50
 msgid "Language"
-msgstr "语言"
+msgstr "Sprog"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:68
 msgid "Last processed %s"
-msgstr "上次处理：%s"
+msgstr "Senest behandlet: %s"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:108
 msgid "Maximum upload size: %s bytes"
-msgstr "最大上传大小：%s 字节"
+msgstr "Maksimal filstørrelse: %s byte"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:57
 msgid "No URL recorded"
-msgstr "未记录 URL"
+msgstr "Ingen URL registreret"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:50
 msgid "No web page source types are available for this plan."
-msgstr "此套餐没有可用的网页来源类型。"
+msgstr "Der er ingen websidekildetyper tilgængelige for denne plan."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:41
 msgid "Policies"
-msgstr "政策"
+msgstr "Politikker"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:49
 msgid "Pricing"
-msgstr "价格"
+msgstr "Priser"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:45
 msgid "Product information"
-msgstr "产品信息"
+msgstr "Produktoplysninger"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:119
 msgid "Reprocess"
-msgstr "重新处理"
+msgstr "Behandl igen"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:38
 msgid "Save"
-msgstr "保存"
+msgstr "Gem"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:47
 msgid "Shipping and delivery"
-msgstr "配送与交付"
+msgstr "Forsendelse og levering"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:99
 msgid "Superseded"
-msgstr "已被替代"
+msgstr "Erstattet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:92
 msgid "This page updates automatically while the source is processing."
-msgstr "处理来源时，此页面会自动更新。"
+msgstr "Denne side opdateres automatisk, mens kilden behandles."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-display.js:58
 msgid "Web page"
-msgstr "网页"
+msgstr "Webside"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "已截断"
+msgstr "afkortet"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-source-card.js:44
 msgid "truncated"
-msgstr "已截断"
+msgstr "afkortet"
 #: src/usage-history/usage-history-toolbar.js
 msgid "All events"
-msgstr "所有事件"
+msgstr "Alle hændelser"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Billing periods"
-msgstr "计费周期"
+msgstr "Faktureringsperioder"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Current usage"
-msgstr "当前使用情况"
+msgstr "Aktuelt forbrug"
 
 #: src/usage-history/usage-history-results.js
 msgid "Event type"
-msgstr "事件类型"
+msgstr "Hændelsestype"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime usage"
-msgstr "终身用量"
+msgstr "Samlet forbrug uden udløb"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Loading usage history…"
-msgstr "正在加载使用记录…"
+msgstr "Indlæser forbrugshistorik…"
 
 #: src/usage-history/usage-history-results.js
 msgid "No recorded usage for this period."
-msgstr "此周期没有已记录的使用量。"
+msgstr "Intet forbrug registreret for denne periode."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Past paid usage"
-msgstr "以往付费使用情况"
+msgstr "Tidligere betalt forbrug"
 
 #: src/billing-screen.js
 msgid "Quantity"
-msgstr "数量"
+msgstr "Antal"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded at"
-msgstr "记录时间"
+msgstr "Registreret den"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recorded usage"
-msgstr "已记录使用量"
+msgstr "Registreret forbrug"
 
 #: src/recovery-summary-client.js
 msgid "Recovery"
-msgstr "恢复"
+msgstr "Gendannelse"
 
 #: src/usage-history/usage-history-results.js
 msgid "Recovery conversation"
-msgstr "恢复对话"
+msgstr "Gendannelsessamtale"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Review your recorded recovery conversation usage."
-msgstr "查看已记录的挽回对话使用情况。"
+msgstr "Se dit registrerede forbrug af gendannelsessamtaler."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Rows per page"
-msgstr "每页行数"
+msgstr "Rækker pr. side"
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "Select a period"
-msgstr "选择周期"
+msgstr "Vælg en periode"
 
 #: src/usage-history/usage-history-screen.js
 msgid "The selected billing period is unavailable."
-msgstr "所选计费周期不可用。"
+msgstr "Den valgte faktureringsperiode er ikke tilgængelig."
 
 #: src/usage-history/usage-history-screen.js
 msgid "This usage history page is no longer valid. Clear the selection to start again."
-msgstr "此历史记录页面已失效。请清除选择后重试。"
+msgstr "Denne historikside er ikke længere gyldig. Ryd valget for at starte forfra."
 
 #: src/usage-history/usage-history-results.js
 msgid "Unlinked"
-msgstr "未关联"
+msgstr "Ikke tilknyttet"
 
 #: src/billing-screen.js
 msgid "Usage history"
-msgstr "使用记录"
+msgstr "Forbrugshistorik"
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history could not be loaded. Please try again."
-msgstr "无法加载使用记录，请重试。"
+msgstr "Forbrugshistorikken kunne ikke indlæses. Prøv igen."
 
 #: src/usage-history/usage-history-screen.js
 msgid "Usage history is currently unavailable for this store."
-msgstr "此店铺的使用记录目前不可用。"
+msgstr "Brugshistorikken er i øjeblikket ikke tilgængelig for denne butik."
 
 #: src/usage-history/usage-history-results.js
 msgid "Usage history pages"
-msgstr "使用记录页面"
+msgstr "Sider med forbrugshistorik"
 
 #: src/usage-history/usage-history-results.js
 msgid "View recovery"
-msgstr "查看恢复记录"
+msgstr "Vis gendannelse"
 
 #: src/usage-history/usage-history-screen.js
 msgid "You do not have permission to view usage history."
-msgstr "您无权查看使用记录。"
+msgstr "Du har ikke tilladelse til at se forbrugshistorikken."
 
 #: src/recovery-settings/store-assistant-context.js:23
 msgid "Store classification and reference material used by the assistant."
-msgstr "助手使用的商店分类和参考资料。"
+msgstr "Butiksklassificering og referencemateriale, som assistenten bruger."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:21
 msgid "The changes were saved, but the knowledge sources could not be refreshed. Retry to load the latest list."
-msgstr "更改已保存，但无法刷新知识来源。请重试以加载最新列表。"
+msgstr "Ændringerne blev gemt, men videnskilderne kunne ikke opdateres. Prøv igen for at hente den nyeste liste."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-panel.js:26
 msgid "We could not confirm whether your knowledge source changes were saved. Refresh the list before trying again."
-msgstr "无法确认您对知识来源的更改是否已保存。请先刷新列表，再重试。"
+msgstr "Vi kunne ikke bekræfte, om ændringerne i videnskilderne blev gemt. Opdater listen, før du prøver igen."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-form-fields.js:75 src/recovery-settings/merchant-knowledge/knowledge-forms.js:111
 msgid "Not included in your plan"
-msgstr "当前套餐不包含此功能"
+msgstr "Ikke inkluderet i dit abonnement"
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:289
 msgid "The selected file format is not included in your plan for this purpose."
-msgstr "当前套餐不支持为此用途使用所选文件格式。"
+msgstr "Det valgte filformat er ikke inkluderet i dit abonnement til dette formål."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-upload-form.js:316
 msgid "Remaining slots for file uploads: %1$s (shared with web pages; %2$s sources total)."
-msgstr "剩余文件上传名额：%1$s（与网页共享，总计 %2$s 个来源）。"
+msgstr "Ledige pladser til filuploads: %1$s (deles med websider; i alt %2$s kilder)."
 
 #: src/recovery-settings/merchant-knowledge/knowledge-forms.js:114
 msgid "Your plan's shared knowledge-source limit has been reached."
-msgstr "已达到当前套餐的共享知识来源上限。"
+msgstr "Den fælles grænse for videnskilder i dit abonnement er nået."
 
 #: src/promotions/history.js
 msgid "Selected"
-msgstr "已选择"
+msgstr "Valgt"
 
 #: src/promotions/history.js
 msgid "Used"
-msgstr "已使用"
+msgstr "Brugt"
 
 #: src/promotions/history.js
 msgid "Closed"
-msgstr "已关闭"
+msgstr "Lukket"
 
 #: src/promotions/history.js
 msgid "No longer eligible"
-msgstr "不再符合条件"
+msgstr "Ikke længere berettiget"
 
 #: src/promotions/history.js
 msgid "Reopened"
-msgstr "已重新开放"
+msgstr "Genåbnet"
 
 #: src/promotions/promotions-screen.js
 msgid "You do not have permission to view promotions."
-msgstr "您无权查看促销活动。"
+msgstr "Du har ikke tilladelse til at se kampagner."
 
 #: src/promotions/promotions-screen.js
 msgid "Reconnect Moda Interact to view promotions."
-msgstr "请重新连接 Moda Interact 以查看促销活动。"
+msgstr "Tilslut Moda Interact igen for at se kampagner."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. Refresh to see the latest offers."
-msgstr "促销活动已更改。请刷新以查看最新优惠。"
+msgstr "Kampagnerne er ændret. Opdater for at se de seneste tilbud."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotions changed. The latest offers have been loaded."
-msgstr "促销活动已更改。已加载最新优惠。"
+msgstr "Kampagnerne er ændret. De seneste tilbud er indlæst."
 
 #: src/promotions/promotions-screen.js
 msgid "Promotion is no longer eligible. The latest offers have been loaded."
-msgstr "此促销活动不再符合条件。已加载最新优惠。"
+msgstr "Kampagnen er ikke længere berettiget. De seneste tilbud er indlæst."
 
 #: src/usage-history/usage-history-results.js
 msgid "Charged against"
-msgstr "扣费来源"
+msgstr "Trukket fra"
 
 #: src/usage-history/usage-history-results.js
 msgid "Lifetime Free credits"
-msgstr "终身免费额度"
+msgstr "Gratis kreditter uden udløb"
 
 #: src/usage-history/usage-history-results.js
 msgid "Included plan allowance"
-msgstr "套餐内含额度"
+msgstr "Inkluderet i abonnementet"
 
 #: src/usage-history/usage-history-results.js
 msgid "Purchased top-up"
-msgstr "购买的追加额度"
+msgstr "Købt ekstra kredit"
 
 #: src/usage-history/usage-history-results.js
 msgid "Promotional credits"
-msgstr "促销额度"
+msgstr "Kampagnekreditter"
 
 #: src/usage-history/usage-history-results.js
 msgid "Unattributed"
-msgstr "未归属"
+msgstr "Ikke tilknyttet"
 
 #: src/promotions/presentation.js
 msgid "Selection locked"
-msgstr "选择已锁定"
+msgstr "Valg låst"
 
 #. translators: %s: current promotion expiry date.
 #: src/promotions/promotions-screen.js
 msgid "You cannot select another promotion until your current promotion expires (%s)."
-msgstr "当前促销活动到期（%s）之前，您无法选择其他促销活动。"
+msgstr "Du kan først vælge en anden kampagne, når den aktuelle udløber (%s)."
 
 #: includes/Checkout/CheckoutConsentCheckbox.php:37
 msgid "Send me WhatsApp shopping updates, reminders and offers."
-msgstr "通过 WhatsApp 向我发送购物动态、提醒和优惠信息。"
+msgstr "Send mig shoppingopdateringer, påmindelser og tilbud via WhatsApp."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:32
 msgid "WhatsApp checkout-recovery permission"
-msgstr "WhatsApp 未完成结账提醒同意"
+msgstr "Samtykke til WhatsApp-påmindelser om uafsluttet betaling"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Show WhatsApp consent checkbox at checkout"
-msgstr "在结账时显示 WhatsApp 同意复选框"
+msgstr "Vis afkrydsningsfelt til WhatsApp-samtykke ved betaling"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in."
-msgstr "选择是否在结账时显示可选的 WhatsApp 同意复选框。对于尚未同意的顾客，该复选框默认不勾选。"
+msgstr "Vælg, om der skal vises et valgfrit afkrydsningsfelt til WhatsApp-samtykke ved betaling. Feltet er som udgangspunkt ikke markeret for kunder, der endnu ikke har givet samtykke."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js
 msgid "Turn on WhatsApp recovery for abandoned checkouts with verified customer consent."
-msgstr "为已验证同意的顾客启用 WhatsApp 弃单挽回。"
+msgstr "Aktivér gendannelse af forladte køb via WhatsApp for kunder med bekræftet samtykke."
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:59
 msgid "Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw."
-msgstr "Checkout Recovery 需要经过验证的客户主动选择，而不仅是电话号码。以后未勾选复选框不会撤销之前的同意；客户可以联系商店撤销同意。"
+msgstr "Checkout Recovery kræver et verificeret valg fra kunden, ikke kun et telefonnummer. At lade feltet være umarkeret ved et senere besøg trækker ikke et tidligere samtykke tilbage; kunder kan kontakte butikken for at trække det tilbage."
 
 #: src/recoveries/customer-selection/selection-messages.js:6
 msgid "Check the phone format or ticket reference."
-msgstr "请检查电话号码格式或工单编号。"
+msgstr "Kontrollér telefonformatet eller sagsreferencen."
 
 #: src/recoveries/customer-selection/selection-messages.js:8
 msgid "No matching customer phone in this store."
-msgstr "该商店没有匹配的客户电话号码。"
+msgstr "Intet matchende kundetelefonnummer i denne butik."
 
 #: src/recoveries/customer-selection/selection-messages.js:10
 msgid "Multiple phone records match. Contact support."
-msgstr "多个电话号码记录匹配，请联系支持团队。"
+msgstr "Flere telefonoplysninger matcher. Kontakt support."
 
 #: src/recoveries/customer-selection/selection-messages.js:12
 msgid "Re-enabling requires the customer to have opted in."
-msgstr "重新启用前，客户必须已同意。"
+msgstr "Genaktivering kræver, at kunden har givet samtykke."
 
 #: src/recoveries/customer-selection/selection-messages.js:14
 msgid "Customer STOP cannot be cleared by the merchant."
-msgstr "商家不能撤销客户的 STOP 请求。"
+msgstr "Kundens STOP kan ikke ophæves af forhandleren."
 
 #: src/recoveries/customer-selection/selection-messages.js:16
 msgid "Only store administrators can manage this selection."
-msgstr "只有商店管理员可以管理此选择。"
+msgstr "Kun butiksadministratorer kan administrere dette valg."
 
 #: src/recoveries/customer-selection/selection-messages.js:20
 msgid "Reconnect the store before changing recovery selection."
-msgstr "更改挽回选择前，请重新连接商店。"
+msgstr "Forbind butikken igen, før du ændrer valget af gendannelse."
 
 #: src/recoveries/customer-selection/selection-messages.js:22
 msgid "Unable to verify the result. Look up the phone again."
-msgstr "无法验证结果，请重新查询电话号码。"
+msgstr "Resultatet kunne ikke bekræftes. Slå nummeret op igen."
 
 #: src/recoveries/customer-selection/selection-panel.js:29
 msgid "Customer STOP blocks all WhatsApp contact."
-msgstr "客户的 STOP 请求会阻止所有 WhatsApp 联系。"
+msgstr "Kundens STOP blokerer al WhatsApp-kontakt."
 
 #: src/recoveries/customer-selection/selection-panel.js:31
 msgid "Merchant recovery suppression is active."
-msgstr "商家挽回抑制已启用。"
+msgstr "Forhandlerens blokering af gendannelse er aktiv."
 
 #: src/recoveries/customer-selection/selection-panel.js:33
 msgid "Customer phone is eligible for recovery selection."
-msgstr "此客户电话号码可选择用于挽回。"
+msgstr "Kundens nummer kan vælges til gendannelse."
 
 #: src/recoveries/customer-selection/selection-panel.js:34
 msgid "Customer phone is not eligible for recovery."
-msgstr "此客户电话号码不符合挽回条件。"
+msgstr "Kundens nummer er ikke berettiget til gendannelse."
 
 #: src/recoveries/customer-selection/selection-panel.js:41
 msgid "Customer recovery selection"
-msgstr "客户挽回选择"
+msgstr "Valg af kunder til gendannelse"
 
 #: src/recoveries/customer-selection/selection-panel.js:42
 msgid "Select an existing customer phone by international digits without +. Merchant selection never grants WhatsApp consent."
-msgstr "按不带 + 的国际数字格式选择已有客户电话号码。商家选择绝不代表客户同意 WhatsApp。"
+msgstr "Vælg et eksisterende kundenummer med internationale cifre uden +. Forhandlerens valg giver aldrig WhatsApp-samtykke."
 
 #: src/recoveries/customer-selection/selection-panel.js:44
 msgid "Customer phone"
-msgstr "客户电话号码"
+msgstr "Kundens telefonnummer"
 
 #: src/recoveries/customer-selection/selection-panel.js:50
 msgid "Look up phone"
-msgstr "查询电话号码"
+msgstr "Slå nummer op"
 
 #: src/recoveries/customer-selection/selection-panel.js:55
 msgid "WhatsApp consent: granted"
-msgstr "WhatsApp 同意：已授予"
+msgstr "WhatsApp-samtykke: givet"
 
 #: src/recoveries/customer-selection/selection-panel.js:56
 msgid "WhatsApp consent: not granted"
-msgstr "WhatsApp 同意：未授予"
+msgstr "WhatsApp-samtykke: ikke givet"
 
 #: src/recoveries/customer-selection/selection-panel.js:59
 msgid "Selection was already recorded."
-msgstr "此选择已记录。"
+msgstr "Dette valg er allerede registreret."
 
 #: src/recoveries/customer-selection/selection-panel.js:60
 msgid "Customer recovery selection updated."
-msgstr "客户挽回选择已更新。"
+msgstr "Kundevalg til gendannelse opdateret."
 
 #: src/recoveries/customer-selection/selection-panel.js:64
 msgid "Suppress recovery"
-msgstr "禁止挽回"
+msgstr "Bloker gendannelse"
 
 #: src/recoveries/customer-selection/selection-panel.js:67
 msgid "Re-enable recovery"
-msgstr "重新启用挽回"
+msgstr "Genaktiver gendannelse"
 
 #: src/recoveries/customer-selection/selection-panel.js:69
 msgid "External support ticket reference"
-msgstr "外部支持工单编号"
+msgstr "Ekstern support-sagsreference"
 
 #: src/recoveries/customer-selection/selection-panel.js:76
 msgid "I confirm the customer requested STOP outside WhatsApp."
-msgstr "我确认客户已在 WhatsApp 之外请求 STOP。"
+msgstr "Jeg bekræfter, at kunden bad om STOP uden for WhatsApp."
 
 #: src/recoveries/customer-selection/selection-panel.js:80
 msgid "Record customer STOP"
-msgstr "记录客户 STOP"
+msgstr "Registrer kundens STOP"
 
 #: src/recoveries/customer-selection/selection-panel.js:70
 msgid "Keep the ticket in your own records; Moda does not store this reference."
-msgstr "请在自己的记录中保存工单；Moda 不会存储此编号。"
+msgstr "Gem sagen i dine egne arkiver; Moda gemmer ikke denne reference."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Checking message…"
-msgstr "正在检查消息…"
+msgstr "Kontrollerer besked…"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message blocked. Nothing was sent."
-msgstr "消息未发送，请修改后重试。"
+msgstr "Beskeden blev ikke sendt — ret den venligst."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message requires review."
-msgstr "此消息需要审核后才能发送。"
+msgstr "Denne besked skal gennemgås, før den kan sendes."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message screening unavailable. Check status before retrying."
-msgstr "内容检查暂时不可用。消息尚未发送。"
+msgstr "Indholdskontrollen er midlertidigt utilgængelig. Beskeden er ikke sendt."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Accepted / queued. Not yet sent."
-msgstr "回复已加入队列并不代表 WhatsApp 发送成功。"
+msgstr "Et svar i køen er ikke en bekræftet WhatsApp-afsendelse."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Provider confirmed sent."
-msgstr "已发送"
+msgstr "Sendt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message failed."
-msgstr "失败"
+msgstr "Mislykket"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Message cancelled."
-msgstr "未发送"
+msgstr "Ikke sendt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Delivery outcome unknown. Check status."
-msgstr "送达尚未确认"
+msgstr "Levering er ikke bekræftet"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Conversation changed. Refresh before retrying."
-msgstr "对话控制状态已更改，请刷新后重试。"
+msgstr "Samtalestyringen er ændret. Opdater siden, før du prøver igen."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human messaging is unavailable for this store."
-msgstr "此商店目前已停用人工回复。"
+msgstr "Menneskelige svar er i øjeblikket deaktiveret for denne butik."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The customer service window is closed."
-msgstr "客户回复窗口已关闭"
+msgstr "Svarvinduet er lukket"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Recovery follow-up is not available."
-msgstr "暂无可用的跟进消息"
+msgstr "Ingen opfølgning tilgængelig"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Approved follow-up template unavailable."
-msgstr "暂无可用的已批准恢复跟进消息模板。"
+msgstr "Ingen godkendt skabelon til opfølgning på gendannelsen er tilgængelig."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Please revise the message."
-msgstr "消息未发送，请修改后重试。"
+msgstr "Beskeden blev ikke sendt — ret den venligst."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Unable to confirm the command. Check status before retrying."
-msgstr "消息未发送。重试前请检查状态。"
+msgstr "Beskeden blev ikke sendt. Kontroller status, før du prøver igen."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Human conversation controls"
-msgstr "对话控制"
+msgstr "Styring af samtalen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over"
-msgstr "接管对话"
+msgstr "Overtag"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Resume AI"
-msgstr "恢复 AI"
+msgstr "Genoptag AI"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer reply window open until"
-msgstr "客户可回复至"
+msgstr "Kunden kan svare indtil"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Customer service window closed."
-msgstr "客户回复窗口已关闭"
+msgstr "Svarvinduet er lukket"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Take Over to reply as the merchant."
-msgstr "接管对话后即可代表商家回复。"
+msgstr "Overtag samtalen for at sende et svar fra butikken."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "The recovery follow-up was already used."
-msgstr "跟进消息已使用"
+msgstr "Opfølgningen er allerede brugt"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "No server-approved recovery follow-up template is currently available."
-msgstr "暂无可用的已批准恢复跟进消息模板。"
+msgstr "Ingen godkendt skabelon til opfølgning på gendannelsen er tilgængelig."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Retry same request"
-msgstr "重试同一请求"
+msgstr "Prøv samme anmodning igen"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Check status"
-msgstr "刷新状态"
+msgstr "Opdater status"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/human/human-conversation-controls.js
 msgid "Done"
-msgstr "完成"
+msgstr "Færdig"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Message blocked by moderation."
-msgstr "消息未发送，请修改后重试。"
+msgstr "Beskeden blev ikke sendt — ret den venligst."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/conversation/conversation-message.js
 msgid "Moderation temporarily unavailable."
-msgstr "内容检查暂时不可用。消息尚未发送。"
+msgstr "Indholdskontrollen er midlertidigt utilgængelig. Beskeden er ikke sendt."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Checkout basket"
-msgstr "购物车"
+msgstr "Indkøbskurv"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved checkout items unavailable."
-msgstr "无法查看已保存的购物车。"
+msgstr "Den gemte indkøbskurv er ikke tilgængelig."
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Item unavailable"
-msgstr "不可用"
+msgstr "Ikke tilgængelig"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Unit price"
-msgstr "单价"
+msgstr "Stykpris"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Line total"
-msgstr "行合计"
+msgstr "Linjetotal"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Saved recovery total"
-msgstr "已保存的总额"
+msgstr "Gemt total"
 
 #. ARCH-040: Reuses reviewed Moda Recovery Detail terminology; locale changes should be reviewed with native speakers.
 #: src/recoveries/detail/context/checkout-basket.js
 msgid "Some saved checkout details are unavailable."
-msgstr "保存该恢复任务时，部分购物车信息不可用。"
+msgstr "Nogle oplysninger om kurven manglede, da gendannelsen blev gemt."
 
 #. Description of the plugin
 #: moda-interact.php
 msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Moda Interact 的 WooCommerce 管理后台扩展基础组件。"
+msgstr ""
+"En WooCommerce-administrationsudvidelse som grundlag for Moda Interact."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
-msgstr "回复已加入队列并不代表 WhatsApp 发送成功。"
+msgstr "Et svar i køen er ikke en bekræftet WhatsApp-afsendelse."
 
 msgid "Basket saved when this recovery was detected. Prices are not live."
-msgstr "这是检测到该恢复任务时保存的购物车快照，价格并非实时价格。"
+msgstr "Indkøbskurven blev gemt, da denne gendannelse blev registreret. Priserne er ikke opdaterede."
 
 msgid "Follow-up"
-msgstr "跟进消息"
+msgstr "Opfølgning"
 
 msgid "Initial outreach"
-msgstr "首次联系"
+msgstr "Første besked"
 
 msgid "Merchant in control"
-msgstr "商家接管中"
+msgstr "Forhandleren styrer"
 
 msgid "Queue reply"
-msgstr "排队发送回复"
+msgstr "Sæt svar i kø"
 
 msgid "Recovery activity"
-msgstr "挽回活动"
+msgstr "Gendannelsesaktivitet"
 
 msgid "Reply to customer"
-msgstr "回复客户"
+msgstr "Svar kunden"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "WhatsApp permission already granted"
-msgstr "已授予 WhatsApp 消息许可"
+msgstr "WhatsApp-tilladelse er allerede givet"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw WhatsApp permission"
-msgstr "撤回 WhatsApp 消息许可"
+msgstr "Træk WhatsApp-tilladelse tilbage"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Withdraw your WhatsApp permission?"
-msgstr "确定要撤回 WhatsApp 消息许可吗？"
+msgstr "Vil du trække din WhatsApp-tilladelse tilbage?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Enter a billing phone number to save WhatsApp permission."
-msgstr "请输入账单电话号码以保存 WhatsApp 消息许可。"
+msgstr "Indtast et faktureringstelefonnummer for at gemme WhatsApp-tilladelsen."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Could not update WhatsApp permission. Please try again."
-msgstr "无法更新 WhatsApp 授权。请重试。"
+msgstr "WhatsApp-tilladelsen kunne ikke opdateres. Prøv igen."
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "已记录您接收 WhatsApp 消息的同意，但无法验证当前授权状态。"
+msgstr "Dit samtykke til WhatsApp-beskeder blev registreret, men den aktuelle tilladelse kunne ikke bekræftes."
 
 
 #: includes/Checkout/CheckoutConsentPresentation.php
 msgid "Your WhatsApp opt-in was recorded, but current permission could not be verified."
-msgstr "已记录您接收 WhatsApp 消息的同意，但无法验证当前授权状态。"
+msgstr "Dit samtykke til WhatsApp-beskeder blev registreret, men den aktuelle tilladelse kunne ikke bekræftes."
 msgid "Initial recovery notice"
-msgstr "首次恢复通知"
+msgstr "Meddelelse om første gendannelseskontakt"
 
 msgid "Choose whether to receive a notice when the first recovery outreach starts."
-msgstr "选择是否在首次恢复消息开始时接收通知。"
+msgstr "Vælg, om du vil have en meddelelse, når den første gendannelseskontakt starter."
 
 msgid "Notify me when initial recovery outreach starts"
-msgstr "首次恢复消息开始时通知我"
+msgstr "Giv mig besked, når den første gendannelseskontakt starter"
 
 msgid "This notice does not change customer messages or recovery credit use."
-msgstr "此通知不会改变发送给客户的消息，也不会影响恢复额度的使用。"
+msgstr "Denne meddelelse ændrer ikke kundebeskeder eller brugen af gendannelseskreditter."
 
 #: src/recovery-settings/ai-response-delay-panel.js:22
 msgid "AI response delay (minutes)"
-msgstr "AI 回复延迟（分钟）"
+msgstr "Forsinkelse af AI-svar (minutter)"
 
 #: src/recovery-settings/ai-response-delay-panel.js:44
 msgid "Enter a whole number from 0 to 30."
-msgstr "请输入 0 到 30 之间的整数。"
+msgstr "Indtast et helt tal fra 0 til 30."
 
 #: src/recovery-settings/ai-response-delay-panel.js:53
 msgid "Human replies are immediate."
-msgstr "人工回复会立即发送。"
+msgstr "Svar fra medarbejdere sendes med det samme."
 
 #: src/recovery-settings/ai-response-delay-panel.js:181
 msgid "Save AI response delay"
-msgstr "保存 AI 回复延迟"
+msgstr "Gem forsinkelse af AI-svar"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync could not be completed. Refresh status or try again."
-msgstr "无法完成品牌同步。请刷新状态或重试。"
+msgstr "Synkronisering af brand kunne ikke gennemføres. Opdater status, eller prøv igen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync failed. Review the connection, then try again."
-msgstr "品牌同步失败。请检查连接后重试。"
+msgstr "Synkronisering af brand mislykkedes. Kontrollér forbindelsen, og prøv igen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Branding sync is queued. Moda has not accepted it yet."
-msgstr "品牌同步已排队。Moda 尚未接受。"
+msgstr "Synkronisering af brand er sat i kø. Moda har ikke accepteret den endnu."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Edit your Site Name, Site Logo and Site Icon in WordPress Settings → General or Appearance → Editor. When you are ready, choose Sync branding to send the current details to Moda Interact."
-msgstr "请在 WordPress“设置 → 常规”或“外观 → 编辑器”中编辑网站名称、徽标和图标。准备好后，选择“同步品牌”，将当前信息发送到 Moda Interact。"
+msgstr "Rediger webstedsnavn, logo og ikon under WordPress Indstillinger → Generelt eller Udseende → Editor. Vælg Synkronisér brand, når du vil sende de aktuelle oplysninger til Moda Interact."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Last synchronised:"
-msgstr "上次同步："
+msgstr "Senest synkroniseret:"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Loading sync status…"
-msgstr "正在加载同步状态…"
+msgstr "Indlæser synkroniseringsstatus…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda accepted these brand details. Background image processing may still be pending."
-msgstr "Moda 已接受这些品牌信息。后台图片处理可能仍在进行。"
+msgstr "Moda har accepteret disse brandoplysninger. Billedbehandling i baggrunden kan stadig være i gang."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Moda could not accept the branding yet. A retry is scheduled."
-msgstr "Moda 暂时无法接受品牌信息。已安排重试。"
+msgstr "Moda kunne endnu ikke acceptere brandet. Et nyt forsøg er planlagt."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet"
-msgstr "尚未同步"
+msgstr "Ikke synkroniseret endnu"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Not synchronised yet."
-msgstr "尚未同步。"
+msgstr "Ikke synkroniseret endnu."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Reconnect Moda Interact before synchronising branding."
-msgstr "同步品牌前，请重新连接 Moda Interact。"
+msgstr "Tilslut Moda Interact igen, før du synkroniserer brandet."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Refresh status"
-msgstr "刷新状态"
+msgstr "Opdater status"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Requesting a branding sync…"
-msgstr "正在请求同步品牌…"
+msgstr "Anmoder om synkronisering af brand…"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Store branding"
-msgstr "商店品牌"
+msgstr "Butikkens brand"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync branding"
-msgstr "同步品牌"
+msgstr "Synkronisér brand"
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "Sync status could not be loaded. Refresh to retry."
-msgstr "无法加载同步状态。请刷新后重试。"
+msgstr "Synkroniseringsstatus kunne ikke indlæses. Opdater for at prøve igen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The local connection settings are invalid. Reconnect Moda Interact."
-msgstr "本地连接设置无效。请重新连接 Moda Interact。"
+msgstr "De lokale forbindelsesindstillinger er ugyldige. Tilslut Moda Interact igen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The site address changed. Reconnect Moda Interact to continue."
-msgstr "网站地址已更改。请重新连接 Moda Interact 以继续。"
+msgstr "Webstedsadressen er ændret. Tilslut Moda Interact igen for at fortsætte."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "The sync could not be queued. Check that Action Scheduler is available, then retry."
-msgstr "无法将同步任务加入队列。请确认 Action Scheduler 可用后重试。"
+msgstr "Synkroniseringen kunne ikke sættes i kø. Kontrollér, at Action Scheduler er tilgængelig, og prøv igen."
 
 #: src/recovery-settings/store-brand-panel.js
 msgid "This time is when Moda accepted the brand details. Background image processing may still be pending."
-msgstr "此时间表示 Moda 接受品牌信息的时间。后台图片处理可能仍在进行。"
+msgstr "Dette tidspunkt viser, hvornår Moda accepterede brandoplysningerne. Billedbehandling i baggrunden kan stadig være i gang."
 
 #: src/usage-history/usage-history-toolbar.js
 msgid "All credit sources"
-msgstr "所有额度来源"
+msgstr "Alle kreditkilder"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:6
 msgid "No submission recorded"
-msgstr "没有提交记录"
+msgstr "Ingen afsendelse registreret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:8
 msgid "Delivery not confirmed"
-msgstr "送达尚未确认"
+msgstr "Levering er ikke bekræftet"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:10
 msgid "Accepted by WhatsApp — delivery not confirmed"
-msgstr "WhatsApp 已接受 — 尚未确认送达"
+msgstr "Accepteret af WhatsApp — levering ikke bekræftet"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:25
 msgid "No retry pending"
-msgstr "没有待处理的重试"
+msgstr "Intet nyt forsøg afventer"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:27
 msgid "No retry decision recorded"
-msgstr "没有重试决定记录"
+msgstr "Ingen beslutning om nyt forsøg registreret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:31
 msgid "Retry prepared"
-msgstr "已准备重试"
+msgstr "Nyt forsøg forberedt"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:33
 msgid "Superseded by newer checkout activity"
-msgstr "已被更新的结账活动取代"
+msgstr "Erstattet af nyere checkoutaktivitet"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:35
 msgid "Retry cancelled"
-msgstr "重试已取消"
+msgstr "Nyt forsøg annulleret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:37
 msgid "Recovery closed"
-msgstr "挽回已关闭"
+msgstr "Gendannelse lukket"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:39
 msgid "Customer responded"
-msgstr "客户已回复"
+msgstr "Kunden har svaret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:41
 msgid "Customer contact restricted"
-msgstr "联系客户受到限制"
+msgstr "Kontakt til kunden begrænset"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:45
 msgid "No automatic retry"
-msgstr "不自动重试"
+msgstr "Intet automatisk nyt forsøg"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:47
 msgid "Retry limit reached"
-msgstr "已达到重试上限"
+msgstr "Grænse for nye forsøg nået"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:49
 msgid "Retry configuration unavailable"
-msgstr "重试配置不可用"
+msgstr "Konfiguration for nye forsøg utilgængelig"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:51
 msgid "Retries disabled"
-msgstr "重试已禁用"
+msgstr "Nye forsøg deaktiveret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:53
 msgid "Service repair required"
-msgstr "需要修复服务"
+msgstr "Tjenesten skal repareres"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:55
 msgid "Delivery review required"
-msgstr "需要审核送达问题"
+msgstr "Levering skal gennemgås"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:57
 msgid "Waiting for cooldown"
-msgstr "等待冷却期结束"
+msgstr "Afventer udløb af ventetid"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:59
 msgid "Awaiting eligibility checks"
-msgstr "等待资格检查"
+msgstr "Afventer kontrol af berettigelse"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "WhatsApp temporarily restricted marketing delivery."
-msgstr "WhatsApp 暂时限制了营销消息的送达。"
+msgstr "WhatsApp har midlertidigt begrænset levering af marketingbeskeder."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "The message could not be delivered to the recipient."
-msgstr "消息无法送达收件人。"
+msgstr "Beskeden kunne ikke leveres til modtageren."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:72
 msgid "The recipient opted out of marketing messages."
-msgstr "收件人已选择不接收营销消息。"
+msgstr "Modtageren har fravalgt marketingbeskeder."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:74
 msgid "A messaging service configuration issue requires attention."
-msgstr "消息服务配置存在需要处理的问题。"
+msgstr "Et konfigurationsproblem i beskedtjenesten kræver opmærksomhed."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:76
 msgid "Temporary messaging service failure."
-msgstr "消息服务暂时故障。"
+msgstr "Midlertidig fejl i beskedtjenesten."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:78
 msgid "Messaging rate limit reached."
-msgstr "已达到消息发送频率限制。"
+msgstr "Grænse for beskedfrekvens nået."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:80
 msgid "Permanent delivery failure."
-msgstr "永久性送达失败。"
+msgstr "Permanent leveringsfejl."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:82
 msgid "Other delivery failure."
-msgstr "其他送达失败。"
+msgstr "Anden leveringsfejl."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:91
 msgid "No attributable credit record"
-msgstr "没有可归属的额度记录"
+msgstr "Ingen tilknyttet kreditregistrering"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:93
 msgid "Credit outcome unavailable"
-msgstr "额度状态不可用"
+msgstr "Kreditstatus utilgængelig"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:95
 msgid "Credit reserved"
-msgstr "额度已预留"
+msgstr "Kredit reserveret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:97
 msgid "Credit outcome awaiting reconciliation"
-msgstr "额度等待对账"
+msgstr "Kredit afventer afstemning"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:99
 msgid "Reservation released"
-msgstr "预留已释放"
+msgstr "Reservation frigivet"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:101
 msgid "Credit deduction recorded"
-msgstr "已记录额度扣减"
+msgstr "Kreditfradrag registreret"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:103
 msgid "Credit restored to spendable capacity"
-msgstr "额度已恢复且可使用"
+msgstr "Kredit gendannet og tilgængelig"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:105
 msgid "Credit held for refund"
-msgstr "额度已保留用于退款"
+msgstr "Kredit tilbageholdt til refusion"
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:107
 msgid "Historical accounting correction only"
-msgstr "仅历史账务更正"
+msgstr "Kun historisk regnskabskorrektion"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:26
 msgid "Submission time"
-msgstr "提交时间"
+msgstr "Indsendelsestidspunkt"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:38
 msgid "Additional attempt"
-msgstr "额外尝试"
+msgstr "Ekstra forsøg"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:39
 msgid "Original attempt"
-msgstr "首次尝试"
+msgstr "Oprindeligt forsøg"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:82
 msgid "Credit outcome"
-msgstr "额度状态"
+msgstr "Kreditstatus"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:52
 msgid "Compensation recorded at"
-msgstr "补偿记录时间"
+msgstr "Kompensation registreret"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:69
 msgid "No delivery attempts recorded."
-msgstr "没有已记录的送达尝试。"
+msgstr "Ingen leveringsforsøg registreret."
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:83
 msgid "Retry status"
-msgstr "重试状态"
+msgstr "Status for nyt forsøg"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:84
 msgid "Recorded earliest reconsideration"
-msgstr "记录的最早重新评估时间"
+msgstr "Tidligste registrerede genvurdering"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:85
 msgid "Additional attempts recorded"
-msgstr "已记录的额外尝试次数"
+msgstr "Registrerede ekstra forsøg"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:86
 msgid "Remaining retry budget"
-msgstr "剩余重试次数"
+msgstr "Resterende nye forsøg"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:92
 msgid "Delivery history"
-msgstr "送达历史"
+msgstr "Leveringshistorik"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:119
 msgid "WhatsApp delivery"
-msgstr "WhatsApp 送达情况"
+msgstr "WhatsApp-levering"
 
 #: src/recoveries/detail/context/recovery-delivery-panel.js:130
 msgid "Moda Interact manages eligible retries automatically. Recorded dates are not guaranteed send times."
-msgstr "Moda Interact 会自动管理符合条件的重试。记录的时间不保证实际发送时间。"
+msgstr "Moda Interact håndterer automatisk berettigede nye forsøg. Registrerede tidspunkter garanterer ikke afsendelse."
 
 msgid "Reply language"
-msgstr "回复语言"
+msgstr "Svarsprog"
 
 #. translators: %s is a language name.
 #, php-format
 msgid "Translate to %s"
-msgstr "翻译成%s"
+msgstr "Oversæt til %s"
 
 msgid "Translating…"
-msgstr "正在翻译…"
+msgstr "Oversætter…"
 
 msgid "Use translation"
-msgstr "使用译文"
+msgstr "Brug oversættelsen"
 
 msgid "Translation unavailable. The original text is still available."
-msgstr "无法翻译。原文仍可使用。"
+msgstr "Oversættelsen er ikke tilgængelig. Den oprindelige tekst er stadig tilgængelig."
 
 msgid "Replay checkout publication"
-msgstr "重新发送结账事件"
+msgstr "Send checkouthændelsen igen"
 
 msgid "Checkout replay queued."
-msgstr "结账事件重发已加入队列。"
+msgstr "Genafsendelsen er sat i kø."
 
 msgid "Checkout replay could not be queued."
-msgstr "无法将结账事件重发加入队列。"
+msgstr "Genafsendelsen kunne ikke sættes i kø."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:68
 msgid "Checkout Recovery was switched off for this store."
-msgstr "此店铺已关闭结账挽回功能。"
+msgstr "Gendannelse af checkout var slået fra for denne butik."
 
 #: src/recoveries/detail/context/recovery-delivery-copy.js:70
 msgid "Checkout Recovery was unavailable for this store when Moda tried to prepare the message. Check that it is enabled and included in your plan."
-msgstr "Moda 尝试准备消息时，此店铺无法使用结账挽回功能。请确认该功能已启用且包含在您的套餐中。"
+msgstr "Gendannelse af checkout var ikke tilgængelig for denne butik, da Moda forsøgte at klargøre beskeden. Kontrollér, at funktionen er aktiveret og inkluderet i dit abonnement."
 
 #: src/recoveries/detail/conversation/conversation-message.js:80
 msgid "Image unavailable"
-msgstr "图片不可用"
+msgstr "Billedet er ikke tilgængeligt"
 
 #: src/recoveries/detail/recovery-detail-presentation.js:89
 msgid "Not sent"
-msgstr "未发送"
+msgstr "Ikke sendt"
 
 #: src/page.js:98 src/recovery-settings/recovery-settings-header.js:25 src/setup/setup-screen.js:55 includes/Admin/NativeNavigation.php:41
 msgid "Setup"
-msgstr "设置指南"
+msgstr "Opsætning"
 
 #: src/recovery-settings/recovery-settings-screen.js:76
 msgid "Activation"
-msgstr "启用"
+msgstr "Aktivering"
 
 #: src/recovery-settings/whatsapp-consent-guidance.js:72 src/setup/setup-screen.js:104
 msgid "Checkout Recovery"
-msgstr "结账挽回"
+msgstr "Gendannelse af checkout"
 
 #: src/recovery-settings/recovery-settings-screen.js:94 src/setup/setup-screen.js:145
 msgid "Recovery messages"
-msgstr "挽回消息"
+msgstr "Gendannelsesbeskeder"
 
 #: src/recovery-settings/ai-response-delay-panel.js:148
 msgid "AI response delay"
-msgstr "AI 回复延迟"
+msgstr "Forsinkelse af AI-svar"
 
 #: src/setup/setup-screen.js:59
 msgid "Connect your store, configure WhatsApp recovery, and verify a test checkout."
-msgstr "连接店铺，配置 WhatsApp 挽回，并通过一次测试结账验证效果。"
+msgstr "Tilslut din butik, konfigurer gendannelse via WhatsApp, og kontrollér den med et testkøb."
 
 #: src/setup/setup-screen.js:196
 msgid "Test checkout recovery"
-msgstr "测试结账挽回"
+msgstr "Test gendannelse af checkout"
 
 #: src/setup/setup-screen.js:204
 msgid "Use a test checkout, opt in to WhatsApp, and leave it unfinished. Confirm the recovery appears and reply to the message to test the conversation."
-msgstr "发起一次测试结账，同意接收 WhatsApp 消息，然后离开而不完成结账。确认挽回记录已出现，再回复消息以测试对话。"
+msgstr "Start et testkøb, giv samtykke til WhatsApp, og lad købet være uafsluttet. Kontrollér, at gendannelsen vises, og besvar beskeden for at teste samtalen."
 
 #: src/support/support-screen.js:56 src/support/support-thread.js:12
 msgid "System updates"
-msgstr "系统通知"
+msgstr "Systemopdateringer"
 
 #: src/support/support-thread.js:33
 msgid "No active system updates."
-msgstr "没有当前的系统通知。"
+msgstr "Ingen aktive systemopdateringer."
 
 #: src/support/support-thread.js:85
 msgid "Archive read updates"
-msgstr "归档已读通知"
+msgstr "Arkivér læste opdateringer"
 
 #: src/support/support-thread.js:10 src/support/support-thread.js:74
 msgid "Archived updates"
-msgstr "已归档的通知"
+msgstr "Arkiverede opdateringer"
 
 #: src/support/support-thread.js:31
 msgid "No archived updates yet."
-msgstr "暂无已归档的通知。"
+msgstr "Der er endnu ingen arkiverede opdateringer."
 
 #: src/support/support-thread.js:73
 msgid "Back to system updates"
-msgstr "返回系统通知"
+msgstr "Tilbage til systemopdateringer"
 
 #: src/support/support-thread.js:142
 msgid "Newer"
-msgstr "较新"
+msgstr "Nyere"
 
 #: src/support/support-thread.js:162
 msgid "Older"
-msgstr "较早"
+msgstr "Ældre"
 
 #: src/support/support-thread.js:94
 msgid "Could not archive updates. Please try again."
-msgstr "无法归档通知，请重试。"
+msgstr "Opdateringerne kunne ikke arkiveres. Prøv igen."
 
 #: src/recoveries/list/recovery-row.js
 msgid "No recovery credits available"
-msgstr "没有可用的恢复额度"
+msgstr "Ingen gendannelseskreditter tilgængelige"
 
 #: includes/Checkout/CheckoutResumeController.php:187
 msgid "This recovery link can no longer restore your basket."
-msgstr "此恢复链接已无法恢复您的购物车。"
+msgstr "Dette gendannelseslink kan ikke længere gendanne din kurv."
 
 #: includes/Checkout/CheckoutResumeController.php:188
 msgid "Close"
-msgstr "关闭"
+msgstr "Luk"
 
 #: src/recoveries/list/recovery-status-badge.js:14
 msgid "Checkout resumed"
-msgstr "已继续结账"
+msgstr "Betaling genoptaget"
 
 #: src/recoveries/list/recovery-status-badge.js:15
 msgid "Order cancelled"
-msgstr "订单已取消"
+msgstr "Ordre annulleret"
 
 #: src/recoveries/list/recovery-status-badge.js:16
 msgid "Checkout already completed"
-msgstr "结账已完成"
+msgstr "Betaling allerede gennemført"
 
 #: src/recoveries/list/recovery-status-badge.js:17
 msgid "Checkout no longer found"
-msgstr "找不到该结账记录"
+msgstr "Betalingen blev ikke længere fundet"
 
 #: src/recoveries/list/recovery-status-badge.js:18
 msgid "Checkout could not be verified"
-msgstr "无法验证结账记录"
+msgstr "Betalingen kunne ikke bekræftes"
 
 #: src/recoveries/list/recovery-status-badge.js:19
 msgid "Test recovery cancelled"
-msgstr "测试恢复已取消"
+msgstr "Testgendannelse annulleret"
 
 #: src/recoveries/detail/recovery-detail-header.js:66
 msgid "The shopper returned to checkout, so automated reminders stopped."
-msgstr "购物者已返回结账页面，因此系统停止发送自动提醒。"
+msgstr "Kunden vendte tilbage til betalingen, så de automatiske påmindelser blev stoppet."
 
 #: src/recoveries/manual-approval-panel.js:55
 msgid "Awaiting approval"
-msgstr "待批准"
+msgstr "Afventer godkendelse"
 
 #: src/recoveries/manual-approval-panel.js:74
 msgid "Send recovery"
-msgstr "发送提醒"
+msgstr "Send påmindelse"
 
 #: src/recoveries/manual-approval-panel.js:78
 msgid "Send selected recoveries"
-msgstr "发送所选提醒"
+msgstr "Send valgte påmindelser"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Require approval before sending"
-msgstr "发送前需要批准"
+msgstr "Kræv godkendelse før afsendelse"
 
 #: src/recoveries/manual-approval-panel.js:62
 msgid "Allow automatic outreach"
-msgstr "允许自动提醒"
+msgstr "Tillad automatiske påmindelser"
 
 #: src/recoveries/manual-approval-panel.js:63
 msgid "Choose which checkouts to contact. Each approval allows only the first message."
-msgstr "选择要联系的购物车。每次批准只允许发送第一条消息。"
+msgstr "Vælg, hvilke kurve du vil følge op på. Hver godkendelse gælder kun den første besked."
 
 #: src/recoveries/manual-approval-panel.js:64
 msgid "No checkouts are awaiting approval."
-msgstr "没有待批准的购物车。"
+msgstr "Ingen kurve afventer godkendelse."
 
 #: src/recoveries/manual-approval-panel.js:57
 msgid "Saved."
-msgstr "已保存。"
+msgstr "Gemt."
 
 #: src/recoveries/manual-approval-panel.js:58
 msgid "The change could not be saved. Refresh and try again."
-msgstr "无法保存更改。请刷新页面后重试。"
+msgstr "Ændringen kunne ikke gemmes. Opdater siden, og prøv igen."
 
 #: includes/Checkout/CheckoutResumeController.php:182
 msgid "Continue to checkout"
-msgstr "继续结账"
+msgstr "Fortsæt til kassen"
 
 msgid "Your checkout session could not be confirmed. Open the recovery link again in this browser."
-msgstr "无法确认您的结账会话。请在此浏览器中重新打开恢复链接。"
+msgstr "Din session ved kassen kunne ikke bekræftes. Åbn gendannelseslinket igen i denne browser."
 
 msgid "This store cannot restore saved baskets right now. You can continue shopping or contact the store."
-msgstr "此商店目前无法恢复已保存的购物车。您可以继续购物或联系商店。"
+msgstr "Butikken kan ikke gendanne gemte kurve lige nu. Du kan handle videre eller kontakte butikken."
 
 msgid "The store could not rebuild your saved basket. Check product availability or contact the store for help."
-msgstr "商店无法重新创建您保存的购物车。请检查商品是否有货，或联系商店寻求帮助。"
+msgstr "Butikken kunne ikke gendanne din gemte kurv. Tjek, om varerne er tilgængelige, eller kontakt butikken for hjælp."
 
 msgid "The store could not finish restoring your basket. Please open the recovery link and try again."
-msgstr "商店未能完成购物车恢复。请打开恢复链接后重试。"
+msgstr "Butikken kunne ikke fuldføre gendannelsen af din kurv. Åbn gendannelseslinket og prøv igen."
 
 msgid "Restore your basket?"
-msgstr "要恢复您的购物车吗？"
+msgstr "Vil du gendanne din indkøbskurv?"
 
 #: includes/Checkout/CheckoutConsentPresentation.php:54
 msgid "WhatsApp opt-in was recorded when the recovery message was sent."
-msgstr "发送购物车恢复消息时，已记录接收 WhatsApp 消息的同意。"
+msgstr "Samtykket til WhatsApp-beskeder var registreret, da gendannelsesbeskeden blev sendt."
 
 msgid "Email"
-msgstr "电子邮箱"
+msgstr "E-mail"
 
 msgid "Delivery failed"
-msgstr "发送失败"
+msgstr "Levering mislykkedes"
 
 #: src/recoveries/list/recovery-row.js:122
 msgid "Next retry from"
-msgstr "下次可重试时间"
+msgstr "Næste forsøg tidligst"
 
 #: src/recoveries/list/recovery-row.js:128
 msgid "Attempts made"
-msgstr "已尝试次数"
+msgstr "Antal forsøg"
 
 #: src/recoveries/list/recovery-row.js:161
 msgid "First send from"
-msgstr "首次可发送时间"
+msgstr "Første afsendelse tidligst"
 
 #: src/recoveries/list/recovery-row.js:169
 msgid "Delay reason"
-msgstr "延迟原因"
+msgstr "Årsag til forsinkelsen"
 
 #: src/recoveries/recoveries-presentation.js:66
 msgid "WhatsApp marketing cooldown"
-msgstr "WhatsApp 营销消息等待期"
+msgstr "Ventetid for markedsføring på WhatsApp"
 
 #: src/recoveries/recoveries-screen.js:39
 msgid "Waiting to send"
-msgstr "等待发送"
+msgstr "Afventer afsendelse"
 
 #: src/recoveries/recoveries-screen.js:40
 msgid "Checkout history"
-msgstr "结账历史"
+msgstr "Betalingshistorik"
 
 #. translators: %d: recovery cycle number for the same checkout.
 #: src/recoveries/cycles/checkout-cycle-card.js:11
 msgid "Recovery cycle %d"
-msgstr "挽回周期 %d"
+msgstr "Gendannelsesforløb %d"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:36
 msgid "Earlier cycles"
-msgstr "之前的周期"
+msgstr "Tidligere forløb"
 
 #: src/recoveries/cycles/checkout-cycle-history.js:13
 msgid "No earlier recovery cycles."
-msgstr "没有之前的挽回周期。"
+msgstr "Ingen tidligere gendannelsesforløb."
 
 #. translators: %s: plan name.
 #: src/billing/plan-catalogue.js
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
-msgstr "切换到 %s？您的支付服务提供商今天可能会按比例收费。"
+msgstr "Vil du skifte til %s? Din betalingsudbyder kan opkræve et forholdsmæssigt beløb i dag."

@@ -9,31 +9,31 @@ function errorLabel(error) {
 		case 'CONVERSATION_CONTROL_CONFLICT':
 			return __(
 				'Conversation changed. Refresh before retrying.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'HUMAN_MESSAGING_SUSPENDED':
 			return __(
 				'Human messaging is unavailable for this store.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'SERVICE_WINDOW_CLOSED':
 			return __(
 				'The customer service window is closed.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'FOLLOW_UP_UNAVAILABLE':
-			return __('Recovery follow-up is not available.', 'moda-interact');
+			return __('Recovery follow-up is not available.', 'modainteract');
 		case 'TEMPLATE_NOT_ALLOWED':
 			return __(
 				'Approved follow-up template unavailable.',
-				'moda-interact'
+				'modainteract'
 			);
 		case 'HUMAN_CONTENT_INVALID':
-			return __('Please revise the message.', 'moda-interact');
+			return __('Please revise the message.', 'modainteract');
 		default:
 			return __(
 				'Unable to confirm the command. Check status before retrying.',
-				'moda-interact'
+				'modainteract'
 			);
 	}
 }
@@ -71,7 +71,7 @@ export function HumanReplyComposer({ summary, human }) {
 					createElement(
 						'label',
 						{ htmlFor: 'moda-recovery-human-text' },
-						__('Reply to customer', 'moda-interact')
+						__('Reply to customer', 'modainteract')
 					),
 					createElement('textarea', {
 						id: 'moda-recovery-human-text',
@@ -104,7 +104,7 @@ export function HumanReplyComposer({ summary, human }) {
 									pending ||
 									!draft.trim(),
 							},
-							__('Queue reply', 'moda-interact')
+							__('Queue reply', 'modainteract')
 						)
 					)
 				)
@@ -115,7 +115,7 @@ export function HumanReplyComposer({ summary, human }) {
 					{ className: 'moda-recovery-detail__muted' },
 					__(
 						'A queued reply is not a confirmed WhatsApp send.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -132,7 +132,7 @@ export function HumanReplyComposer({ summary, human }) {
 					createElement(
 						'label',
 						{ htmlFor: 'moda-approved-follow-up' },
-						__('Follow-up', 'moda-interact')
+						__('Follow-up', 'modainteract')
 					),
 					createElement(
 						'select',
@@ -158,7 +158,7 @@ export function HumanReplyComposer({ summary, human }) {
 							className: 'button button-primary',
 							disabled: pending,
 						},
-						__('Send', 'moda-interact')
+						__('Send', 'modainteract')
 					)
 				)
 			: null,
@@ -168,7 +168,7 @@ export function HumanReplyComposer({ summary, human }) {
 					{ role: 'alert' },
 					__(
 						'Approved follow-up template unavailable.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -184,7 +184,7 @@ export function HumanReplyComposer({ summary, human }) {
 						disabled: human.busy,
 						onClick: human.onRetry,
 					},
-					__('Retry same request', 'moda-interact')
+					__('Retry same request', 'modainteract')
 				)
 			: null
 	);

@@ -3,8 +3,8 @@ import { __ } from '@wordpress/i18n';
 import { BillingHubCapacity } from './hub-capacity';
 
 const VIEWS = [
-	['TOP_UPS', __('Add top-up', 'moda-interact')],
-	['PLANS', __('Change plan', 'moda-interact')],
+	['TOP_UPS', __('Add top-up', 'modainteract')],
+	['PLANS', __('Change plan', 'modainteract')],
 ];
 
 export function BillingHero({ state, onRefresh, onSetView }) {
@@ -18,9 +18,9 @@ export function BillingHero({ state, onRefresh, onSetView }) {
 			createElement(
 				'p',
 				{ className: 'moda-interact-billing-hub__page-title' },
-				__('Billing', 'moda-interact'),
+				__('Billing', 'modainteract'),
 				' & ',
-				__('Recovery capacity', 'moda-interact')
+				__('Recovery capacity', 'modainteract')
 			),
 			createElement(
 				'div',
@@ -33,7 +33,7 @@ export function BillingHero({ state, onRefresh, onSetView }) {
 								className:
 									'button moda-interact-billing-hub__history',
 							},
-							__('Usage history', 'moda-interact')
+							__('Usage history', 'modainteract')
 						)
 					: null,
 				createElement(
@@ -44,7 +44,7 @@ export function BillingHero({ state, onRefresh, onSetView }) {
 						disabled: state.status === 'LOADING',
 						onClick: onRefresh,
 					},
-					__('Refresh billing', 'moda-interact')
+					__('Refresh billing', 'modainteract')
 				)
 			)
 		),
@@ -57,14 +57,14 @@ export function BillingHero({ state, onRefresh, onSetView }) {
 				createElement(
 					'p',
 					{ className: 'moda-interact-billing-hub__eyebrow' },
-					__('Recovery capacity', 'moda-interact')
+					__('Recovery capacity', 'modainteract')
 				),
 				createElement(
 					'h2',
 					{ id: 'moda-interact-billing-heading' },
 					__(
 						'Add more conversations or change your plan.',
-						'moda-interact'
+						'modainteract'
 					)
 				),
 				createElement(
@@ -117,7 +117,7 @@ export function BillingViewSwitch({ state, onSetView }) {
 		'nav',
 		{
 			className: 'moda-interact-billing-hub__switch',
-			'aria-label': __('Billing', 'moda-interact'),
+			'aria-label': __('Billing', 'modainteract'),
 		},
 		...VIEWS.map(([view, label]) =>
 			createElement(

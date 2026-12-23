@@ -18,7 +18,7 @@ import {
 
 const languagesDirectory = resolve(import.meta.dirname, '../../languages');
 const sourceKeys = new Set(
-	poFromFile(join(languagesDirectory, 'moda-interact.pot'))
+	poFromFile(join(languagesDirectory, 'modainteract.pot'))
 		.filter((entry) => entry.id)
 		.map(originalKey)
 );
@@ -104,7 +104,7 @@ test('WOO-011 catalogues cover all current source keys, with no accidental Engli
 	]);
 	for (const { locale } of batch) {
 		const entries = poFromFile(
-			join(languagesDirectory, `moda-interact-${locale}.po`)
+			join(languagesDirectory, `modainteract-${locale}.po`)
 		);
 		const translations = entries.filter((entry) => entry.id);
 		assert.deepEqual(
@@ -145,7 +145,7 @@ test('WOO-011 produces real PHP MO and handle-specific JavaScript translations',
 		);
 		for (const { locale, php, save, billing } of batch) {
 			const mo = readMo(
-				readFileSync(join(directory, `moda-interact-${locale}.mo`))
+				readFileSync(join(directory, `modainteract-${locale}.mo`))
 			);
 			assert.equal(
 				mo.get('This section is not yet available for WooCommerce.'),
@@ -156,7 +156,7 @@ test('WOO-011 produces real PHP MO and handle-specific JavaScript translations',
 				readFileSync(
 					join(
 						directory,
-						`moda-interact-${locale}-moda-interact.json`
+						`modainteract-${locale}-moda-interact.json`
 					),
 					'utf8'
 				)
@@ -180,11 +180,11 @@ test('WOO-011 rejects a missing translation or a corrupted printf placeholder', 
 		for (const defect of ['missing', 'placeholder']) {
 			inTemporaryDirectory((directory) => {
 				copyFileSync(
-					join(languagesDirectory, 'moda-interact.pot'),
-					join(directory, 'moda-interact.pot')
+					join(languagesDirectory, 'modainteract.pot'),
+					join(directory, 'modainteract.pot')
 				);
 				const source = readFileSync(
-					join(languagesDirectory, `moda-interact-${locale}.po`),
+					join(languagesDirectory, `modainteract-${locale}.po`),
 					'utf8'
 				);
 				const broken =
@@ -195,7 +195,7 @@ test('WOO-011 rejects a missing translation or a corrupted printf placeholder', 
 							);
 				assert.notEqual(broken, source, `${locale}: ${defect}`);
 				writeFileSync(
-					join(directory, `moda-interact-${locale}.po`),
+					join(directory, `modainteract-${locale}.po`),
 					broken
 				);
 				assert.throws(

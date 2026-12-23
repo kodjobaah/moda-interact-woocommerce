@@ -10,7 +10,7 @@ function EarlierCyclePage({ id, timeZone }) {
 		CyclePageContent,
 		{
 			page,
-			emptyMessage: __('No earlier recovery cycles.', 'moda-interact'),
+			emptyMessage: __('No earlier recovery cycles.', 'modainteract'),
 		},
 		createElement(
 			'ul',
@@ -37,7 +37,7 @@ export function CheckoutCycleHistory({ id, timeZone }) {
 					setOpen(event.currentTarget.open);
 			},
 		},
-		createElement('summary', null, __('Earlier cycles', 'moda-interact')),
+		createElement('summary', null, __('Earlier cycles', 'modainteract')),
 		open && createElement(EarlierCyclePage, { id, timeZone })
 	);
 }

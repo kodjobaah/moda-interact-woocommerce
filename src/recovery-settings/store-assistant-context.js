@@ -23,14 +23,14 @@ export function StoreAssistantContext(props) {
 			createElement(
 				'h2',
 				{ id: 'moda-interact-store-context-title' },
-				__('Store & assistant context', 'moda-interact')
+				__('Store & assistant context', 'modainteract')
 			),
 			createElement(
 				'p',
 				null,
 				__(
 					'Store classification and reference material used by the assistant.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),

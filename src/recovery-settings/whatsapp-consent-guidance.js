@@ -62,7 +62,7 @@ export function CheckoutConsentCheckboxSetting() {
 						disabled: saving,
 						'aria-label': __(
 							'Show WhatsApp consent checkbox at checkout',
-							'moda-interact'
+							'modainteract'
 						),
 						onChange: save,
 					}),
@@ -71,7 +71,7 @@ export function CheckoutConsentCheckboxSetting() {
 						{ className: 'moda-interact-features__copy' },
 						__(
 							'Show WhatsApp consent checkbox at checkout',
-							'moda-interact'
+							'modainteract'
 						)
 					),
 					createElement(
@@ -89,8 +89,8 @@ export function CheckoutConsentCheckboxSetting() {
 					'p',
 					{ role: 'status' },
 					saving
-						? __('Saving…', 'moda-interact')
-						: __('Loading…', 'moda-interact')
+						? __('Saving…', 'modainteract')
+						: __('Loading…', 'modainteract')
 				)
 			: null,
 		failed
@@ -100,7 +100,7 @@ export function CheckoutConsentCheckboxSetting() {
 					createElement(
 						'p',
 						{ role: 'alert' },
-						__('Unavailable', 'moda-interact')
+						__('Unavailable', 'modainteract')
 					),
 					createElement(
 						'button',
@@ -112,7 +112,7 @@ export function CheckoutConsentCheckboxSetting() {
 								setReload((attempt) => attempt + 1);
 							},
 						},
-						__('Retry', 'moda-interact')
+						__('Retry', 'modainteract')
 					)
 				)
 			: null
@@ -125,7 +125,7 @@ export function WhatsAppConsentDescription() {
 		{ className: 'moda-interact-woo-consent__intro' },
 		__(
 			'Choose whether to show an optional WhatsApp consent checkbox at checkout. It starts unchecked for shoppers who have yet to opt in.',
-			'moda-interact'
+			'modainteract'
 		)
 	);
 }
@@ -147,7 +147,7 @@ export function WhatsAppConsentGuidance({
 	const checkoutRecovery = featurePreferencesState?.data?.features?.find(
 		(feature) => feature.key === 'checkout_recovery'
 	);
-	const checkoutRecoveryLabel = __('Checkout Recovery', 'moda-interact');
+	const checkoutRecoveryLabel = __('Checkout Recovery', 'modainteract');
 
 	return createElement(
 		'div',
@@ -163,7 +163,7 @@ export function WhatsAppConsentGuidance({
 			createElement(
 				'h3',
 				{ id: 'moda-interact-woo-whatsapp-consent-title' },
-				__('WhatsApp checkout-recovery permission', 'moda-interact')
+				__('WhatsApp checkout-recovery permission', 'modainteract')
 			),
 			createElement(WhatsAppConsentDescription),
 			createElement(CheckoutConsentCheckboxSetting),
@@ -172,7 +172,7 @@ export function WhatsAppConsentGuidance({
 				{ className: 'moda-interact-woo-consent__note' },
 				__(
 					'Checkout Recovery requires a verified customer choice, not just a phone number. Leaving the checkbox unchecked later does not withdraw an earlier grant; customers can contact the store to withdraw.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -195,7 +195,7 @@ export function WhatsAppConsentGuidance({
 				null,
 				__(
 					'Turn on WhatsApp recovery for abandoned checkouts with verified customer consent.',
-					'moda-interact'
+					'modainteract'
 				)
 			),
 			checkoutRecovery && status !== 'LOADING' && status !== 'IDLE'
@@ -231,8 +231,8 @@ export function WhatsAppConsentGuidance({
 								'small',
 								null,
 								checkoutRecovery.effective
-									? __('Currently enabled', 'moda-interact')
-									: __('Currently disabled', 'moda-interact')
+									? __('Currently enabled', 'modainteract')
+									: __('Currently disabled', 'modainteract')
 							)
 						),
 						createElement(
@@ -249,7 +249,7 @@ export function WhatsAppConsentGuidance({
 				? createElement(
 						'p',
 						{ role: 'status' },
-						__('Saving…', 'moda-interact')
+						__('Saving…', 'modainteract')
 					)
 				: null,
 			failed
@@ -272,7 +272,7 @@ export function WhatsAppConsentGuidance({
 								className: 'button',
 								onClick: onRefreshFeatures,
 							},
-							__('Refresh features', 'moda-interact')
+							__('Refresh features', 'modainteract')
 						)
 					)
 				: null,
@@ -282,8 +282,8 @@ export function WhatsAppConsentGuidance({
 						'p',
 						{ role: 'status' },
 						status === 'READY' || status === 'SAVED'
-							? __('Unavailable', 'moda-interact')
-							: __('Loading…', 'moda-interact')
+							? __('Unavailable', 'modainteract')
+							: __('Loading…', 'modainteract')
 					)
 				: null
 		)

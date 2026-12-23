@@ -24,15 +24,15 @@ export function PlanCard({
 		data.currentPlan?.cancelAtPeriodEnd
 	);
 	const disabled = !action || state.command !== null;
-	let actionLabel = __('Unavailable', 'moda-interact');
+	let actionLabel = __('Unavailable', 'modainteract');
 	if (transitionPending) {
-		actionLabel = __('Billing change in progress', 'moda-interact');
+		actionLabel = __('Billing change in progress', 'modainteract');
 	} else if (state.command === 'SUBMITTING') {
-		actionLabel = __('Submitting…', 'moda-interact');
+		actionLabel = __('Submitting…', 'modainteract');
 	} else if (action === 'CREATE') {
-		actionLabel = __('Choose plan', 'moda-interact');
+		actionLabel = __('Choose plan', 'modainteract');
 	} else if (action === 'SWITCH') {
-		actionLabel = __('Switch to plan', 'moda-interact');
+		actionLabel = __('Switch to plan', 'modainteract');
 	}
 
 	return createElement(
@@ -51,14 +51,14 @@ export function PlanCard({
 					? createElement(
 							'span',
 							{ className: 'moda-interact-plan__current-badge' },
-							__('Current plan', 'moda-interact')
+							__('Current plan', 'modainteract')
 						)
 					: null,
 				plan.featured
 					? createElement(
 							'span',
 							{ className: 'moda-interact-plan__featured' },
-							__('Featured', 'moda-interact')
+							__('Featured', 'modainteract')
 						)
 					: null
 			),
@@ -82,7 +82,7 @@ export function PlanCard({
 				: sprintf(
 						/* translators: 1: recurring plan price. */ __(
 							'%1$s per month',
-							'moda-interact'
+							'modainteract'
 						),
 						formatMoney(
 							plan.recurringAmountMinor,
@@ -95,7 +95,7 @@ export function PlanCard({
 			? createElement(
 					'p',
 					{ className: 'moda-interact-plan__period' },
-					__('No recurring charge', 'moda-interact')
+					__('No recurring charge', 'modainteract')
 				)
 			: null,
 		createElement(
@@ -107,8 +107,8 @@ export function PlanCard({
 			'p',
 			{ className: 'moda-interact-plan__allowance' },
 			plan.allowancePeriod === 'LIFETIME'
-				? __('Lifetime recovery credits', 'moda-interact')
-				: __('Recovery credits', 'moda-interact'),
+				? __('Lifetime recovery credits', 'modainteract')
+				: __('Recovery credits', 'modainteract'),
 			': ',
 			formatQuantity(plan.includedRecoveryCredits, locale)
 		),
@@ -146,7 +146,7 @@ export function PlanCard({
 										/* translators: %s: plan name. */
 										__(
 											'Switch to %s? Your billing provider may charge a prorated amount today.',
-											'moda-interact'
+											'modainteract'
 										),
 										plan.displayName
 									)
@@ -195,7 +195,7 @@ export function PlansView({
 			{ className: 'moda-interact-message', role: 'status' },
 			__(
 				'Plan management is unavailable for the current billing state.',
-				'moda-interact'
+				'modainteract'
 			)
 		);
 	} else if (
@@ -205,7 +205,7 @@ export function PlansView({
 		content = createElement(
 			'p',
 			{ className: 'moda-interact-message', role: 'status' },
-			__('Loading available plans…', 'moda-interact')
+			__('Loading available plans…', 'modainteract')
 		);
 	} else if (state.plansStatus !== 'READY') {
 		content = createElement(
@@ -214,12 +214,12 @@ export function PlansView({
 			createElement(
 				'p',
 				{ className: 'moda-interact-message', role: 'alert' },
-				__('The plan catalogue could not be loaded.', 'moda-interact')
+				__('The plan catalogue could not be loaded.', 'modainteract')
 			),
 			createElement(
 				'button',
 				{ type: 'button', className: 'button', onClick: onRetry },
-				__('Retry plan catalogue', 'moda-interact')
+				__('Retry plan catalogue', 'modainteract')
 			)
 		);
 	} else {
@@ -255,14 +255,14 @@ export function PlansView({
 			createElement(
 				'p',
 				{ className: 'moda-interact-plan-section__eyebrow' },
-				__('Subscription plans', 'moda-interact')
+				__('Subscription plans', 'modainteract')
 			),
 			createElement(
 				'h3',
 				{ id: 'moda-interact-plan-section-heading' },
 				__(
 					'Choose the plan that fits your recovery volume',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -284,7 +284,7 @@ export function PlansView({
 							disabled: state.command !== null,
 							onClick: focusPlanChoice,
 						},
-						__('Change plan', 'moda-interact')
+						__('Change plan', 'modainteract')
 					),
 					noAlternatives
 						? createElement(
@@ -296,7 +296,7 @@ export function PlansView({
 								},
 								__(
 									'No other plans are currently available.',
-									'moda-interact'
+									'modainteract'
 								)
 							)
 						: null

@@ -77,12 +77,12 @@ try {
     add_filter( 'determine_locale', $locale_override );
     foreach ( array( ${requested} ) as $locale ) {
         update_user_meta( $admin->ID, 'locale', $locale );
-        unload_textdomain( 'moda-interact', true );
-        $mo = $plugin_directory . '/languages/moda-interact-' . $locale . '.mo';
+        unload_textdomain( 'modainteract', true );
+        $mo = $plugin_directory . '/languages/modainteract-' . $locale . '.mo';
         if ( is_file( $mo ) ) {
-            load_textdomain( 'moda-interact', $mo, $locale );
+            load_textdomain( 'modainteract', $mo, $locale );
         }
-        $script_json = load_script_textdomain( 'moda-interact', 'moda-interact', $plugin_directory . '/languages' );
+        $script_json = load_script_textdomain( 'moda-interact', 'modainteract', $plugin_directory . '/languages' );
         $messages = is_string( $script_json ) ? json_decode( $script_json, true ) : null;
         $results[$locale] = array(
             'user' => get_user_locale(),
@@ -96,7 +96,7 @@ try {
     remove_filter( 'determine_locale', $locale_override );
     if ( $original_locale ) { update_user_meta( $admin->ID, 'locale', $original_locale ); }
     else { delete_user_meta( $admin->ID, 'locale' ); }
-    unload_textdomain( 'moda-interact', true );
+    unload_textdomain( 'modainteract', true );
     wp_set_current_user( $original_user );
 }
 echo wp_json_encode( array(

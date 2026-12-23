@@ -8,7 +8,7 @@ import { SupportComposer } from './support-composer';
 export function SupportScreen() {
 	const support = useSupport();
 	const conversation = support.state.view === 'conversation';
-	const supportLabel = __('Support', 'moda-interact');
+	const supportLabel = __('Support', 'modainteract');
 	return createElement(
 		'div',
 		{
@@ -24,7 +24,7 @@ export function SupportScreen() {
 				null,
 				__(
 					'Contact Moda support and review your messages.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 		),
@@ -41,7 +41,7 @@ export function SupportScreen() {
 					'aria-pressed': conversation,
 					onClick: () => support.view('conversation'),
 				},
-				__('Support thread', 'moda-interact')
+				__('Support thread', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -53,7 +53,7 @@ export function SupportScreen() {
 					'aria-pressed': !conversation,
 					onClick: () => support.view('updates'),
 				},
-				__('System updates', 'moda-interact')
+				__('System updates', 'modainteract')
 			)
 		),
 		createElement(

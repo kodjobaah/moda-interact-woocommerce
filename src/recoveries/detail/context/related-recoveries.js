@@ -44,7 +44,7 @@ export function RelatedRecoveries({
 					disabled: busy || !onRefresh,
 					onClick: onRefresh,
 				},
-				__('Refresh', 'moda-interact')
+				__('Refresh', 'modainteract')
 			)
 		),
 		state === 'READY' && items.length
@@ -79,13 +79,13 @@ export function RelatedRecoveries({
 				)
 			: createElement(DetailSectionState, {
 					state: state === 'READY' ? 'EMPTY' : state,
-					emptyMessage: __('No related recoveries.', 'moda-interact'),
+					emptyMessage: __('No related recoveries.', 'modainteract'),
 				}),
 		createElement(
 			'nav',
 			{
 				className: 'moda-recovery-detail__paging',
-				'aria-label': __('Related recoveries', 'moda-interact'),
+				'aria-label': __('Related recoveries', 'modainteract'),
 			},
 			createElement(
 				'button',
@@ -95,7 +95,7 @@ export function RelatedRecoveries({
 					disabled: busy || !hasPrevious || !onPrevious,
 					onClick: onPrevious,
 				},
-				__('Previous', 'moda-interact')
+				__('Previous', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -105,7 +105,7 @@ export function RelatedRecoveries({
 					disabled: busy || !hasNext || !onNext,
 					onClick: onNext,
 				},
-				__('Next', 'moda-interact')
+				__('Next', 'modainteract')
 			)
 		)
 	);

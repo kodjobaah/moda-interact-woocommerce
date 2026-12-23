@@ -319,7 +319,7 @@ final class CheckoutResumeController {
 	private static function confirmationPage( string $recovery_id, string $token, string $nonce, string $mode, bool $automatic ): string {
 		$action = self::escapeAttribute( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
-		$title = esc_html__( 'Restore your basket?', 'moda-interact' );
+		$title = esc_html__( 'Restore your basket?', 'modainteract' );
 		$submit = $automatic ? '<script nonce="' . self::escapeAttribute( $nonce ) . '">(() => {' .
 			'const form = document.getElementById("moda-restore-form");const submit = () => {' .
 			'if (document.visibilityState !== "visible" || document.prerendering) return;' .
@@ -329,14 +329,14 @@ final class CheckoutResumeController {
 			. '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
 			. '<title>' . $title . '</title>'
 			. '</head><body><main>'
-			. '<h1>' . esc_html__( 'Restore your basket?', 'moda-interact' ) . '</h1>'
+			. '<h1>' . esc_html__( 'Restore your basket?', 'modainteract' ) . '</h1>'
 			. '<form id="moda-restore-form" method="post" action="' . $action . '">'
 			. '<input type="hidden" name="moda_interact_resume" value="1">'
 			. '<input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '">'
 			. '<input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '">'
 			. '<input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '">'
 			. '<input type="hidden" name="confirm" value="' . self::escapeAttribute( $mode ) . '">'
-			. '<button type="submit">' . esc_html__( 'Continue to checkout', 'moda-interact' ) . '</button>'
+			. '<button type="submit">' . esc_html__( 'Continue to checkout', 'modainteract' ) . '</button>'
 			. '</form></main>' . $submit . '</body></html>';
 	}
 
@@ -349,7 +349,7 @@ final class CheckoutResumeController {
 			data-query-key="<?php echo esc_attr( self::UNAVAILABLE_NOTICE_QUERY ); ?>"
 			style="position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:1000;box-sizing:border-box;width:min(24rem,calc(100% - 2rem));padding:1rem;background:#fff;color:#1d2327;border:1px solid #767676;border-radius:.5rem;box-shadow:0 .25rem 1rem #0003;">
 			<p role="alert" style="margin:0 0 .5rem;"><?php echo esc_html( $message ); ?></p>
-			<button type="button" hidden><?php echo esc_html__( 'Close', 'moda-interact' ); ?></button>
+			<button type="button" hidden><?php echo esc_html__( 'Close', 'modainteract' ); ?></button>
 		</aside>
 		<script>
 			(() => {
@@ -372,11 +372,11 @@ final class CheckoutResumeController {
 
 	private static function failureMessage( mixed $reason ): ?string {
 		return match ( $reason ) {
-			'1' => __( 'This recovery link can no longer restore your basket.', 'moda-interact' ),
-			'session' => __( 'Your checkout session could not be confirmed. Open the recovery link again in this browser.', 'moda-interact' ),
-			'store' => __( 'This store cannot restore saved baskets right now. You can continue shopping or contact the store.', 'moda-interact' ),
-			'basket' => __( 'The store could not rebuild your saved basket. Check product availability or contact the store for help.', 'moda-interact' ),
-			'temporary' => __( 'The store could not finish restoring your basket. Please open the recovery link and try again.', 'moda-interact' ),
+			'1' => __( 'This recovery link can no longer restore your basket.', 'modainteract' ),
+			'session' => __( 'Your checkout session could not be confirmed. Open the recovery link again in this browser.', 'modainteract' ),
+			'store' => __( 'This store cannot restore saved baskets right now. You can continue shopping or contact the store.', 'modainteract' ),
+			'basket' => __( 'The store could not rebuild your saved basket. Check product availability or contact the store for help.', 'modainteract' ),
+			'temporary' => __( 'The store could not finish restoring your basket. Please open the recovery link and try again.', 'modainteract' ),
 			default => null,
 		};
 	}

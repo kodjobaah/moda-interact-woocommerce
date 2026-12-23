@@ -4,23 +4,26 @@ import { join } from 'node:path';
 import { SUPPORTED_LOCALES } from './locales.mjs';
 import { originalKey, poFromFile } from './gettext.mjs';
 
-const prefix = 'moda-interact/languages/';
-const textDomain = 'moda-interact';
+const textDomain = 'modainteract';
+const scriptHandle = 'moda-interact';
 
 /**
  * Verify that the distributable contains every reviewed translation asset,
  * exactly as compiled from the corresponding local PO sources.
  *
  * @param {Object}                   options                    Release checker options.
+ * @param {string}                   options.archiveRoot       Plugin directory in the ZIP.
  * @param {string[]}                 options.entries            ZIP entry names.
  * @param {(name: string) => Buffer} options.readPackagedAsset  Read an archive entry.
  * @param {string}                   options.languagesDirectory Location of compiled PO/MO/JSON assets.
  */
 export function verifyReleaseAssets({
+	archiveRoot = 'moda-interact',
 	entries,
 	readPackagedAsset,
 	languagesDirectory,
 }) {
+	const prefix = `${archiveRoot}/languages/`;
 	const required = new Set(
 		poFromFile(join(languagesDirectory, `${textDomain}.pot`))
 			.filter((entry) => entry.id)
@@ -45,7 +48,7 @@ export function verifyReleaseAssets({
 		);
 		for (const filename of [
 			`${textDomain}-${locale}.mo`,
-			`${textDomain}-${locale}-${textDomain}.json`,
+			`${textDomain}-${locale}-${scriptHandle}.json`,
 		]) {
 			expected.push(`${prefix}${filename}`);
 		}
@@ -57,11 +60,7 @@ export function verifyReleaseAssets({
 		'release requires 19 translations plus English'
 	);
 	const available = entries
-		.filter((entry) =>
-			/^moda-interact\/languages\/moda-interact-[\w-]+\.(?:mo|json)$/.test(
-				entry
-			)
-		)
+		.filter((entry) => entry.startsWith(prefix) && /\.(?:mo|json)$/.test(entry))
 		.sort();
 	assert.deepEqual(
 		available,
@@ -81,7 +80,7 @@ export function verifyReleaseAssets({
 			const data = JSON.parse(packaged.toString('utf8'));
 			const locale = asset
 				.slice(prefix.length + `${textDomain}-`.length)
-				.replace(`-${textDomain}.json`, '');
+				.replace(`-${scriptHandle}.json`, '');
 			assert.equal(data.locale_data?.messages?.['']?.lang, locale);
 			assert.equal(data.locale_data?.messages?.['']?.domain, textDomain);
 		}

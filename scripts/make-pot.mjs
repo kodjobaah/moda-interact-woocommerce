@@ -30,16 +30,16 @@ wpEnv([
 	'i18n',
 	'make-pot',
 	pluginDirectory,
-	`${pluginDirectory}/languages/moda-interact.pot`,
-	'--domain=moda-interact',
-	'--slug=moda-interact',
+	`${pluginDirectory}/languages/modainteract.pot`,
+	'--domain=modainteract',
+	'--slug=modainteract',
 	'--package-name=Moda Interact',
 	'--headers={"Report-Msgid-Bugs-To":""}',
 	'--include=moda-interact.php,includes,src',
 	'--exclude=build,node_modules,vendor,tests',
 ]);
 // Do not allow a build's generated JS or the wall clock to perturb source extraction.
-const potPath = resolve(repository, 'languages/moda-interact.pot');
+const potPath = resolve(repository, 'languages/modainteract.pot');
 const source = readFileSync(potPath, 'utf8');
 if (/^#: .*build\//m.test(source)) {
 	throw new Error('POT must not contain generated build references');
@@ -49,5 +49,5 @@ writeFileSync(
 	source.replace(/^"POT-Creation-Date:.*\\n"$/m, '"POT-Creation-Date: \\n"')
 );
 process.stdout.write(
-	'Generated languages/moda-interact.pot from the mounted Moda Interact plugin source.\n'
+	'Generated languages/modainteract.pot from the mounted Moda Interact plugin source.\n'
 );

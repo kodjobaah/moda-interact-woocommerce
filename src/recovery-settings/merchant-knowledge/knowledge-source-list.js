@@ -22,7 +22,7 @@ export function KnowledgeSourceList({
 				{ id: 'merchant-knowledge-sources-unavailable' },
 				__(
 					'Knowledge sources could not be loaded. Try again later.',
-					'moda-interact'
+					'modainteract'
 				)
 			),
 			createElement('div', {
@@ -35,7 +35,7 @@ export function KnowledgeSourceList({
 		return createElement(
 			'p',
 			{ role: 'status' },
-			__('No knowledge sources configured.', 'moda-interact')
+			__('No knowledge sources configured.', 'modainteract')
 		);
 	}
 	return createElement(

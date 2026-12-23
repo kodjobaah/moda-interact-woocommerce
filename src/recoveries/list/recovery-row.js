@@ -27,13 +27,13 @@ function RetryRecovery({ id }) {
 				disabled: state === 'sending',
 				onClick: retry,
 			},
-			__('Retry', 'moda-interact')
+			__('Retry', 'modainteract')
 		),
 		state === 'accepted' &&
 			createElement(
 				'p',
 				{ role: 'status' },
-				__('Saved.', 'moda-interact')
+				__('Saved.', 'modainteract')
 			),
 		state === 'failed' &&
 			createElement(
@@ -41,7 +41,7 @@ function RetryRecovery({ id }) {
 				{ role: 'status' },
 				__(
 					'The change could not be saved. Refresh and try again.',
-					'moda-interact'
+					'modainteract'
 				)
 			)
 	);
@@ -83,9 +83,9 @@ export function RecoveryRow({
 					? createElement(
 							'a',
 							{ href: detailHref },
-							item.customerName || __('Guest', 'moda-interact')
+							item.customerName || __('Guest', 'modainteract')
 						)
-					: item.customerName || __('Guest', 'moda-interact')
+					: item.customerName || __('Guest', 'modainteract')
 			),
 			item.customerEmail
 				? createElement('p', { dir: 'auto' }, item.customerEmail)
@@ -97,7 +97,7 @@ export function RecoveryRow({
 						null,
 						sprintf(
 							/* translators: %s: the checkout date shown to the merchant. */
-							__('Checkout · %s', 'moda-interact'),
+							__('Checkout · %s', 'modainteract'),
 							item.checkoutDate
 						)
 					)
@@ -108,7 +108,7 @@ export function RecoveryRow({
 			{ className: 'moda-recoveries__row-metadata' },
 			createElement(
 				Detail,
-				{ label: __('Status', 'moda-interact') },
+				{ label: __('Status', 'modainteract') },
 				item.capacityBlocked && hasRecoveryCredits === false
 					? createElement(
 							'div',
@@ -121,7 +121,7 @@ export function RecoveryRow({
 								},
 								__(
 									'No recovery credits available',
-									'moda-interact'
+									'modainteract'
 								)
 							),
 							createElement(
@@ -132,7 +132,7 @@ export function RecoveryRow({
 									{
 										href: 'admin.php?page=moda-interact-billing',
 									},
-									__('Add top-up', 'moda-interact')
+									__('Add top-up', 'modainteract')
 								)
 							)
 						)
@@ -149,34 +149,34 @@ export function RecoveryRow({
 			),
 			createElement(
 				Detail,
-				{ label: __('Checkout value', 'moda-interact') },
-				item.checkoutValue || __('Unavailable', 'moda-interact')
+				{ label: __('Checkout value', 'modainteract') },
+				item.checkoutValue || __('Unavailable', 'modainteract')
 			),
 			createElement(
 				Detail,
-				{ label: __('Started', 'moda-interact') },
-				item.startedAt || __('Unavailable', 'moda-interact')
+				{ label: __('Started', 'modainteract') },
+				item.startedAt || __('Unavailable', 'modainteract')
 			),
 			item.pendingRetry &&
 				createElement(
 					Detail,
 					{
 						label: item.pendingRetry.delayReason
-							? __('First send from', 'moda-interact')
-							: __('Next retry from', 'moda-interact'),
+							? __('First send from', 'modainteract')
+							: __('Next retry from', 'modainteract'),
 					},
 					item.pendingRetry.nextAttemptAt
 				),
 			item.pendingRetry?.delayReason &&
 				createElement(
 					Detail,
-					{ label: __('Delay reason', 'moda-interact') },
+					{ label: __('Delay reason', 'modainteract') },
 					item.pendingRetry.delayReason
 				),
 			item.pendingRetry &&
 				createElement(
 					Detail,
-					{ label: __('Attempts made', 'moda-interact') },
+					{ label: __('Attempts made', 'modainteract') },
 					item.pendingRetry.attemptsMade
 				)
 		),

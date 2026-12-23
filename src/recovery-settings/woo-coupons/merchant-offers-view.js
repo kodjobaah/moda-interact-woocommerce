@@ -5,11 +5,11 @@ const CHOICES = ['NONE', 'FIXED', 'AI_BEST_APPLICABLE'];
 
 function OfferChoices({ mode, disabled, onChange }) {
 	const labels = {
-		NONE: __('Do not offer a discount', 'moda-interact'),
-		FIXED: __('Specific discount', 'moda-interact'),
+		NONE: __('Do not offer a discount', 'modainteract'),
+		FIXED: __('Specific discount', 'modainteract'),
 		AI_BEST_APPLICABLE: __(
 			'AI-selected applicable discount',
-			'moda-interact'
+			'modainteract'
 		),
 	};
 	return createElement(
@@ -18,7 +18,7 @@ function OfferChoices({ mode, disabled, onChange }) {
 		createElement(
 			'legend',
 			{ className: 'screen-reader-text' },
-			__('Recovery offer', 'moda-interact')
+			__('Recovery offer', 'modainteract')
 		),
 		...CHOICES.map((value) =>
 			createElement(
@@ -82,7 +82,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 		return createElement(
 			'p',
 			{ role: 'status' },
-			__('Loading…', 'moda-interact')
+			__('Loading…', 'modainteract')
 		);
 	}
 	if (state.catalogueStatus !== 'READY') {
@@ -98,9 +98,9 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 				state.catalogueStatus === 'NOT_READY'
 					? __(
 							'Coupon synchronisation is pending or unavailable.',
-							'moda-interact'
+							'modainteract'
 						)
-					: __('Coupons could not be loaded.', 'moda-interact')
+					: __('Coupons could not be loaded.', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -109,7 +109,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 					className: 'button',
 					onClick: () => void controller.retryCoupons(),
 				},
-				__('Retry coupons', 'moda-interact')
+				__('Retry coupons', 'modainteract')
 			)
 		);
 	}
@@ -128,7 +128,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 			createElement(
 				'label',
 				null,
-				__('Search coupons', 'moda-interact'),
+				__('Search coupons', 'modainteract'),
 				createElement('input', {
 					type: 'search',
 					maxLength: 80,
@@ -140,7 +140,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 			createElement(
 				'button',
 				{ className: 'button', type: 'submit' },
-				__('Search', 'moda-interact')
+				__('Search', 'modainteract')
 			)
 		),
 		page?.items.length
@@ -153,14 +153,14 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 			: createElement(
 					'p',
 					{ role: 'status' },
-					__('No coupons found.', 'moda-interact')
+					__('No coupons found.', 'modainteract')
 				),
 		page
 			? createElement(
 					'nav',
 					{
 						className: 'moda-coupon-preview__pagination',
-						'aria-label': __('Browse coupons', 'moda-interact'),
+						'aria-label': __('Browse coupons', 'modainteract'),
 					},
 					createElement(
 						'button',
@@ -170,14 +170,14 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 							disabled: !state.history.length,
 							onClick: () => void controller.previous(),
 						},
-						__('Previous', 'moda-interact')
+						__('Previous', 'modainteract')
 					),
 					createElement(
 						'span',
 						null,
 						sprintf(
 							/* translators: 1: current catalogue page; 2: last page is unknown until final page. */
-							__('Page %1$s of %2$s', 'moda-interact'),
+							__('Page %1$s of %2$s', 'modainteract'),
 							String(state.history.length + 1),
 							page.hasMore
 								? '…'
@@ -192,7 +192,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 							disabled: !page.hasMore,
 							onClick: () => void controller.next(),
 						},
-						__('Next', 'moda-interact')
+						__('Next', 'modainteract')
 					)
 				)
 			: null,
@@ -201,7 +201,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 			{ role: 'status' },
 			sprintf(
 				/* translators: %s: total number of coupons selected, including across search pages. */
-				__('%s selected', 'moda-interact'),
+				__('%s selected', 'modainteract'),
 				String(state.selectedIds.length)
 			)
 		),
@@ -209,7 +209,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 			? createElement(
 					'p',
 					{ role: 'alert' },
-					__('Select at least one coupon.', 'moda-interact')
+					__('Select at least one coupon.', 'modainteract')
 				)
 			: null,
 		createElement(
@@ -217,7 +217,7 @@ function CatalogueControls({ state, controller, term, onTermChange }) {
 			{ className: 'moda-recovery-behaviour__hint' },
 			__(
 				'WooCommerce determines whether a coupon can be redeemed.',
-				'moda-interact'
+				'modainteract'
 			)
 		)
 	);
@@ -248,18 +248,18 @@ export function MerchantOffersView({
 				state.selectedIds.length > 0));
 	let message = null;
 	if (state.error === 'SAVED') {
-		message = __('Recovery behaviour saved.', 'moda-interact');
+		message = __('Recovery behaviour saved.', 'modainteract');
 	} else if (state.error) {
 		message =
 			state.error === 'INVALID_SELECTION' ||
 			state.error === 'SELECTION_LIMIT_EXCEEDED'
 				? __(
 						'Review the recovery settings and try again.',
-						'moda-interact'
+						'modainteract'
 					)
 				: __(
 						'Recovery behaviour could not be saved. Your edits are still visible.',
-						'moda-interact'
+						'modainteract'
 					);
 	}
 	return createElement(
@@ -272,7 +272,7 @@ export function MerchantOffersView({
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('Loading…', 'moda-interact')
+					__('Loading…', 'modainteract')
 				)
 			: null,
 		state.status === 'ERROR'
@@ -284,7 +284,7 @@ export function MerchantOffersView({
 						{ role: 'alert' },
 						__(
 							'Recovery settings could not be loaded. Refresh to retry.',
-							'moda-interact'
+							'modainteract'
 						)
 					),
 					createElement(
@@ -294,7 +294,7 @@ export function MerchantOffersView({
 							className: 'button',
 							onClick: () => void controller.refresh(),
 						},
-						__('Retry', 'moda-interact')
+						__('Retry', 'modainteract')
 					)
 				)
 			: null,
@@ -311,7 +311,7 @@ export function MerchantOffersView({
 					{ role: 'status' },
 					__(
 						'Effective settings include an administrator override',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -319,7 +319,7 @@ export function MerchantOffersView({
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('No discount will be offered.', 'moda-interact')
+					__('No discount will be offered.', 'modainteract')
 				)
 			: null,
 		ready && state.mode === 'AI_BEST_APPLICABLE'
@@ -328,7 +328,7 @@ export function MerchantOffersView({
 					{ role: 'status' },
 					__(
 						'This saves your preference; it does not send or redeem a coupon.',
-						'moda-interact'
+						'modainteract'
 					)
 				)
 			: null,
@@ -359,7 +359,7 @@ export function MerchantOffersView({
 							disabled: state.saving || !dirty,
 							onClick: () => controller.cancel(),
 						},
-						__('Discard changes', 'moda-interact')
+						__('Discard changes', 'modainteract')
 					),
 					createElement(
 						'button',
@@ -370,8 +370,8 @@ export function MerchantOffersView({
 							onClick: () => void controller.save(),
 						},
 						state.saving
-							? __('Saving…', 'moda-interact')
-							: __('Save recovery behaviour', 'moda-interact')
+							? __('Saving…', 'modainteract')
+							: __('Save recovery behaviour', 'modainteract')
 					)
 				)
 			: null

@@ -18,7 +18,7 @@ import {
 
 const languagesDirectory = resolve(import.meta.dirname, '../../languages');
 const sourceKeys = new Set(
-	poFromFile(join(languagesDirectory, 'moda-interact.pot'))
+	poFromFile(join(languagesDirectory, 'modainteract.pot'))
 		.filter((entry) => entry.id)
 		.map(originalKey)
 );
@@ -94,7 +94,7 @@ test('WOO-010 covers every current gettext key without untranslated English fall
 	]);
 	for (const { code } of locales) {
 		const entries = poFromFile(
-			join(languagesDirectory, `moda-interact-${code}.po`)
+			join(languagesDirectory, `modainteract-${code}.po`)
 		);
 		const translations = new Map(
 			entries
@@ -135,7 +135,7 @@ test('WOO-010 emits complete PHP gettext and WordPress JavaScript catalogues', (
 		);
 		for (const { code, save, php, billing, support } of locales) {
 			const mo = moEntries(
-				readFileSync(join(output, `moda-interact-${code}.mo`))
+				readFileSync(join(output, `modainteract-${code}.mo`))
 			);
 			assert.equal(
 				mo.get('This section is not yet available for WooCommerce.'),
@@ -146,7 +146,7 @@ test('WOO-010 emits complete PHP gettext and WordPress JavaScript catalogues', (
 			assert.equal(mo.get('Support'), support);
 			const json = JSON.parse(
 				readFileSync(
-					join(output, `moda-interact-${code}-moda-interact.json`),
+					join(output, `modainteract-${code}-moda-interact.json`),
 					'utf8'
 				)
 			);
@@ -174,11 +174,11 @@ test('WOO-010 rejects missing translations and broken printf placeholders', () =
 	for (const defect of ['missing', 'placeholder']) {
 		withOutput((directory) => {
 			copyFileSync(
-				join(languagesDirectory, 'moda-interact.pot'),
-				join(directory, 'moda-interact.pot')
+				join(languagesDirectory, 'modainteract.pot'),
+				join(directory, 'modainteract.pot')
 			);
 			const source = readFileSync(
-				join(languagesDirectory, 'moda-interact-fr_FR.po'),
+				join(languagesDirectory, 'modainteract-fr_FR.po'),
 				'utf8'
 			);
 			const broken =
@@ -192,7 +192,7 @@ test('WOO-010 rejects missing translations and broken printf placeholders', () =
 							'msgstr "Valeur effective : %s minutes"'
 						);
 			assert.notEqual(broken, source);
-			writeFileSync(join(directory, 'moda-interact-fr_FR.po'), broken);
+			writeFileSync(join(directory, 'modainteract-fr_FR.po'), broken);
 			assert.throws(
 				() =>
 					compileCatalogues({
@@ -209,7 +209,7 @@ test('WOO-010 retains the original gettext keys without new namespaces', () => {
 	for (const { code } of locales) {
 		const entries = parsePo(
 			readFileSync(
-				join(languagesDirectory, `moda-interact-${code}.po`),
+				join(languagesDirectory, `modainteract-${code}.po`),
 				'utf8'
 			)
 		);

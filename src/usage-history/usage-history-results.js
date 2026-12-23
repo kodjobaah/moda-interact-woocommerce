@@ -7,20 +7,20 @@ import { usageFormatters } from './usage-history-format';
 export function usageChargeLabel(value) {
 	switch (value) {
 		case 'LIFETIME_FREE_CREDITS':
-			return __('Lifetime Free credits', 'moda-interact');
+			return __('Lifetime Free credits', 'modainteract');
 		case 'INCLUDED_PLAN_ALLOWANCE':
-			return __('Included plan allowance', 'moda-interact');
+			return __('Included plan allowance', 'modainteract');
 		case 'PURCHASED_TOP_UP':
-			return __('Purchased top-up', 'moda-interact');
+			return __('Purchased top-up', 'modainteract');
 		case 'PROMOTIONAL_CREDITS':
-			return __('Promotional credits', 'moda-interact');
+			return __('Promotional credits', 'modainteract');
 		case 'NOT_APPLICABLE':
-			return __('Not applicable', 'moda-interact');
+			return __('Not applicable', 'modainteract');
 		case 'UNATTRIBUTED':
-			return __('Unattributed', 'moda-interact');
+			return __('Unattributed', 'modainteract');
 		default:
 			// v1 carries no attribution evidence; do not mislabel as UNATTRIBUTED.
-			return __('Not available', 'moda-interact');
+			return __('Not available', 'modainteract');
 	}
 }
 
@@ -49,16 +49,16 @@ export function UsageHistoryResults({ history, locale }) {
 		periodHeading = createElement(
 			'h2',
 			null,
-			__('Lifetime usage', 'moda-interact')
+			__('Lifetime usage', 'modainteract')
 		);
 	}
 	const headers = [
-		__('Event type', 'moda-interact'),
-		__('Recovery', 'moda-interact'),
-		__('Customer', 'moda-interact'),
-		__('Charged against', 'moda-interact'),
-		__('Quantity', 'moda-interact'),
-		__('Recorded at', 'moda-interact'),
+		__('Event type', 'modainteract'),
+		__('Recovery', 'modainteract'),
+		__('Customer', 'modainteract'),
+		__('Charged against', 'modainteract'),
+		__('Quantity', 'modainteract'),
+		__('Recorded at', 'modainteract'),
 	];
 	return createElement(
 		'section',
@@ -73,7 +73,7 @@ export function UsageHistoryResults({ history, locale }) {
 			createElement(
 				'p',
 				null,
-				__('Recorded usage', 'moda-interact'),
+				__('Recorded usage', 'modainteract'),
 				': ',
 				formatNumber(paging.totalQuantity)
 			)
@@ -82,7 +82,7 @@ export function UsageHistoryResults({ history, locale }) {
 			? createElement(
 					'p',
 					{ role: 'status' },
-					__('No recorded usage for this period.', 'moda-interact')
+					__('No recorded usage for this period.', 'modainteract')
 				)
 			: createElement(
 					'div',
@@ -122,9 +122,9 @@ export function UsageHistoryResults({ history, locale }) {
 										event.metric === 'RECOVERY_CONVERSATION'
 											? __(
 													'Recovery conversation',
-													'moda-interact'
+													'modainteract'
 												)
-											: __('Unavailable', 'moda-interact')
+											: __('Unavailable', 'modainteract')
 									),
 									createElement(
 										'td',
@@ -135,16 +135,16 @@ export function UsageHistoryResults({ history, locale }) {
 													{ href },
 													__(
 														'View recovery',
-														'moda-interact'
+														'modainteract'
 													)
 												)
-											: __('Unlinked', 'moda-interact')
+											: __('Unlinked', 'modainteract')
 									),
 									createElement(
 										'td',
 										{ dir: 'auto' },
 										source?.customerName ||
-											__('Unlinked', 'moda-interact')
+											__('Unlinked', 'modainteract')
 									),
 									createElement(
 										'td',
@@ -170,7 +170,7 @@ export function UsageHistoryResults({ history, locale }) {
 			'nav',
 			{
 				className: 'moda-usage__paging',
-				'aria-label': __('Usage history pages', 'moda-interact'),
+				'aria-label': __('Usage history pages', 'modainteract'),
 			},
 			createElement(
 				'span',
@@ -185,7 +185,7 @@ export function UsageHistoryResults({ history, locale }) {
 					disabled: state.page <= 1,
 					onClick: () => history.setPage(state.page - 1),
 				},
-				__('Previous', 'moda-interact')
+				__('Previous', 'modainteract')
 			),
 			createElement(
 				'button',
@@ -195,7 +195,7 @@ export function UsageHistoryResults({ history, locale }) {
 					disabled: state.page * state.pageSize >= paging.total,
 					onClick: () => history.setPage(state.page + 1),
 				},
-				__('Next', 'moda-interact')
+				__('Next', 'modainteract')
 			)
 		)
 	);

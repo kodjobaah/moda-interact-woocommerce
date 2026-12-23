@@ -55,7 +55,7 @@ final class PluginTest extends TestCase {
 			$GLOBALS['moda_interact_initial_hooks']['plugins_loaded']
 		);
 		Plugin::load_textdomain();
-		self::assertSame( 'moda-interact', $GLOBALS['moda_interact_loaded_textdomain'] );
+		self::assertSame( 'modainteract', $GLOBALS['moda_interact_loaded_textdomain'] );
 	}
 
 	public function test_declares_hpos_compatibility_before_woocommerce_initializes(): void {
@@ -237,7 +237,7 @@ final class PluginTest extends TestCase {
 		self::assertSame( array( 'moda-interact' ), $GLOBALS['moda_interact_enqueued_scripts'] );
 		self::assertSame( array( 'moda-interact' ), $GLOBALS['moda_interact_enqueued_styles'] );
 		self::assertSame(
-			array( array( 'moda-interact', 'moda-interact', dirname( __DIR__ ) . '/languages' ) ),
+			array( array( 'moda-interact', 'modainteract', dirname( __DIR__ ) . '/languages' ) ),
 			$GLOBALS['moda_interact_script_translations']
 		);
 		self::assertSame( 'before', $GLOBALS['moda_interact_inline_scripts'][0][2] );

@@ -43,7 +43,7 @@ final class CheckoutConsentCheckbox {
 		$switched = function_exists( 'switch_to_locale' ) && $locale !== get_locale()
 			? switch_to_locale( $locale ) : false;
 		try {
-			$text = __( 'Send me WhatsApp shopping updates, reminders and offers.', 'moda-interact' );
+			$text = __( 'Send me WhatsApp shopping updates, reminders and offers.', 'modainteract' );
 		} finally {
 			if ( $switched ) restore_previous_locale();
 		}

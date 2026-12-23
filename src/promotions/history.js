@@ -8,15 +8,15 @@ const display = (value) =>
 
 function historyStatus(status) {
 	const values = {
-		SELECTED: __('Selected', 'moda-interact'),
-		USED: __('Used', 'moda-interact'),
-		EXHAUSTED: __('Exhausted', 'moda-interact'),
-		EXPIRED: __('Expired', 'moda-interact'),
-		CLOSED: __('Closed', 'moda-interact'),
-		NO_LONGER_ELIGIBLE: __('No longer eligible', 'moda-interact'),
-		REOPENED: __('Reopened', 'moda-interact'),
+		SELECTED: __('Selected', 'modainteract'),
+		USED: __('Used', 'modainteract'),
+		EXHAUSTED: __('Exhausted', 'modainteract'),
+		EXPIRED: __('Expired', 'modainteract'),
+		CLOSED: __('Closed', 'modainteract'),
+		NO_LONGER_ELIGIBLE: __('No longer eligible', 'modainteract'),
+		REOPENED: __('Reopened', 'modainteract'),
 	};
-	return values[status] ?? __('Unavailable', 'moda-interact');
+	return values[status] ?? __('Unavailable', 'modainteract');
 }
 
 /**
@@ -47,12 +47,12 @@ export function PromotionHistory({
 				createElement(
 					'span',
 					{ className: 'moda-promotions__eyebrow' },
-					__('Promotion history', 'moda-interact')
+					__('Promotion history', 'modainteract')
 				),
 				createElement(
 					'h2',
 					null,
-					__('Promotion history', 'moda-interact')
+					__('Promotion history', 'modainteract')
 				)
 			),
 			createElement(
@@ -87,7 +87,7 @@ export function PromotionHistory({
 								null,
 								sprintf(
 									/* translators: %s: total promotional credits granted. */
-									__('Granted %s', 'moda-interact'),
+									__('Granted %s', 'modainteract'),
 									formatQuantity(entry.quantityGranted)
 								)
 							),
@@ -96,7 +96,7 @@ export function PromotionHistory({
 								null,
 								sprintf(
 									/* translators: %s: promotional credits consumed. */
-									__('Used %s', 'moda-interact'),
+									__('Used %s', 'modainteract'),
 									formatQuantity(entry.committedQuantity)
 								)
 							),
@@ -105,7 +105,7 @@ export function PromotionHistory({
 								null,
 								sprintf(
 									/* translators: %s: promotional credits remaining. */
-									__('Remaining %s', 'moda-interact'),
+									__('Remaining %s', 'modainteract'),
 									formatQuantity(entry.remainingQuantity)
 								)
 							),
@@ -114,7 +114,7 @@ export function PromotionHistory({
 								null,
 								sprintf(
 									/* translators: %s: last promotion-selection date. */
-									__('Selected %s', 'moda-interact'),
+									__('Selected %s', 'modainteract'),
 									entry.lastSelectedAt
 										? formatDate(entry.lastSelectedAt)
 										: '—'
@@ -125,7 +125,7 @@ export function PromotionHistory({
 								null,
 								sprintf(
 									/* translators: %s: promotion expiry date. */
-									__('Expires %s', 'moda-interact'),
+									__('Expires %s', 'modainteract'),
 									formatDate(entry.expiresAt)
 								)
 							)
@@ -135,7 +135,7 @@ export function PromotionHistory({
 			: createElement(
 					'p',
 					{ className: 'moda-promotions__empty' },
-					__('No promotion history.', 'moda-interact')
+					__('No promotion history.', 'modainteract')
 				),
 		createElement(PromotionPager, { page, totalPages, onPage })
 	);

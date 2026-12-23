@@ -10,13 +10,13 @@ import { __ } from '@wordpress/i18n';
 export function DetailSectionState({ state, emptyMessage }) {
 	let message = __(
 		'This section is not yet available for WooCommerce.',
-		'moda-interact'
+		'modainteract'
 	);
 	if (state === 'LOADING') {
-		message = __('Loading recoveries…', 'moda-interact');
+		message = __('Loading recoveries…', 'modainteract');
 	}
 	if (state === 'ERROR') {
-		message = __('This section could not be loaded.', 'moda-interact');
+		message = __('This section could not be loaded.', 'modainteract');
 	}
 	if (state === 'EMPTY') {
 		message = emptyMessage;

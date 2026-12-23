@@ -34,22 +34,22 @@ export function CustomerRecoverySelectionPanel() {
 	if (record?.suppressionReason === 'CUSTOMER_STOP') {
 		status = __(
 			'Customer STOP blocks all WhatsApp contact.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (record?.suppressionReason === 'MERCHANT_OPT_OUT') {
 		status = __(
 			'Merchant recovery suppression is active.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else if (record?.phoneEligibleForRecovery) {
 		status = __(
 			'Customer phone is eligible for recovery selection.',
-			'moda-interact'
+			'modainteract'
 		);
 	} else {
 		status = __(
 			'Customer phone is not eligible for recovery.',
-			'moda-interact'
+			'modainteract'
 		);
 	}
 	return createElement(
@@ -62,14 +62,14 @@ export function CustomerRecoverySelectionPanel() {
 		createElement(
 			'h2',
 			{ id: 'moda-recovery-selection-heading' },
-			__('Customer recovery selection', 'moda-interact')
+			__('Customer recovery selection', 'modainteract')
 		),
 		createElement(
 			'p',
 			null,
 			__(
 				'Select an existing customer phone by international digits without +. Merchant selection never grants WhatsApp consent.',
-				'moda-interact'
+				'modainteract'
 			)
 		),
 		createElement(
@@ -78,7 +78,7 @@ export function CustomerRecoverySelectionPanel() {
 			createElement(
 				'label',
 				{ htmlFor: 'moda-recovery-phone' },
-				__('Customer phone', 'moda-interact')
+				__('Customer phone', 'modainteract')
 			),
 			createElement(
 				'div',
@@ -103,7 +103,7 @@ export function CustomerRecoverySelectionPanel() {
 						className: 'button',
 						disabled: busy || !isCanonicalPhone(phone),
 					},
-					__('Look up phone', 'moda-interact')
+					__('Look up phone', 'modainteract')
 				)
 			)
 		),
@@ -122,10 +122,10 @@ export function CustomerRecoverySelectionPanel() {
 						'p',
 						{ role: 'status' },
 						record.consentDecision === 'GRANTED'
-							? __('WhatsApp consent: granted', 'moda-interact')
+							? __('WhatsApp consent: granted', 'modainteract')
 							: __(
 									'WhatsApp consent: not granted',
-									'moda-interact'
+									'modainteract'
 								)
 					),
 					createElement('p', { role: 'status' }, status),
@@ -136,11 +136,11 @@ export function CustomerRecoverySelectionPanel() {
 								state.outcome === 'duplicate'
 									? __(
 											'Selection was already recorded.',
-											'moda-interact'
+											'modainteract'
 										)
 									: __(
 											'Customer recovery selection updated.',
-											'moda-interact'
+											'modainteract'
 										)
 							)
 						: null,
@@ -155,7 +155,7 @@ export function CustomerRecoverySelectionPanel() {
 								disabled: busy || record.suppressed,
 								onClick: () => onAction('SUPPRESS'),
 							},
-							__('Suppress recovery', 'moda-interact')
+							__('Suppress recovery', 'modainteract')
 						),
 						createElement(
 							'button',
@@ -165,20 +165,20 @@ export function CustomerRecoverySelectionPanel() {
 								disabled: busy || !record.canReenable,
 								onClick: () => onAction('REENABLE'),
 							},
-							__('Re-enable recovery', 'moda-interact')
+							__('Re-enable recovery', 'modainteract')
 						)
 					),
 					createElement(
 						'label',
 						{ htmlFor: 'moda-recovery-evidence' },
-						__('External support ticket reference', 'moda-interact')
+						__('External support ticket reference', 'modainteract')
 					),
 					createElement(
 						'p',
 						null,
 						__(
 							'Keep the ticket in your own records; Moda does not store this reference.',
-							'moda-interact'
+							'modainteract'
 						)
 					),
 					createElement('input', {
@@ -209,7 +209,7 @@ export function CustomerRecoverySelectionPanel() {
 						}),
 						__(
 							'I confirm the customer requested STOP outside WhatsApp.',
-							'moda-interact'
+							'modainteract'
 						)
 					),
 					createElement(
@@ -224,7 +224,7 @@ export function CustomerRecoverySelectionPanel() {
 								!isTicketReference(reference),
 							onClick: () => onAction('RECORD_CUSTOMER_STOP'),
 						},
-						__('Record customer STOP', 'moda-interact')
+						__('Record customer STOP', 'modainteract')
 					)
 				)
 			: null

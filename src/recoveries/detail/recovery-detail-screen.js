@@ -13,17 +13,17 @@ import { CheckoutContextPanel } from './context/checkout-context-panel';
  */
 function unavailableDetailMessage(recoveryId, status) {
 	if (recoveryId === null || status === 'NOT_FOUND') {
-		return __('Recovery unavailable.', 'moda-interact');
+		return __('Recovery unavailable.', 'modainteract');
 	}
 	if (status === 'LOADING') {
-		return __('Loading recoveries…', 'moda-interact');
+		return __('Loading recoveries…', 'modainteract');
 	}
 	if (status === 'ERROR') {
-		return __('This section could not be loaded.', 'moda-interact');
+		return __('This section could not be loaded.', 'modainteract');
 	}
 	return __(
 		'This section is not yet available for WooCommerce.',
-		'moda-interact'
+		'modainteract'
 	);
 }
 
@@ -56,7 +56,7 @@ export function RecoveryDetailScreen({
 		createElement(
 			'a',
 			{ className: 'moda-recovery-detail__back', href: route.listHref },
-			__('Back to recoveries', 'moda-interact')
+			__('Back to recoveries', 'modainteract')
 		),
 		createElement(RecoveryDetailHeader, { detail }),
 		!detail

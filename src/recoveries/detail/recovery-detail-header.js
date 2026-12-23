@@ -7,7 +7,7 @@ function SummaryField({ label, value }) {
 		'div',
 		null,
 		createElement('dt', null, label),
-		createElement('dd', null, value ?? __('Unavailable', 'moda-interact'))
+		createElement('dd', null, value ?? __('Unavailable', 'modainteract'))
 	);
 }
 
@@ -18,14 +18,14 @@ function SummaryField({ label, value }) {
  */
 export function RecoveryDetailHeader({ detail = null }) {
 	const name =
-		detail?.customerName || __('Recovery details', 'moda-interact');
+		detail?.customerName || __('Recovery details', 'modainteract');
 	return createElement(
 		'header',
 		{ className: 'moda-recovery-detail__header' },
 		createElement(
 			'div',
 			{ className: 'moda-recovery-detail__customer' },
-			createElement('p', null, __('Recovery details', 'moda-interact')),
+			createElement('p', null, __('Recovery details', 'modainteract')),
 			createElement(
 				'h1',
 				{ id: 'moda-recovery-detail-heading', dir: 'auto' },
@@ -49,11 +49,11 @@ export function RecoveryDetailHeader({ detail = null }) {
 			'dl',
 			{ className: 'moda-recovery-detail__summary' },
 			createElement(SummaryField, {
-				label: __('Checkout value', 'moda-interact'),
+				label: __('Checkout value', 'modainteract'),
 				value: detail?.checkoutValue,
 			}),
 			createElement(SummaryField, {
-				label: __('Status', 'moda-interact'),
+				label: __('Status', 'modainteract'),
 				value: detail?.status
 					? createElement(
 							Fragment,
@@ -69,7 +69,7 @@ export function RecoveryDetailHeader({ detail = null }) {
 										null,
 										__(
 											'The shopper returned to checkout, so automated reminders stopped.',
-											'moda-interact'
+											'modainteract'
 										)
 									)
 								: null
@@ -77,7 +77,7 @@ export function RecoveryDetailHeader({ detail = null }) {
 					: null,
 			}),
 			createElement(SummaryField, {
-				label: __('Started', 'moda-interact'),
+				label: __('Started', 'modainteract'),
 				value: detail?.startedAt,
 			})
 		)
