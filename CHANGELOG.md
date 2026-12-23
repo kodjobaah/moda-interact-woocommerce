@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Preserve WhatsApp consent when shoppers correct their billing phone during checkout, and record later unchecks and fresh opt-ins in order.
+
 ## 0.1.2
 
 - Include the GPLv3 license and link to the plugin source and build instructions.

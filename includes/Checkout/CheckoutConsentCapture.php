@@ -111,7 +111,7 @@ final class CheckoutConsentCapture {
 		if ( ! ( $this->eligibility ?? new CheckoutConsentEligibility() )->eligibleForPresentation() ) return;
 		wp_enqueue_script( 'moda-woo-consent-classic',
 			plugins_url( 'assets/js/checkout-consent-classic.js', MODA_INTERACT_MAIN_PLUGIN_FILE ),
-			array( 'jquery' ), '1.0.1', true );
+			array( 'jquery' ), '1.0.3', true );
 	}
 
 	public function classicReview( mixed $posted ): void {
@@ -135,7 +135,7 @@ final class CheckoutConsentCapture {
 		$selection = array_key_exists( CheckoutConsentCheckbox::CLASSIC_FIELD, $fields );
 		// The checkbox may be checked programmatically from a verified status.
 		// A routine Woo checkout refresh must NEVER turn that display state into
-		// a new GRANT. Only our direct change handler adds these action markers.
+		// a new GRANT. The action marker represents a deliberate checkout choice.
 		$grant = $selection && ( $fields['moda_interact_whatsapp_recovery_checked_action'] ?? null ) === '1';
 		if ( ! $grant ) {
 			// A missing/unselected checkbox, forged legacy uncheck marker or
@@ -148,7 +148,8 @@ final class CheckoutConsentCapture {
 			return;
 		}
 		$this->observe( 'CLASSIC', true, $fields['billing_phone'],
-			CheckoutConsentPhone::verifiedCountry( $fields['billing_country'] ?? null ), true );
+			CheckoutConsentPhone::verifiedCountry( $fields['billing_country'] ?? null ), true,
+			selection_id: $fields['moda_interact_whatsapp_recovery_selection'] ?? null );
 
 	}
 
@@ -182,9 +183,14 @@ final class CheckoutConsentCapture {
 
 	/** Session observation, transition deduplication and monotonic event identity. */
 	public function observe( string $mode, bool $checked, mixed $phone, ?string $country,
-		bool $verified, bool $explicit_uncheck = false, ?string $store_choice_id = null ): bool {
+		bool $verified, bool $explicit_uncheck = false, ?string $store_choice_id = null,
+		mixed $selection_id = null ): bool {
 		$this->lastFailureReason = 'capture_observe_unclassified';
 		if ( ! $verified ) return $this->rejected( 'capture_observe_unverified_context' );
+		if ( null !== $selection_id && ( ! $checked || ! is_string( $selection_id ) ||
+			! preg_match( '/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/D', $selection_id ) ) ) {
+			return $this->rejected( 'capture_observe_selection_invalid' );
+		}
 		if ( ! in_array( $mode, array( 'CLASSIC', 'BLOCKS' ), true ) ) {
 			return $this->rejected( 'capture_observe_invalid_mode' );
 		}
@@ -219,50 +225,65 @@ final class CheckoutConsentCapture {
 				'canonicalPhone' => $canonical, 'checked' => false,
 				'awaitingNeutralSelection' => $prior_identity,
 				'observedAt' => null, 'pending' => null );
-			$session->set( self::SESSION_FIELD, $state );
 			// For a new session, accept a deliberate checked request from the
 			// initially unchecked control only if no previous session identity existed.
 			if ( $checked && $prior_identity ) {
+				$this->rememberStoreChoice( $state, $store_choice_id, true );
+				$session->set( self::SESSION_FIELD, $state );
 				return $this->rejected( 'capture_observe_context_change_requires_neutral' );
 			}
+			$session->set( self::SESSION_FIELD, $state );
 		}
-		if ( $state['canonicalPhone'] !== $canonical ) {
-			if ( is_array( $state['pending'] ?? null ) ) $this->publisher->cancelPending( $state['pending'] );
-			// A changed phone is never covered by an older grant: require a new
-			// unchecked -> checked transition on the newly observed recipient.
+		$replayed = $this->replayedStoreChoice( $state, $store_choice_id, $checked );
+		if ( null !== $replayed ) {
+			return $state['canonicalPhone'] === $canonical ? $replayed
+				: $this->rejected( 'capture_observe_store_choice_stale_replay' );
+		}
+		if ( null !== $store_choice_id ) {
+			$receipts = $state['storeChoiceReceipts'] ?? array();
+			// Keep room for the live choice and a withdrawal. A replay of a
+			// rejected check must never become a new grant after the reset.
+			if ( $checked && is_array( $receipts ) &&
+				count( $receipts ) >= self::MAX_STORE_CHOICE_RECEIPTS - 2 ) {
+				return $this->rejected( 'capture_observe_store_choice_history_full' );
+			}
+		}
+		$selection = $state['selection'] ?? null;
+		$same_selection = null !== $selection_id &&
+			is_array( $selection ) && ( $selection['id'] ?? null ) === $selection_id;
+		if ( $checked && $same_selection && ! $state['checked'] ) {
+			return $this->rejected( 'capture_observe_selection_withdrawn' );
+		}
+		$continuing = $checked && $same_selection;
+		$phone_changed = $state['canonicalPhone'] !== $canonical;
+		if ( $phone_changed && ! $continuing ) {
+			if ( is_array( $state['pending'] ?? null ) ) {
+				$this->publisher->cancelPending( $state['pending'] );
+				$this->rememberStoreChoice( $state, $state['pendingStoreChoiceId'] ?? null,
+					'GRANT' === ( $state['pending']['decision'] ?? null ) );
+			}
+			// No matching checkout selection can authorise this phone.
 			$state['canonicalPhone'] = $canonical;
 			$state['checked'] = false;
 			$state['awaitingNeutralSelection'] = true;
 			$this->proof->clearCurrent();
 			$state['pending'] = null;
-			// No request receipt may cross a change of the recipient.
-			unset( $state['storeChoiceReceipts'], $state['pendingStoreChoiceId'] );
+			unset( $state['pendingStoreChoiceId'] );
+			$this->rememberStoreChoice( $state, $store_choice_id, $checked );
 			$session->set( self::SESSION_FIELD, $state );
 			return $this->rejected( 'capture_observe_phone_change_requires_neutral' );
 		}
 		if ( ! empty( $state['awaitingNeutralSelection'] ) ) {
 			// A stale checked/withdraw value from another tab is not a fresh
 			// decision for a changed account or billing number.
-			if ( $checked ) return $this->rejected( 'capture_observe_neutral_selection_required' );
+			if ( $checked ) {
+				$this->rememberStoreChoice( $state, $store_choice_id, true );
+				$session->set( self::SESSION_FIELD, $state );
+				return $this->rejected( 'capture_observe_neutral_selection_required' );
+			}
 			$state['awaitingNeutralSelection'] = false;
 			$session->set( self::SESSION_FIELD, $state );
 			return $this->rejected( 'capture_observe_neutral_selection_observed' );
-		}
-		// A Store API request ID is one explicit checkbox action, never a
-		// surrogate for shopper identity. Status reads and checkout draft hooks
-		// do not provide one and therefore retain their old deduplication rules.
-		$replayed = $this->replayedStoreChoice( $state, $store_choice_id, $checked );
-		if ( null !== $replayed ) return $replayed;
-		if ( null !== $store_choice_id ) {
-			$receipts = $state['storeChoiceReceipts'] ?? array();
-			// Reserve space for the current GRANT and a pending retry's ID.
-			// Never evict a prior choice to admit a fresh GRANT. A deliberate
-			// withdrawal must still be possible after saturation; because no
-			// further grants are admitted, its one receipt remains bounded.
-			if ( $checked && is_array( $receipts ) &&
-				count( $receipts ) >= self::MAX_STORE_CHOICE_RECEIPTS - 2 ) {
-				return $this->rejected( 'capture_observe_store_choice_history_full' );
-			}
 		}
 		if ( ! $checked ) {
 			// Unchecked is the *initial/default* state on a new checkout. Classic
@@ -322,11 +343,14 @@ final class CheckoutConsentCapture {
 			$session->set( self::SESSION_FIELD, $state );
 			return $this->accepted();
 		}
-		if ( $state['checked'] ) {
+		if ( $state['checked'] && ! $phone_changed ) {
 			// Lost-ACK replay: retry the SAME event body and ID.
 			if ( is_array( $state['pending'] ?? null ) ) {
 				if ( $this->publisher->publish( $state['pending'], false ) ) {
 					$this->proof->rememberGrant( $state['pending'] );
+					if ( is_array( $state['selection'] ?? null ) ) {
+						$state['selection']['confirmedEventId'] = $state['pending']['eventId'];
+					}
 					$this->rememberStoreChoice( $state, $state['pendingStoreChoiceId'] ?? null, true );
 					$this->rememberStoreChoice( $state, $store_choice_id, true );
 					$state['pending'] = null;
@@ -340,6 +364,11 @@ final class CheckoutConsentCapture {
 			// Blocks control has received a *new*, explicit Store API choice.
 			// Only this action may create fresh evidence. Classic/draft refreshes
 			// remain deduplicated and status reads never reset session state.
+			if ( $continuing ) {
+				$this->rememberStoreChoice( $state, $store_choice_id, true );
+				$session->set( self::SESSION_FIELD, $state );
+				return $this->accepted();
+			}
 			if ( 'BLOCKS' !== $mode || null === $store_choice_id ) {
 				return $this->rejected( 'capture_observe_grant_already_checked' );
 			}
@@ -349,34 +378,73 @@ final class CheckoutConsentCapture {
 		if ( ! ( $this->eligibility ?? new CheckoutConsentEligibility() )->eligible() ) {
 			return $this->rejected( 'capture_observe_installation_ineligible' );
 		}
-		// Never construct a positive event from an unchecked default or a phone match.
-		$observed_at = $this->timestamp( $state['observedAt'] ?? null );
+		// An edited recipient uses the original selection time so the edit
+		// cannot supersede a newer withdrawal for that recipient.
+		$observed_at = $continuing ? $selection['observedAt'] : $this->timestamp( $state['observedAt'] ?? null );
 		if ( null === $observed_at ) {
 			return $this->rejected( 'capture_observe_grant_timestamp_unavailable' );
 		}
-		$ui = CheckoutConsentCheckbox::disclosure();
-		$disclosure = array( 'version' => $ui['version'], 'locale' => $ui['locale'],
-			'text' => $ui['text'] );
+		if ( $continuing ) {
+			$disclosure = $selection['disclosure'];
+		} else {
+			$ui = CheckoutConsentCheckbox::disclosure();
+			$disclosure = array( 'version' => $ui['version'], 'locale' => $ui['locale'], 'text' => $ui['text'] );
+		}
+		// Returning to a previously used number replays its original event
+		// rather than creating another decision at the same selection time.
+		$recipient_events = $continuing ? ( $selection['recipientEvents'] ?? array() ) : array();
+		$confirmed_event_id = $continuing ? ( $selection['confirmedEventId'] ?? null ) : null;
+		$recipient = 'phone:' . $canonical;
+		if ( ! isset( $recipient_events[ $recipient ] ) &&
+			count( $recipient_events ) >= self::MAX_STORE_CHOICE_RECEIPTS ) {
+			return $this->rejected( 'capture_observe_store_choice_history_full' );
+		}
+		$prior_event = $recipient_events[ $recipient ] ?? null;
+		$prior_event_id = is_array( $prior_event ) ? $prior_event['eventId'] : $prior_event;
 		$event = array(
 			'schemaVersion' => 'woo.whatsapp-consent.v2',
-			'eventId' => 'woo-consent-' . bin2hex( random_bytes( 16 ) ),
+			'eventId' => $prior_event_id ?? ( 'woo-consent-' . bin2hex( random_bytes( 16 ) ) ),
 			'decision' => 'GRANT',
 			'canonicalPhone' => $canonical,
 			'occurredAt' => $observed_at,
 			'disclosure' => $disclosure,
 		);
+		if ( is_array( $prior_event ) && isset( $prior_event['continuedFromEventId'] ) ) {
+			// A replay must reproduce the exact original payload.
+			$event['continuedFromEventId'] = $prior_event['continuedFromEventId'];
+		} elseif ( $continuing && null === $prior_event ) {
+			$previous = $recipient_events[ 'phone:' . $state['canonicalPhone'] ] ?? null;
+			$previous_id = $confirmed_event_id ?? ( is_array( $previous ) ? $previous['eventId'] : $previous );
+			if ( ! CheckoutKey::valid( $previous_id ) ) {
+				return $this->rejected( 'capture_observe_continuation_unavailable' );
+			}
+			$event['continuedFromEventId'] = $previous_id;
+		}
 		if ( is_array( $state['pending'] ?? null ) ) {
 			$this->publisher->cancelPending( $state['pending'] );
 			$this->rememberStoreChoice( $state, $state['pendingStoreChoiceId'] ?? null,
 				'GRANT' === ( $state['pending']['decision'] ?? null ) );
 		}
+		if ( $phone_changed ) {
+			$this->proof->clearCurrent();
+			$state['canonicalPhone'] = $canonical;
+		}
+		$recipient_events[ $recipient ] = isset( $event['continuedFromEventId'] )
+			? array( 'eventId' => $event['eventId'], 'continuedFromEventId' => $event['continuedFromEventId'] )
+			: $event['eventId'];
 		$state['checked'] = $checked;
 		$state['observedAt'] = $observed_at;
+		$state['selection'] = null === $selection_id ? null
+			: array( 'id' => $selection_id, 'observedAt' => $observed_at, 'disclosure' => $disclosure,
+				'recipientEvents' => $recipient_events, 'confirmedEventId' => $confirmed_event_id );
 		$state['pending'] = $event;
 		$state['pendingStoreChoiceId'] = $store_choice_id;
 		$session->set( self::SESSION_FIELD, $state );
-		if ( $this->publisher->publish( $event ) ) {
+		if ( $this->publisher->publish( $event, checkout_replay: null !== $prior_event ) ) {
 			$this->proof->rememberGrant( $event );
+			if ( null !== $state['selection'] ) {
+				$state['selection']['confirmedEventId'] = $event['eventId'];
+			}
 			$this->rememberStoreChoice( $state, $store_choice_id, true );
 			$state['pending'] = null;
 			unset( $state['pendingStoreChoiceId'] );
@@ -451,6 +519,13 @@ final class CheckoutConsentCapture {
 		// replaying it after a newer GRANT must not revoke that newer decision.
 		$replayed = $this->replayedStoreChoice( $state, $store_choice_id, false );
 		if ( null !== $replayed ) return $replayed;
+		// A deliberate uncheck can clear the same checkout's neutral-selection
+		// requirement. A hosted withdrawal still needs matching consent evidence.
+		$neutral_observed = ! empty( $state['awaitingNeutralSelection'] );
+		if ( $neutral_observed ) {
+			$state['awaitingNeutralSelection'] = false;
+			$session->set( self::SESSION_FIELD, $state );
+		}
 		$pending = $state['pending'] ?? null;
 		if ( is_array( $pending ) && 'GRANT' === ( $pending['decision'] ?? null ) ) {
 			// The shopper has explicitly unchecked after a GRANT with no durable
@@ -479,6 +554,11 @@ final class CheckoutConsentCapture {
 			$event = $pending;
 		} else {
 			$proof = $this->proof->forCurrentShopper( $canonical );
+			if ( null === $proof && $neutral_observed ) {
+				$this->rememberUnverifiedWithdrawal( $state, $store_choice_id );
+				$session->set( self::SESSION_FIELD, $state );
+				return $this->rejected( 'capture_observe_neutral_selection_observed' );
+			}
 			if ( null === $proof ) return $this->rejected( 'capture_withdraw_proof_unavailable' );
 			if ( ! $this->status->confirmed( $proof ) ) {
 				return $this->rejected( 'capture_withdraw_status_unconfirmed' );
@@ -571,6 +651,10 @@ final class CheckoutConsentCapture {
 	public function endCheckout(): void {
 		$session = function_exists( 'WC' ) ? ( WC()->session ?? null ) : null;
 		if ( $session ) {
+			$pending = $session->get( self::SESSION_FIELD )['pending'] ?? null;
+			if ( is_array( $pending ) && isset( $pending['continuedFromEventId'] ) ) {
+				$this->publisher->cancelPending( $pending );
+			}
 			$session->set( self::SESSION_FIELD, null );
 				// A guest proof cannot survive checkout/cart completion.
 			$this->proof->clearSession();

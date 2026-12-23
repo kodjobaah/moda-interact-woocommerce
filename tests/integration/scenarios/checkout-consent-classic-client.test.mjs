@@ -332,7 +332,7 @@ test('Classic consent UI remains interactive during status failures and never st
 	);
 });
 
-test('Classic pre-phone checkbox choice survives first billing entry without auto-grant', async () => {
+test('Classic keeps one deliberate selection across phone entry and corrections', async () => {
 	const body = {};
 	const document = { body };
 	const listeners = new Map();
@@ -340,6 +340,8 @@ test('Classic pre-phone checkbox choice survives first billing entry without aut
 	let phone = '';
 	const country = 'GB';
 	const calls = [];
+	const grants = [];
+	const markers = new Map();
 	const checkout = {
 		length: 1,
 		first() {
@@ -355,10 +357,16 @@ test('Classic pre-phone checkbox choice survives first billing entry without aut
 			if (selector.includes('billing_country')) {
 				return { val: () => country };
 			}
-			return { remove() {} };
+			return {
+				remove() {
+					for (const [name] of markers) {
+						if (selector.includes(name)) markers.delete(name);
+					}
+				},
+			};
 		},
 	};
-	function jQuery(target) {
+	function jQuery(target, props) {
 		if (target === body) {
 			return {
 				on(name, selector, callback) {
@@ -367,7 +375,21 @@ test('Classic pre-phone checkbox choice survives first billing entry without aut
 						callback || selector
 					);
 				},
-				trigger() {},
+				trigger(name) {
+					if (
+						name === 'update_checkout' &&
+						markers.has(
+							'moda_interact_whatsapp_recovery_checked_action'
+						)
+					) {
+						grants.push({
+							phone,
+							selection: markers.get(
+								'moda_interact_whatsapp_recovery_selection'
+							),
+						});
+					}
+				},
 			};
 		}
 		if (target === document) {
@@ -384,7 +406,7 @@ test('Classic pre-phone checkbox choice survives first billing entry without aut
 			return { closest: () => checkout };
 		}
 		if (target === '<input>') {
-			return { appendTo() {} };
+			return { appendTo: () => markers.set(props.name, props.value) };
 		}
 		if (target === 'input[name="moda_interact_whatsapp_recovery_opt_in"]') {
 			return {
@@ -433,6 +455,7 @@ test('Classic pre-phone checkbox choice survives first billing entry without aut
 	box.checked = true;
 	changeChoice.call(box, { originalEvent: { isTrusted: true } });
 	assert.equal(box.checked, true);
+	assert.equal(grants.length, 0, 'Consent waits for a phone');
 	phone = '+447400123456';
 	changeBilling();
 	await new Promise((done) => setTimeout(done, 30));
@@ -444,14 +467,30 @@ test('Classic pre-phone checkbox choice survives first billing entry without aut
 	assert.equal(
 		calls.every((url) => url === '/status'),
 		true,
-		'Phone update never writes GRANT'
+		'Classic uses the protected checkout review hook for writes'
 	);
+	phone = '+44 (7400) 123-456';
+	changeBilling();
+	await new Promise((done) => setTimeout(done, 30));
+	assert.equal(
+		box.checked,
+		true,
+		'Formatting the same phone keeps the check'
+	);
+	assert.equal(grants.length, 1, 'Formatting does not send a second grant');
+
 	phone = '+447400123457';
 	changeBilling();
 	await new Promise((done) => setTimeout(done, 30));
 	assert.equal(
 		box.checked,
-		false,
-		'Subsequent phone change cannot inherit prior choice'
+		true,
+		'The shopper still has the choice they made'
 	);
+	assert.deepEqual(
+		grants.map((grant) => grant.phone),
+		['+447400123456', '+447400123457']
+	);
+	assert.ok(grants[0].selection);
+	assert.equal(grants[1].selection, grants[0].selection);
 });

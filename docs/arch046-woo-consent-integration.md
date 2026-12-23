@@ -305,21 +305,26 @@ status read for verified permission; a successful REVOKE updates the server
 state. A rejected GRANT leaves the UI checked but cannot create permission; a
 rejected REVOKE leaves the UI unchecked but cannot remove a prior grant. An
 ambiguous transport outcome is not evidence of either success or failure and
-must be reverified on a subsequent checkout read. A change from an established phone to a different phone clears the
-old local choice without sending a new action. A deliberate choice made
-_before any phone is available_ stays visually selected during the first
-billing-phone entry and Woo re-renders. That earlier visual choice is not
-silently published as a GRANT when the phone appears: publishing requires a
-fresh deliberate checkbox check with the current phone established. A
-returning guest in a different browser/incognito session has no local
+must be reverified on a subsequent checkout read. A deliberate checkbox choice
+persists while the shopper edits the same checkout. Once Woo has a valid
+billing phone, the protected consent handler can apply that choice to that
+recipient. A corrected phone uses separate evidence with the original
+selection time and disclosure. The request references an earlier grant from
+the same checkout selection. The hosted API verifies that grant and the order
+of both recipients' decisions. A correction can be recorded after the initial
+publication window as long as the shopper's selection is still active and a
+newer withdrawal has not superseded it. Formatting and checkout re-renders
+preserve the original decision. A returning guest in a different browser or
+incognito session has no local
 shopper-bound proof, even if Woo restores their address; only the accepted
 API-006 proof-backed status may check their control. Neither path displays
 an error, popup, confirmation button or operational message on the merchant
 storefront; PHP failures use the internal structured diagnostic boundary.
 
-A user changing billing phone or refreshing checkout cannot automatically send
-GRANT/REVOKE. The observer reconciles the native checkbox after WooCommerce
-re-renders its checkout, without dispatching a checkbox change event. This is
+A phone change can only carry an explicit active choice from the same checkout.
+A phone change alone cannot grant or revoke consent. The observer reconciles
+the native checkbox after WooCommerce re-renders its checkout without
+dispatching a checkbox change event. This is
 especially important because WooCommerce persists Additional Checkout Fields as
 ordinary order/customer data; those values must **never** become the durable
 Moda WhatsApp consent decision.

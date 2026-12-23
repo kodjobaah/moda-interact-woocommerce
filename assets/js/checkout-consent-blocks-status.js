@@ -70,13 +70,11 @@
 	// takes precedence. Backend consent
 	// remains unchanged unless an authenticated operation is acknowledged.
 	let localChoice = config.restoredOptIn === true ? true : null;
-	// A deliberate choice made before the shopper supplied a phone has no
-	// recipient binding yet. Preserve its presentation through initial billing
-	// entry, but do not turn that UI choice into a deferred GRANT. Once a status
-	// read establishes the contact, a later phone change clears that choice.
+	// Only a trusted checked action can stay active across billing edits.
+	let selectionId = null;
 	let choiceContact = null;
 	let checking = false;
-	let pendingIds = { GRANT: null, REVOKE: null };
+	let pendingWithdrawalId = null;
 	let actions = [];
 	let sending = false;
 	// An attempted GRANT is not proof of an acknowledged grant. Distinguish
@@ -90,7 +88,11 @@
 		try {
 			const cart = wp.data.select('wc/store/cart')?.getCartData?.();
 			const billing = cart?.billingAddress || {};
-			return `${billing.country || ''}|${billing.phone || ''}`;
+			const enteredPhone = String(billing.phone || '').trim();
+			const phone = /^\+?[0-9() .-]+$/.test(enteredPhone)
+				? enteredPhone.replace(/[() .-]/g, '')
+				: enteredPhone;
+			return `${billing.country || ''}|${phone}`;
 		} catch {
 			return '|';
 		}
@@ -136,6 +138,9 @@
 		'store_api_billing_phone_mismatch',
 		'store_api_choice_value_invalid',
 		'capture_observe_unverified_context',
+		'capture_observe_selection_invalid',
+		'capture_observe_selection_withdrawn',
+		'capture_observe_continuation_unavailable',
 		'capture_observe_invalid_mode',
 		'capture_observe_session_unavailable',
 		'capture_observe_cart_unavailable',
@@ -145,13 +150,14 @@
 		'capture_observe_phone_missing',
 		'capture_observe_phone_invalid',
 		'capture_observe_session_identity_unavailable',
-		'capture_observe_context_change_requires_neutral',
-		'capture_observe_phone_change_requires_neutral',
-		'capture_observe_neutral_selection_required',
-		'capture_observe_neutral_selection_observed',
 		'capture_observe_store_choice_history_full',
 		'capture_observe_feature_ineligible',
 		'capture_observe_grant_timestamp_unavailable',
+	]);
+	const neutralSelectionRequired = new Set([
+		'capture_observe_context_change_requires_neutral',
+		'capture_observe_phone_change_requires_neutral',
+		'capture_observe_neutral_selection_required',
 	]);
 
 	function diagnosticError(error, action, stage) {
@@ -210,7 +216,7 @@
 									: 'consent_ack_timeout'
 							)
 						),
-					4000
+					action === 'status' ? 4000 : 10000
 				);
 			});
 			const update = blocks.extensionCartUpdate({
@@ -278,6 +284,7 @@
 				const {
 					decision,
 					requestId,
+					selectionId: selected,
 					contact: at,
 					generation: id,
 				} = action;
@@ -290,8 +297,8 @@
 						!verified &&
 						grantState === 'REJECTED'
 					) {
-						if (pendingIds.REVOKE === requestId) {
-							pendingIds.REVOKE = null;
+						if (pendingWithdrawalId === requestId) {
+							pendingWithdrawalId = null;
 						}
 						grantState = 'NONE';
 						debug('blocks_withdraw_skipped_no_grant');
@@ -300,7 +307,11 @@
 					const result = await request(
 						decision === 'GRANT' ? 'choice' : 'withdraw',
 						decision === 'GRANT'
-							? { mode: 'BLOCKS', checked: true }
+							? {
+									mode: 'BLOCKS',
+									checked: true,
+									selectionId: selected,
+								}
 							: { mode: 'BLOCKS', confirmed: true },
 						at,
 						requestId
@@ -308,13 +319,26 @@
 					if (id !== generation || at !== contact) {
 						continue;
 					}
-					if (result.status !== 'recorded') {
+					const neutral =
+						decision === 'REVOKE' && result.status === 'neutral';
+					if (result.status !== 'recorded' && !neutral) {
 						if (decision === 'GRANT') {
-							grantState = prePublicationRejections.has(
-								result.reason
-							)
-								? 'REJECTED'
-								: 'AMBIGUOUS';
+							if (neutralSelectionRequired.has(result.reason)) {
+								// Forward the next deliberate uncheck so Woo
+								// can reset this checkout's selection.
+								grantState = 'NEUTRAL_REQUIRED';
+							} else {
+								grantState = prePublicationRejections.has(
+									result.reason
+								)
+									? 'REJECTED'
+									: 'AMBIGUOUS';
+							}
+						} else if (
+							!prePublicationRejections.has(result.reason)
+						) {
+							verified = false;
+							grantState = 'AMBIGUOUS';
 						}
 						debug('blocks_choice_failed', {
 							decision,
@@ -326,10 +350,10 @@
 						});
 						continue;
 					}
-					if (pendingIds[decision] === requestId) {
-						pendingIds[decision] = null;
-					}
 					if (decision === 'REVOKE') {
+						if (pendingWithdrawalId === requestId) {
+							pendingWithdrawalId = null;
+						}
 						verified = false;
 						grantState = 'NONE';
 					} else {
@@ -353,12 +377,12 @@
 						}
 					}
 				} catch (error) {
-					// The hosted GRANT may have succeeded even if the response was
-					// lost; a later uncheck must still attempt protected withdrawal.
-					if (decision === 'GRANT') {
+					// The write may have succeeded after its acknowledgement was
+					// lost. A later click still needs to send the shopper's choice.
+					if (id === generation) {
+						verified = false;
 						grantState = 'AMBIGUOUS';
 					}
-					// Failed/ambiguous commands do not change verified consent.
 					// The latest customer selection remains displayed.
 					debug(
 						'blocks_choice_failed',
@@ -389,15 +413,17 @@
 		contact = next;
 		const id = ++generation;
 		verified = false;
-		// Never transfer a choice bound to an existing phone to a different
-		// recipient. An unbound choice made with no phone may remain visible
-		// during first contact entry, but is not itself a consent command.
-		if (choiceContact !== null && choiceContact !== next) {
+		if (
+			selectionId === null &&
+			localChoice !== false &&
+			choiceContact !== null &&
+			choiceContact !== next
+		) {
 			localChoice = null;
 			choiceContact = null;
 		}
 		checking = !!next.split('|')[1];
-		pendingIds = { GRANT: null, REVOKE: null };
+		pendingWithdrawalId = null;
 		grantState = 'NONE';
 		actions = [];
 		window.clearTimeout?.(refreshTimer);
@@ -406,10 +432,17 @@
 		if (!checking) {
 			return;
 		}
-		// Billing edits debounce before a proof-backed read. There is no
-		// staged choice and no automatic GRANT on a phone change.
+		const selected = selectionId;
 		refreshTimer = window.setTimeout(async () => {
 			try {
+				if (
+					id === generation &&
+					selected !== null &&
+					selected === selectionId
+				) {
+					queueDecision('GRANT');
+					return;
+				}
 				const result = await request(
 					'status',
 					{ mode: 'BLOCKS' },
@@ -456,13 +489,18 @@
 			observeContact();
 		}
 		localChoice = checked;
+		selectionId = checked
+			? `moda-selection-${Date.now().toString(36)}-${++counter}`
+			: null;
 		choiceContact = contact.split('|')[1] ? contact : null;
 		render();
-		const at = contact;
-		if (!at.split('|')[1]) {
+		if (!contact.split('|')[1]) {
 			return;
 		}
-		const decision = localChoice ? 'GRANT' : 'REVOKE';
+		queueDecision(checked ? 'GRANT' : 'REVOKE');
+	}
+
+	function queueDecision(decision) {
 		// A failed REVOKE does not erase the server's existing grant; a
 		// subsequent check needs no duplicate GRANT. Conversely, an uncheck
 		// of a never-granted choice does not invent a withdrawal.
@@ -478,13 +516,18 @@
 			}
 		}
 		const requestId =
-			(!sending && !actions.length && pendingIds[decision]) ||
+			(decision === 'REVOKE' &&
+				!sending &&
+				!actions.length &&
+				pendingWithdrawalId) ||
 			`moda-${Date.now().toString(36)}-${++counter}`;
-		pendingIds[decision] = requestId;
+		// A new grant invalidates any earlier withdrawal retry. If the old
+		// grant is still verified, the early return above keeps that retry.
+		pendingWithdrawalId = decision === 'REVOKE' ? requestId : null;
 		if (decision === 'GRANT') {
 			grantState = 'PENDING';
 		}
-		actions.push({ decision, requestId, generation, contact: at });
+		actions.push({ decision, requestId, generation, contact, selectionId });
 		void drainActions();
 	}
 

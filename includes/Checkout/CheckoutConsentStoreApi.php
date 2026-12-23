@@ -146,7 +146,7 @@ final class CheckoutConsentStoreApi {
 				return;
 			}
 			$recorded = $this->capture->observe( 'BLOCKS', true, $phone, $serverCountry,
-				true, false, $data['requestId'] );
+				true, false, $data['requestId'], $data['selectionId'] ?? null );
 		} else {
 			// Deliberate checkbox uncheck, independently proof-backed
 			// and revalidated by capture at the time of withdrawal.
@@ -162,6 +162,9 @@ final class CheckoutConsentStoreApi {
 			$this->result['reason'] = '';
 		} else {
 			$this->result['reason'] = $this->capture->failureReason();
+			if ( 'withdraw' === $action && 'capture_observe_neutral_selection_observed' === $this->result['reason'] ) {
+				$this->result['status'] = 'neutral';
+			}
 		}
 
 	}

@@ -167,6 +167,29 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertCount( 0, $this->events );
 	}
 
+	public function test_blocks_phone_edit_reuses_selection_only_for_current_contact(): void {
+		$choice = array( 'checked' => true, 'selectionId' => 'checked-once' );
+		$this->api->update( $this->action( 'choice', 'first-number', $choice ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		$updated = array( 'expectedPhone' => '+447400123457' ) + $choice;
+		$this->api->update( $this->action( 'choice', 'corrected-number', $updated ) );
+		self::assertSame( 'store_api_billing_phone_mismatch', $this->api->data()['reason'] );
+		self::assertCount( 1, $this->events );
+
+		WC()->customer = new class {
+			public function get_billing_phone(): string { return '+447400123457'; }
+			public function get_billing_country(): string { return 'GB'; }
+		};
+		$this->api->update( $this->action( 'choice', 'corrected-number', $updated ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		$this->api->update( $this->action( 'choice', 'corrected-number', $updated ) );
+		self::assertCount( 2, $this->events );
+		self::assertSame( '447400123457', $this->events[1]['canonicalPhone'] );
+		self::assertSame( $this->events[0]['occurredAt'], $this->events[1]['occurredAt'] );
+		self::assertSame( $this->events[0]['disclosure'], $this->events[1]['disclosure'] );
+		self::assertSame( $this->events[0]['eventId'], $this->events[1]['continuedFromEventId'] );
+	}
+
 	public function test_no_session_and_missing_checkout_contact_fail_closed(): void {
 		$session = WC()->session;
 		$customer = WC()->customer;
@@ -180,6 +203,43 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertSame( 'store_api_customer_unavailable', $this->api->data()['reason'] );
 		WC()->customer = $customer;
 		self::assertCount( 0, $this->events );
+	}
+
+	public function test_explicit_uncheck_resolves_neutral_selection_and_rejects_old_check_replays(): void {
+		$this->api->update( $this->action( 'choice', 'original', array(
+			'checked' => true, 'selectionId' => 'original-selection',
+		) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		WC()->customer = new class {
+			public function get_billing_phone(): string { return '+447400123457'; }
+			public function get_billing_country(): string { return 'GB'; }
+		};
+		$corrected = array( 'expectedPhone' => '+447400123457' );
+		$first_check = $corrected + array( 'checked' => true, 'selectionId' => 'new-page-selection' );
+		$this->api->update( $this->action( 'choice', 'before-reset', $first_check ) );
+		self::assertSame( 'capture_observe_phone_change_requires_neutral', $this->api->data()['reason'] );
+		$this->api->update( $this->action( 'status', 'passive-read', $corrected ) );
+		$this->api->update( $this->action( 'choice', 'while-blocked', $first_check ) );
+		self::assertSame( 'capture_observe_neutral_selection_required', $this->api->data()['reason'] );
+
+		$this->api->update( $this->action( 'withdraw', 'explicit-uncheck',
+			$corrected + array( 'confirmed' => true ) ) );
+		self::assertSame( 'neutral', $this->api->data()['status'] );
+		self::assertCount( 1, $this->events, 'Resetting the control must not publish a withdrawal without proof' );
+		foreach ( array( 'before-reset', 'while-blocked' ) as $request_id ) {
+			$this->api->update( $this->action( 'choice', $request_id, $first_check ) );
+			self::assertSame( 'capture_observe_store_choice_stale_replay', $this->api->data()['reason'] );
+		}
+		$this->api->update( $this->action( 'choice', 'deliberate-recheck',
+			$corrected + array( 'checked' => true, 'selectionId' => 'rechecked-selection' ) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertSame( '447400123457', $this->events[1]['canonicalPhone'] );
+		self::assertSame( 'GRANT', $this->events[1]['decision'] );
+
+		$this->api->update( $this->action( 'withdraw', 'genuine-withdrawal',
+			$corrected + array( 'confirmed' => true ) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertSame( 'REVOKE', $this->events[2]['decision'] );
 	}
 
 	public function test_new_explicit_store_choice_can_regrant_after_unverified_returning_checkout(): void {

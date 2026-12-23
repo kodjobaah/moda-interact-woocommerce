@@ -83,12 +83,62 @@ final class CheckoutConsentCaptureTest extends TestCase {
 
 	private function classic( bool $checked, string $phone = '+447400123456',
 		string $nonce = 'arch046-fixture-nonce', bool $explicit_uncheck = false,
-		bool $explicit_grant = true ): void {
+		bool $explicit_grant = true, ?string $selection_id = null ): void {
 		$_POST['security'] = $nonce;
 		$this->capture->classicReview( 'billing_phone=' . rawurlencode( $phone ) . '&billing_country=GB' .
 			( $checked ? '&' . CheckoutConsentCheckbox::CLASSIC_FIELD . '=1' : '' ) .
 			( $checked && $explicit_grant ? '&moda_interact_whatsapp_recovery_checked_action=1' : '' ) .
-			( $explicit_uncheck ? '&moda_interact_whatsapp_recovery_unchecked_action=1' : '' ) );
+			( $explicit_uncheck ? '&moda_interact_whatsapp_recovery_unchecked_action=1' : '' ) .
+			( null !== $selection_id ? '&moda_interact_whatsapp_recovery_selection=' . rawurlencode( $selection_id ) : '' ) );
+	}
+
+	public function test_classic_phone_edit_reuses_checkout_selection_and_original_disclosure(): void {
+		$this->classic( true, selection_id: 'checked-once' );
+		$this->classic( true, '+447400123457', explicit_grant: false, selection_id: 'checked-once' );
+		self::assertCount( 1, $this->requests, 'Hydration cannot carry a selection' );
+		$this->classic( true, '+447400123457', selection_id: 'checked-once' );
+		$this->classic( true, '+44 (7400) 123-457', selection_id: 'checked-once' );
+		self::assertCount( 2, $this->requests );
+		$original = json_decode( $this->requests[0][1]['body'], true );
+		$updated = json_decode( $this->requests[1][1]['body'], true );
+		self::assertSame( '447400123456', $original['canonicalPhone'] );
+		self::assertSame( '447400123457', $updated['canonicalPhone'] );
+		self::assertSame( $original['occurredAt'], $updated['occurredAt'] );
+		self::assertSame( $original['disclosure'], $updated['disclosure'] );
+		self::assertNotSame( $original['eventId'], $updated['eventId'] );
+		self::assertSame( $original['eventId'], $updated['continuedFromEventId'] );
+		$this->classic( true, selection_id: 'checked-once' );
+		self::assertSame( $original, json_decode( $this->requests[2][1]['body'], true ),
+			'Returning to the original phone retries its original event' );
+
+		$GLOBALS['arch046_current_user_id'] = 123;
+		$this->classic( true, '+447400123458', selection_id: 'checked-once' );
+		self::assertCount( 3, $this->requests, 'The selection belongs to the original shopper' );
+	}
+
+	public function test_late_phone_correction_uses_original_choice_and_stale_requests_cannot_undo_withdrawal(): void {
+		$this->classic( true, selection_id: 'checked-once' );
+		$original = json_decode( $this->requests[0][1]['body'], true );
+		$field = 'moda_interact_checkout_consent_observation_v2';
+		$session = WC()->session;
+		$state = $session->get( $field );
+		$earlier = gmdate( 'Y-m-d\TH:i:s', time() - 600 ) . '.000Z';
+		$state['observedAt'] = $earlier;
+		$state['selection']['observedAt'] = $earlier;
+		$session->set( $field, $state );
+
+		$corrected_phone = '+447400123457';
+		$this->classic( true, $corrected_phone, selection_id: 'checked-once' );
+		self::assertCount( 2, $this->requests );
+		$updated = json_decode( $this->requests[1][1]['body'], true );
+		self::assertSame( $earlier, $updated['occurredAt'] );
+		self::assertSame( $original['eventId'], $updated['continuedFromEventId'] );
+		self::assertTrue( $this->capture->withdrawExplicit( 'CLASSIC', $corrected_phone, 'GB', true ) );
+
+		$this->classic( true, $corrected_phone, selection_id: 'checked-once' );
+		$this->classic( true, '+447400123458', selection_id: 'checked-once' );
+		self::assertCount( 3, $this->requests, 'A withdrawn selection cannot be reused' );
+		self::assertSame( 'capture_observe_selection_withdrawn', $this->capture->failureReason() );
 	}
 
 	public function test_classic_preselected_field_or_refresh_does_not_create_grant(): void {
