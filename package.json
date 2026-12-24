@@ -1,6 +1,6 @@
 {
 	"name": "moda-interact",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"author": "Moda Interact",
 	"license": "GPL-3.0+",
 	"main": "build/index.js",

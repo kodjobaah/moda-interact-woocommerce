@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Improve the WordPress listing and admin description to explain checkout recovery, AI product recommendations, Merchant Knowledge, and multilingual handover.
+
 ## 0.1.4
 
 - Let merchants resume or cancel unfinished Stripe top-up checkouts
