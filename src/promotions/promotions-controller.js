@@ -33,7 +33,10 @@ const errorStatus = (error) => {
 	) {
 		return 'CONFLICT';
 	}
-	if (code === 'REMOTE_UNAVAILABLE' || code === 'API_NOT_CONFIGURED') {
+	if (code === 'API_NOT_CONFIGURED') {
+		return 'NOT_CONFIGURED';
+	}
+	if (code === 'REMOTE_UNAVAILABLE') {
 		return 'UNAVAILABLE';
 	}
 	return 'ERROR';
@@ -219,6 +222,7 @@ export class PromotionsController {
 		this.writeAbort = abort;
 		this.publish({ ...this.state, saving: true, error: null });
 		let notice = null;
+		let selectionUncertain = false;
 		try {
 			// PUT confirmation alone never claims a new grant on-screen: GET owns it.
 			await this.client.select(campaignId, revision, abort.signal);
@@ -231,6 +235,9 @@ export class PromotionsController {
 				notice = 'CONFLICT';
 			} else if (error?.code === 'PROMOTION_INELIGIBLE') {
 				notice = 'PROMOTION_INELIGIBLE';
+			} else if (error?.code === 'REMOTE_UNAVAILABLE') {
+				// The selection may have committed before its response was lost.
+				selectionUncertain = true;
 			} else {
 				this.publish({
 					...empty(),
@@ -249,7 +256,11 @@ export class PromotionsController {
 			return false;
 		}
 		// Refresh selection AND history. On uncertainty, disable until a new GET.
-		return this.refresh(notice);
+		const refreshed = await this.refresh(notice);
+		return (
+			refreshed &&
+			(!selectionUncertain || this.state.selection?.campaignId === campaignId)
+		);
 	}
 
 	dispose() {

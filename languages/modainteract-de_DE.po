@@ -2998,3 +2998,7 @@ msgstr "Keine früheren Wiederherstellungszyklen."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Zu %s wechseln? Ihr Zahlungsanbieter kann Ihnen heute einen anteiligen Betrag berechnen."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Zahlungsvorgang abbrechen"

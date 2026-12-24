@@ -57,6 +57,7 @@ export function BillingScreen({
 	onSelectPlan,
 	onCancel,
 	onPurchaseTopUp,
+	onCheckout,
 	onSetView,
 	history,
 }) {
@@ -120,6 +121,7 @@ export function BillingScreen({
 			data: state.data,
 			state,
 			onPurchase: onPurchaseTopUp,
+			onCheckout,
 			onRefresh,
 			locale,
 		});

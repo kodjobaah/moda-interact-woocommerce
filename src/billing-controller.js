@@ -394,6 +394,36 @@ export class BillingController {
 		);
 	}
 
+	recoveryCreditCheckout(purchaseId, action) {
+		if (
+			this.state.status !== 'READY' ||
+			!this.state.data?.topUps.stripeCheckoutPurchaseIds?.includes(
+				purchaseId
+			)
+		) {
+			return Promise.resolve(this.state);
+		}
+		return this.submitCommand(
+			() => this.client.recoveryCreditCheckout(purchaseId, action),
+			false,
+			{
+				checkout: true,
+				feedbackContext: 'TOP_UP',
+				refreshErrors: new Set([
+					'top_up_purchase_unavailable',
+					'billing_operation_conflict',
+					'billing_provider_outcome_unknown',
+				]),
+			}
+		);
+	}
+
+	refreshAfterBrowserBack() {
+		if (this.state.command === 'REDIRECTING')
+			this.publish({ ...this.state, command: null });
+		return this.refresh();
+	}
+
 	cancel() {
 		const data = this.state.data;
 		if (
@@ -438,6 +468,18 @@ export class BillingController {
 				if (!this.isCurrentConnection(connectionRevision)) {
 					return this.state;
 				}
+				if (options.checkout && result.state !== 'OPEN') {
+					this.publish({
+						...this.state,
+						command: null,
+						feedbackContext: 'TOP_UP',
+						notice:
+							result.state === 'EXPIRED'
+								? 'CHECKOUT_CANCELED'
+								: 'CHECKOUT_COMPLETE',
+					});
+					return this.refreshAfterCommand();
+				}
 				if (cancellation) {
 					this.publish({
 						...this.state,
@@ -455,7 +497,7 @@ export class BillingController {
 					command: 'REDIRECTING',
 					feedbackContext: null,
 				});
-				this.navigate(result.confirmationUrl);
+				this.navigate(result.checkoutUrl ?? result.confirmationUrl);
 				return this.state;
 			})
 			.catch((error) => {

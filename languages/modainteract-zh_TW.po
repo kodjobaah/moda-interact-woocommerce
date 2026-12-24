@@ -2902,3 +2902,7 @@ msgstr "沒有先前的挽回週期。"
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "要切換至 %s 嗎？您的付款服務供應商今天可能會按比例收費。"
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "取消結帳"

@@ -15,6 +15,8 @@ export function createPageActions(sessionRef, setActiveSurface) {
 		cancelPlan: () => controllers()?.billing.cancel(),
 		purchaseRecoveryCredits: (usageEventId) =>
 			controllers()?.billing.purchaseRecoveryCredits(usageEventId),
+		recoveryCreditCheckout: (purchaseId, action) =>
+			controllers()?.billing.recoveryCreditCheckout(purchaseId, action),
 		setBillingView: (view) => controllers()?.billing.setView(view),
 		refreshCategory: () => controllers()?.category.refresh(),
 		refreshRecoverySummary: () => controllers()?.recoverySummary.refresh(),

@@ -128,6 +128,42 @@ function readyState(data, overrides = {}) {
 	};
 }
 
+it('lets the merchant resume or cancel the pending Stripe checkout without starting a new purchase', () => {
+	const data = topUpData({
+		stripeCheckoutPurchaseIds: ['purchase_silver'],
+		unresolvedPurchases: [
+			{
+				id: 'purchase_silver',
+				merchantPricingUsageEventId: 'usage_silver_private',
+				operationState: 'AWAITING_CONFIRMATION',
+			},
+		],
+	});
+	const onCheckout = vi.fn();
+	const screen = TopUpSection({
+		data,
+		state: readyState(data),
+		onPurchase: vi.fn(),
+		onCheckout,
+		onRefresh: vi.fn(),
+		locale: 'en',
+	});
+	findElement(
+		screen,
+		(element) => element.props.children === 'Continue to checkout'
+	).props.onClick();
+	findElement(
+		screen,
+		(element) => element.props.children === 'Cancel checkout'
+	).props.onClick();
+	expect(onCheckout.mock.calls).toEqual([
+		['purchase_silver', 'resume'],
+		['purchase_silver', 'cancel'],
+	]);
+	expect(textContent(screen)).toContain('Buy 10 credits');
+	expect(textContent(screen)).not.toContain('Buy 25 credits');
+});
+
 function topUpData(overrides = {}) {
 	return presentation({
 		topUps: {

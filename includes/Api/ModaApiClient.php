@@ -18,6 +18,9 @@ final class ModaApiClient {
 	/** Publication may take longer than a read; only category POST receives this budget. */
 	private const CATEGORY_SELECTION_TIMEOUT_SECONDS = 30;
 	private const DEFAULT_TIMEOUT_SECONDS = 5;
+	/** Leave room for the promotion snapshot and selection transaction budgets. */
+	private const PROMOTIONS_READ_TIMEOUT_SECONDS = 10;
+	private const PROMOTION_SELECTION_TIMEOUT_SECONDS = 15;
 	/** An admin feature update includes both pre-write and post-write snapshots. */
 	private const FEATURE_PREFERENCES_WRITE_TIMEOUT_SECONDS = 15;
 	/** Merchant Knowledge commands include a post-commit source projection. */
@@ -685,7 +688,8 @@ final class ModaApiClient {
 		}
 		$headers = self::installationHeaders( $connection );
 		if ( null !== $body ) $headers['Content-Type'] = 'application/json';
-		$response = $this->request( $path, $method, $headers, $body, self::DEFAULT_TIMEOUT_SECONDS, 262145 );
+		$timeout = 'PUT' === $method ? self::PROMOTION_SELECTION_TIMEOUT_SECONDS : self::PROMOTIONS_READ_TIMEOUT_SECONDS;
+		$response = $this->request( $path, $method, $headers, $body, $timeout, 262145 );
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 401 === $status ) throw new ModaApiClientException( 'unauthorized', $status );
 		if ( 400 === $status || 413 === $status ) throw new ModaApiClientException( 'invalid_request', $status );
@@ -794,7 +798,8 @@ final class ModaApiClient {
 			'GET',
 			null,
 			null,
-			self::BILLING_READ_TIMEOUT_SECONDS
+			self::BILLING_READ_TIMEOUT_SECONDS,
+			true
 		);
 		if ( ! BillingResponseValidator::isPresentation( $payload ) ) {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
@@ -857,6 +862,22 @@ final class ModaApiClient {
 			throw new ModaApiClientException( 'remote_response_invalid', 200 );
 		}
 		return array_intersect_key( $payload, array_flip( array( 'schemaVersion', 'purchaseId', 'operationId', 'state', 'confirmationUrl', 'confirmationOrigin' ) ) );
+	}
+
+	public function recoveryCreditCheckout( array $connection, string $purchase_id, bool $cancel ): array {
+		$payload = $this->billingRequest(
+			$connection,
+			'/v1/billing/recovery-credit-purchases/checkout',
+			$cancel ? 'DELETE' : 'POST',
+			array( 'purchaseId' => $purchase_id ),
+			null,
+			self::BILLING_COMMAND_TIMEOUT_SECONDS
+		);
+		if ( ! BillingResponseValidator::isStripeCheckout( $payload ) || $payload['purchaseId'] !== $purchase_id ||
+			( $cancel && 'OPEN' === $payload['state'] ) ) {
+			throw new ModaApiClientException( 'remote_response_invalid', 200 );
+		}
+		return $payload;
 	}
 
 	/** WooCommerce read-only consent: the browser receives a bounded native approval URL only. */
@@ -924,7 +945,8 @@ final class ModaApiClient {
 		string $method,
 		?array $payload = null,
 		?string $action_id = null,
-		int $timeout = self::DEFAULT_TIMEOUT_SECONDS
+		int $timeout = self::DEFAULT_TIMEOUT_SECONDS,
+		bool $include_checkout_actions = false
 	): array {
 		if ( ! InstallationStore::isValidRecord( $connection ) ) {
 			throw new ModaApiClientException( 'local_state_invalid' );
@@ -933,6 +955,9 @@ final class ModaApiClient {
 			'X-Moda-Installation-Id' => $connection['installationId'],
 			'Authorization' => 'Bearer ' . $connection['credential'],
 		);
+		if ( $include_checkout_actions ) {
+			$headers['X-Moda-Billing-Checkout-Actions'] = '1';
+		}
 		$body = null;
 		if ( null !== $payload ) {
 			$body = wp_json_encode( $payload );

@@ -3,8 +3,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import { formatMoney, formatQuantity } from './presentation-formatters';
 
 /** @typedef {{ merchantPricingUsageEventId: string, label: string, creditsGranted: number, amountMinor: number, currency: string, purchaseEligible: boolean, unavailableReason: string | null }} TopUpOffer */
-/** @typedef {{ merchantPricingUsageEventId: string, operationState: 'INITIATING' | 'AWAITING_CONFIRMATION' | 'OUTCOME_UNKNOWN' | 'CONFIRMED' }} UnresolvedPurchase */
-/** @typedef {{ configured: boolean, purchaseEligible: boolean, offers: TopUpOffer[], unresolvedPurchases: UnresolvedPurchase[] }} TopUps */
+/** @typedef {{ id: string, merchantPricingUsageEventId: string, operationState: 'INITIATING' | 'AWAITING_CONFIRMATION' | 'OUTCOME_UNKNOWN' | 'CONFIRMED' }} UnresolvedPurchase */
+/** @typedef {{ configured: boolean, purchaseEligible: boolean, offers: TopUpOffer[], unresolvedPurchases: UnresolvedPurchase[], stripeCheckoutPurchaseIds?: string[] }} TopUps */
 /** @typedef {{ status: string, command: string | null, feedbackContext?: string | null, notice?: string | null, error?: string | null, blockedTopUpEventId?: string | null }} BillingState */
 
 const UNKNOWN_PURCHASE_COPY = __(
@@ -25,6 +25,8 @@ const PURCHASE_STATUS = {
 
 /** @type {Record<string, string>} */
 const NOTICE_COPY = {
+	CHECKOUT_CANCELED: __('Cancelled', 'modainteract'),
+	CHECKOUT_COMPLETE: __('Awaiting confirmation', 'modainteract'),
 	top_up_purchase_pending: __(
 		'This bundle already has a pending purchase. Refresh the billing summary before trying again.',
 		'modainteract'
@@ -89,9 +91,16 @@ function offerStatus(offer, unresolved, topUps, state) {
 }
 
 /**
- * @param {{ data: { topUps: TopUps }, state: BillingState, onPurchase: (usageEventId: string) => unknown, onRefresh: () => unknown, locale: string }} props
+ * @param {{ data: { topUps: TopUps }, state: BillingState, onPurchase: (usageEventId: string) => unknown, onCheckout?: (purchaseId: string, action: string) => unknown, onRefresh: () => unknown, locale: string }} props
  */
-export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
+export function TopUpSection({
+	data,
+	state,
+	onPurchase,
+	onCheckout,
+	onRefresh,
+	locale,
+}) {
 	const topUps = data.topUps;
 	const notice =
 		state.feedbackContext === 'TOP_UP'
@@ -166,6 +175,12 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 							topUps,
 							state
 						);
+						const stripeCheckout =
+							unresolved &&
+							onCheckout &&
+							topUps.stripeCheckoutPurchaseIds?.includes(
+								unresolved.id
+							);
 						const pending = Boolean(
 							unresolved ||
 							offer.unavailableReason === 'PENDING_PURCHASE'
@@ -210,7 +225,7 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 									locale
 								)
 							),
-							outcomeUnknown
+							stripeCheckout
 								? createElement(
 										'div',
 										{
@@ -220,11 +235,30 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 										createElement(
 											'p',
 											{
+												role: 'status',
 												className:
 													'moda-interact-top-up__status',
-												role: 'status',
 											},
 											status
+										),
+										createElement(
+											'button',
+											{
+												type: 'button',
+												className:
+													'button button-primary',
+												disabled:
+													state.command !== null,
+												onClick: () =>
+													onCheckout(
+														unresolved.id,
+														'resume'
+													),
+											},
+											__(
+												'Continue to checkout',
+												'modainteract'
+											)
 										),
 										createElement(
 											'button',
@@ -233,85 +267,121 @@ export function TopUpSection({ data, state, onPurchase, onRefresh, locale }) {
 												className: 'button',
 												disabled:
 													state.command !== null,
-												onClick: onRefresh,
+												onClick: () =>
+													onCheckout(
+														unresolved.id,
+														'cancel'
+													),
 											},
 											__(
-												'Check purchase status',
-												'modainteract'
-											)
-										),
-										createElement(
-											'a',
-											{
-												className: 'button',
-												href: 'admin.php?page=moda-interact-support',
-											},
-											__(
-												'Contact support',
+												'Cancel checkout',
 												'modainteract'
 											)
 										)
 									)
-								: pending
+								: outcomeUnknown
 									? createElement(
-											'p',
-											{
-												className:
-													'moda-interact-top-up__status',
-												role: 'status',
-											},
-											status
-										)
-									: createElement(
 											'div',
 											{
 												className:
 													'moda-interact-top-up__actions',
 											},
-											status
-												? createElement(
-														'p',
-														{
-															className:
-																'moda-interact-top-up__status',
-															role: 'status',
-														},
-														status
-													)
-												: null,
+											createElement(
+												'p',
+												{
+													className:
+														'moda-interact-top-up__status',
+													role: 'status',
+												},
+												status
+											),
 											createElement(
 												'button',
 												{
 													type: 'button',
-													className:
-														'button button-primary',
-													disabled,
-													'aria-busy':
-														state.command ===
-														'SUBMITTING',
-													onClick: () =>
-														onPurchase(
-															offer.merchantPricingUsageEventId
-														),
+													className: 'button',
+													disabled:
+														state.command !== null,
+													onClick: onRefresh,
 												},
-												state.command === 'SUBMITTING'
-													? __(
-															'Submitting…',
-															'modainteract'
-														)
-													: sprintf(
-															/* translators: %s: recovery-credit quantity. */
-															__(
-																'Buy %s credits',
-																'modainteract'
-															),
-															formatQuantity(
-																offer.creditsGranted,
-																locale
-															)
-														)
+												__(
+													'Check purchase status',
+													'modainteract'
+												)
+											),
+											createElement(
+												'a',
+												{
+													className: 'button',
+													href: 'admin.php?page=moda-interact-support',
+												},
+												__(
+													'Contact support',
+													'modainteract'
+												)
 											)
 										)
+									: pending
+										? createElement(
+												'p',
+												{
+													className:
+														'moda-interact-top-up__status',
+													role: 'status',
+												},
+												status
+											)
+										: createElement(
+												'div',
+												{
+													className:
+														'moda-interact-top-up__actions',
+												},
+												status
+													? createElement(
+															'p',
+															{
+																className:
+																	'moda-interact-top-up__status',
+																role: 'status',
+															},
+															status
+														)
+													: null,
+												createElement(
+													'button',
+													{
+														type: 'button',
+														className:
+															'button button-primary',
+														disabled,
+														'aria-busy':
+															state.command ===
+															'SUBMITTING',
+														onClick: () =>
+															onPurchase(
+																offer.merchantPricingUsageEventId
+															),
+													},
+													state.command ===
+														'SUBMITTING'
+														? __(
+																'Submitting…',
+																'modainteract'
+															)
+														: sprintf(
+																/* translators: %s: recovery-credit quantity. */
+																__(
+																	'Buy %s credits',
+																	'modainteract'
+																),
+																formatQuantity(
+																	offer.creditsGranted,
+																	locale
+																)
+															)
+												)
+											)
 						);
 					})
 				)

@@ -2902,7 +2902,7 @@ msgstr ""
 msgid "The change could not be saved. Refresh and try again."
 msgstr ""
 
-#: includes/Checkout/CheckoutResumeController.php:228
+#: includes/Checkout/CheckoutResumeController.php:228 src/billing/top-up-section.js:259
 msgid "Continue to checkout"
 msgstr ""
 
@@ -2983,4 +2983,8 @@ msgstr ""
 #: src/billing/plan-catalogue.js
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
+msgstr ""
+
+#: src/billing/top-up-section.js:240
+msgid "Cancel checkout"
 msgstr ""

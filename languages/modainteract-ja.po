@@ -2950,3 +2950,7 @@ msgstr "過去のリカバリーサイクルはありません。"
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "%s に切り替えますか？決済サービス提供元から本日、日割り計算された金額が請求される場合があります。"
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "決済をキャンセル"

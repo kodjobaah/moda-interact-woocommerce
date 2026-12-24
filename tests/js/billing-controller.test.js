@@ -62,6 +62,49 @@ function deferred() {
 }
 
 describe('BillingController', () => {
+	it('refreshes after browser Back and unlocks a pack only after confirmed expiration', async () => {
+		const pending = billing({
+			topUps: topUps({
+				stripeCheckoutPurchaseIds: ['purchase'],
+				unresolvedPurchases: [
+					{
+						id: 'purchase',
+						merchantPricingUsageEventId: 'usage_silver',
+					},
+				],
+			}),
+		});
+		const client = {
+			getBilling: vi.fn().mockResolvedValue(pending),
+			recoveryCreditCheckout: vi
+				.fn()
+				.mockResolvedValueOnce({
+					state: 'OPEN',
+					checkoutUrl: 'https://checkout.stripe.com/session',
+				})
+				.mockResolvedValueOnce({ state: 'EXPIRED', checkoutUrl: null }),
+		};
+		const navigate = vi.fn();
+		const controller = new BillingController(client, vi.fn(), navigate);
+		controller.setConnectionStatus('CONNECTED');
+		await controller.setActive(true);
+		await controller.recoveryCreditCheckout('purchase', 'resume');
+		expect(navigate).toHaveBeenCalledWith(
+			'https://checkout.stripe.com/session'
+		);
+		await controller.refreshAfterBrowserBack();
+		expect(controller.state.command).toBeNull();
+		expect(
+			canPurchaseRecoveryCredits(controller.state.data, 'usage_silver')
+		).toBe(false);
+		client.getBilling.mockResolvedValue(billing({ topUps: topUps() }));
+		await controller.recoveryCreditCheckout('purchase', 'cancel');
+		expect(controller.state.notice).toBe('CHECKOUT_CANCELED');
+		expect(
+			canPurchaseRecoveryCredits(controller.state.data, 'usage_silver')
+		).toBe(true);
+	});
+
 	it('applies global and offer eligibility independently and blocks only unresolved bundles', () => {
 		const data = billing({
 			topUps: topUps({

@@ -140,8 +140,25 @@ final class BillingResponseValidator {
 			self::integer( $value['refunding'] ) && self::integer( $value['available'] );
 	}
 
+	public static function isStripeCheckout( array $value ): bool {
+		return self::keys( $value, array( 'schemaVersion', 'purchaseId', 'state', 'checkoutUrl' ) ) &&
+			1 === $value['schemaVersion'] && self::text( $value['purchaseId'], 128 ) &&
+			( 'OPEN' === $value['state']
+				? self::confirmationUrl( $value['checkoutUrl'], 'https://checkout.stripe.com' )
+				: in_array( $value['state'], array( 'EXPIRED', 'COMPLETE' ), true ) && null === $value['checkoutUrl'] );
+	}
+
 	private static function topUps( mixed $value ): bool {
-		if ( ! self::keys( $value, array( 'configured', 'purchaseEligible', 'offers', 'latestPurchase', 'unresolvedPurchases' ) ) || ! is_bool( $value['configured'] ) || ! is_bool( $value['purchaseEligible'] ) || ! is_array( $value['offers'] ) || ! array_is_list( $value['offers'] ) || ! self::nullableObject( $value['latestPurchase'], array( self::class, 'purchase' ) ) || ! is_array( $value['unresolvedPurchases'] ) || ! array_is_list( $value['unresolvedPurchases'] ) || count( $value['unresolvedPurchases'] ) > 100 ) {
+		$keys = array( 'configured', 'purchaseEligible', 'offers', 'latestPurchase', 'unresolvedPurchases' );
+		if ( is_array( $value ) && array_key_exists( 'stripeCheckoutPurchaseIds', $value ) ) {
+			$keys[] = 'stripeCheckoutPurchaseIds';
+			$ids = $value['stripeCheckoutPurchaseIds'];
+			if ( ! is_array( $ids ) || ! array_is_list( $ids ) || count( $ids ) > 100 ) return false;
+			foreach ( $ids as $id ) {
+				if ( ! self::text( $id, 128 ) ) return false;
+			}
+		}
+		if ( ! self::keys( $value, $keys ) || ! is_bool( $value['configured'] ) || ! is_bool( $value['purchaseEligible'] ) || ! is_array( $value['offers'] ) || ! array_is_list( $value['offers'] ) || ! self::nullableObject( $value['latestPurchase'], array( self::class, 'purchase' ) ) || ! is_array( $value['unresolvedPurchases'] ) || ! array_is_list( $value['unresolvedPurchases'] ) || count( $value['unresolvedPurchases'] ) > 100 ) {
 			return false;
 		}
 		foreach ( $value['offers'] as $offer ) {

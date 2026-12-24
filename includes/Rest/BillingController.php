@@ -51,6 +51,7 @@ final class BillingController {
 		$this->registerRoute( '/billing/subscription/cancel', 'POST', 'postSubscriptionCancel' );
 		$this->registerRoute( '/billing/recovery-credit-purchases', 'GET', 'getRecoveryCreditPurchaseHistory' );
 		$this->registerRoute( '/billing/recovery-credit-purchases', 'POST', 'postRecoveryCreditPurchase' );
+		$this->registerRoute( '/billing/recovery-credit-purchases/checkout', 'POST', 'postRecoveryCreditCheckout' );
 	}
 
 	public function authorizeAdministrator(): bool|\WP_Error {
@@ -116,6 +117,16 @@ final class BillingController {
 			return self::error( 'invalid_request', 400 );
 		}
 		return $this->run( fn( array $connection ) => $this->api_client->purchaseRecoveryCredits( $connection, $body['merchantPricingUsageEventId'], $body['actionId'] ) );
+	}
+
+	public function postRecoveryCreditCheckout( \WP_REST_Request $request ): \WP_REST_Response {
+		$body = $request->get_json_params();
+		if ( ! self::validRequest( $request, array( 'action', 'purchaseId' ) ) ||
+			! self::validPlanId( $body['purchaseId'] ?? null ) ||
+			! in_array( $body['action'] ?? null, array( 'resume', 'cancel' ), true ) ) {
+			return self::error( 'invalid_request', 400 );
+		}
+		return $this->run( fn( array $connection ) => $this->api_client->recoveryCreditCheckout( $connection, $body['purchaseId'], 'cancel' === $body['action'] ) );
 	}
 
 	private function postPlanCommand( \WP_REST_Request $request, string $method ): \WP_REST_Response {

@@ -2972,3 +2972,7 @@ msgstr "Brak poprzednich cykli odzyskiwania."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Przejść na plan %s? Twój dostawca płatności może dziś naliczyć opłatę proporcjonalną do pozostałej części okresu rozliczeniowego."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Anuluj płatność"

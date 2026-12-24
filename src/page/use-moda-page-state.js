@@ -91,6 +91,16 @@ export function useModaPageState() {
 	}, [activeSurface, connectionState.connection.status]);
 
 	useEffect(() => {
+		const restore = (event) => {
+			if (event.persisted && activeSurface === 'BILLING') {
+				sessionRef.current?.controllers.billing.refreshAfterBrowserBack();
+			}
+		};
+		globalThis.addEventListener?.('pageshow', restore);
+		return () => globalThis.removeEventListener?.('pageshow', restore);
+	}, [activeSurface]);
+
+	useEffect(() => {
 		if (
 			isNativeMerchantPage(globalThis.location?.search ?? '') &&
 			connectionState.connection.status === 'CONNECTED' &&

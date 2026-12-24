@@ -301,6 +301,33 @@ describe('live Woo promotions state', () => {
 		}
 	});
 
+	it.each([true, false])(
+		'reads the outcome once when the selection response is lost (committed: %s)',
+		async (committed) => {
+			const read = vi
+				.fn()
+				.mockResolvedValueOnce(readResponse())
+				.mockResolvedValueOnce(
+					committed
+						? readResponse({
+								selection: selection(),
+								history: { ...pagination(), entries: [entry()] },
+							})
+						: readResponse()
+				);
+			const select = vi.fn().mockRejectedValue({ code: 'REMOTE_UNAVAILABLE' });
+			const c = makeController(read, select);
+			c.setActive(true);
+			await settle();
+
+			expect(await c.select('campaign_1')).toBe(committed);
+			expect(select).toHaveBeenCalledTimes(1);
+			expect(read).toHaveBeenCalledTimes(2);
+			expect(c.state.selection).toEqual(committed ? selection() : null);
+			c.dispose();
+		}
+	);
+
 	it('handles stale 409 and 422 with an authoritative reload and no optimistic grant', async () => {
 		for (const [code, expected] of [
 			['PROMOTION_STALE', 'CONFLICT'],

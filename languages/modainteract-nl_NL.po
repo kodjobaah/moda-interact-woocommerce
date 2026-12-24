@@ -2989,3 +2989,7 @@ msgstr "Geen eerdere herstelcycli."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Overstappen naar %s? Je betalingsprovider kan vandaag een bedrag naar rato in rekening brengen."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Afrekenen annuleren"

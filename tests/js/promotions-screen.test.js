@@ -60,8 +60,8 @@ it('renders honest unavailable, loading, error and denied states without fake of
 		expect(nodes(screen, 'article')).toHaveLength(0);
 		expect(nodes(screen, 'button')).toHaveLength(0);
 		expect(nodes(screen, 'details')).toHaveLength(1);
-		expect(text(screen).includes('not yet available')).toBe(
-			status === 'UNAVAILABLE'
+		expect(text(screen).includes('This section could not be loaded.')).toBe(
+			status === 'UNAVAILABLE' || status === 'ERROR'
 		);
 		expect(nodes(screen, 'p').some((p) => p.props.role === 'alert')).toBe(
 			['ERROR', 'DENIED'].includes(status)
@@ -174,9 +174,7 @@ it('uses compact promotions and history headings in the unavailable state', () =
 	expect(nodes(screen, 'header')).toHaveLength(1);
 	expect(nodes(screen, 'h1')).toHaveLength(1);
 	expect(nodes(screen, 'details')).toHaveLength(1);
-	expect(text(screen)).toContain(
-		'Promotion offers are not yet available for WooCommerce.'
-	);
+	expect(text(screen)).toContain('This section could not be loaded.');
 	expect(nodes(screen, 'article')).toHaveLength(0);
 });
 

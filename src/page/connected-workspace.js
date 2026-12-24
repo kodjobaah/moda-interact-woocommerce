@@ -53,6 +53,7 @@ export function ConnectedWorkspace({
 			onSelectPlan: actions.selectPlan,
 			onCancel: actions.cancelPlan,
 			onPurchaseTopUp: actions.purchaseRecoveryCredits,
+			onCheckout: actions.recoveryCreditCheckout,
 			onSetView: actions.setBillingView,
 		});
 	} else if (activeSurface === 'PROMOTIONS') {

@@ -41,6 +41,7 @@ final class PromotionsControllerTest extends TestCase {
 		self::assertSame( 'Bearer ' . self::record()['credential'], $sent[0][1]['headers']['Authorization'] );
 		self::assertSame( 'install_1', $sent[0][1]['headers']['X-Moda-Installation-Id'] );
 		self::assertArrayNotHasKey( 'body', $sent[0][1] );
+		self::assertSame( 10, $sent[0][1]['timeout'] );
 		self::assertSame( 0, $sent[0][1]['redirection'] );
 		self::assertArrayNotHasKey( 'shopId', $query );
 	}
@@ -75,6 +76,7 @@ final class PromotionsControllerTest extends TestCase {
 		self::assertCount( 1, $sent );
 		self::assertSame( '/v1/merchant/promotions/selection', parse_url( $sent[0][0], PHP_URL_PATH ) );
 		self::assertSame( 'PUT', $sent[0][1]['method'] );
+		self::assertSame( 15, $sent[0][1]['timeout'] );
 		self::assertSame( 'application/json', $sent[0][1]['headers']['Content-Type'] );
 		self::assertSame( $body, json_decode( $sent[0][1]['body'], true ) );
 		self::assertArrayNotHasKey( 'shopId', $sent[0][1]['headers'] );

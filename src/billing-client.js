@@ -244,6 +244,14 @@ function isCapacity(value) {
 }
 
 function isPresentation(value) {
+	const topUpKeys = [
+		'configured',
+		'purchaseEligible',
+		'offers',
+		'latestPurchase',
+		'unresolvedPurchases',
+	];
+	const checkoutIds = value?.topUps?.stripeCheckoutPurchaseIds;
 	return (
 		hasExactKeys(value, [
 			'schemaVersion',
@@ -279,13 +287,11 @@ function isPresentation(value) {
 					'CONFIRMED',
 				].includes(value.pendingCancellation.state))) &&
 		isCapacity(value.capacity) &&
-		hasExactKeys(value.topUps, [
-			'configured',
-			'purchaseEligible',
-			'offers',
-			'latestPurchase',
-			'unresolvedPurchases',
-		]) &&
+		(hasExactKeys(value.topUps, topUpKeys) ||
+			hasExactKeys(value.topUps, [
+				...topUpKeys,
+				'stripeCheckoutPurchaseIds',
+			])) &&
 		typeof value.topUps.configured === 'boolean' &&
 		typeof value.topUps.purchaseEligible === 'boolean' &&
 		Array.isArray(value.topUps.offers) &&
@@ -294,7 +300,11 @@ function isPresentation(value) {
 			isPurchase(value.topUps.latestPurchase)) &&
 		Array.isArray(value.topUps.unresolvedPurchases) &&
 		value.topUps.unresolvedPurchases.length <= 100 &&
-		value.topUps.unresolvedPurchases.every(isPurchase)
+		value.topUps.unresolvedPurchases.every(isPurchase) &&
+		(checkoutIds === undefined ||
+			(Array.isArray(checkoutIds) &&
+				checkoutIds.length <= 100 &&
+				checkoutIds.every((id) => isText(id, 128))))
 	);
 }
 
@@ -494,6 +504,37 @@ export function createBillingClient(request = apiFetch) {
 					method: 'POST',
 					data: { merchantPricingUsageEventId, actionId },
 				}).then(parseTopUpPurchaseCommand)
+			);
+		},
+		recoveryCreditCheckout(purchaseId, action) {
+			return withBoundedErrors(
+				request({
+					path: `${BILLING_TOP_UP_PURCHASE_PATH}/checkout`,
+					method: 'POST',
+					data: { purchaseId, action },
+				}).then((payload) => {
+					if (
+						!hasExactKeys(payload, [
+							'schemaVersion',
+							'purchaseId',
+							'state',
+							'checkoutUrl',
+						]) ||
+						payload.schemaVersion !== 1 ||
+						payload.purchaseId !== purchaseId ||
+						!(payload.state === 'OPEN'
+							? action === 'resume' &&
+								isWooConfirmationUrl(
+									payload.checkoutUrl,
+									'https://checkout.stripe.com'
+								)
+							: ['EXPIRED', 'COMPLETE'].includes(payload.state) &&
+								payload.checkoutUrl === null)
+					) {
+						throw new Error('remote_response_invalid');
+					}
+					return payload;
+				})
 			);
 		},
 		command(suffix, data, cancellation) {

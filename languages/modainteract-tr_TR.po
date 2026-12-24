@@ -2957,3 +2957,7 @@ msgstr "Daha önce kurtarma döngüsü yok."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "%s planına geçmek istiyor musunuz? Ödeme sağlayıcınız bugün kalan faturalandırma süresine göre bir ücret tahsil edebilir."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Ödemeyi iptal et"

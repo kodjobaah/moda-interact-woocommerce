@@ -2916,3 +2916,7 @@ msgstr "ไม่มีรอบการกู้คืนก่อนหน้
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "เปลี่ยนเป็นแผน %s หรือไม่ ผู้ให้บริการชำระเงินของคุณอาจเรียกเก็บเงินตามสัดส่วนในวันนี้"
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "ยกเลิกการชำระเงิน"

@@ -26,13 +26,13 @@ function nonReadyMessage(status) {
 			'modainteract'
 		);
 	}
-	if (status === 'ERROR') {
-		return __('This section could not be loaded.', 'modainteract');
+	if (status === 'NOT_CONFIGURED') {
+		return __(
+			'Promotion offers are not yet available for WooCommerce.',
+			'modainteract'
+		);
 	}
-	return __(
-		'Promotion offers are not yet available for WooCommerce.',
-		'modainteract'
-	);
+	return __('This section could not be loaded.', 'modainteract');
 }
 
 function noticeMessage(code) {

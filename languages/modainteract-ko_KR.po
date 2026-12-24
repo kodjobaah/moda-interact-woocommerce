@@ -2946,3 +2946,7 @@ msgstr "이전 복구 주기가 없습니다."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "%s 요금제로 변경하시겠습니까? 결제 서비스 제공업체에서 오늘 일할 계산된 금액을 청구할 수 있습니다."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "결제 취소"

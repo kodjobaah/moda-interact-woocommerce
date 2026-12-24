@@ -2965,3 +2965,7 @@ msgstr "Ei aiempia palautusjaksoja."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Haluatko vaihtaa pakettiin %s? Maksupalveluntarjoaja voi veloittaa tänään jäljellä olevaa laskutusjaksoa vastaavan osuuden."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Peruuta maksu"

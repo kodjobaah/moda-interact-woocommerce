@@ -32,7 +32,8 @@ final class BillingControllerTest extends TestCase {
 	}
 	public function test_registers_exact_privileged_routes_and_maps_only_bounded_request_fields(): void {
 		$requests = array();
-		$responses = array( self::billing(), self::plans(), self::confirmation(), self::cancellation(), self::purchase() );
+		$expired_checkout = array( 'schemaVersion' => 1, 'purchaseId' => 'purchase_1', 'state' => 'EXPIRED', 'checkoutUrl' => null );
+		$responses = array( self::billing(), self::plans(), self::confirmation(), self::cancellation(), self::purchase(), $expired_checkout );
 		$controller = $this->controller( $requests, $responses );
 		$controller->registerRoutes();
 		$routes = $GLOBALS['moda_interact_registered_rest_routes'];
@@ -43,6 +44,7 @@ final class BillingControllerTest extends TestCase {
 			'moda-interact/v1/billing/subscription/switch',
 			'moda-interact/v1/billing/subscription/cancel',
 			'moda-interact/v1/billing/recovery-credit-purchases',
+			'moda-interact/v1/billing/recovery-credit-purchases/checkout',
 		), array_keys( $routes ) );
 		foreach ( $routes as $route ) {
 			self::assertSame( array( $controller, 'authorizeAdministrator' ), $route['permission_callback'] );
@@ -70,6 +72,12 @@ final class BillingControllerTest extends TestCase {
 		self::assertSame( $action_id, $requests[4][1]['headers']['Idempotency-Key'] );
 		self::assertSame( array( 'merchantPricingUsageEventId' => 'usage_bronze' ), json_decode( $requests[4][1]['body'], true ) );
 		self::assertArrayNotHasKey( 'actionId', json_decode( $requests[4][1]['body'], true ) );
+		self::assertSame( '1', $requests[0][1]['headers']['X-Moda-Billing-Checkout-Actions'] );
+		$checkout = new WP_REST_Request( 'POST', array(), array( 'action' => 'cancel', 'purchaseId' => 'purchase_1' ) );
+		self::assertSame( $expired_checkout, $controller->postRecoveryCreditCheckout( $checkout )->get_data() );
+		self::assertSame( 'https://api.example.test/v1/billing/recovery-credit-purchases/checkout', $requests[5][0] );
+		self::assertSame( 'DELETE', $requests[5][1]['method'] );
+		self::assertSame( array( 'purchaseId' => 'purchase_1' ), json_decode( $requests[5][1]['body'], true ) );
 		foreach ( $requests as $request ) {
 			self::assertArrayNotHasKey( 'shopId', $request[1]['headers'] );
 			self::assertArrayNotHasKey( 'domain', $request[1]['headers'] );

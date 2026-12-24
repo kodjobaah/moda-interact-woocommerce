@@ -2973,3 +2973,7 @@ msgstr "Ingen tidligere gendannelsesforløb."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Vil du skifte til %s? Din betalingsudbyder kan opkræve et forholdsmæssigt beløb i dag."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Annuller betaling"

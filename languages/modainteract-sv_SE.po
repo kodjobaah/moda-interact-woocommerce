@@ -2972,3 +2972,7 @@ msgstr "Inga tidigare återställningsomgångar."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Vill du byta till %s? Din betalleverantör kan debitera ett proportionellt belopp i dag."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Avbryt betalningen"

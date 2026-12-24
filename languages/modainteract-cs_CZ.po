@@ -2957,3 +2957,7 @@ msgstr "Žádné předchozí cykly obnovy."
 #, javascript-format
 msgid "Switch to %s? Your billing provider may charge a prorated amount today."
 msgstr "Přejít na tarif %s? Poskytovatel plateb vám dnes může naúčtovat poměrnou část ceny."
+
+#: src/billing/top-up-section.js:277
+msgid "Cancel checkout"
+msgstr "Zrušit platbu"
