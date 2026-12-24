@@ -2333,8 +2333,8 @@ msgstr "Při ukládání obnovy nákupu nebyly některé údaje o košíku dostu
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Základ rozšíření administrace WooCommerce pro Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Získejte zpět opuštěné objednávky WooCommerce díky zprávám WhatsApp s vaší značkou a odpovědím AI. Konverzaci můžete kdykoli převzít."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Zařazení odpovědi do fronty neznamená potvrzené odeslání přes WhatsApp."

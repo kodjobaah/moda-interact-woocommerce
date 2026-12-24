@@ -2374,8 +2374,8 @@ msgstr "Beim Speichern der Wiederherstellung waren einige Warenkorbdaten nicht v
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Eine WooCommerce-Admin-Erweiterung für Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Holen Sie abgebrochene WooCommerce-Bestellungen mit WhatsApp-Nachrichten im Namen Ihres Shops und KI-Antworten zurück. Übernehmen Sie Chats jederzeit selbst."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Eine Antwort in der Warteschlange ist noch keine bestätigte WhatsApp-Sendung."

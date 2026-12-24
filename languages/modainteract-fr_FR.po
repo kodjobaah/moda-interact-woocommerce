@@ -2374,8 +2374,8 @@ msgstr "Certaines informations du panier étaient indisponibles lors de l’enre
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Une extension d’administration WooCommerce pour Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Relancez les commandes WooCommerce abandonnées avec des messages WhatsApp à votre image et des réponses de l’IA. Reprenez la main à tout moment."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Une réponse en attente ne confirme pas un envoi WhatsApp."

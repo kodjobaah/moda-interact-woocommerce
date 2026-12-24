@@ -2365,8 +2365,8 @@ msgstr "Sommige gegevens van het winkelmandje waren niet beschikbaar toen het he
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Een WooCommerce-beheerextensie als basis voor Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Herstel afgebroken WooCommerce-bestellingen met WhatsApp-berichten in je huisstijl en AI-antwoorden. Neem het gesprek op elk moment over."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Een antwoord in de wachtrij is nog geen bevestigde WhatsApp-verzending."

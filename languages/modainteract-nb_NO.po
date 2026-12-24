@@ -2347,9 +2347,8 @@ msgstr "Noe informasjon om handlekurven manglet da gjenopprettingen ble lagret."
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr ""
-"Et grunnlag for en WooCommerce-administrasjonsutvidelse til Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Få kunder tilbake til avbrutte WooCommerce-kjøp med WhatsApp-meldinger med butikkens merkevare og KI-svar. Ta over samtalen når som helst."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Et svar i kø er ikke en bekreftet WhatsApp-sending."

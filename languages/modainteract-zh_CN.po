@@ -2275,8 +2275,8 @@ msgstr "保存该恢复任务时，部分购物车信息不可用。"
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Moda Interact 的 WooCommerce 管理后台扩展基础组件。"
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "通过带有店铺品牌的 WhatsApp 消息和 AI 回复，挽回 WooCommerce 中未完成的结账。您可以随时接管对话。"
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "回复已加入队列并不代表 WhatsApp 发送成功。"

@@ -2340,7 +2340,7 @@ msgstr ""
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
 msgstr ""
 
 #: src/recoveries/detail/human/human-reply-composer.js:50

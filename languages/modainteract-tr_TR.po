@@ -2332,9 +2332,8 @@ msgstr "Kurtarma kaydedilirken sepet bilgilerinin bir kısmına ulaşılamadı."
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr ""
-"Moda Interact için WooCommerce yönetim paneli eklentisinin temel yapısı."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Markanıza özel WhatsApp mesajları ve yapay zekâ yanıtlarıyla WooCommerce’te yarım kalan alışverişleri kurtarın. Sohbeti dilediğiniz an devralın."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Kuyruğa alınan yanıt, WhatsApp üzerinden gönderimin onaylandığı anlamına gelmez."

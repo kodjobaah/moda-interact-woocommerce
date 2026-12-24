@@ -2348,9 +2348,8 @@ msgstr "Nogle oplysninger om kurven manglede, da gendannelsen blev gemt."
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr ""
-"En WooCommerce-administrationsudvidelse som grundlag for Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Få kunder tilbage til afbrudte WooCommerce-køb med WhatsApp-beskeder med din butiks branding og AI-svar. Overtag samtalen når som helst."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Et svar i køen er ikke en bekræftet WhatsApp-afsendelse."

@@ -2361,10 +2361,8 @@ msgstr "Algumas informações do carrinho não estavam disponíveis quando a rec
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr ""
-"Estrutura básica de uma extensão do painel administrativo do WooCommerce "
-"para o Moda Interact."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Recupere compras abandonadas no WooCommerce com mensagens no WhatsApp com sua marca e respostas de IA. Assuma a conversa quando quiser."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Uma resposta na fila não significa envio confirmado pelo WhatsApp."

@@ -2341,8 +2341,8 @@ msgstr "Osa ostoskorin tiedoista puuttui, kun palautustapaus tallennettiin."
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Moda Interactin WooCommerce-hallintalaajennuksen perusta."
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "Palauta keskeytyneet WooCommerce-ostokset kauppasi brändin mukaisilla WhatsApp-viesteillä ja tekoälyvastauksilla. Voit ottaa keskustelun haltuun milloin tahansa."
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "Jonossa oleva vastaus ei tarkoita vahvistettua WhatsApp-lähetystä."

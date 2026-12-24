@@ -8,11 +8,20 @@ Stable tag: 0.1.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Connect WooCommerce to Moda Interact for WhatsApp checkout recovery.
+Recover abandoned WooCommerce checkouts with branded WhatsApp messages, targeted coupons, and AI-assisted conversations.
 
 == Description ==
 
-The plugin adds a Moda Interact page to WooCommerce Admin. Administrators can connect their store, configure checkout recovery and the shopper's WhatsApp consent prompt, view recovery activity, and manage their Moda Interact plan and recovery credits. Moda Interact provides the hosted checkout recovery and WhatsApp messaging service.
+Moda Interact helps you bring shoppers back to abandoned WooCommerce checkouts. Connect your store and enable recovery. When shoppers opt in at checkout, Moda Interact can send them branded WhatsApp messages. Moda Interact handles the WhatsApp Business setup, sending number, and message templates.
+
+= How it works =
+
+1. **Choose when to reach out.** Automate recovery messages or review abandoned checkouts and decide which shoppers to contact. Prioritise higher-value baskets and include an eligible WooCommerce coupon in the first message so the shopper can return to checkout with the discount applied.
+2. **Recommend products from your store.** When a shopper replies, the AI can look up products in your WooCommerce catalogue and use the conversation to suggest a relevant option. For example, if a shopper wants a lower-priced alternative to an item in their basket, the AI can search your catalogue for a match.
+3. **Answer questions using Merchant Knowledge.** On supported plans, add webpages or upload CSV or Excel files in **Recovery settings → Merchant Knowledge**. The AI can refer to your FAQs, delivery information, and return policies when answering questions on WhatsApp.
+4. **Take over in your own language.** The AI replies in the shopper’s language. If a shopper writes in French and you work in German, you can read their messages in German, take over, and translate your replies into French before sending. Hand the chat back to the AI whenever you’re ready. Text messages are moderated throughout.
+
+From the Moda Interact page in WooCommerce Admin, you can configure the shopper’s WhatsApp consent prompt, review recovery activity, and manage your plan and recovery credits.
 
 The browser application calls the local WordPress REST API. The PHP runtime stores the installation credential server-side and makes authenticated HTTPS requests to the Moda Interact service; the credential is not exposed to browser JavaScript.
 

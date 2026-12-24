@@ -2326,8 +2326,8 @@ msgstr "回復対象を保存した時点で、カート情報の一部を取得
 
 #. Description of the plugin
 #: moda-interact.php
-msgid "A WooCommerce Admin extension foundation for Moda Interact."
-msgstr "Moda Interact 用の WooCommerce 管理画面拡張機能の基盤です。"
+msgid "Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime."
+msgstr "店舗ブランドのWhatsAppメッセージとAIの返信で、WooCommerceの購入手続き離脱に対応します。チャットはいつでも引き継げます。"
 
 msgid "A queued reply is not a confirmed WhatsApp send."
 msgstr "返信がキューに入っても、WhatsAppへの送信は確定していません。"
