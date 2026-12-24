@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Moda Interact
  * Description: A WooCommerce Admin extension foundation for Moda Interact.
- * Version: 0.1.3
+ * Version: 0.1.4
  * Requires at least: 7.0
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce

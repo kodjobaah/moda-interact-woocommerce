@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Let merchants resume or cancel unfinished Stripe top-up checkouts
+
 ## 0.1.3
 
 - Preserve WhatsApp consent when shoppers correct their billing phone during checkout, and record later unchecks and fresh opt-ins in order.
