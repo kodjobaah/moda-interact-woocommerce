@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- Keep confirmed WhatsApp consent selected when a shopper reopens the same checkout and edits their billing phone.
+
 ## 0.1.6
 
 - Keep WhatsApp consent checked and record a fresh grant when the billing phone changes.
