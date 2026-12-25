@@ -171,6 +171,10 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		$choice = array( 'checked' => true, 'selectionId' => 'checked-once' );
 		$this->api->update( $this->action( 'choice', 'first-number', $choice ) );
 		self::assertSame( 'recorded', $this->api->data()['status'] );
+		$this->api->update( $this->action( 'status', 'reopened-status' ) );
+		self::assertSame( 'checked-once', $this->api->data()['activeSelectionId'] );
+		self::assertArrayNotHasKey( 'grantEventId', $this->api->data() );
+		self::assertCount( 1, $this->events );
 		$updated = array( 'expectedPhone' => '+447400123457' ) + $choice;
 		$this->api->update( $this->action( 'choice', 'corrected-number', $updated ) );
 		self::assertSame( 'store_api_billing_phone_mismatch', $this->api->data()['reason'] );
@@ -188,6 +192,19 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertSame( $this->events[0]['occurredAt'], $this->events[1]['occurredAt'] );
 		self::assertSame( $this->events[0]['disclosure'], $this->events[1]['disclosure'] );
 		self::assertSame( $this->events[0]['eventId'], $this->events[1]['continuedFromEventId'] );
+	}
+
+	public function test_other_checkout_cannot_reuse_an_active_selection(): void {
+		$GLOBALS['arch046_current_user_id'] = 2036;
+		$this->api->update( $this->action( 'choice', 'original-grant', array(
+			'checked' => true, 'selectionId' => 'original-checkout-selection',
+		) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		WC()->session->set( CheckoutKey::SESSION_FIELD, 'another-checkout' );
+		$this->api->update( $this->action( 'status', 'other-checkout-status' ) );
+		self::assertTrue( $this->api->data()['confirmed'] );
+		self::assertArrayNotHasKey( 'activeSelectionId', $this->api->data() );
+		self::assertCount( 1, $this->events );
 	}
 
 	public function test_no_session_and_missing_checkout_contact_fail_closed(): void {

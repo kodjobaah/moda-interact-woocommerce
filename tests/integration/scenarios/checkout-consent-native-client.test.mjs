@@ -15,6 +15,7 @@ function fixture({
 	phone = '+447400123456',
 	granted = false,
 	restoredOptIn = false,
+	activeSelectionId,
 	failWrite = false,
 	failStatus = false,
 	writeDelay = 0,
@@ -147,6 +148,10 @@ function fixture({
 					const response = {
 						requestId: data.requestId,
 						status,
+						activeSelectionId:
+							data.action === 'status' && granted && !failStatus
+								? activeSelectionId
+								: undefined,
 						confirmed:
 							data.action === 'status'
 								? granted && !failStatus
@@ -270,6 +275,31 @@ test('recovery opt-in checks the field without publishing permission', async () 
 	await f.settle();
 	assert.equal(f.input.checked, true);
 	assert.ok(f.writes.every(({ action }) => action === 'status'));
+	f.setPhone('+447400123457');
+	await f.settle();
+	assert.equal(f.input.checked, false);
+	assert.ok(f.writes.every(({ action }) => action === 'status'));
+});
+
+test('a reopened checkout resumes its confirmed selection and grants consent for the edited phone', async () => {
+	const app = fixture({
+		granted: true,
+		restoredOptIn: true,
+		activeSelectionId: 'original-checkout-selection',
+	});
+	await app.settle();
+	assert.equal(app.input.checked, true);
+	assert.deepEqual(
+		app.writes.map(({ action }) => action),
+		['status']
+	);
+
+	app.setPhone('+447400123457');
+	await app.settle();
+	assert.equal(app.input.checked, true);
+	const choice = app.writes.find(({ action }) => action === 'choice');
+	assert.equal(choice?.expectedPhone, '+447400123457');
+	assert.equal(choice?.selectionId, 'original-checkout-selection');
 });
 
 test('no grant starts unchecked; deliberate click publishes one choice and verifies status', async () => {

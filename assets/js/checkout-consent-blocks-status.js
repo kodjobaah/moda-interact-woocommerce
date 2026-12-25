@@ -228,6 +228,7 @@
 						status: result.status,
 						confirmed: result.confirmed === true,
 						reason: result.reason,
+						activeSelectionId: result.activeSelectionId,
 					};
 					resolveAcknowledgement(acknowledgement);
 				}
@@ -480,6 +481,20 @@
 				);
 				if (id === generation && next === contact) {
 					verified = result.confirmed === true;
+					// Restore an acknowledged choice from this checkout after reload.
+					// A newer click or a display-only check has no such authority.
+					if (
+						verified &&
+						localChoice !== false &&
+						selectionId === null &&
+						typeof result.activeSelectionId === 'string' &&
+						/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(
+							result.activeSelectionId
+						)
+					) {
+						localChoice = true;
+						selectionId = result.activeSelectionId;
+					}
 					debug('blocks_status_result');
 				}
 			} catch (error) {

@@ -56,6 +56,7 @@ final class CheckoutConsentStoreApi {
 			'status' => array( 'type' => 'string', 'readonly' => true ),
 			'confirmed' => array( 'type' => 'boolean', 'readonly' => true ),
 			'reason' => array( 'type' => 'string', 'readonly' => true ),
+			'activeSelectionId' => array( 'type' => 'string', 'readonly' => true ),
 		) );
 	}
 
@@ -133,9 +134,12 @@ final class CheckoutConsentStoreApi {
 			// Only a server-held, shopper-bound proof and live API-006 decision can
 			// result in confirmed=true. A phone match cannot identify a shopper.
 			$this->result['status'] = 'checked';
-			$verification = $this->capture->permissionStatus( $phone, $serverCountry );
+			$verification = $this->capture->permissionStatus( $phone, $serverCountry, include_checkout_selection: true );
 			$this->result['confirmed'] = $verification['confirmed'];
 			$this->result['reason'] = $verification['reason'];
+			if ( isset( $verification['activeSelectionId'] ) ) {
+				$this->result['activeSelectionId'] = $verification['activeSelectionId'];
+			}
 			return;
 		}
 		if ( 'choice' === $action ) {

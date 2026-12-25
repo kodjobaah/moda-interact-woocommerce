@@ -627,7 +627,7 @@ final class CheckoutConsentCapture {
 	}
 
 	/** Never return local grant capabilities, phone, or provider STOP details. */
-	public function permissionStatus( mixed $phone, ?string $country ): array {
+	public function permissionStatus( mixed $phone, ?string $country, bool $include_checkout_selection = false ): array {
 		if ( ! is_string( $phone ) ) return array( 'confirmed' => false,
 			'reason' => 'consent_status_phone_missing' );
 		$canonical = CheckoutConsentPhone::normalize( $phone, $country );
@@ -636,7 +636,20 @@ final class CheckoutConsentCapture {
 		$local = $this->proof->inspectForCurrentShopper( $canonical );
 		if ( null === $local['proof'] ) return array( 'confirmed' => false,
 			'reason' => $local['reason'] );
-		return $this->status->inspect( $local['proof'] );
+		$verification = $this->status->inspect( $local['proof'] );
+		if ( $include_checkout_selection && $verification['confirmed'] &&
+			$this->hasSameCheckoutGrant( $phone, $country ) ) {
+			$state = WC()->session->get( self::SESSION_FIELD );
+			$selection = $state['selection'] ?? null;
+			$id = $selection['id'] ?? null;
+			// Resume only the shopper's acknowledged checkbox choice in this checkout.
+			if ( empty( $state['pending'] ) && is_string( $id ) &&
+				preg_match( '/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/D', $id ) &&
+				( $selection['confirmedEventId'] ?? null ) === $local['proof']['grantEventId'] ) {
+				$verification['activeSelectionId'] = $id;
+			}
+		}
+		return $verification;
 	}
 
 	private function timestamp( mixed $previous ): ?string {
