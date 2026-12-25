@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Keep WhatsApp consent checked and record a fresh grant when the billing phone changes.
+
 ## 0.1.5
 
 - Improve the WordPress listing and admin description to explain checkout recovery, AI product recommendations, Merchant Knowledge, and multilingual handover.
