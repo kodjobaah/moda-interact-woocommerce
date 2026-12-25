@@ -29,10 +29,12 @@ function fixture({
 	needsNeutral = false,
 } = {}) {
 	const cart = { billingAddress: { country: 'GB', phone }, extensions: {} };
+	let savedPhone = phone;
 	const writes = [];
 	const events = {};
 	const subscriptions = [];
 	const messages = [];
+	const billingRetries = new Map();
 	const input = {
 		checked: false,
 		disabled: false,
@@ -58,9 +60,16 @@ function fixture({
 			if (ms >= 4000 && fastTimeout) {
 				return setTimeout(callback, 15);
 			}
+			if ([400, 800, 1600].includes(ms)) {
+				const timer = Symbol();
+				billingRetries.set(timer, callback);
+				return timer;
+			}
 			return setTimeout(callback, ms === 450 ? 0 : ms);
 		},
-		clearTimeout,
+		clearTimeout(timer) {
+			if (!billingRetries.delete(timer)) clearTimeout(timer);
+		},
 		wp: {
 			data: {
 				select: () => ({ getCartData: () => cart }),
@@ -100,6 +109,10 @@ function fixture({
 					}
 					const resetRequired =
 						needsNeutral && data.action === 'choice';
+					const billingMismatch =
+						data.action === 'choice' &&
+						data.expectedPhone !==
+							savedPhone.replace(/[() .-]/g, '');
 					const neutral = needsNeutral && data.action === 'withdraw';
 					if (neutral) {
 						needsNeutral = false;
@@ -107,7 +120,8 @@ function fixture({
 					if (
 						data.action === 'choice' &&
 						!failWrite &&
-						!resetRequired
+						!resetRequired &&
+						!billingMismatch
 					) {
 						granted = true;
 					}
@@ -117,7 +131,7 @@ function fixture({
 					let status = 'checked';
 					if (data.action !== 'status') {
 						status =
-							failWrite || resetRequired
+							failWrite || resetRequired || billingMismatch
 								? 'unverified'
 								: 'recorded';
 					}
@@ -139,9 +153,11 @@ function fixture({
 								: false,
 						reason: resetRequired
 							? 'capture_observe_neutral_selection_required'
-							: failWrite && data.action !== 'status'
-								? failWriteReason
-								: '',
+							: billingMismatch
+								? 'store_api_billing_phone_mismatch'
+								: failWrite && data.action !== 'status'
+									? failWriteReason
+									: '',
 					};
 					const deliver = () => {
 						cart.extensions['moda-interact-consent'] = response;
@@ -203,9 +219,18 @@ function fixture({
 		settle,
 		click,
 		clickImmediate,
-		setPhone(value) {
+		setPhone(value, { saved = true } = {}) {
 			cart.billingAddress.phone = value;
+			if (saved) savedPhone = value;
 			subscriptions.forEach((s) => s());
+		},
+		savePhone() {
+			savedPhone = cart.billingAddress.phone;
+		},
+		runBillingRetries() {
+			const retries = [...billingRetries.values()];
+			billingRetries.clear();
+			for (const callback of retries) callback();
 		},
 		rerenderNative() {
 			input.checked = false;
@@ -384,6 +409,80 @@ test('the same explicit choice follows a corrected phone, without duplicate form
 	assert.ok(choices[0].selectionId);
 	assert.equal(choices[1].selectionId, choices[0].selectionId);
 	assert.notEqual(choices[1].requestId, choices[0].requestId);
+});
+
+test('a selected grant follows the edited number after Woo saves its billing update', async () => {
+	const app = fixture();
+	await app.settle();
+	await app.click();
+	const before = app.writes.find(({ action }) => action === 'choice');
+	app.setPhone('+447400123457', { saved: false });
+	await app.settle();
+	assert.equal(app.input.checked, true);
+	const attempted = app.writes.filter(({ action }) => action === 'choice');
+	assert.equal(
+		attempted.length,
+		2,
+		'The edit starts a grant immediately after settling'
+	);
+	app.savePhone();
+	app.runBillingRetries();
+	await app.settle();
+	const choices = app.writes.filter(({ action }) => action === 'choice');
+	assert.deepEqual(
+		choices.map((choice) => choice.expectedPhone),
+		['+447400123456', '+447400123457', '+447400123457']
+	);
+	assert.ok(
+		choices.every((choice) => choice.selectionId === before.selectionId)
+	);
+	assert.equal(new Set(choices.map((choice) => choice.requestId)).size, 3);
+	assert.equal(
+		app.writes.at(-1).action,
+		'status',
+		'The replacement grant was acknowledged'
+	);
+	assert.equal(app.input.checked, true);
+});
+
+test('a scheduled phone-change grant is cancelled when the shopper unchecks', async () => {
+	const app = fixture();
+	await app.settle();
+	await app.click();
+	app.setPhone('+447400123457', { saved: false });
+	await app.settle();
+	const attempted = app.writes.filter(
+		({ action }) => action === 'choice'
+	).length;
+	assert.equal(attempted, 2);
+	await app.click();
+	app.savePhone();
+	app.runBillingRetries();
+	await app.settle();
+	assert.equal(
+		app.writes.filter(({ action }) => action === 'choice').length,
+		attempted
+	);
+	assert.equal(app.input.checked, false);
+});
+
+test('a scheduled phone-change grant cannot write for an earlier number', async () => {
+	const app = fixture();
+	await app.settle();
+	await app.click();
+	app.setPhone('+447400123457', { saved: false });
+	await app.settle();
+	app.setPhone('+447400123458');
+	await app.settle();
+	app.runBillingRetries();
+	await app.settle();
+	assert.deepEqual(
+		app.writes
+			.filter(({ action }) => action === 'choice')
+			.map(({ expectedPhone }) => expectedPhone),
+		['+447400123456', '+447400123457', '+447400123458']
+	);
+	assert.equal(app.input.checked, true);
 });
 
 test('missing native Woo runtime never throws or affects checkout', () => {

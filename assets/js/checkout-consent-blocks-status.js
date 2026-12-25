@@ -56,13 +56,18 @@
 			) {
 				safe.httpStatus = details.httpStatus;
 			}
+			if (
+				typeof details.reason === 'string' &&
+				(prePublicationRejections.has(details.reason) ||
+					neutralSelectionRequired.has(details.reason))
+			) {
+				safe.reason = details.reason;
+			}
 			window.console?.info?.('[Moda Woo Consent]', event, safe);
 		} catch {
 			// DevTools are optional.
 		}
 	}
-	debug('blocks_script_loaded');
-
 	let contact = '';
 	let generation = 0;
 	let verified = false;
@@ -125,6 +130,10 @@
 		}, 0);
 	}
 
+	const billingSyncRejections = new Set([
+		'store_api_server_phone_invalid',
+		'store_api_billing_phone_mismatch',
+	]);
 	// An explicit pre-publication rejection cannot have created a new grant.
 	// Other errors, including an ACK lost after a possible write, are ambiguous;
 	// an uncheck in that case still needs the protected server withdrawal path.
@@ -134,8 +143,7 @@
 		'store_api_expected_country_invalid',
 		'store_api_session_unavailable',
 		'store_api_customer_unavailable',
-		'store_api_server_phone_invalid',
-		'store_api_billing_phone_mismatch',
+		...billingSyncRejections,
 		'store_api_choice_value_invalid',
 		'capture_observe_unverified_context',
 		'capture_observe_selection_invalid',
@@ -159,6 +167,34 @@
 		'capture_observe_phone_change_requires_neutral',
 		'capture_observe_neutral_selection_required',
 	]);
+	const billingSyncRetryDelays = [400, 800, 1600];
+	debug('blocks_script_loaded');
+
+	function retryAfterBillingUpdate(action, reason) {
+		const delay = billingSyncRetryDelays[action.billingRetries];
+		if (delay === undefined || !billingSyncRejections.has(reason)) {
+			return;
+		}
+
+		// Woo can update the cart store before its customer save reaches PHP.
+		// Retry only a pre-publication rejection of the still-active selection.
+		window.setTimeout(() => {
+			if (
+				localChoice === true &&
+				selectionId !== null &&
+				selectionId === action.selectionId &&
+				generation === action.generation &&
+				contact === action.contact &&
+				currentContact() === action.contact
+			) {
+				debug('blocks_retry_billing_grant', {
+					reason,
+					decision: 'GRANT',
+				});
+				queueDecision('GRANT', action.billingRetries + 1);
+			}
+		}, delay);
+	}
 
 	function diagnosticError(error, action, stage) {
 		return {
@@ -240,11 +276,7 @@
 				action,
 				status: result.status,
 				confirmed: result.confirmed,
-				reason:
-					typeof result.reason === 'string' &&
-					/^[a-zA-Z0-9_-]{0,128}$/.test(result.reason)
-						? result.reason
-						: null,
+				reason: result.reason,
 			});
 			return result;
 		} catch (error) {
@@ -333,6 +365,7 @@
 								)
 									? 'REJECTED'
 									: 'AMBIGUOUS';
+								retryAfterBillingUpdate(action, result.reason);
 							}
 						} else if (
 							!prePublicationRejections.has(result.reason)
@@ -343,10 +376,7 @@
 						debug('blocks_choice_failed', {
 							decision,
 							status: result.status,
-							reason:
-								typeof result.reason === 'string'
-									? result.reason
-									: null,
+							reason: result.reason,
 						});
 						continue;
 					}
@@ -500,7 +530,7 @@
 		queueDecision(checked ? 'GRANT' : 'REVOKE');
 	}
 
-	function queueDecision(decision) {
+	function queueDecision(decision, billingRetries = 0) {
 		// A failed REVOKE does not erase the server's existing grant; a
 		// subsequent check needs no duplicate GRANT. Conversely, an uncheck
 		// of a never-granted choice does not invent a withdrawal.
@@ -527,7 +557,14 @@
 		if (decision === 'GRANT') {
 			grantState = 'PENDING';
 		}
-		actions.push({ decision, requestId, generation, contact, selectionId });
+		actions.push({
+			decision,
+			requestId,
+			generation,
+			contact,
+			selectionId,
+			billingRetries,
+		});
 		void drainActions();
 	}
 

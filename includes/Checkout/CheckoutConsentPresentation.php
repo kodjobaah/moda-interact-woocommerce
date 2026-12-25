@@ -74,7 +74,7 @@ final class CheckoutConsentPresentation {
 		if ( $blocks ) {
 			wp_enqueue_script( $handle,
 				plugins_url( 'assets/js/checkout-consent-blocks-status.js', MODA_INTERACT_MAIN_PLUGIN_FILE ),
-				array( 'wp-data', 'wc-blocks-checkout' ), '1.0.7', true );
+				array( 'wp-data', 'wc-blocks-checkout' ), '1.0.8', true );
 		}
 		if ( function_exists( 'wp_add_inline_script' ) ) {
 			wp_add_inline_script( $handle,
