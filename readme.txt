@@ -4,7 +4,7 @@ Tags: woocommerce, store-management
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -60,6 +60,9 @@ No. An administrator must initiate connection from the Moda Interact page.
 No. Deactivation preserves the locally stored connection record.
 
 == Changelog ==
+
+= 0.1.8 =
+* Preserve the shopper's WhatsApp consent choice through checkout and billing phone edits.
 
 = 0.1.7 =
 * Keep confirmed WhatsApp consent selected when a shopper reopens the same checkout and edits their billing phone.
