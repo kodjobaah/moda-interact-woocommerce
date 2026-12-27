@@ -112,7 +112,7 @@ final class CheckoutConsentActions {
 		return array( 'status' => 'unverified', 'reason' => $reason );
 	}
 
-	/** Return only current confirmation and a fixed diagnostic; never the stored proof. */
+	/** Read the current permission and, when available, its checkout selection. */
 	public function status( mixed $request ): array {
 		if ( ! $this->permitted( $request ) || ! method_exists( $request, 'get_json_params' ) ) {
 			return array( 'confirmed' => false, 'reason' => 'consent_status_context_unavailable' );
@@ -121,7 +121,7 @@ final class CheckoutConsentActions {
 		$contact = is_array( $payload ) ? $this->contact( $payload ) : null;
 		if ( null === $contact ) return array( 'confirmed' => false,
 			'reason' => 'consent_status_contact_unavailable' );
-		return $this->capture->permissionStatus( $contact['phone'], $contact['country'] );
+		return $this->capture->permissionStatus( $contact['phone'], $contact['country'], include_checkout_selection: true );
 	}
 
 	/** Contact originates from verified Woo checkout/session, not a status phone query. */

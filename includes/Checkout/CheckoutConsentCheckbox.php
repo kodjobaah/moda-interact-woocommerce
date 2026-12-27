@@ -77,7 +77,7 @@ final class CheckoutConsentCheckbox {
 				'data-moda-consent-locale' => self::disclosure()['locale'],
 			),
 		);
-		// One native checkbox; its checked state is set by client-side proof verification.
+		// One native checkbox; the client preserves the shopper's explicit choice.
 		return $fields;
 	}
 

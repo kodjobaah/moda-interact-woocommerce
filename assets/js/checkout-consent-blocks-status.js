@@ -9,9 +9,13 @@
 	const blocks = window.wc?.blocksCheckout;
 	const doc = window.document;
 	const fieldSelector = 'input[data-moda-consent-control="1"]';
+	const phoneSelector = '#billing-phone, input[name="billing_phone"]';
 	if (!config || !doc || !wp?.data?.select || !blocks?.extensionCartUpdate) {
 		return; // Optional extension must never interrupt checkout.
 	}
+	const supportsCheckoutSync =
+		config.checkoutChoiceVersion === 'woo.checkout-consent.v1' &&
+		Boolean(config.choiceScope);
 
 	let debugEnabled = false;
 	try {
@@ -30,15 +34,20 @@
 				if (
 					[
 						'status',
+						'validate',
+						'prefill',
+						'sync',
 						'choice',
 						'withdraw',
 						'GRANT',
 						'REVOKE',
+						'OBSERVE',
 						'transport',
 						'acknowledgement',
 						'verification',
 						'recorded',
 						'unverified',
+						'valid',
 						'granted',
 						'neutral',
 					].includes(details[key])
@@ -71,14 +80,14 @@
 	let contact = '';
 	let generation = 0;
 	let verified = false;
-	// Restore the original display on recovery. A later deliberate choice
-	// takes precedence. Backend consent
-	// remains unchanged unless an authenticated operation is acknowledged.
-	let localChoice = config.restoredOptIn === true ? true : null;
-	// Only a trusted checked action can stay active across billing edits.
-	let selectionId = null;
-	let choiceContact = null;
-	let checking = false;
+	const choiceStorage = window.modaWooConsentChoice?.(config.choiceScope);
+	let selectionId = choiceStorage?.read() ?? null;
+	let initialChoiceResolved =
+		selectionId !== null || choiceStorage?.hasChoice?.() === true;
+	let acknowledgedSelectionId = null;
+	let phoneObserved = false;
+	let selectedHere = false;
+	let phoneEditedHere = false;
 	let pendingWithdrawalId = null;
 	let actions = [];
 	let sending = false;
@@ -93,7 +102,13 @@
 		try {
 			const cart = wp.data.select('wc/store/cart')?.getCartData?.();
 			const billing = cart?.billingAddress || {};
-			const enteredPhone = String(billing.phone || '').trim();
+			// After a shopper edit the billing input can lead the Woo cart store.
+			const field = phoneEditedHere && doc.querySelector(phoneSelector);
+			const enteredPhone = String(
+				(typeof field?.value === 'string'
+					? field.value
+					: billing.phone) || ''
+			).trim();
 			const phone = /^\+?[0-9() .-]+$/.test(enteredPhone)
 				? enteredPhone.replace(/[() .-]/g, '')
 				: enteredPhone;
@@ -111,7 +126,7 @@
 		// Woo can recreate the native input after an API/cart update. Reapply
 		// the customer's choice, never the result of a failed network request.
 		// Property writes do not generate a new consent action.
-		field.checked = localChoice === null ? verified : localChoice;
+		field.checked = selectionId !== null;
 		field.disabled = false;
 		field.setAttribute('aria-busy', 'false');
 	}
@@ -145,9 +160,11 @@
 		'store_api_customer_unavailable',
 		...billingSyncRejections,
 		'store_api_choice_value_invalid',
+		'store_api_choice_scope_changed',
 		'capture_observe_unverified_context',
 		'capture_observe_selection_invalid',
 		'capture_observe_selection_withdrawn',
+		'capture_checkout_prefill_unverified',
 		'capture_observe_continuation_unavailable',
 		'capture_observe_invalid_mode',
 		'capture_observe_session_unavailable',
@@ -167,8 +184,17 @@
 		'capture_observe_phone_change_requires_neutral',
 		'capture_observe_neutral_selection_required',
 	]);
-	const billingSyncRetryDelays = [400, 800, 1600];
+	const billingSyncRetryDelays = [400, 800, 1600, 3200, 6400];
 	debug('blocks_script_loaded');
+
+	function isCurrentSelection(action) {
+		return (
+			selectionId === action.selectionId &&
+			generation === action.generation &&
+			contact === action.contact &&
+			currentContact() === action.contact
+		);
+	}
 
 	function retryAfterBillingUpdate(action, reason) {
 		const delay = billingSyncRetryDelays[action.billingRetries];
@@ -176,24 +202,80 @@
 			return;
 		}
 
-		// Woo can update the cart store before its customer save reaches PHP.
-		// Retry only a pre-publication rejection of the still-active selection.
+		// Woo can update the form before its customer save reaches PHP.
 		window.setTimeout(() => {
-			if (
-				localChoice === true &&
-				selectionId !== null &&
-				selectionId === action.selectionId &&
-				generation === action.generation &&
-				contact === action.contact &&
-				currentContact() === action.contact
-			) {
-				debug('blocks_retry_billing_grant', {
+			if (isCurrentSelection(action)) {
+				debug('blocks_retry_phone_validation', {
 					reason,
-					decision: 'GRANT',
+					decision: action.decision,
 				});
-				queueDecision('GRANT', action.billingRetries + 1);
+				void validateAndSync({
+					...action,
+					billingRetries: action.billingRetries + 1,
+				});
 			}
 		}, delay);
+	}
+
+	async function validateAndSync(action) {
+		if (!isCurrentSelection(action)) {
+			return;
+		}
+		const operation =
+			supportsCheckoutSync &&
+			!initialChoiceResolved &&
+			action.decision === 'OBSERVE'
+				? 'prefill'
+				: 'validate';
+		try {
+			const result = await request(
+				operation,
+				{ mode: 'BLOCKS' },
+				action.contact
+			);
+			if (!isCurrentSelection(action)) {
+				return;
+			}
+			if (result.status === 'valid') {
+				if (operation === 'prefill' && !initialChoiceResolved) {
+					initialChoiceResolved = true;
+					if (
+						result.confirmed &&
+						/^moda-prefill-[a-f0-9]{32}$/.test(
+							result.activeSelectionId
+						)
+					) {
+						selectionId = result.activeSelectionId;
+						verified = true;
+					}
+				}
+				if (supportsCheckoutSync) {
+					render();
+					const field = doc.querySelector(fieldSelector);
+					if (!field) return;
+					const checked = field.checked === true;
+					queueDecision(
+						action.decision,
+						action.billingRetries,
+						action.requestId,
+						checked
+					);
+				} else {
+					queueDecision(
+						action.decision,
+						action.billingRetries,
+						action.requestId
+					);
+				}
+			} else {
+				retryAfterBillingUpdate(action, result.reason);
+			}
+		} catch (error) {
+			debug(
+				'blocks_phone_validation_failed',
+				diagnosticError(error, operation, 'verification')
+			);
+		}
 	}
 
 	function diagnosticError(error, action, stage) {
@@ -253,7 +335,9 @@
 									: 'consent_ack_timeout'
 							)
 						),
-					action === 'status' ? 4000 : 10000
+					['choice', 'withdraw', 'sync'].includes(action)
+						? 10000
+						: 4000
 				);
 			});
 			const update = blocks.extensionCartUpdate({
@@ -261,6 +345,9 @@
 				overwriteDirtyCustomerData: false,
 				data: {
 					...payload,
+					...(action !== 'status' && config.choiceScope
+						? { choiceScope: config.choiceScope }
+						: {}),
 					action,
 					requestId,
 					expectedPhone: contactSnapshot.slice(separator + 1),
@@ -321,11 +408,17 @@
 					contact: at,
 					generation: id,
 				} = action;
+				const operation = supportsCheckoutSync
+					? 'sync'
+					: decision === 'GRANT'
+						? 'choice'
+						: 'withdraw';
 				try {
 					// Do not invent a REVOKE when the preceding GRANT was
 					// definitively rejected before any publication. Ambiguous
 					// writes still require the proof-checked withdrawal path.
 					if (
+						!supportsCheckoutSync &&
 						decision === 'REVOKE' &&
 						!verified &&
 						grantState === 'REJECTED'
@@ -337,15 +430,24 @@
 						debug('blocks_withdraw_skipped_no_grant');
 						continue;
 					}
-					const result = await request(
-						decision === 'GRANT' ? 'choice' : 'withdraw',
-						decision === 'GRANT'
+					const payload = supportsCheckoutSync
+						? {
+								checked: action.checked,
+								explicitUncheck: decision === 'REVOKE',
+								...(decision === 'GRANT'
+									? { selectionId: selected }
+									: {}),
+							}
+						: decision === 'GRANT'
 							? {
 									mode: 'BLOCKS',
 									checked: true,
 									selectionId: selected,
 								}
-							: { mode: 'BLOCKS', confirmed: true },
+							: { mode: 'BLOCKS', confirmed: true };
+					const result = await request(
+						operation,
+						payload,
 						at,
 						requestId
 					);
@@ -354,6 +456,12 @@
 					}
 					const neutral =
 						decision === 'REVOKE' && result.status === 'neutral';
+					if (supportsCheckoutSync || decision === 'GRANT') {
+						retryAfterBillingUpdate(action, result.reason);
+					}
+					if (decision === 'OBSERVE') {
+						continue;
+					}
 					if (result.status !== 'recorded' && !neutral) {
 						if (decision === 'GRANT') {
 							if (neutralSelectionRequired.has(result.reason)) {
@@ -366,7 +474,6 @@
 								)
 									? 'REJECTED'
 									: 'AMBIGUOUS';
-								retryAfterBillingUpdate(action, result.reason);
 							}
 						} else if (
 							!prePublicationRejections.has(result.reason)
@@ -386,9 +493,11 @@
 							pendingWithdrawalId = null;
 						}
 						verified = false;
+						acknowledgedSelectionId = null;
 						grantState = 'NONE';
 					} else {
 						grantState = 'ACKNOWLEDGED';
+						acknowledgedSelectionId = selected;
 						// GRANT ACK cannot override STOP. The read only updates
 						// verified state; it never overrides the local checkbox.
 						try {
@@ -410,18 +519,14 @@
 				} catch (error) {
 					// The write may have succeeded after its acknowledgement was
 					// lost. A later click still needs to send the shopper's choice.
-					if (id === generation) {
+					if (id === generation && decision !== 'OBSERVE') {
 						verified = false;
 						grantState = 'AMBIGUOUS';
 					}
 					// The latest customer selection remains displayed.
 					debug(
 						'blocks_choice_failed',
-						diagnosticError(
-							error,
-							decision === 'GRANT' ? 'choice' : 'withdraw',
-							'action'
-						)
+						diagnosticError(error, operation, 'action')
 					);
 				} finally {
 					if (id === generation) {
@@ -444,34 +549,41 @@
 		contact = next;
 		const id = ++generation;
 		verified = false;
-		if (
-			selectionId === null &&
-			localChoice !== false &&
-			choiceContact !== null &&
-			choiceContact !== next
-		) {
-			localChoice = null;
-			choiceContact = null;
-		}
-		checking = !!next.split('|')[1];
+		acknowledgedSelectionId = null;
 		pendingWithdrawalId = null;
 		grantState = 'NONE';
 		actions = [];
 		window.clearTimeout?.(refreshTimer);
 		scheduleRender();
 		debug('blocks_contact_changed');
-		if (!checking) {
+		if (!next.split('|')[1]) {
 			return;
 		}
 		const selected = selectionId;
+		// Initial Woo hydration after a cart visit is a read. A phone edit
+		// reuses the shopper's choice, including a check made before phone entry.
+		const applySelection = phoneObserved || selectedHere || phoneEditedHere;
+		phoneObserved = true;
 		refreshTimer = window.setTimeout(async () => {
 			try {
+				if (id !== generation || next !== currentContact()) {
+					return;
+				}
 				if (
-					id === generation &&
-					selected !== null &&
-					selected === selectionId
+					selected === selectionId &&
+					(supportsCheckoutSync ||
+						(applySelection && selected !== null))
 				) {
-					queueDecision('GRANT');
+					await validateAndSync({
+						decision:
+							applySelection && selected !== null
+								? 'GRANT'
+								: 'OBSERVE',
+						selectionId: selected,
+						contact: next,
+						generation: id,
+						billingRetries: 0,
+					});
 					return;
 				}
 				const result = await request(
@@ -479,26 +591,16 @@
 					{ mode: 'BLOCKS' },
 					next
 				);
-				if (id === generation && next === contact) {
+				if (id === generation && selected === selectionId) {
 					verified = result.confirmed === true;
-					// Restore an acknowledged choice from this checkout after reload.
-					// A newer click or a display-only check has no such authority.
-					if (
-						verified &&
-						localChoice !== false &&
-						selectionId === null &&
-						typeof result.activeSelectionId === 'string' &&
-						/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(
-							result.activeSelectionId
-						)
-					) {
-						localChoice = true;
-						selectionId = result.activeSelectionId;
-					}
+					acknowledgedSelectionId =
+						verified && typeof result.activeSelectionId === 'string'
+							? result.activeSelectionId
+							: null;
 					debug('blocks_status_result');
 				}
 			} catch (error) {
-				if (id === generation) {
+				if (id === generation && selected === selectionId) {
 					verified = false;
 					debug(
 						'blocks_status_failed',
@@ -506,14 +608,7 @@
 					);
 				}
 			} finally {
-				if (id === generation && next === contact) {
-					// Once the first contact has settled, bind the local *visual*
-					// choice so a subsequent phone change clears it, even if the
-					// status service was unavailable. This never publishes consent.
-					if (localChoice !== null && choiceContact === null) {
-						choiceContact = next;
-					}
-					checking = false;
+				if (id === generation) {
 					render();
 				}
 			}
@@ -521,23 +616,31 @@
 	}
 
 	function onChange(event) {
+		onPhoneEdit(event);
 		const field = event.target;
 		if (!field?.matches?.(fieldSelector) || event.isTrusted !== true) {
 			return;
 		}
 		// Allow Woo's native checkbox interaction. Woo's stored field is
 		// display-only and is never authoritative consent evidence.
+		initialChoiceResolved = true;
 		const checked = field.checked === true;
 		// The native input may blur the billing field immediately before its
 		// change event. Do not use a stale contact from the last subscription.
 		if (currentContact() !== contact) {
 			observeContact();
 		}
-		localChoice = checked;
+		if (!checked && selectionId !== null && grantState === 'NONE') {
+			// A prior page could have sent this grant before it was unloaded.
+			// The authenticated withdrawal handler checks whether it can revoke.
+			grantState = 'AMBIGUOUS';
+		}
+		selectedHere = checked;
 		selectionId = checked
-			? `moda-selection-${Date.now().toString(36)}-${++counter}`
+			? (!sending && verified && acknowledgedSelectionId) ||
+				`moda-selection-${Date.now().toString(36)}-${++counter}`
 			: null;
-		choiceContact = contact.split('|')[1] ? contact : null;
+		choiceStorage?.write(selectionId);
 		render();
 		if (!contact.split('|')[1]) {
 			return;
@@ -545,22 +648,34 @@
 		queueDecision(checked ? 'GRANT' : 'REVOKE');
 	}
 
-	function queueDecision(decision, billingRetries = 0) {
+	function queueDecision(
+		decision,
+		billingRetries = 0,
+		priorRequestId = null,
+		checked = selectionId !== null
+	) {
 		// A failed REVOKE does not erase the server's existing grant; a
 		// subsequent check needs no duplicate GRANT. Conversely, an uncheck
 		// of a never-granted choice does not invent a withdrawal.
 		if (!sending && !actions.length) {
 			if (
 				decision === 'GRANT' &&
+				selectionId === acknowledgedSelectionId &&
 				(verified || grantState === 'ACKNOWLEDGED')
 			) {
 				return;
 			}
-			if (decision === 'REVOKE' && !verified && grantState === 'NONE') {
+			if (
+				!supportsCheckoutSync &&
+				decision === 'REVOKE' &&
+				!verified &&
+				grantState === 'NONE'
+			) {
 				return;
 			}
 		}
 		const requestId =
+			priorRequestId ||
 			(decision === 'REVOKE' &&
 				!sending &&
 				!actions.length &&
@@ -568,7 +683,9 @@
 			`moda-${Date.now().toString(36)}-${++counter}`;
 		// A new grant invalidates any earlier withdrawal retry. If the old
 		// grant is still verified, the early return above keeps that retry.
-		pendingWithdrawalId = decision === 'REVOKE' ? requestId : null;
+		if (decision !== 'OBSERVE') {
+			pendingWithdrawalId = decision === 'REVOKE' ? requestId : null;
+		}
 		if (decision === 'GRANT') {
 			grantState = 'PENDING';
 		}
@@ -579,13 +696,24 @@
 			contact,
 			selectionId,
 			billingRetries,
+			checked,
 		});
 		void drainActions();
 	}
 
-	// Subscriptions and DOM observation never publish consent; they only
-	// reconcile the native checkbox after Woo re-renders its own form.
+	// Render the last click across Woo re-renders; contact changes can submit
+	// that existing selection but cannot change it.
+	function onPhoneEdit(event) {
+		if (
+			event.isTrusted === true &&
+			event.target?.matches?.(phoneSelector)
+		) {
+			phoneEditedHere = true;
+			observeContact();
+		}
+	}
 	doc.addEventListener('change', onChange, true);
+	doc.addEventListener('input', onPhoneEdit, true);
 	try {
 		wp.data.subscribe(observeContact);
 	} catch {

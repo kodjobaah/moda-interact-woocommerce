@@ -92,7 +92,12 @@ final class CheckoutConsentStoreApi {
 		$this->result['requestId'] = $data['requestId'];
 		$this->result['reason'] = 'store_api_action_invalid';
 		$action = $data['action'] ?? null;
-		if ( ! in_array( $action, array( 'status', 'choice', 'withdraw' ), true ) ) return;
+		if ( ! in_array( $action, array( 'status', 'validate', 'prefill', 'sync', 'choice', 'withdraw' ), true ) ) return;
+		if ( ( in_array( $action, array( 'sync', 'prefill' ), true ) || ( 'status' !== $action && array_key_exists( 'choiceScope', $data ) ) ) &&
+			! CheckoutConsentPresentation::acceptsChoiceScope( $data['choiceScope'] ?? null ) ) {
+			$this->result['reason'] = 'store_api_choice_scope_changed';
+			return;
+		}
 		$expected = $data['expectedPhone'] ?? null;
 		$country = $data['expectedCountry'] ?? null;
 		$this->result['reason'] = 'store_api_expected_phone_invalid';
@@ -130,6 +135,18 @@ final class CheckoutConsentStoreApi {
 			return;
 		}
 
+		if ( 'validate' === $action ) {
+			// A saved phone match says nothing about the shopper's permission.
+			// Perform neither a permission lookup nor a write for this action.
+			$this->result['status'] = 'valid';
+			$this->result['reason'] = '';
+			return;
+		}
+		if ( 'prefill' === $action ) {
+			$this->result['status'] = 'valid';
+			$this->result = array_replace( $this->result, $this->capture->prefillSelection( $canonical ) );
+			return;
+		}
 		if ( 'status' === $action ) {
 			// Only a server-held, shopper-bound proof and live API-006 decision can
 			// result in confirmed=true. A phone match cannot identify a shopper.
@@ -142,7 +159,20 @@ final class CheckoutConsentStoreApi {
 			}
 			return;
 		}
-		if ( 'choice' === $action ) {
+		if ( 'sync' === $action ) {
+			$checked = $data['checked'] ?? null;
+			$explicit_uncheck = $data['explicitUncheck'] ?? null;
+			$selection_id = $data['selectionId'] ?? null;
+			if ( ! is_bool( $checked ) || ! is_bool( $explicit_uncheck ) ||
+				( $checked && $explicit_uncheck ) || ( null !== $selection_id &&
+					( ! $checked || ! is_string( $selection_id ) ||
+						! preg_match( '/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/D', $selection_id ) ) ) ) {
+				$this->result['reason'] = 'store_api_choice_value_invalid';
+				return;
+			}
+			$recorded = $this->capture->syncValidatedChoice( $phone, $serverCountry, $canonical,
+				$data['requestId'], $checked, $explicit_uncheck, $selection_id );
+		} elseif ( 'choice' === $action ) {
 			// The checkbox can create only a deliberate GRANT. Unchecking,
 			// hydration and ordinary checkout refreshes never revoke consent.
 			if ( ( $data['checked'] ?? null ) !== true ) {
@@ -166,7 +196,8 @@ final class CheckoutConsentStoreApi {
 			$this->result['reason'] = '';
 		} else {
 			$this->result['reason'] = $this->capture->failureReason();
-			if ( 'withdraw' === $action && 'capture_observe_neutral_selection_observed' === $this->result['reason'] ) {
+			if ( in_array( $action, array( 'sync', 'withdraw' ), true ) &&
+				'capture_observe_neutral_selection_observed' === $this->result['reason'] ) {
 				$this->result['status'] = 'neutral';
 			}
 		}

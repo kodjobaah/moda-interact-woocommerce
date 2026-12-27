@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class CheckoutConsentCapture {
 	private const SESSION_FIELD = 'moda_interact_checkout_consent_observation_v2';
+	private const PREFILL_FIELD = 'moda_interact_checkout_consent_prefill';
+	private const PREFILL_PREFIX = 'moda-prefill-';
 	private const MAX_STORE_CHOICE_RECEIPTS = 32;
 
 	private readonly CheckoutConsentProof $proof;
@@ -97,21 +99,8 @@ final class CheckoutConsentCapture {
 		// WhatsApp consent. Only explicit cart/extensions choice/withdraw do.
 		add_action( 'woocommerce_checkout_order_processed', array( $this, 'endCheckout' ), 20, 1 );
 		add_action( 'woocommerce_store_api_checkout_order_processed', array( $this, 'endCheckout' ), 20, 1 );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueueClassicChange' ) );
 		add_action( 'wp_logout', array( $this, 'invalidatePendingSession' ) );
 		add_action( 'wp_login', array( $this, 'invalidatePendingSession' ) );
-	}
-
-	public function enqueueClassicChange(): void {
-		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() ||
-			( function_exists( 'is_order_received_page' ) && is_order_received_page() ) ) return;
-		// Only a classic checkout uses this script; Blocks uses the official PUT draft hook.
-		if ( function_exists( 'has_block' ) && has_block( 'woocommerce/checkout' ) ) return;
-		// Classic script availability must not depend on the hosted feature API.
-		if ( ! ( $this->eligibility ?? new CheckoutConsentEligibility() )->eligibleForPresentation() ) return;
-		wp_enqueue_script( 'moda-woo-consent-classic',
-			plugins_url( 'assets/js/checkout-consent-classic.js', MODA_INTERACT_MAIN_PLUGIN_FILE ),
-			array( 'jquery' ), '1.0.3', true );
 	}
 
 	public function classicReview( mixed $posted ): void {
@@ -133,9 +122,8 @@ final class CheckoutConsentCapture {
 		if ( ! is_array( $fields ) || ! isset( $fields['billing_phone'] ) ||
 			! is_string( $fields['billing_phone'] ) ) return;
 		$selection = array_key_exists( CheckoutConsentCheckbox::CLASSIC_FIELD, $fields );
-		// The checkbox may be checked programmatically from a verified status.
-		// A routine Woo checkout refresh must NEVER turn that display state into
-		// a new GRANT. The action marker represents a deliberate checkout choice.
+		// A routine Woo form refresh only renders the shopper's choice. The
+		// separate action marker represents a deliberate checkout choice.
 		$grant = $selection && ( $fields['moda_interact_whatsapp_recovery_checked_action'] ?? null ) === '1';
 		if ( ! $grant ) {
 			// A missing/unselected checkbox, forged legacy uncheck marker or
@@ -147,9 +135,14 @@ final class CheckoutConsentCapture {
 			}
 			return;
 		}
+		$selection_id = $fields['moda_interact_whatsapp_recovery_selection'] ?? null;
+		if ( is_string( $selection_id ) && str_contains( $selection_id, '~' ) ) {
+			[ $scope, $selection_id ] = explode( '~', $selection_id, 2 );
+			if ( ! CheckoutConsentPresentation::acceptsChoiceScope( $scope ) ) return;
+		}
 		$this->observe( 'CLASSIC', true, $fields['billing_phone'],
 			CheckoutConsentPhone::verifiedCountry( $fields['billing_country'] ?? null ), true,
-			selection_id: $fields['moda_interact_whatsapp_recovery_selection'] ?? null );
+			selection_id: $selection_id );
 
 	}
 
@@ -162,6 +155,7 @@ final class CheckoutConsentCapture {
 			$this->publisher->cancelPending( $state['pending'] );
 		}
 		$session->set( self::SESSION_FIELD, null );
+		$session->set( self::PREFILL_FIELD, null );
 		$this->proof->clearSession();
 	}
 
@@ -184,12 +178,15 @@ final class CheckoutConsentCapture {
 	/** Session observation, transition deduplication and monotonic event identity. */
 	public function observe( string $mode, bool $checked, mixed $phone, ?string $country,
 		bool $verified, bool $explicit_uncheck = false, ?string $store_choice_id = null,
-		mixed $selection_id = null ): bool {
+		mixed $selection_id = null, bool $scoped_choice = false ): bool {
 		$this->lastFailureReason = 'capture_observe_unclassified';
 		if ( ! $verified ) return $this->rejected( 'capture_observe_unverified_context' );
 		if ( null !== $selection_id && ( ! $checked || ! is_string( $selection_id ) ||
 			! preg_match( '/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/D', $selection_id ) ) ) {
 			return $this->rejected( 'capture_observe_selection_invalid' );
+		}
+		if ( ! $scoped_choice && null !== $selection_id && str_starts_with( $selection_id, self::PREFILL_PREFIX ) ) {
+			return $this->rejected( 'capture_checkout_prefill_unverified' );
 		}
 		if ( ! in_array( $mode, array( 'CLASSIC', 'BLOCKS' ), true ) ) {
 			return $this->rejected( 'capture_observe_invalid_mode' );
@@ -221,13 +218,14 @@ final class CheckoutConsentCapture {
 			if ( is_array( $state['pending'] ?? null ) ) $this->publisher->cancelPending( $state['pending'] );
 			// A changed login/guest session must not inherit another user's checkbox.
 			$this->proof->clearSession();
+			$requires_neutral = $prior_identity && ( ! $scoped_choice || $state['principal'] !== $principal );
 			$state = array( 'checkoutKey' => $key, 'principal' => $principal,
 				'canonicalPhone' => $canonical, 'checked' => false,
-				'awaitingNeutralSelection' => $prior_identity,
+				'awaitingNeutralSelection' => $requires_neutral,
 				'observedAt' => null, 'pending' => null );
-			// For a new session, accept a deliberate checked request from the
-			// initially unchecked control only if no previous session identity existed.
-			if ( $checked && $prior_identity ) {
+			// A checked choice in a replacement checkout must belong to the same
+			// shopper and carry the verified scope for the new checkout.
+			if ( $checked && $requires_neutral ) {
 				$this->rememberStoreChoice( $state, $store_choice_id, true );
 				$session->set( self::SESSION_FIELD, $state );
 				return $this->rejected( 'capture_observe_context_change_requires_neutral' );
@@ -256,7 +254,7 @@ final class CheckoutConsentCapture {
 		}
 		$continuing = $checked && $same_selection;
 		$phone_changed = $state['canonicalPhone'] !== $canonical;
-		if ( $phone_changed && ! $continuing ) {
+		if ( $phone_changed && ! $continuing && ! $scoped_choice ) {
 			if ( is_array( $state['pending'] ?? null ) ) {
 				$this->publisher->cancelPending( $state['pending'] );
 				$this->rememberStoreChoice( $state, $state['pendingStoreChoiceId'] ?? null,
@@ -273,7 +271,7 @@ final class CheckoutConsentCapture {
 			$session->set( self::SESSION_FIELD, $state );
 			return $this->rejected( 'capture_observe_phone_change_requires_neutral' );
 		}
-		if ( ! empty( $state['awaitingNeutralSelection'] ) ) {
+		if ( ! empty( $state['awaitingNeutralSelection'] ) && ! $scoped_choice ) {
 			// A stale checked/withdraw value from another tab is not a fresh
 			// decision for a changed account or billing number.
 			if ( $checked ) {
@@ -433,6 +431,7 @@ final class CheckoutConsentCapture {
 			? array( 'eventId' => $event['eventId'], 'continuedFromEventId' => $event['continuedFromEventId'] )
 			: $event['eventId'];
 		$state['checked'] = $checked;
+		$state['awaitingNeutralSelection'] = false;
 		$state['observedAt'] = $observed_at;
 		$state['selection'] = null === $selection_id ? null
 			: array( 'id' => $selection_id, 'observedAt' => $observed_at, 'disclosure' => $disclosure,
@@ -452,6 +451,81 @@ final class CheckoutConsentCapture {
 			return $this->accepted();
 		}
 		return $this->rejected( 'capture_observe_grant_publish_unacknowledged' );
+	}
+
+	/** The Store API has already matched the checkout, shopper and saved phone. */
+	public function syncValidatedChoice( string $phone, ?string $country, string $canonical,
+		string $request_id, bool $checked, bool $explicit_uncheck, ?string $selection_id ): bool {
+		$key = CheckoutKey::current( true );
+		$occurred_at = $this->timestamp( null );
+		if ( null === $key || null === $occurred_at ) {
+			return $this->rejected( 'capture_observe_checkout_key_unavailable' );
+		}
+		$checkout_choice = $this->publisher->publishCheckoutChoice( array(
+			'schemaVersion' => 'woo.checkout-consent.v1', 'checkoutKey' => $key,
+			'requestId' => $request_id, 'canonicalPhone' => $canonical,
+			'checked' => $checked, 'explicitUncheck' => $explicit_uncheck, 'occurredAt' => $occurred_at,
+		) );
+		if ( 'stale' === $checkout_choice ) return $this->rejected( 'capture_checkout_choice_stale' );
+		$session = WC()->session;
+		if ( $explicit_uncheck || ( null !== $selection_id && ! str_starts_with( $selection_id, self::PREFILL_PREFIX ) ) ) {
+			$session->set( self::PREFILL_FIELD, null );
+		}
+		if ( null !== $selection_id && str_starts_with( $selection_id, self::PREFILL_PREFIX ) ) {
+			$grant_required = $this->prefillGrantRequired( $selection_id, $key, $canonical );
+			if ( null === $grant_required ) return $this->rejected( 'capture_checkout_prefill_unverified' );
+			if ( ! $grant_required ) $selection_id = null;
+		}
+		// A granted or withdrawn phone decision uses the existing durable writer.
+		// Always process an explicit withdrawal, even if the checkout update failed.
+		if ( $explicit_uncheck && ! $this->withdrawExplicit( 'BLOCKS', $phone, $country, true, $request_id ) ) {
+			return false;
+		}
+		if ( $checked && null !== $selection_id && ! $this->observe( 'BLOCKS', true, $phone, $country,
+			true, false, $request_id, $selection_id, scoped_choice: true ) ) {
+			return false;
+		}
+		return 'recorded' === $checkout_choice ? $this->accepted() : $this->rejected( 'capture_checkout_choice_unacknowledged' );
+	}
+
+	/** Create a checkout-local selection from a live, shopper-bound GRANT. */
+	public function prefillSelection( string $canonical ): array {
+		$local = $this->proof->inspectForCurrentShopper( $canonical );
+		if ( null === $local['proof'] ) return array( 'confirmed' => false, 'reason' => $local['reason'] );
+		$verification = $this->status->inspect( $local['proof'] );
+		if ( ! $verification['confirmed'] ) return $verification;
+		$principal = $this->currentPrincipal();
+		$key = CheckoutKey::current( true );
+		if ( null === $principal || null === $key ) {
+			return array( 'confirmed' => false, 'reason' => 'capture_observe_checkout_key_unavailable' );
+		}
+		$scope = array( 'checkoutKey' => $key, 'principal' => $principal );
+		$session = WC()->session;
+		$saved = $session->get( self::PREFILL_FIELD );
+		$id = ( $saved['scope'] ?? null ) === $scope && ( $saved['proof'] ?? null ) === $local['proof'] &&
+			is_string( $saved['id'] ?? null )
+			? $saved['id'] : self::PREFILL_PREFIX . bin2hex( random_bytes( 16 ) );
+		$session->set( self::PREFILL_FIELD, array( 'scope' => $scope, 'proof' => $local['proof'], 'id' => $id ) );
+		return $verification + array( 'activeSelectionId' => $id );
+	}
+
+	/** Validate a prefill before the first edit. A recognised selection uses the normal grant retry path. */
+	private function prefillGrantRequired( string $selection_id, string $key, string $canonical ): ?bool {
+		$principal = $this->currentPrincipal();
+		if ( null === $principal ) return null;
+		$session = WC()->session;
+		$state = $session->get( self::SESSION_FIELD );
+		if ( ( $state['checkoutKey'] ?? null ) === $key && ( $state['principal'] ?? null ) === $principal &&
+			( $state['selection']['id'] ?? null ) === $selection_id ) {
+			return ! empty( $state['checked'] ) ? true : null;
+		}
+		$saved = $session->get( self::PREFILL_FIELD );
+		if ( ( $saved['id'] ?? null ) !== $selection_id ||
+			( $saved['scope'] ?? null ) !== array( 'checkoutKey' => $key, 'principal' => $principal ) ) return null;
+		$phone = $saved['proof']['canonicalPhone'] ?? null;
+		if ( ! is_string( $phone ) ) return null;
+		$current = $this->proof->forCurrentShopper( $phone );
+		return null !== $current && $current === $saved['proof'] && $this->status->confirmed( $current ) ? $phone !== $canonical : null;
 	}
 
 
@@ -669,6 +743,7 @@ final class CheckoutConsentCapture {
 				$this->publisher->cancelPending( $pending );
 			}
 			$session->set( self::SESSION_FIELD, null );
+			$session->set( self::PREFILL_FIELD, null );
 				// A guest proof cannot survive checkout/cart completion.
 			$this->proof->clearSession();
 		}

@@ -135,6 +135,8 @@ function verifyPackage() {
 		`${archiveRoot}/CHANGELOG.md`,
 		`${archiveRoot}/includes/Api/ModaApiConfiguration.php`,
 		`${archiveRoot}/assets/js/checkout-consent-classic.js`,
+		`${archiveRoot}/assets/js/checkout-consent-blocks-status.js`,
+		`${archiveRoot}/assets/js/checkout-consent-choice.js`,
 		`${archiveRoot}/build/index.js`,
 		`${archiveRoot}/build/index.css`,
 		`${archiveRoot}/build/index.asset.php`,

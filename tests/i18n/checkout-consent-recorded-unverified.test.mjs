@@ -10,16 +10,14 @@ const script = readFileSync(
 	'utf8'
 );
 
-test('verified status is server-only; explicit local choice determines display until reload', () => {
+test('the server status cannot set or clear the shopper’s checkbox choice', () => {
 	assert.match(script, /verified = result\.confirmed === true/);
 	assert.match(script, /verified = status\.confirmed === true/);
-	assert.match(
-		script,
-		/field\.checked = localChoice === null \? verified : localChoice/
-	);
+	assert.match(script, /field\.checked = selectionId !== null/);
+	assert.doesNotMatch(script, /restoredOptIn/);
 });
 
-test('only a deliberate trusted checkbox change publishes and confirmation is never displayed', () => {
+test('the checkbox listener requires a trusted browser change', () => {
 	assert.match(script, /event\.isTrusted !== true/);
 	assert.match(script, /doc\.addEventListener\('change', onChange, true\)/);
 	assert.doesNotMatch(script, /event\.preventDefault\(\)/);

@@ -205,6 +205,25 @@ final class ModaApiClient {
 		return $result;
 	}
 
+	/** The checkbox value scoped to one WooCommerce checkout. */
+	public function publishWooCheckoutConsent( array $connection, array $choice ): void {
+		if ( ! InstallationStore::isValidRecord( $connection ) ) {
+			throw new ModaApiClientException( 'invalid_request' );
+		}
+		$body = wp_json_encode( $choice );
+		if ( ! is_string( $body ) || strlen( $body ) > 8192 ) throw new ModaApiClientException( 'invalid_request' );
+		$response = $this->request( '/v1/woocommerce/whatsapp-consent', 'POST', array_merge(
+			self::installationHeaders( $connection ), array( 'Content-Type' => 'application/json; charset=utf-8' )
+		), $body, self::DEFAULT_TIMEOUT_SECONDS, 8192 );
+		$status = wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $status ) throw new ModaApiClientException( 'remote_unavailable', $status );
+		$result = $this->jsonBody( $response, 8192 );
+		if ( ! self::hasExactKeys( $result, array( 'schemaVersion', 'status' ) ) ||
+			'woo.checkout-consent.v1' !== $result['schemaVersion'] || 'recorded' !== $result['status'] ) {
+			throw new ModaApiClientException( 'remote_response_invalid', $status );
+		}
+	}
+
 	/** API-006: proof-backed current consent read. Never return shopper PII. */
 	public function wooConsentStatus( array $connection, array $proof ): string {
 		if ( ! InstallationStore::isValidRecord( $connection ) ||

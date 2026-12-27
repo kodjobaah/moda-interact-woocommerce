@@ -97,4 +97,31 @@ final class CheckoutConsentPresentationTest extends TestCase {
 			$GLOBALS['arch035_wc'] = $previous_capture_woo;
 		}
 	}
+
+	public function test_choice_scope_survives_checkout_key_creation_but_fences_another_checkout(): void {
+		$session = new Arch046Session();
+		$previous_woo = $GLOBALS['arch046_woo'] ?? null;
+		$previous_capture_woo = $GLOBALS['arch035_wc'] ?? null;
+		$GLOBALS['arch046_woo'] = $GLOBALS['arch035_wc'] = (object) array( 'session' => $session );
+		try {
+			$presenter = new CheckoutConsentPresentation( static fn(): bool => true );
+			$read = new ReflectionMethod( CheckoutConsentPresentation::class, 'choiceScope' );
+			$scope = $read->invoke( $presenter );
+			self::assertIsString( $scope );
+			self::assertNull( CheckoutKey::existing() );
+			$session->set( CheckoutKey::SESSION_FIELD, 'woo-original-checkout' );
+			self::assertSame( $scope, $read->invoke( $presenter ) );
+			self::assertTrue( CheckoutConsentPresentation::acceptsChoiceScope( $scope ) );
+
+			$session->set( CheckoutKey::SESSION_FIELD, 'woo-other-checkout' );
+			self::assertFalse( CheckoutConsentPresentation::acceptsChoiceScope( $scope ) );
+			$next = $read->invoke( $presenter );
+			self::assertNotSame( $scope, $next );
+			$presenter->endChoiceScope();
+			self::assertFalse( CheckoutConsentPresentation::acceptsChoiceScope( $next ) );
+		} finally {
+			$GLOBALS['arch046_woo'] = $previous_woo;
+			$GLOBALS['arch035_wc'] = $previous_capture_woo;
+		}
+	}
 }

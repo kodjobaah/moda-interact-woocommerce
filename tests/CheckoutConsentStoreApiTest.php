@@ -21,6 +21,7 @@ require_once dirname( __DIR__ ) . '/includes/Checkout/CheckoutConsentStoreApi.ph
 final class CheckoutConsentStoreApiTest extends TestCase {
 	private CheckoutConsentStoreApi $api;
 	private array $events = array();
+	private array $checkoutChoices = array();
 	private bool $unavailable = false;
 
 	protected function setUp(): void {
@@ -49,7 +50,12 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 					'description' => null, 'enabled' => true, 'effective' => true,
 					'editable' => false, 'required' => true, 'planEligible' => true ) ) ) );
 			}
-			$this->events[] = json_decode( $request['body'], true );
+			$event = json_decode( $request['body'], true );
+			if ( 'woo.checkout-consent.v1' === ( $event['schemaVersion'] ?? null ) ) {
+				$this->checkoutChoices[] = $event;
+				return $this->response( 200, array( 'schemaVersion' => 'woo.checkout-consent.v1', 'status' => 'recorded' ) );
+			}
+			$this->events[] = $event;
 			if ( $this->unavailable ) return $this->response( 503, array( 'error' => 'unavailable' ) );
 			$event = end( $this->events );
 			return $this->response( 200, array( 'schemaVersion' => 'woo.whatsapp-consent.v2',
@@ -136,6 +142,24 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertArrayNotHasKey( 'grantEventId', $this->api->data() );
 	}
 
+	public function test_phone_validation_matches_only_the_saved_number_without_recording_consent(): void {
+		$session = WC()->session;
+		$original = $session->items;
+		$this->api->update( $this->action( 'validate', 'm-validate' ) );
+		self::assertSame( array( 'requestId' => 'm-validate', 'status' => 'valid',
+			'confirmed' => false, 'reason' => '' ), $this->api->data() );
+
+		$this->api->update( $this->action( 'validate', 'm-unsaved', array( 'expectedPhone' => '+447400123457' ) ) );
+		self::assertSame( 'unverified', $this->api->data()['status'] );
+		self::assertSame( 'store_api_billing_phone_mismatch', $this->api->data()['reason'] );
+
+		$this->api->update( $this->action( 'validate', 'm-invalid', array( 'expectedPhone' => '+44' ) ) );
+		self::assertSame( 'unverified', $this->api->data()['status'] );
+		self::assertSame( 'store_api_expected_phone_unparseable', $this->api->data()['reason'] );
+		self::assertSame( $original, $session->items );
+		self::assertCount( 0, $this->events );
+	}
+
 	public function test_grant_and_confirmed_withdraw_record_ordered_distinct_events(): void {
 		$this->api->update( $this->action( 'choice', 'm-grant', array( 'checked' => true ) ) );
 		self::assertSame( 'recorded', $this->api->data()['status'] );
@@ -167,6 +191,15 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertCount( 0, $this->events );
 	}
 
+	public function test_an_expired_browser_choice_scope_cannot_publish_consent(): void {
+		$this->api->update( $this->action( 'choice', 'stale-page', array(
+			'checked' => true, 'selectionId' => 'previous-checkout-choice',
+			'choiceScope' => str_repeat( 'a', 32 ),
+		) ) );
+		self::assertSame( 'store_api_choice_scope_changed', $this->api->data()['reason'] );
+		self::assertCount( 0, $this->events );
+	}
+
 	public function test_blocks_phone_edit_reuses_selection_only_for_current_contact(): void {
 		$choice = array( 'checked' => true, 'selectionId' => 'checked-once' );
 		$this->api->update( $this->action( 'choice', 'first-number', $choice ) );
@@ -192,6 +225,122 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertSame( $this->events[0]['occurredAt'], $this->events[1]['occurredAt'] );
 		self::assertSame( $this->events[0]['disclosure'], $this->events[1]['disclosure'] );
 		self::assertSame( $this->events[0]['eventId'], $this->events[1]['continuedFromEventId'] );
+	}
+
+	public function test_checkout_sync_records_both_values_and_revokes_only_on_an_explicit_uncheck(): void {
+		$session = WC()->session;
+		$this->api->update( $this->action( 'choice', 'old-selection', array(
+			'checked' => true, 'selectionId' => 'old-selection',
+		) ) );
+		$key = CheckoutKey::existing();
+		$scope = str_repeat( 'a', 32 );
+		$session->set( 'moda_interact_consent_choice_scope', array(
+			'owner' => hash( 'sha256', $session->get_customer_id() . '|0' ),
+			'checkoutKey' => $key, 'scope' => $scope,
+		) );
+		$this->api->update( $this->action( 'sync', 'untouched', array(
+			'checked' => false, 'explicitUncheck' => false, 'choiceScope' => $scope,
+		) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertCount( 1, $this->events );
+		self::assertSame( $key, $this->checkoutChoices[0]['checkoutKey'] );
+		self::assertFalse( $this->checkoutChoices[0]['checked'] );
+		self::assertFalse( $this->checkoutChoices[0]['explicitUncheck'] );
+
+		foreach ( array( '+447400123457', '+447400123458' ) as $index => $phone ) {
+			WC()->customer = new class( $phone ) {
+				public function __construct( private readonly string $phone ) {}
+				public function get_billing_phone(): string { return $this->phone; }
+				public function get_billing_country(): string { return 'GB'; }
+			};
+			$this->api->update( $this->action( 'sync', 'edit-' . $index, array(
+				'checked' => true, 'explicitUncheck' => false, 'choiceScope' => $scope,
+				'expectedPhone' => $phone, 'selectionId' => 'remembered-browser-choice',
+			) ) );
+			self::assertSame( 'recorded', $this->api->data()['status'] );
+			self::assertSame( substr( $phone, 1 ), $this->events[ $index + 1 ]['canonicalPhone'] );
+			self::assertTrue( $this->checkoutChoices[ $index + 1 ]['checked'] );
+		}
+		self::assertCount( 3, $this->events );
+		self::assertArrayNotHasKey( 'continuedFromEventId', $this->events[1] );
+		self::assertSame( $this->events[1]['eventId'], $this->events[2]['continuedFromEventId'] );
+		self::assertSame( $this->events[1]['occurredAt'], $this->events[2]['occurredAt'] );
+
+		$this->api->update( $this->action( 'sync', 'clicked-uncheck', array(
+			'checked' => false, 'explicitUncheck' => true, 'choiceScope' => $scope,
+			'expectedPhone' => '+447400123458',
+		) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertSame( 'REVOKE', $this->events[3]['decision'] );
+		self::assertTrue( $this->checkoutChoices[3]['explicitUncheck'] );
+	}
+
+	public function test_verified_returning_shopper_prefills_and_grants_for_the_edited_number(): void {
+		$GLOBALS['arch046_current_user_id'] = 5042;
+		$this->api->update( $this->action( 'choice', 'prior-checkout-grant', array( 'checked' => true ) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		$session = WC()->session;
+		$key = 'woo-returning-checkout';
+		$scope = str_repeat( 'b', 32 );
+		$session->set( CheckoutKey::SESSION_FIELD, $key );
+		$session->set( 'moda_interact_consent_choice_scope', array(
+			'owner' => hash( 'sha256', $session->get_customer_id() . '|5042' ),
+			'checkoutKey' => $key, 'scope' => $scope,
+		) );
+		$this->api->update( $this->action( 'prefill', 'returning-prefill', array( 'choiceScope' => $scope ) ) );
+		self::assertSame( 'valid', $this->api->data()['status'] );
+		self::assertTrue( $this->api->data()['confirmed'] );
+		$selection = $this->api->data()['activeSelectionId'];
+		self::assertStringStartsWith( 'moda-prefill-', $selection );
+		self::assertArrayNotHasKey( 'grantEventId', $this->api->data() );
+		self::assertCount( 1, $this->events );
+
+		$checked = array( 'checked' => true, 'explicitUncheck' => false, 'choiceScope' => $scope );
+		$this->api->update( $this->action( 'sync', 'record-initial-checkbox', $checked ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertTrue( $this->checkoutChoices[0]['checked'] );
+		self::assertCount( 1, $this->events, 'A prefilled display alone leaves the original grant in place' );
+
+		foreach ( array( '+447400123457', '+447400123458' ) as $index => $phone ) {
+			WC()->customer = new class( $phone ) {
+				public function __construct( private readonly string $phone ) {}
+				public function get_billing_phone(): string { return $this->phone; }
+				public function get_billing_country(): string { return 'GB'; }
+			};
+			if ( 0 === $index ) {
+				$this->api->update( $this->action( 'sync', 'forged-prefill', $checked + array(
+					'expectedPhone' => $phone, 'selectionId' => 'moda-prefill-' . str_repeat( '0', 32 ),
+				) ) );
+				self::assertSame( 'capture_checkout_prefill_unverified', $this->api->data()['reason'] );
+				self::assertCount( 1, $this->events );
+			}
+			$this->api->update( $this->action( 'sync', 'prefilled-edit-' . $index, $checked + array(
+				'expectedPhone' => $phone, 'selectionId' => $selection,
+			) ) );
+			self::assertSame( 'recorded', $this->api->data()['status'] );
+			self::assertSame( substr( $phone, 1 ), $this->events[ $index + 1 ]['canonicalPhone'] );
+		}
+		self::assertCount( 3, $this->events );
+		$this->api->update( $this->action( 'sync', 'prefilled-checkbox-uncheck', array(
+			'expectedPhone' => '+447400123458', 'checked' => false, 'explicitUncheck' => true, 'choiceScope' => $scope,
+		) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertSame( 'REVOKE', $this->events[3]['decision'] );
+	}
+
+	public function test_prefill_does_not_infer_consent_from_a_valid_phone_without_a_shopper_proof(): void {
+		$scope = str_repeat( 'c', 32 );
+		$session = WC()->session;
+		$session->set( 'moda_interact_consent_choice_scope', array(
+			'owner' => hash( 'sha256', $session->get_customer_id() . '|0' ),
+			'checkoutKey' => null, 'scope' => $scope,
+		) );
+		$this->api->update( $this->action( 'prefill', 'first-visit', array( 'choiceScope' => $scope ) ) );
+		self::assertSame( 'valid', $this->api->data()['status'] );
+		self::assertFalse( $this->api->data()['confirmed'] );
+		self::assertArrayNotHasKey( 'activeSelectionId', $this->api->data() );
+		self::assertCount( 0, $this->events );
+		self::assertCount( 0, $this->checkoutChoices );
 	}
 
 	public function test_other_checkout_cannot_reuse_an_active_selection(): void {

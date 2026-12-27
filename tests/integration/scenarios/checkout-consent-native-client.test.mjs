@@ -10,12 +10,19 @@ const source = readFileSync(
 	join(repo, 'assets/js/checkout-consent-blocks-status.js'),
 	'utf8'
 );
+const choiceSource = readFileSync(
+	join(repo, 'assets/js/checkout-consent-choice.js'),
+	'utf8'
+);
+const checkoutScope = 'a'.repeat(32);
 
 function fixture({
 	phone = '+447400123456',
 	granted = false,
 	restoredOptIn = false,
 	activeSelectionId,
+	storage = new Map(),
+	choiceScope = checkoutScope,
 	failWrite = false,
 	failStatus = false,
 	writeDelay = 0,
@@ -28,14 +35,25 @@ function fixture({
 	noWithdrawAck = false,
 	fastTimeout = false,
 	needsNeutral = false,
+	holdValidationFor,
+	checkoutChoiceSync = false,
+	verifiedPrefill = false,
+	holdPrefill = false,
 } = {}) {
 	const cart = { billingAddress: { country: 'GB', phone }, extensions: {} };
+	const phoneSelector = '#billing-phone, input[name="billing_phone"]';
+	const billingInput = {
+		value: phone,
+		matches: (selector) => selector === phoneSelector,
+	};
 	let savedPhone = phone;
 	const writes = [];
 	const events = {};
 	const subscriptions = [];
 	const messages = [];
 	const billingRetries = new Map();
+	let heldValidation;
+	const prefillId = 'moda-prefill-' + 'a'.repeat(32);
 	const input = {
 		checked: false,
 		disabled: false,
@@ -47,13 +65,29 @@ function fixture({
 	const document = {
 		readyState: 'complete',
 		documentElement: {},
-		querySelector: () => input,
+		querySelector: (selector) =>
+			selector === phoneSelector ? billingInput : input,
 		addEventListener: (name, callback) => (events[name] = callback),
 	};
 	const win = {
 		document,
-		modaWooCheckoutConsentConfig: { optIn: 'Consent text', restoredOptIn },
-		sessionStorage: { getItem: () => (debugEnabled ? '1' : null) },
+		modaWooCheckoutConsentConfig: {
+			optIn: 'Consent text',
+			restoredOptIn,
+			choiceScope,
+			...(checkoutChoiceSync
+				? { checkoutChoiceVersion: 'woo.checkout-consent.v1' }
+				: {}),
+		},
+		sessionStorage: {
+			getItem: (key) =>
+				key === 'modaWooConsentDebug'
+					? debugEnabled
+						? '1'
+						: null
+					: (storage.get(key) ?? null),
+			setItem: (key, value) => storage.set(key, value),
+		},
 		MutationObserver: class {
 			observe() {}
 		},
@@ -61,7 +95,7 @@ function fixture({
 			if (ms >= 4000 && fastTimeout) {
 				return setTimeout(callback, 15);
 			}
-			if ([400, 800, 1600].includes(ms)) {
+			if ([400, 800, 1600, 3200, 6400].includes(ms)) {
 				const timer = Symbol();
 				billingRetries.set(timer, callback);
 				return timer;
@@ -110,8 +144,15 @@ function fixture({
 					}
 					const resetRequired =
 						needsNeutral && data.action === 'choice';
+					const validating = ['validate', 'prefill'].includes(
+						data.action
+					);
+					const invalidPhone =
+						validating && !/^\+\d{12}$/.test(data.expectedPhone);
 					const billingMismatch =
-						data.action === 'choice' &&
+						['choice', 'sync', 'validate', 'prefill'].includes(
+							data.action
+						) &&
 						data.expectedPhone !==
 							savedPhone.replace(/[() .-]/g, '');
 					const neutral = needsNeutral && data.action === 'withdraw';
@@ -119,18 +160,31 @@ function fixture({
 						needsNeutral = false;
 					}
 					if (
-						data.action === 'choice' &&
+						(data.action === 'choice' ||
+							(data.action === 'sync' &&
+								data.checked &&
+								data.selectionId)) &&
 						!failWrite &&
 						!resetRequired &&
 						!billingMismatch
 					) {
 						granted = true;
 					}
-					if (data.action === 'withdraw' && !failWrite) {
+					if (
+						(data.action === 'withdraw' ||
+							(data.action === 'sync' && data.explicitUncheck)) &&
+						!failWrite &&
+						!billingMismatch
+					) {
 						granted = false;
 					}
 					let status = 'checked';
-					if (data.action !== 'status') {
+					if (validating) {
+						status =
+							invalidPhone || billingMismatch
+								? 'unverified'
+								: 'valid';
+					} else if (data.action !== 'status') {
 						status =
 							failWrite || resetRequired || billingMismatch
 								? 'unverified'
@@ -149,20 +203,30 @@ function fixture({
 						requestId: data.requestId,
 						status,
 						activeSelectionId:
-							data.action === 'status' && granted && !failStatus
-								? activeSelectionId
-								: undefined,
+							data.action === 'prefill' &&
+							status === 'valid' &&
+							verifiedPrefill
+								? prefillId
+								: data.action === 'status' &&
+									  granted &&
+									  !failStatus
+									? activeSelectionId
+									: undefined,
 						confirmed:
-							data.action === 'status'
-								? granted && !failStatus
-								: false,
-						reason: resetRequired
-							? 'capture_observe_neutral_selection_required'
-							: billingMismatch
-								? 'store_api_billing_phone_mismatch'
-								: failWrite && data.action !== 'status'
-									? failWriteReason
-									: '',
+							data.action === 'prefill'
+								? status === 'valid' && verifiedPrefill
+								: data.action === 'status'
+									? granted && !failStatus
+									: false,
+						reason: invalidPhone
+							? 'store_api_expected_phone_unparseable'
+							: resetRequired
+								? 'capture_observe_neutral_selection_required'
+								: billingMismatch
+									? 'store_api_billing_phone_mismatch'
+									: failWrite && data.action !== 'status'
+										? failWriteReason
+										: '',
 					};
 					const deliver = () => {
 						cart.extensions['moda-interact-consent'] = response;
@@ -183,7 +247,13 @@ function fixture({
 							}
 						}
 					};
-					if (ackDelay) {
+					if (
+						(data.action === 'prefill' && holdPrefill) ||
+						(data.action === 'validate' &&
+							data.expectedPhone === holdValidationFor)
+					) {
+						heldValidation = deliver;
+					} else if (ackDelay) {
 						setTimeout(deliver, ackDelay);
 					} else {
 						deliver();
@@ -193,7 +263,7 @@ function fixture({
 		},
 		console: { info: (...args) => messages.push(args) },
 	};
-	runInNewContext(source, { window: win });
+	runInNewContext(choiceSource + source, { window: win });
 	async function settle() {
 		await new Promise((resolve) => setTimeout(resolve, 30));
 		await new Promise((resolve) => setImmediate(resolve));
@@ -225,12 +295,17 @@ function fixture({
 		click,
 		clickImmediate,
 		setPhone(value, { saved = true } = {}) {
+			billingInput.value = value;
 			cart.billingAddress.phone = value;
 			if (saved) savedPhone = value;
 			subscriptions.forEach((s) => s());
 		},
-		savePhone() {
-			savedPhone = cart.billingAddress.phone;
+		typePhone(value = billingInput.value) {
+			billingInput.value = value;
+			events.input({ isTrusted: true, target: billingInput });
+		},
+		savePhone(value = billingInput.value) {
+			savedPhone = value;
 		},
 		runBillingRetries() {
 			const retries = [...billingRetries.values()];
@@ -250,19 +325,28 @@ function fixture({
 		setFailTransport(value) {
 			failTransport = value;
 		},
+		releaseValidation() {
+			heldValidation();
+		},
 		get granted() {
 			return granted;
 		},
 	};
 }
 
-test('verified grant checks the native field without publishing a duplicate GRANT', async () => {
+test('a verified grant alone cannot check the native field', async () => {
 	const app = fixture({ granted: true });
 	await app.settle();
-	assert.equal(app.input.checked, true);
+	assert.equal(app.input.checked, false);
 	assert.deepEqual(
 		app.writes.map((w) => w.action),
 		['status']
+	);
+	await app.click();
+	assert.equal(app.input.checked, true);
+	assert.equal(
+		app.writes.filter(({ action }) => action === 'choice').length,
+		1
 	);
 	await app.click();
 	assert.equal(app.input.checked, false);
@@ -270,10 +354,137 @@ test('verified grant checks the native field without publishing a duplicate GRAN
 	assert.equal(app.granted, false);
 });
 
-test('recovery opt-in checks the field without publishing permission', async () => {
+test('one checkout sync carries default false, two validated edits, and a deliberate withdrawal', async () => {
+	const storage = new Map();
+	const app = fixture({ checkoutChoiceSync: true, granted: true, storage });
+	await app.settle();
+	assert.equal(app.input.checked, false);
+	assert.equal(
+		app.granted,
+		true,
+		'An untouched unchecked box does not withdraw existing consent'
+	);
+	assert.deepEqual(
+		app.writes.map(({ action }) => action),
+		['prefill', 'sync']
+	);
+
+	await app.click();
+	const reopened = fixture({
+		checkoutChoiceSync: true,
+		granted: app.granted,
+		storage,
+	});
+	await reopened.settle();
+	assert.equal(reopened.input.checked, true);
+	for (const phone of ['+447400123457', '+447400123458']) {
+		reopened.typePhone(phone);
+		reopened.savePhone();
+		await reopened.settle();
+		assert.equal(reopened.input.checked, true);
+	}
+	await reopened.click();
+	assert.equal(reopened.granted, false);
+	const actions = [...app.writes, ...reopened.writes];
+	const synced = actions.filter(({ action }) => action === 'sync');
+	assert.deepEqual(
+		synced.map(({ expectedPhone, checked, explicitUncheck }) => [
+			expectedPhone,
+			checked,
+			explicitUncheck,
+		]),
+		[
+			['+447400123456', false, false],
+			['+447400123456', true, false],
+			['+447400123456', true, false],
+			['+447400123457', true, false],
+			['+447400123458', true, false],
+			['+447400123458', false, true],
+		]
+	);
+	assert.equal(synced[1].selectionId, synced[3].selectionId);
+	assert.equal(synced[1].selectionId, synced[4].selectionId);
+	assert.ok(
+		actions.every(({ action }) =>
+			['status', 'validate', 'prefill', 'sync'].includes(action)
+		)
+	);
+});
+
+test('a verified prefill follows two validated phone edits and only a click withdraws', async () => {
+	const storage = new Map();
+	const app = fixture({
+		checkoutChoiceSync: true,
+		verifiedPrefill: true,
+		granted: true,
+		storage,
+	});
+	await app.settle();
+	assert.equal(app.input.checked, true);
+	for (const phone of ['+447400123457', '+447400123458']) {
+		app.typePhone(phone);
+		app.savePhone();
+		await app.settle();
+		assert.equal(app.input.checked, true);
+	}
+	await app.click();
+	const snapshots = app.writes.filter(({ action }) => action === 'sync');
+	assert.deepEqual(
+		snapshots.map(({ expectedPhone, checked, explicitUncheck }) => [
+			expectedPhone,
+			checked,
+			explicitUncheck,
+		]),
+		[
+			['+447400123456', true, false],
+			['+447400123457', true, false],
+			['+447400123458', true, false],
+			['+447400123458', false, true],
+		]
+	);
+	assert.ok(
+		!snapshots[0].selectionId,
+		'Prefilling alone does not record a new grant'
+	);
+	assert.match(snapshots[1].selectionId, /^moda-prefill-/);
+	assert.equal(snapshots[1].selectionId, snapshots[2].selectionId);
+	const reopened = fixture({
+		checkoutChoiceSync: true,
+		verifiedPrefill: true,
+		storage,
+	});
+	await reopened.settle();
+	assert.equal(
+		reopened.input.checked,
+		false,
+		'A saved uncheck takes precedence over prefilling'
+	);
+	assert.ok(!reopened.writes.some(({ action }) => action === 'prefill'));
+});
+
+test('a delayed prefill cannot overwrite recent checkbox clicks', async () => {
+	const app = fixture({
+		checkoutChoiceSync: true,
+		verifiedPrefill: true,
+		holdPrefill: true,
+	});
+	await app.settle();
+	await app.click();
+	await app.click();
+	app.releaseValidation();
+	await app.settle();
+	assert.equal(app.input.checked, false);
+	assert.ok(
+		!app.writes.some(({ selectionId }) =>
+			selectionId?.startsWith('moda-prefill-')
+		)
+	);
+});
+
+test('the historical recovery record cannot check the field or publish permission', async () => {
 	const f = fixture({ restoredOptIn: true, granted: false });
 	await f.settle();
-	assert.equal(f.input.checked, true);
+	assert.equal(f.input.checked, false);
 	assert.ok(f.writes.every(({ action }) => action === 'status'));
 	f.setPhone('+447400123457');
 	await f.settle();
@@ -281,12 +492,17 @@ test('recovery opt-in checks the field without publishing permission', async () 
 	assert.ok(f.writes.every(({ action }) => action === 'status'));
 });
 
-test('a reopened checkout resumes its confirmed selection and grants consent for the edited phone', async () => {
-	const app = fixture({
-		granted: true,
-		restoredOptIn: true,
-		activeSelectionId: 'original-checkout-selection',
-	});
+test('a cart round trip preserves an explicit check whose grant was unconfirmed', async () => {
+	const storage = new Map();
+	const firstPage = fixture({ storage, failWrite: true });
+	await firstPage.settle();
+	await firstPage.click();
+	assert.equal(firstPage.input.checked, true);
+	assert.equal(firstPage.granted, false);
+	const original = firstPage.writes.find(({ action }) => action === 'choice');
+
+	// Returning from the updated cart mounts a new page with the same Woo scope.
+	const app = fixture({ storage, failStatus: true });
 	await app.settle();
 	assert.equal(app.input.checked, true);
 	assert.deepEqual(
@@ -299,7 +515,42 @@ test('a reopened checkout resumes its confirmed selection and grants consent for
 	assert.equal(app.input.checked, true);
 	const choice = app.writes.find(({ action }) => action === 'choice');
 	assert.equal(choice?.expectedPhone, '+447400123457');
-	assert.equal(choice?.selectionId, 'original-checkout-selection');
+	assert.equal(choice?.selectionId, original.selectionId);
+	assert.equal(app.granted, true);
+
+	await app.click();
+	const reopened = fixture({
+		storage,
+		granted: true,
+		activeSelectionId: original.selectionId,
+	});
+	await reopened.settle();
+	assert.equal(reopened.input.checked, false);
+	reopened.setPhone('+447400123458');
+	await reopened.settle();
+	assert.ok(reopened.writes.every(({ action }) => action === 'status'));
+
+	// Even an outstanding checked choice only belongs to its original checkout.
+	await reopened.click();
+	const other = fixture({
+		storage,
+		choiceScope: 'b'.repeat(32),
+		granted: true,
+	});
+	await other.settle();
+	assert.equal(other.input.checked, false);
+
+	const missingPhone = fixture({ storage, phone: '' });
+	await missingPhone.settle();
+	assert.equal(missingPhone.input.checked, true);
+	missingPhone.typePhone();
+	missingPhone.setPhone('+447400123459');
+	await missingPhone.settle();
+	assert.equal(
+		missingPhone.writes.find(({ action }) => action === 'choice')
+			?.expectedPhone,
+		'+447400123459'
+	);
 });
 
 test('no grant starts unchecked; deliberate click publishes one choice and verifies status', async () => {
@@ -335,8 +586,10 @@ test('failed GRANT keeps the clicked checkbox checked without recording consent'
 });
 
 test('failed REVOKE keeps the checkbox unchecked but preserves backend grant and retry identity', async () => {
-	const app = fixture({ granted: true, failWrite: true });
+	const app = fixture();
 	await app.settle();
+	await app.click();
+	app.setFailWrite(true);
 	await app.click();
 	assert.equal(
 		app.input.checked,
@@ -441,27 +694,29 @@ test('the same explicit choice follows a corrected phone, without duplicate form
 	assert.notEqual(choices[1].requestId, choices[0].requestId);
 });
 
-test('a selected grant follows the edited number after Woo saves its billing update', async () => {
+test('validation triggers the same choice for each saved phone edit even if the cart store lags', async () => {
 	const app = fixture();
 	await app.settle();
 	await app.click();
 	const before = app.writes.find(({ action }) => action === 'choice');
-	app.setPhone('+447400123457', { saved: false });
+	app.typePhone('+447400123457');
 	await app.settle();
 	assert.equal(app.input.checked, true);
-	const attempted = app.writes.filter(({ action }) => action === 'choice');
+	assert.equal(app.writes.at(-1).action, 'validate');
 	assert.equal(
-		attempted.length,
-		2,
-		'The edit starts a grant immediately after settling'
+		app.writes.filter(({ action }) => action === 'choice').length,
+		1
 	);
 	app.savePhone();
 	app.runBillingRetries();
 	await app.settle();
+	app.typePhone('+447400123458');
+	app.savePhone();
+	await app.settle();
 	const choices = app.writes.filter(({ action }) => action === 'choice');
 	assert.deepEqual(
 		choices.map((choice) => choice.expectedPhone),
-		['+447400123456', '+447400123457', '+447400123457']
+		['+447400123456', '+447400123457', '+447400123458']
 	);
 	assert.ok(
 		choices.every((choice) => choice.selectionId === before.selectionId)
@@ -475,6 +730,22 @@ test('a selected grant follows the edited number after Woo saves its billing upd
 	assert.equal(app.input.checked, true);
 });
 
+test('invalid phone validation preserves the checked box without submitting consent', async () => {
+	const app = fixture();
+	await app.settle();
+	await app.click();
+	app.typePhone('+44');
+	app.savePhone();
+	await app.settle();
+	app.runBillingRetries();
+	assert.equal(app.writes.at(-1).action, 'validate');
+	assert.equal(
+		app.writes.filter(({ action }) => action === 'choice').length,
+		1
+	);
+	assert.equal(app.input.checked, true);
+});
+
 test('a scheduled phone-change grant is cancelled when the shopper unchecks', async () => {
 	const app = fixture();
 	await app.settle();
@@ -484,7 +755,7 @@ test('a scheduled phone-change grant is cancelled when the shopper unchecks', as
 	const attempted = app.writes.filter(
 		({ action }) => action === 'choice'
 	).length;
-	assert.equal(attempted, 2);
+	assert.equal(attempted, 1);
 	await app.click();
 	app.savePhone();
 	app.runBillingRetries();
@@ -510,7 +781,30 @@ test('a scheduled phone-change grant cannot write for an earlier number', async 
 		app.writes
 			.filter(({ action }) => action === 'choice')
 			.map(({ expectedPhone }) => expectedPhone),
-		['+447400123456', '+447400123457', '+447400123458']
+		['+447400123456', '+447400123458']
+	);
+	assert.equal(app.input.checked, true);
+});
+
+test('a late successful validation cannot send consent for a replaced number', async () => {
+	const app = fixture({ holdValidationFor: '+447400123457' });
+	await app.settle();
+	await app.click();
+	app.typePhone('+447400123457');
+	app.savePhone();
+	await app.settle();
+	assert.equal(app.writes.at(-1).action, 'validate');
+
+	app.typePhone('+447400123458');
+	app.savePhone();
+	await app.settle();
+	app.releaseValidation();
+	await app.settle();
+	assert.deepEqual(
+		app.writes
+			.filter(({ action }) => action === 'choice')
+			.map(({ expectedPhone }) => expectedPhone),
+		['+447400123456', '+447400123458']
 	);
 	assert.equal(app.input.checked, true);
 });
@@ -539,7 +833,7 @@ test('an unavailable status request does not block new checkbox choices', async 
 test('programmatic render changes never become consent operations', async () => {
 	const app = fixture({ granted: true });
 	await app.settle();
-	assert.equal(app.input.checked, true);
+	assert.equal(app.input.checked, false);
 	app.setPhone('+447400123457');
 	await app.settle();
 	assert.deepEqual(

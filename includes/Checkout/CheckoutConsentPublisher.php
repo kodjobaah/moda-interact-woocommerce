@@ -39,6 +39,20 @@ final class CheckoutConsentPublisher {
 		return $this->publishFor( $event, $current['record'], 1, $schedule_on_failure, $checkout_replay );
 	}
 
+	/** Publish the checkout checkbox value without changing phone-wide consent. */
+	public function publishCheckoutChoice( array $choice ): string {
+		$current = ( $this->installation ?? new InstallationStore() )->read();
+		if ( 'valid' !== $current['state'] || ! $this->installationMatches( $current['record'] ) ) return 'unavailable';
+		try {
+			$client = $this->api ?? new ModaApiClient( ModaApiConfiguration::fromServerConfiguration() );
+			$client->publishWooCheckoutConsent( $current['record'], $choice );
+			return 'recorded';
+		} catch ( \Throwable $error ) {
+			CheckoutConsentDiagnostics::warn( 'checkout_consent_publish_failed', $error );
+			return $error instanceof ModaApiClientException && 409 === $error->http_status ? 'stale' : 'unavailable';
+		}
+	}
+
 	/** Action Scheduler has no checkout session: retry only the original, short-lived attested event. */
 	public function deliver( array $event, string $installation_id, string $shop_id, int $attempt ): void {
 		if ( $attempt < 2 || $attempt > self::MAX_ATTEMPTS ) return;

@@ -8,6 +8,10 @@ const source = readFileSync(
 	resolve('assets/js/checkout-consent-classic.js'),
 	'utf8'
 );
+const choiceSource = readFileSync(
+	resolve('assets/js/checkout-consent-choice.js'),
+	'utf8'
+);
 
 test('unchecked neutral Classic choice is not a REVOKE and only explicit check stages GRANT', () => {
 	const body = {};
@@ -147,7 +151,11 @@ test('Classic verified checkbox uncheck performs proof-backed REVOKE with same W
 			status: withdrawalFailed && url.endsWith('withdraw') ? 503 : 200,
 			json: async () =>
 				url.endsWith('status')
-					? { confirmed: true, reason: '' }
+					? {
+							confirmed: true,
+							reason: '',
+							activeSelectionId: 'existing-selection',
+						}
 					: { status: 'withdrawn' },
 		};
 	};
@@ -163,8 +171,8 @@ test('Classic verified checkbox uncheck performs proof-backed REVOKE with same W
 		props.get(
 			'input[name="moda_interact_whatsapp_recovery_opt_in"].checked'
 		),
-		true,
-		'Confirmed grant checks the existing checkbox'
+		false,
+		'Confirmed grant alone cannot check the checkbox'
 	);
 	assert.equal(
 		props.get(
@@ -179,6 +187,8 @@ test('Classic verified checkbox uncheck performs proof-backed REVOKE with same W
 		'change:input[name="moda_interact_whatsapp_recovery_opt_in"]'
 	);
 	assert.equal(typeof change, 'function');
+	consentCheckbox.checked = true;
+	change.call(consentCheckbox, { originalEvent: { isTrusted: true } });
 	consentCheckbox.checked = false;
 	change.call(consentCheckbox, { originalEvent: { isTrusted: true } });
 	await new Promise((done) => setImmediate(done));
@@ -332,7 +342,7 @@ test('Classic consent UI remains interactive during status failures and never st
 	);
 });
 
-test('Classic keeps one deliberate selection across phone entry and corrections', async () => {
+test('Classic keeps one deliberate selection across phone entry, a cart return, and corrections', async () => {
 	const body = {};
 	const document = { body };
 	const listeners = new Map();
@@ -429,27 +439,38 @@ test('Classic keeps one deliberate selection across phone entry and corrections'
 			json: async () => ({ confirmed: false }),
 		};
 	};
-	vm.runInNewContext(source, {
-		jQuery,
-		document,
-		fetch,
-		URLSearchParams,
-		window: {
-			modaWooCheckoutConsentConfig: {
-				statusEndpoint: '/status',
-				withdrawEndpoint: '/withdraw',
-				nonce: 'test',
+	const storage = new Map();
+	const mountCheckout = () => {
+		vm.runInNewContext(choiceSource + source, {
+			jQuery,
+			document,
+			fetch,
+			URLSearchParams,
+			window: {
+				modaWooCheckoutConsentConfig: {
+					statusEndpoint: '/status',
+					withdrawEndpoint: '/withdraw',
+					nonce: 'test',
+					choiceScope: 'a'.repeat(32),
+				},
+				sessionStorage: {
+					getItem: (key) => storage.get(key) ?? null,
+					setItem: (key, value) => storage.set(key, value),
+				},
 			},
-		},
-		setTimeout: (callback, ms) => setTimeout(callback, ms === 450 ? 0 : ms),
-		clearTimeout,
-	});
+			setTimeout: (callback, ms) =>
+				setTimeout(callback, ms === 450 ? 0 : ms),
+			clearTimeout,
+		});
+	};
+	mountCheckout();
 	const changeChoice = listeners.get(
 		'change:input[name="moda_interact_whatsapp_recovery_opt_in"]'
 	);
-	const changeBilling = listeners.get(
-		'change:input[name="billing_phone"], select[name="billing_country"]'
-	);
+	const changeBilling = () =>
+		listeners.get(
+			'change:input[name="billing_phone"], select[name="billing_country"]'
+		)();
 	assert.equal(typeof changeChoice, 'function');
 	assert.equal(typeof changeBilling, 'function');
 	box.checked = true;
@@ -478,6 +499,20 @@ test('Classic keeps one deliberate selection across phone entry and corrections'
 		'Formatting the same phone keeps the check'
 	);
 	assert.equal(grants.length, 1, 'Formatting does not send a second grant');
+	markers.clear();
+	box.checked = false;
+	mountCheckout();
+	await new Promise((done) => setImmediate(done));
+	assert.equal(
+		box.checked,
+		true,
+		'Returning from the cart restores the click'
+	);
+	assert.equal(
+		grants.length,
+		1,
+		'Reopening does not publish a duplicate grant'
+	);
 
 	phone = '+447400123457';
 	changeBilling();
