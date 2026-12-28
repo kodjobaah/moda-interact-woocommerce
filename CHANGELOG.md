@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9
+
+- Use WordPress escaping functions in checkout recovery forms and clarify the external-service disclosure.
+
 ## 0.1.8
 
 - Preserve the shopper's WhatsApp consent choice through checkout and billing phone edits.

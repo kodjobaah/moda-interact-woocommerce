@@ -231,6 +231,11 @@ function verifyPackage() {
 	);
 
 	const readme = readArchiveFile('readme.txt');
+	assert.equal(
+		readme.match(/^Stable tag:[ \t]*(\S+)$/m)?.[1],
+		version,
+		'readme stable tag must match package version'
+	);
 	assert.match(readme, /== External services ==/);
 	assert.match(readme, /https:\/\/api\.modainteract\.com/);
 	assert.match(readme, /site URL/i);

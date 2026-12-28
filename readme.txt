@@ -4,7 +4,7 @@ Tags: woocommerce, store-management
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,12 +29,15 @@ The browser application calls the local WordPress REST API. The PHP runtime stor
 
 == External services ==
 
-This plugin connects to the Moda Interact hosted service at https://api.modainteract.com after an administrator connects the store. It sends the WordPress site URL and installation identity when connecting. Connected stores use the service for merchant settings, checkout and order activity, shopper contact details and consent records used for recovery, and recovery and billing information. When an administrator approves WooCommerce read access, Moda Interact can also read the store information covered by that approval. The PHP runtime sends the installation credential in an HTTPS Authorization header.
+Selecting **Connect Moda Interact** authorizes this plugin to connect the store to the Moda Interact hosted service at https://api.modainteract.com. It sends the WordPress site URL and installation identity when connecting. After connection, the plugin sends merchant settings and checkout and order activity, including basket contents and value, available shopper contact details, and WhatsApp consent records. The service uses this information to identify and restore abandoned checkouts, check outreach eligibility, and report recovery activity. Checkout activity can be sent before a shopper opts in to WhatsApp messages. The service requires recorded WhatsApp consent before sending recovery messages.
+
+When a merchant approves WooCommerce read access, Moda Interact can also read the store information covered by that approval, such as the product and coupon catalogue. Merchant Knowledge web addresses and uploaded files are sent when the merchant adds them. The hosted service uses Meta's WhatsApp Business Platform to deliver messages and receive replies. The Moda Interact privacy policy describes the use of AI and translation providers. The PHP runtime sends the installation credential in an HTTPS Authorization header.
 
 When a merchant on direct billing chooses a paid plan or credit pack, the plugin opens a Stripe-hosted payment page. Stripe receives payment and billing details entered on that page. The merchant's WooCommerce checkout continues to use the store's configured payment methods.
 
 Moda Interact privacy policy: https://www.modainteract.com/privacy.html
 Moda Interact terms: https://www.modainteract.com/terms.html
+WhatsApp Business terms: https://www.whatsapp.com/legal/business-terms
 Stripe privacy policy: https://stripe.com/privacy
 
 The plugin does not initiate a Moda service request merely because it is installed or activated. A connection request is initiated by an administrator, and the merchant bootstrap request is made when the connected overview is loaded.
@@ -60,6 +63,9 @@ No. An administrator must initiate connection from the Moda Interact page.
 No. Deactivation preserves the locally stored connection record.
 
 == Changelog ==
+
+= 0.1.9 =
+* Use WordPress escaping functions in checkout recovery forms and clarify the external-service disclosure.
 
 = 0.1.8 =
 * Preserve the shopper's WhatsApp consent choice through checkout and billing phone edits.

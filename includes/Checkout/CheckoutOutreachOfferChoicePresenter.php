@@ -23,7 +23,16 @@ final class CheckoutOutreachOfferChoicePresenter {
 		$state = $this->choice->publicState();
 		if ( null === $state ) return;
 		$this->classic_rendered = true;
-		echo $this->form( $state['nonce'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$action = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/' );
+		?>
+		<div class="moda-interact-outreach-choice">
+			<form method="post" action="<?php echo esc_url( $action ); ?>">
+				<input type="hidden" name="<?php echo esc_attr( CheckoutOutreachCouponChoice::ACTION_FIELD ); ?>" value="try_offered">
+				<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( $state['nonce'] ); ?>">
+				<button type="submit"><?php echo esc_html__( 'Try the offered coupons instead', 'modainteract' ); ?></button>
+			</form>
+		</div>
+		<?php
 	}
 
 	public function registerBlocksIntegration( mixed $registry ): void {
@@ -61,11 +70,4 @@ final class CheckoutOutreachOfferChoicePresenter {
 		);
 	}
 
-	private function form( string $nonce ): string {
-		$action = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/' );
-		return '<div class="moda-interact-outreach-choice"><form method="post" action="' . esc_url( $action ) . '">' .
-			'<input type="hidden" name="' . esc_attr( CheckoutOutreachCouponChoice::ACTION_FIELD ) . '" value="try_offered">' .
-			'<input type="hidden" name="_wpnonce" value="' . esc_attr( $nonce ) . '">' .
-			'<button type="submit">' . esc_html__( 'Try the offered coupons instead', 'modainteract' ) . '</button></form></div>';
-	}
 }

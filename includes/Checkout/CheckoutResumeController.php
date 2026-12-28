@@ -317,25 +317,25 @@ final class CheckoutResumeController {
 	}
 
 	private static function confirmationPage( string $recovery_id, string $token, string $nonce, string $mode, bool $automatic ): string {
-		$action = self::escapeAttribute( home_url( '/' ) );
+		$action = esc_url( home_url( '/' ) );
 		$language = str_replace( '_', '-', (string) get_locale() );
 		$title = esc_html__( 'Restore your basket?', 'modainteract' );
-		$submit = $automatic ? '<script nonce="' . self::escapeAttribute( $nonce ) . '">(() => {' .
+		$submit = $automatic ? '<script nonce="' . esc_attr( $nonce ) . '">(() => {' .
 			'const form = document.getElementById("moda-restore-form");const submit = () => {' .
 			'if (document.visibilityState !== "visible" || document.prerendering) return;' .
 			'document.removeEventListener("visibilitychange",submit);form.submit();};' .
 			'document.addEventListener("visibilitychange",submit);submit();})();</script>' : '';
-		return '<!doctype html><html lang="' . self::escapeAttribute( $language ) . '"><head>'
+		return '<!doctype html><html lang="' . esc_attr( $language ) . '"><head>'
 			. '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
 			. '<title>' . $title . '</title>'
 			. '</head><body><main>'
 			. '<h1>' . esc_html__( 'Restore your basket?', 'modainteract' ) . '</h1>'
 			. '<form id="moda-restore-form" method="post" action="' . $action . '">'
 			. '<input type="hidden" name="moda_interact_resume" value="1">'
-			. '<input type="hidden" name="r" value="' . self::escapeAttribute( $recovery_id ) . '">'
-			. '<input type="hidden" name="t" value="' . self::escapeAttribute( $token ) . '">'
-			. '<input type="hidden" name="nonce" value="' . self::escapeAttribute( $nonce ) . '">'
-			. '<input type="hidden" name="confirm" value="' . self::escapeAttribute( $mode ) . '">'
+			. '<input type="hidden" name="r" value="' . esc_attr( $recovery_id ) . '">'
+			. '<input type="hidden" name="t" value="' . esc_attr( $token ) . '">'
+			. '<input type="hidden" name="nonce" value="' . esc_attr( $nonce ) . '">'
+			. '<input type="hidden" name="confirm" value="' . esc_attr( $mode ) . '">'
 			. '<button type="submit">' . esc_html__( 'Continue to checkout', 'modainteract' ) . '</button>'
 			. '</form></main>' . $submit . '</body></html>';
 	}
@@ -379,10 +379,6 @@ final class CheckoutResumeController {
 			'temporary' => __( 'The store could not finish restoring your basket. Please open the recovery link and try again.', 'modainteract' ),
 			default => null,
 		};
-	}
-
-	private static function escapeAttribute( string $value ): string {
-		return htmlspecialchars( $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
 	}
 
 	private static function validLinkFields( array $fields ): bool {

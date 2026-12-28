@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Moda Interact
  * Description: Recover abandoned WooCommerce checkouts with branded WhatsApp messages and AI replies. Take over chats anytime.
- * Version: 0.1.8
+ * Version: 0.1.9
  * Requires at least: 7.0
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -11,8 +11,8 @@
  * Text Domain: modainteract
  * Domain Path: /languages
  *
- * License: GNU General Public License v3.0
- * License URI: http://www.gnu.org/licenses/gpl-3.0.html
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *
  * @package ModaInteract\WooCommerce
  */
