@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- Preserve international checkout phone numbers when the billing country differs.
+
 ## 0.1.9
 
 - Use WordPress escaping functions in checkout recovery forms and clarify the external-service disclosure.
