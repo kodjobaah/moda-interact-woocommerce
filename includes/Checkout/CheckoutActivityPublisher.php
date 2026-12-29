@@ -47,6 +47,7 @@ final class CheckoutActivityPublisher {
 			if ( is_object( $customer ) && method_exists( $customer, 'get_billing_country' ) ) {
 				$country = CheckoutConsentPhone::verifiedCountry( $customer->get_billing_country() );
 			}
+			$country = CheckoutConsentPhone::billingDialingCountry( $contact['phone'], $country );
 			$canonical = CheckoutConsentPhone::normalize( $contact['phone'], $country );
 			if ( null !== $canonical ) {
 				$contact['canonicalPhone'] = $canonical;

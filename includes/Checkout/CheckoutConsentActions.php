@@ -141,7 +141,7 @@ final class CheckoutConsentActions {
 			$phone = $fields['billing_phone'];
 			$country = CheckoutConsentPhone::verifiedCountry( $fields['billing_country'] ?? null );
 		}
-		return is_string( $phone ) && null !== CheckoutConsentPhone::normalize( $phone, $country )
+		return is_string( $phone ) && null !== CheckoutConsentPhone::normalizeBillingPhone( $phone, $country )
 			? array( 'phone' => $phone, 'country' => $country ) : null;
 	}
 

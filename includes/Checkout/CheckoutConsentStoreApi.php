@@ -104,7 +104,7 @@ final class CheckoutConsentStoreApi {
 		if ( ! is_string( $expected ) || strlen( $expected ) > 64 ) return;
 		$this->result['reason'] = 'store_api_expected_country_invalid';
 		if ( ! is_string( $country ) || ! preg_match( '/^[A-Z]{2}$/D', $country ) ) return;
-		$canonical = CheckoutConsentPhone::normalize( $expected, $country );
+		$canonical = CheckoutConsentPhone::normalizeBillingPhone( $expected, $country );
 		if ( null === $canonical ) {
 			$this->result['reason'] = 'store_api_expected_phone_unparseable';
 			return;
@@ -125,7 +125,7 @@ final class CheckoutConsentStoreApi {
 		}
 		$phone = $customer->get_billing_phone();
 		$serverCountry = CheckoutConsentPhone::verifiedCountry( $customer->get_billing_country() );
-		$serverCanonical = is_string( $phone ) ? CheckoutConsentPhone::normalize( $phone, $serverCountry ) : null;
+		$serverCanonical = CheckoutConsentPhone::normalizeBillingPhone( $phone, $serverCountry );
 		if ( null === $serverCanonical ) {
 			$this->result['reason'] = 'store_api_server_phone_invalid';
 			return;

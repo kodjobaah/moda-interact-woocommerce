@@ -175,6 +175,33 @@ final class CheckoutConsentStoreApiTest extends TestCase {
 		self::assertNotSame( $this->events[0]['eventId'], $this->events[1]['eventId'] );
 	}
 
+	public function test_international_phone_with_a_different_billing_country_still_requires_a_consent_grant(): void {
+		WC()->customer->country = 'US';
+		$contact = array( 'expectedCountry' => 'US' );
+		$this->api->update( $this->action( 'validate', 'foreign-validate', $contact ) );
+		self::assertSame( 'valid', $this->api->data()['status'] );
+		self::assertFalse( $this->api->data()['confirmed'] );
+		$this->api->update( $this->action( 'status', 'foreign-before-grant', $contact ) );
+		self::assertSame( 'consent_proof_missing', $this->api->data()['reason'] );
+		self::assertFalse( $this->api->data()['confirmed'] );
+		self::assertSame( array(), $this->events );
+
+		$this->api->update( $this->action( 'choice', 'foreign-grant', $contact + array( 'checked' => true ) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertCount( 1, $this->events );
+		self::assertSame( 'GRANT', $this->events[0]['decision'] );
+		self::assertSame( '447400123456', $this->events[0]['canonicalPhone'] );
+		$this->api->update( $this->action( 'status', 'foreign-after-grant', $contact ) );
+		self::assertTrue( $this->api->data()['confirmed'] );
+
+		$this->api->update( $this->action( 'withdraw', 'foreign-withdraw', $contact + array( 'confirmed' => true ) ) );
+		self::assertSame( 'recorded', $this->api->data()['status'] );
+		self::assertCount( 2, $this->events );
+		self::assertSame( 'REVOKE', $this->events[1]['decision'] );
+		$this->api->update( $this->action( 'status', 'foreign-after-withdraw', $contact ) );
+		self::assertFalse( $this->api->data()['confirmed'] );
+	}
+
 	public function test_invalid_or_stale_contact_does_not_mutate_merchant_state(): void {
 		$session = WC()->session;
 		$original = $session->items;

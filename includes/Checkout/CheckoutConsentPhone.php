@@ -11,6 +11,15 @@ defined( 'ABSPATH' ) || exit;
  * independently by the hosted API against the published canonical contract.
  */
 final class CheckoutConsentPhone {
+	/** The billing address only supplies the dialing context for national numbers. */
+	public static function billingDialingCountry( mixed $input, ?string $billing_country ): ?string {
+		return is_string( $input ) && str_starts_with( trim( $input ), '+' ) ? null : $billing_country;
+	}
+
+	public static function normalizeBillingPhone( mixed $input, ?string $billing_country ): ?string {
+		return self::normalize( $input, self::billingDialingCountry( $input, $billing_country ) );
+	}
+
 	public static function normalize( mixed $input, ?string $country = null ): ?string {
 		if ( ! is_string( $input ) || strlen( $input ) > 64 ) return null;
 		$input = trim( $input );

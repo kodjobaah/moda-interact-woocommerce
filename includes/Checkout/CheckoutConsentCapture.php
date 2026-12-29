@@ -205,7 +205,7 @@ final class CheckoutConsentCapture {
 		$key = CheckoutKey::current( true );
 		if ( null === $key ) return $this->rejected( 'capture_observe_checkout_key_unavailable' );
 		if ( ! is_string( $phone ) ) return $this->rejected( 'capture_observe_phone_missing' );
-		$canonical = CheckoutConsentPhone::normalize( $phone, $country );
+		$canonical = CheckoutConsentPhone::normalizeBillingPhone( $phone, $country );
 		if ( null === $canonical ) return $this->rejected( 'capture_observe_phone_invalid' );
 		$user_id = function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0;
 		$session_id = method_exists( $session, 'get_customer_id' ) ? (string) $session->get_customer_id() : '';
@@ -544,7 +544,7 @@ final class CheckoutConsentCapture {
 			return $this->rejected( 'capture_withdraw_invalid_mode' );
 		}
 		if ( ! is_string( $phone ) ) return $this->rejected( 'capture_withdraw_phone_missing' );
-		$canonical = CheckoutConsentPhone::normalize( $phone, $country );
+		$canonical = CheckoutConsentPhone::normalizeBillingPhone( $phone, $country );
 		if ( null === $canonical ) return $this->rejected( 'capture_withdraw_phone_invalid' );
 		$session = function_exists( 'WC' ) ? ( WC()->session ?? null ) : null;
 		$key = CheckoutKey::current( true );
@@ -678,7 +678,7 @@ final class CheckoutConsentCapture {
 	 * withdrawExplicit(), which rechecks the saved proof against API-006.
 	 */
 	public function hasSameCheckoutGrant( mixed $phone, ?string $country, ?string $request_id = null ): bool {
-		$canonical = is_string( $phone ) ? CheckoutConsentPhone::normalize( $phone, $country ) : null;
+		$canonical = CheckoutConsentPhone::normalizeBillingPhone( $phone, $country );
 		$session = function_exists( 'WC' ) ? ( WC()->session ?? null ) : null;
 		if ( null === $canonical || ! $session ) return false;
 		$key = CheckoutKey::existing();
@@ -704,7 +704,7 @@ final class CheckoutConsentCapture {
 	public function permissionStatus( mixed $phone, ?string $country, bool $include_checkout_selection = false ): array {
 		if ( ! is_string( $phone ) ) return array( 'confirmed' => false,
 			'reason' => 'consent_status_phone_missing' );
-		$canonical = CheckoutConsentPhone::normalize( $phone, $country );
+		$canonical = CheckoutConsentPhone::normalizeBillingPhone( $phone, $country );
 		if ( null === $canonical ) return array( 'confirmed' => false,
 			'reason' => 'consent_status_phone_invalid' );
 		$local = $this->proof->inspectForCurrentShopper( $canonical );

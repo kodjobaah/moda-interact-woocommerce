@@ -90,15 +90,16 @@ final class Arch035Cart {
 final class Arch035Customer {
 	public string $email = '';
 	public string $phone = '';
+	public string $country = 'GB';
 	public string $first_name = '';
 	public function get_billing_email(): string { return $this->email; }
 	public function get_billing_phone(): string { return $this->phone; }
-	public function get_billing_country(): string { return 'GB'; }
+	public function get_billing_country(): string { return $this->country; }
 	public function get_billing_first_name(): string { return $this->first_name; }
 	public function get_billing_last_name(): string { return ''; }
 }
 final class Arch035Countries {
-	public function get_allowed_countries(): array { return array( 'GB' => 'United Kingdom' ); }
+	public function get_allowed_countries(): array { return array( 'GB' => 'United Kingdom', 'UM' => 'United States Minor Outlying Islands' ); }
 }
 final class Arch035Order {
 	private array $meta = array();
@@ -411,14 +412,17 @@ final class CheckoutCaptureTest extends TestCase {
 		self::assertSame( $total, $last['checkout']['total'] );
 	}
 
-	public function test_checkout_activity_v1_projects_verified_recipient_without_new_consent(): void {
+	public function test_checkout_activity_v1_keeps_an_international_phone_for_a_different_billing_country(): void {
 		$GLOBALS['arch035_wc']->customer->phone = '+447400123456';
+		$GLOBALS['arch035_wc']->customer->country = 'UM';
+		$GLOBALS['arch035_wc']->countries = new Arch035Countries();
 		$this->capture->capture();
 		self::assertCount( 1, $GLOBALS['arch035_queued'] );
 		$event = $GLOBALS['arch035_queued'][0]['args']['event'];
 		self::assertSame( 'woo.activity.v1', $event['schemaVersion'] );
+		self::assertSame( '+447400123456', $event['checkout']['contact']['phone'] );
 		self::assertSame( '447400123456', $event['checkout']['contact']['canonicalPhone'] );
-		self::assertArrayNotHasKey( 'verifiedCountryCode', $event['checkout']['contact'], 'Unverified billing country is not asserted' );
+		self::assertArrayNotHasKey( 'verifiedCountryCode', $event['checkout']['contact'] );
 		self::assertSame( 'woo.cart-restore.v1', $event['checkout']['restoration']['schemaVersion'] );
 		self::assertArrayNotHasKey( 'consent', $event );
 		$this->publisher->deliver( ...array_values( $GLOBALS['arch035_queued'][0]['args'] ) );
@@ -451,9 +455,9 @@ final class CheckoutCaptureTest extends TestCase {
 		self::assertSame( 'INVALID_VARIATION', $snapshot['restoration']['reason'] );
 	}
 
-	public function test_v1_phone_proof_includes_only_a_woocommerce_verified_country(): void {
+	public function test_v1_national_phone_proof_includes_woocommerce_verified_country(): void {
 		$GLOBALS['arch035_wc']->countries = new Arch035Countries();
-		$GLOBALS['arch035_wc']->customer->phone = '+447400123456';
+		$GLOBALS['arch035_wc']->customer->phone = '07400123456';
 		$this->capture->capture();
 		$event = $GLOBALS['arch035_queued'][0]['args']['event'];
 		self::assertSame( 'woo.activity.v1', $event['schemaVersion'] );
