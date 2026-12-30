@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12
+
+- Show the character count and enforce the server-provided limit for merchant replies in WooCommerce.
+
 ## 0.1.11
 
 - Preserve international checkout phone numbers when the billing country differs.
