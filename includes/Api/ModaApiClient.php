@@ -598,6 +598,7 @@ final class ModaApiClient {
 			$headers['X-Moda-Recovery-Cancellation-Reason'] = '1';
 			$headers['X-Moda-Recovery-Customer-Phone'] = '1';
 			$headers['X-Moda-Recovery-Native-Email'] = '1';
+			$headers['X-Moda-Merchant-Reply-Limit'] = '1';
 		}
 		if ( 'messages' === $section ) {
 			$headers['X-Moda-Recovery-Template-Preview'] = '1';

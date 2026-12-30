@@ -147,6 +147,9 @@ function conversation(value) {
 			'lastInboundAt',
 			'windowExpiresAt',
 			'followUp',
+			...(value && Object.hasOwn(value, 'merchantReplyMaxLength')
+				? ['merchantReplyMaxLength']
+				: []),
 		]) &&
 			validRecoveryId(value.id) &&
 			['AI', 'HUMAN'].includes(value.controlMode) &&
@@ -154,6 +157,10 @@ function conversation(value) {
 			value.controlRevision >= 0 &&
 			nullableTime(value.lastInboundAt) &&
 			nullableTime(value.windowExpiresAt) &&
+			(!Object.hasOwn(value, 'merchantReplyMaxLength') ||
+				(Number.isSafeInteger(value.merchantReplyMaxLength) &&
+					value.merchantReplyMaxLength >= 0 &&
+					value.merchantReplyMaxLength <= 4000)) &&
 			object(value.followUp, ['sequence2Used', 'initiatedBy']) &&
 			typeof value.followUp.sequence2Used === 'boolean' &&
 			[null, 'HUMAN', 'AGENT', 'AUTOMATION'].includes(

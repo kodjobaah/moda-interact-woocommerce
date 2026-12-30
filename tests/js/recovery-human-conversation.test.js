@@ -48,6 +48,26 @@ describe('ARCH-040 WooCommerce recovery human commands', () => {
 		]);
 	});
 
+	it('keeps a reply over the hosted layout limit from being queued', async () => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date('2026-10-23T12:00:00.000Z'));
+		const send = vi.fn(async () => ({ ...status, state: 'ACCEPTED' }));
+		const controller = new HumanConversationController(
+			'rec_1',
+			{ send },
+			() => 'stable-key'
+		);
+		controller.setActive(true);
+		controller.syncSummary({
+			...summary,
+			conversation: { ...conversation, merchantReplyMaxLength: 5 },
+		});
+		expect(await controller.sendText('Too long')).toBe(false);
+		expect(send).not.toHaveBeenCalled();
+		expect(await controller.sendText('Hello')).toBe(true);
+		expect(send).toHaveBeenCalledTimes(1);
+	});
+
 	it('enforces strict bounded hosted response contracts', () => {
 		expect(
 			parseCommandResponse('status', status, 'conv_1', 'cmd_1')

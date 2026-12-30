@@ -75,7 +75,13 @@ final class RecoveryDetailResponseValidator {
 
 	private static function conversation( mixed $conversation ): bool {
 		if ( null === $conversation ) return true;
-		if ( ! self::exact( $conversation, array( 'id', 'controlMode', 'controlRevision', 'lastInboundAt', 'windowExpiresAt', 'followUp' ) ) ||
+		$fields = array( 'id', 'controlMode', 'controlRevision', 'lastInboundAt', 'windowExpiresAt', 'followUp' );
+		if ( is_array( $conversation ) && array_key_exists( 'merchantReplyMaxLength', $conversation ) ) {
+			$limit = $conversation['merchantReplyMaxLength'];
+			if ( ! is_int( $limit ) || $limit < 0 || $limit > 4000 ) return false;
+			$fields[] = 'merchantReplyMaxLength';
+		}
+		if ( ! self::exact( $conversation, $fields ) ||
 			! self::identity( $conversation['id'] ) ||
 			! in_array( $conversation['controlMode'], array( 'AI', 'HUMAN' ), true ) ||
 			! is_int( $conversation['controlRevision'] ) || $conversation['controlRevision'] < 0 ||

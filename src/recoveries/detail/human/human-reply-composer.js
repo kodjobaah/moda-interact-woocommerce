@@ -48,10 +48,14 @@ export function HumanReplyComposer({ summary, human }) {
 		choices.find((choice) => keyFor(choice) === templateKey) ?? choices[0];
 	const actions = humanActionAvailability(summary);
 	const pending = human?.busy || human?.checking || !!human?.command;
+	const replyLimit = summary?.conversation?.merchantReplyMaxLength ?? 4000;
+	const message = draft.trim();
+	const replyUnavailable = replyLimit === 0;
+	const draftTooLong = !replyUnavailable && message.length > replyLimit;
+	const canSend = actions.canText && !pending && !replyUnavailable && !!message && !draftTooLong;
 	const submit = async (event) => {
 		event.preventDefault();
-		const message = draft.trim();
-		if (!message || !actions.canText || pending) {
+		if (!canSend) {
 			return;
 		}
 		if (await human.onSendText(message)) {
@@ -77,18 +81,30 @@ export function HumanReplyComposer({ summary, human }) {
 						id: 'moda-recovery-human-text',
 						value: draft,
 						rows: 3,
-						maxLength: 4000,
 						dir: 'auto',
-						disabled: !actions.canText || pending,
+						disabled: !actions.canText || pending || replyUnavailable,
+						'aria-invalid': draftTooLong,
+						'aria-describedby': 'moda-recovery-human-text-length',
 						onChange: (event) => setDraft(event.target.value),
 					}),
+					createElement(
+						'p',
+						{
+							id: 'moda-recovery-human-text-length',
+							className: 'moda-recovery-detail__muted',
+							role: draftTooLong || replyUnavailable ? 'alert' : undefined,
+						},
+						replyUnavailable
+							? errorLabel('HUMAN_CONTENT_INVALID')
+							: `${message.length} / ${replyLimit}${draftTooLong ? ' ' + errorLabel('HUMAN_CONTENT_INVALID') : ''}`
+					),
 					human?.onTranslate && actions.canText
 						? createElement(MessageTranslation, {
 								text: draft,
 								suggestedLanguage: human.replyLanguageTag,
 								translate: human.onTranslate,
 								onUse: setDraft,
-								disabled: pending,
+								disabled: pending || replyUnavailable,
 							})
 						: null,
 					createElement(
@@ -99,10 +115,7 @@ export function HumanReplyComposer({ summary, human }) {
 							{
 								type: 'submit',
 								className: 'button button-primary',
-								disabled:
-									!actions.canText ||
-									pending ||
-									!draft.trim(),
+								disabled: !canSend,
 							},
 							__('Queue reply', 'modainteract')
 						)

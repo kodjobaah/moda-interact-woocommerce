@@ -154,7 +154,12 @@ export class HumanConversationController {
 		}
 		const availability = humanActionAvailability(this.summary);
 		if (!(
-			(kind === 'HUMAN_TEXT' && availability.canText) ||
+			(kind === 'HUMAN_TEXT' &&
+				availability.canText &&
+				typeof content === 'string' &&
+				content.length > 0 &&
+				content.length <=
+					(this.summary?.conversation?.merchantReplyMaxLength ?? 4000)) ||
 			(kind === 'RECOVERY_FOLLOW_UP_TEMPLATE' &&
 				availability.canRequestTemplates)
 		)) {
